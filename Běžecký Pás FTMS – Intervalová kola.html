@@ -1,0 +1,2910 @@
+<!DOCTYPE html>
+<html lang="cs" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Běžecký Pás FTMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0b101b;
+      background-image:
+        radial-gradient(circle at 15% 0%, rgba(16, 185, 129, 0.10), transparent 36%),
+        radial-gradient(circle at 88% 8%, rgba(56, 189, 248, 0.08), transparent 34%);
+      color: #f8fafc;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .sport-card {
+      background-color: #131b2e;
+      border-color: rgba(148, 163, 184, 0.14);
+    }
+    .metric-box {
+      background-color: #0b101b;
+      border-color: rgba(148, 163, 184, 0.14);
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b101b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-emerald-500 selection:text-white">
+
+  <!-- Horní lišta: Název + jediný indikátor data/stavu + Bluetooth & Demo ovládání -->
+  <header class="sticky top-0 z-30 bg-[#0b101b]/95 backdrop-blur-md border-b border-slate-800/90">
+    <div class="max-w-4xl mx-auto px-3 sm:px-5 py-3 flex flex-col gap-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-cyan-600 flex items-center justify-center shrink-0 shadow-md">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">Běžecký Pás FTMS</h1>
+              <span id="singleDateBadge" class="text-[11px] font-mono tabular-nums px-2 py-0.5 rounded-lg bg-slate-800/90 text-slate-300 border border-slate-700/70">--.--.----</span>
+            </div>
+            <p class="text-xs text-slate-400 truncate">Ovládání pásu • Tepovka • Vlastní workout • Export .FIT / .TCX</p>
+          </div>
+        </div>
+
+        <!-- Přepínač Demo režimu -->
+        <label for="demoToggle" class="flex items-center gap-2.5 bg-[#131b2e] border border-slate-700/80 hover:border-amber-400/60 px-3.5 py-2 rounded-xl cursor-pointer select-none transition">
+          <input type="checkbox" id="demoToggle" class="sr-only peer" />
+          <span class="w-9 h-5 bg-slate-700 rounded-full peer peer-checked:bg-amber-500 relative transition-colors after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:bg-white after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:after:translate-x-4"></span>
+          <span class="text-xs font-bold text-slate-100">Demo režim</span>
+        </label>
+      </div>
+
+      <!-- Tlačítka připojení pásu a snímače tepu -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <button id="btnConnectTreadmill" type="button" class="flex items-center justify-between gap-3 sport-card hover:bg-slate-800/80 active:scale-[0.99] border px-3.5 py-2.5 rounded-xl text-left transition">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span id="dotTreadmill" class="w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0"></span>
+            <div class="min-w-0">
+              <div id="labelTreadmillBtn" class="text-xs sm:text-sm font-bold text-white truncate">Připojit pás</div>
+              <div id="subTreadmillBtn" class="text-[11px] text-slate-400 truncate">FTMS (0x1826) odpojeno</div>
+            </div>
+          </div>
+          <span class="text-[11px] font-mono font-bold text-emerald-400 shrink-0">BLE</span>
+        </button>
+
+        <button id="btnConnectHR" type="button" class="flex items-center justify-between gap-3 sport-card hover:bg-slate-800/80 active:scale-[0.99] border px-3.5 py-2.5 rounded-xl text-left transition">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span id="dotHR" class="w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0"></span>
+            <div class="min-w-0">
+              <div id="labelHRBtn" class="text-xs sm:text-sm font-bold text-white truncate">Připojit tepák</div>
+              <div id="subHRBtn" class="text-[11px] text-slate-400 truncate">HRM (0x180D) odpojeno</div>
+            </div>
+          </div>
+          <span class="text-[11px] font-mono font-bold text-rose-400 shrink-0">BPM</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast notifikace -->
+  <div id="toastContainer" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-none flex flex-col gap-2"></div>
+
+  <!-- Hlavní obsah -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-3 sm:px-5 py-4 space-y-5 pb-14">
+
+    <!-- 1. ŽIVÝ PANEL TRÉNINKU -->
+    <section class="sport-card border rounded-2xl p-4 sm:p-5 space-y-4 shadow-xl">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 metric-box border rounded-xl p-3.5">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="runStatusBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold uppercase tracking-wider bg-slate-800 text-slate-300">Připraveno</span>
+            <span id="segmentCounterText" class="text-xs font-mono tabular-nums text-slate-400">Úsek 1 / 1</span>
+          </div>
+          <div id="currentSegmentName" class="text-base sm:text-lg font-extrabold text-white truncate mt-1">Rozklus</div>
+          <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden mt-2">
+            <div id="segmentProgressBar" class="h-full bg-cyan-400 transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+        <div class="sm:text-right border-t sm:border-t-0 pt-2 sm:pt-0 border-slate-800 shrink-0">
+          <div class="text-[10px] uppercase tracking-wider font-bold text-slate-500">Následující úsek</div>
+          <div id="nextSegmentInfo" class="text-xs sm:text-sm font-semibold text-slate-300 mt-0.5">--</div>
+        </div>
+      </div>
+
+      <!-- Jediná 6karetní mřížka živých metrik -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3">
+        <div class="metric-box border rounded-xl p-3.5 text-center">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Rychlost</div>
+          <div class="mt-1 flex items-baseline justify-center gap-1">
+            <span id="valSpeed" class="text-3xl sm:text-4xl font-black font-mono tabular-nums text-emerald-400">0.0</span>
+            <span class="text-xs font-bold text-slate-400">km/h</span>
+          </div>
+          <div id="subSpeed" class="text-[11px] font-mono tabular-nums text-slate-500 mt-1">Cíl: 0.0 km/h</div>
+        </div>
+
+        <div class="metric-box border rounded-xl p-3.5 text-center">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Sklon</div>
+          <div class="mt-1 flex items-baseline justify-center gap-0.5">
+            <span id="valIncline" class="text-3xl sm:text-4xl font-black font-mono tabular-nums text-amber-400">0.0</span>
+            <span class="text-base font-bold text-slate-400">%</span>
+          </div>
+          <div id="subIncline" class="text-[11px] font-mono tabular-nums text-slate-500 mt-1">Cíl: 0.0 %</div>
+        </div>
+
+        <div class="metric-box border rounded-xl p-3.5 text-center">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-rose-400">Tepová frekvence</div>
+          <div class="mt-1 flex items-baseline justify-center gap-1">
+            <span id="valHR" class="text-3xl sm:text-4xl font-black font-mono tabular-nums text-rose-500">--</span>
+            <span class="text-xs font-bold text-slate-400">BPM</span>
+          </div>
+          <div id="subHR" class="text-[11px] font-mono tabular-nums text-slate-500 mt-1">Prům: -- • Max: --</div>
+        </div>
+
+        <div class="metric-box border rounded-xl p-3.5 text-center">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Zbývá v úseku</div>
+          <div id="valSegRemaining" class="mt-1 text-3xl sm:text-4xl font-black font-mono tabular-nums text-white">00:00</div>
+          <div class="text-[11px] font-mono tabular-nums text-slate-400 mt-1">Celkem: <span id="valTotalTime" class="text-slate-200 font-semibold">00:00</span></div>
+        </div>
+
+        <div class="metric-box border rounded-xl p-3.5 text-center">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Vzdálenost</div>
+          <div class="mt-1 flex items-baseline justify-center gap-1">
+            <span id="valDistance" class="text-3xl sm:text-4xl font-black font-mono tabular-nums text-cyan-400">0.00</span>
+            <span class="text-xs font-bold text-slate-400">km</span>
+          </div>
+          <div id="valPace" class="text-[11px] font-mono tabular-nums text-slate-500 mt-1">Tempo: --:-- /km</div>
+        </div>
+
+        <div class="metric-box border rounded-xl p-3.5 text-center">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Nastoupáno</div>
+          <div class="mt-1 flex items-baseline justify-center gap-1">
+            <span id="valElevation" class="text-3xl sm:text-4xl font-black font-mono tabular-nums text-teal-400">0</span>
+            <span class="text-xs font-bold text-slate-400">m</span>
+          </div>
+          <div class="text-[11px] font-mono tabular-nums text-slate-500 mt-1">Z hodnoty sklonu</div>
+        </div>
+      </div>
+
+      <!-- Ovládací tlačítka běhu -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+        <button id="btnStartPause" type="button" class="bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-white font-extrabold text-sm py-3.5 px-4 rounded-xl shadow transition flex items-center justify-center gap-2">
+          <span id="labelStartPause">Start</span>
+        </button>
+
+        <button id="btnNextSeg" type="button" disabled class="bg-slate-800 hover:bg-slate-700 disabled:opacity-40 disabled:pointer-events-none active:scale-[0.99] text-slate-100 font-bold text-sm py-3.5 px-4 rounded-xl border border-slate-700 transition flex items-center justify-center gap-2">
+          <span>Další úsek</span>
+        </button>
+
+        <button id="btnFinish" type="button" disabled class="bg-rose-600 hover:bg-rose-500 disabled:opacity-40 disabled:pointer-events-none active:scale-[0.99] text-white font-bold text-sm py-3.5 px-4 rounded-xl transition flex items-center justify-center gap-2">
+          <span>Ukončit a uložit</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. EDITOR VLASTNÍHO WORKOUTU & VIZUÁLNÍ PROFIL -->
+    <section class="sport-card border rounded-2xl p-4 sm:p-5 space-y-4 shadow-xl">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold text-white">Editor workoutu a tréninkový plán</h2>
+          <p class="text-xs text-slate-400">Sestavte si vlastní úseky nebo zvolte šablonu – vše se ukládá automaticky</p>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <button id="btnNewPlan" type="button" class="bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/40 text-xs font-bold px-3.5 py-2 rounded-xl transition">
+            + Nový plán
+          </button>
+          <button id="btnResetPlans" type="button" class="metric-box hover:bg-slate-800 text-slate-300 text-xs font-semibold px-3 py-2 rounded-xl border transition">
+            Obnovit šablony
+          </button>
+        </div>
+      </div>
+
+      <!-- Výběr plánu + úprava názvu -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label for="planSelector" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Přednastavené a uložené plány</label>
+          <div class="flex gap-2">
+            <select id="planSelector" class="flex-1 metric-box border text-white text-sm font-semibold rounded-xl px-3 py-2.5 focus:outline-none focus:border-emerald-500"></select>
+            <button id="btnDeletePlan" type="button" class="metric-box hover:bg-rose-950/60 text-slate-300 hover:text-rose-400 border px-3.5 rounded-xl text-xs font-bold transition" title="Smazat plán">
+              Smazat
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label for="planNameInput" class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Název plánu</label>
+          <input id="planNameInput" type="text" class="w-full metric-box border text-white text-sm font-semibold rounded-xl px-3 py-2.5 focus:outline-none focus:border-emerald-500" placeholder="Zadejte název tréninku..." />
+        </div>
+      </div>
+
+      <!-- Souhrnné statistiky plánu -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <div class="metric-box border rounded-xl px-3 py-2.5">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Celkový čas</div>
+          <div id="planStatDuration" class="text-sm font-extrabold font-mono tabular-nums text-white mt-0.5">00:00</div>
+        </div>
+        <div class="metric-box border rounded-xl px-3 py-2.5">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Odhad vzdálenosti</div>
+          <div id="planStatDistance" class="text-sm font-extrabold font-mono tabular-nums text-cyan-400 mt-0.5">0.00 km</div>
+        </div>
+        <div class="metric-box border rounded-xl px-3 py-2.5">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Odhad stoupání</div>
+          <div id="planStatAscent" class="text-sm font-extrabold font-mono tabular-nums text-teal-400 mt-0.5">+0 m</div>
+        </div>
+        <div class="metric-box border rounded-xl px-3 py-2.5">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">Počet úseků</div>
+          <div id="planStatSegments" class="text-sm font-extrabold font-mono tabular-nums text-slate-200 mt-0.5">0</div>
+        </div>
+      </div>
+
+      <!-- Interaktivní sloupcový graf profilu tréninku -->
+      <div class="metric-box border rounded-xl p-3.5 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span class="font-bold text-slate-200">Profil workoutu <span class="text-slate-500 font-normal">(najeďte nebo klikněte na sloupec)</span></span>
+          <span id="profileHoverReadout" class="font-mono tabular-nums text-emerald-400 font-semibold">Celý tréninkový plán</span>
+        </div>
+        <div class="w-full h-36 relative">
+          <canvas id="profileCanvas" class="w-full h-full block rounded-lg cursor-pointer"></canvas>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+          <div class="flex items-center gap-4 flex-wrap">
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500 inline-block"></span> Rychlost (km/h)</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400 inline-block"></span> Sklon (%)</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-cyan-400 inline-block"></span> Aktivní / zvýrazněný úsek</span>
+          </div>
+          <span class="font-mono text-slate-500">0.5–25 km/h • -5 až +20 %</span>
+        </div>
+      </div>
+
+      <!-- Rychlé přidání přednastavených úseků -->
+      <div class="flex flex-wrap items-center gap-1.5">
+        <span class="text-xs font-semibold text-slate-400 mr-1">Rychlé úseky:</span>
+        <button type="button" data-quick-seg="Rozklus|300|8.5|1.0" class="quick-seg-btn px-3 py-1.5 rounded-xl metric-box hover:bg-slate-800 border text-xs font-semibold text-slate-200 transition">+ Rozklus</button>
+        <button type="button" data-quick-seg="Rychlý interval|120|13.0|1.0" class="quick-seg-btn px-3 py-1.5 rounded-xl metric-box hover:bg-slate-800 border text-xs font-semibold text-emerald-300 transition">+ Interval</button>
+        <button type="button" data-quick-seg="Kopec|180|8.5|6.0" class="quick-seg-btn px-3 py-1.5 rounded-xl metric-box hover:bg-slate-800 border text-xs font-semibold text-amber-300 transition">+ Kopec</button>
+        <button type="button" data-quick-seg="Výklus|240|7.5|0.0" class="quick-seg-btn px-3 py-1.5 rounded-xl metric-box hover:bg-slate-800 border text-xs font-semibold text-cyan-300 transition">+ Výklus</button>
+      </div>
+
+      <!-- Seznam úseků a intervalových kol -->
+      <div id="segmentsList" class="space-y-3"></div>
+
+      <!-- Hlavní tlačítka pro přidání úseku nebo intervalového kola -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <button id="btnAddSegment" type="button" class="w-full metric-box hover:bg-slate-800/80 border border-dashed border-slate-600 hover:border-emerald-400 text-emerald-400 font-bold text-sm py-3 rounded-xl transition flex items-center justify-center gap-2">
+          <span>+ Přidat úsek</span>
+        </button>
+        <button id="btnAddLoop" type="button" class="w-full metric-box hover:bg-indigo-950/50 border border-dashed border-indigo-500/60 hover:border-indigo-400 text-indigo-300 font-bold text-sm py-3 rounded-xl transition flex items-center justify-center gap-2">
+          <span>↻ Přidat kolo (intervaly)</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. HISTORIE BĚHŮ & EXPORT (.FIT A .TCX PRO STRAVU) -->
+    <section class="sport-card border rounded-2xl p-4 sm:p-5 space-y-3.5 shadow-xl">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold text-white">Historie běhů a export pro Stravu</h2>
+          <p class="text-xs text-slate-400">Dokončené aktivity se ukládají lokálně a lze je stáhnout ve formátu .FIT nebo .TCX</p>
+        </div>
+        <button id="btnClearHistory" type="button" class="metric-box hover:bg-slate-800 text-slate-400 hover:text-rose-400 text-xs font-semibold px-3 py-2 rounded-xl border transition">
+          Vymazat historii
+        </button>
+      </div>
+
+      <div id="historyList" class="space-y-2.5">
+        <div class="metric-box border rounded-xl p-4 text-center text-xs text-slate-400">
+          Zatím nemáte žádné uložené běhy. Dokončete trénink nebo použijte Demo režim a klikněte na „Ukončit a uložit“.
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. DIAGNOSTICKÝ LOG BLUETOOTH -->
+    <section class="sport-card border rounded-2xl overflow-hidden shadow-lg">
+      <button id="btnToggleLog" type="button" class="w-full px-4 py-3 flex items-center justify-between text-left hover:bg-slate-800/40 transition">
+        <span class="text-xs font-bold uppercase tracking-wider text-slate-300">Diagnostika Bluetooth (FTMS / HRM)</span>
+        <span id="logToggleArrow" class="text-xs font-mono text-slate-400">Zobrazit ▼</span>
+      </button>
+      <div id="logPanelBody" class="hidden border-t border-slate-800 p-3.5 space-y-2 bg-[#0b101b]">
+        <div class="flex justify-end">
+          <button id="btnClearLog" type="button" class="text-[11px] font-semibold text-slate-400 hover:text-white px-2.5 py-1 rounded-lg bg-slate-800">Vymazat log</button>
+        </div>
+        <div id="btLogBox" class="h-36 overflow-y-auto font-mono text-[11px] text-slate-300 space-y-1 bg-slate-950 border border-slate-800/90 rounded-xl p-2.5"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /**
+     * ============================================================================
+     * KONSTANTY A UUID PROTOKOLŮ
+     * ============================================================================
+     */
+    const FTMS_SERVICE_UUID = 0x1826;
+    const FTMS_TREADMILL_DATA_UUID = 0x2acd;
+    const FTMS_CONTROL_POINT_UUID = 0x2ad9;
+
+    const HRM_SERVICE_UUID = 0x180d;
+    const HRM_MEASUREMENT_UUID = 0x2a37;
+
+    const STORAGE_PLANS_KEY = 'ftms_treadmill_plans_v3';
+    const STORAGE_SELECTED_KEY = 'ftms_treadmill_selected_plan_v3';
+    const STORAGE_HISTORY_KEY = 'ftms_treadmill_history_v3';
+
+    /**
+     * ============================================================================
+     * VÝCHOZÍ ŠABLONY WORKOUTŮ
+     * ============================================================================
+     */
+    function getDefaultPlans() {
+      return [
+        {
+          id: 'preset-tempo-intervals',
+          name: 'Rozklus a tempové úseky',
+          segments: [
+            { id: 's-1', type: 'segment', name: 'Rozklus', durationSec: 300, speedKmh: 8.5, inclinePct: 1.0 },
+            {
+              id: 'loop-1',
+              type: 'loop',
+              name: 'Intervalové kolo',
+              repeatCount: 3,
+              segments: [
+                { id: 's-2a', type: 'segment', name: 'Rychlý úsek', durationSec: 120, speedKmh: 13.0, inclinePct: 1.0 },
+                { id: 's-2b', type: 'segment', name: 'Volný úsek', durationSec: 120, speedKmh: 8.5, inclinePct: 0.5 }
+              ]
+            },
+            { id: 's-5', type: 'segment', name: 'Výklus', durationSec: 240, speedKmh: 7.5, inclinePct: 0.0 }
+          ]
+        },
+        {
+          id: 'preset-hills',
+          name: 'Kopcový trénink',
+          segments: [
+            { id: 'h-1', type: 'segment', name: 'Rozehřátí', durationSec: 300, speedKmh: 8.5, inclinePct: 1.0 },
+            {
+              id: 'h-loop-1',
+              type: 'loop',
+              name: 'Kopcové kolo',
+              repeatCount: 3,
+              segments: [
+                { id: 'h-2a', type: 'segment', name: 'Kopec 6 %', durationSec: 150, speedKmh: 8.5, inclinePct: 6.0 },
+                { id: 'h-2b', type: 'segment', name: 'Rovina', durationSec: 120, speedKmh: 9.5, inclinePct: 0.5 }
+              ]
+            },
+            { id: 'h-5', type: 'segment', name: 'Výklus', durationSec: 240, speedKmh: 7.5, inclinePct: 0.0 }
+          ]
+        },
+        {
+          id: 'preset-pyramid',
+          name: 'Pyramida (rychlost + sklon)',
+          segments: [
+            { id: 'p-1', type: 'segment', name: 'Rozklus', durationSec: 240, speedKmh: 8.5, inclinePct: 1.0 },
+            { id: 'p-2', type: 'segment', name: 'Stupeň 1', durationSec: 120, speedKmh: 10.5, inclinePct: 2.0 },
+            { id: 'p-3', type: 'segment', name: 'Stupeň 2 (vrchol)', durationSec: 120, speedKmh: 12.5, inclinePct: 4.0 },
+            { id: 'p-4', type: 'segment', name: 'Stupeň 3', durationSec: 120, speedKmh: 10.5, inclinePct: 2.0 },
+            { id: 'p-5', type: 'segment', name: 'Výklus', durationSec: 240, speedKmh: 7.5, inclinePct: 0.0 }
+          ]
+        },
+        {
+          id: 'preset-short-test',
+          name: 'Krátký test (3 min)',
+          segments: [
+            { id: 't-1', type: 'segment', name: 'Lehký rozběh', durationSec: 60, speedKmh: 8.5, inclinePct: 1.0 },
+            { id: 't-2', type: 'segment', name: 'Rychlejší pasáž', durationSec: 60, speedKmh: 11.5, inclinePct: 3.0 },
+            { id: 't-3', type: 'segment', name: 'Zklidnění', durationSec: 60, speedKmh: 7.5, inclinePct: 0.0 }
+          ]
+        }
+      ];
+    }
+
+    /**
+     * Rozbalí položky plánu (včetně bloků "Kolo" se zadaným repeatCount)
+     * do plochého sekvenčního seznamu jednotlivých tréninkových úseků.
+     */
+    function flattenPlanItems(items) {
+      if (!Array.isArray(items)) return [];
+      const flat = [];
+
+      items.forEach((item, topIdx) => {
+        if (!item) return;
+
+        if (item.type === 'loop') {
+          const reps = Math.max(2, Math.min(30, parseInt(item.repeatCount, 10) || 2));
+          const innerList = Array.isArray(item.segments) && item.segments.length > 0
+            ? item.segments
+            : [
+                { name: 'Rychlý úsek', durationSec: 60, speedKmh: 12.0, inclinePct: 1.0 },
+                { name: 'Volný úsek', durationSec: 60, speedKmh: 8.5, inclinePct: 0.0 }
+              ];
+          const loopLabel = (item.name || `Kolo ${topIdx + 1}`).trim();
+
+          for (let r = 1; r <= reps; r++) {
+            innerList.forEach((innerSeg, innerIdx) => {
+              const segName = (innerSeg.name || `Úsek ${innerIdx + 1}`).trim();
+              flat.push({
+                id: `${item.id || 'loop'}-r${r}-${innerSeg.id || innerIdx}`,
+                name: `${loopLabel} (${r}/${reps}) • ${segName}`,
+                durationSec: Math.max(10, Math.min(10800, Number(innerSeg.durationSec) || 60)),
+                speedKmh: clampSpeed(innerSeg.speedKmh),
+                inclinePct: clampIncline(innerSeg.inclinePct),
+                sourceItemIndex: topIdx,
+                loopRound: r,
+                loopTotalRounds: reps
+              });
+            });
+          }
+        } else {
+          flat.push({
+            id: item.id || `seg-${topIdx}`,
+            name: (item.name || `Úsek ${topIdx + 1}`).trim(),
+            durationSec: Math.max(10, Math.min(10800, Number(item.durationSec) || 180)),
+            speedKmh: clampSpeed(item.speedKmh),
+            inclinePct: clampIncline(item.inclinePct),
+            sourceItemIndex: topIdx,
+            loopRound: null,
+            loopTotalRounds: null
+          });
+        }
+      });
+
+      return flat;
+    }
+
+    function normalizePlanItems(items) {
+      if (!Array.isArray(items) || items.length === 0) {
+        return [{ id: `seg-${Date.now()}`, type: 'segment', name: 'Rozklus', durationSec: 180, speedKmh: 8.5, inclinePct: 1.0 }];
+      }
+      return items.map((item, i) => {
+        if (item && item.type === 'loop') {
+          const rawInner = Array.isArray(item.segments) && item.segments.length > 0
+            ? item.segments
+            : [
+                { name: 'Rychlý úsek', durationSec: 60, speedKmh: 12.0, inclinePct: 1.0 },
+                { name: 'Volný úsek', durationSec: 60, speedKmh: 8.5, inclinePct: 0.0 }
+              ];
+          return {
+            id: item.id || `loop-${Date.now()}-${i}`,
+            type: 'loop',
+            name: item.name || `Kolo ${i + 1}`,
+            repeatCount: Math.max(2, Math.min(30, parseInt(item.repeatCount, 10) || 2)),
+            segments: rawInner.map((seg, j) => ({
+              id: seg.id || `lseg-${Date.now()}-${i}-${j}`,
+              type: 'segment',
+              name: seg.name || `Úsek ${j + 1}`,
+              durationSec: Math.max(10, Math.min(10800, Number(seg.durationSec) || 60)),
+              speedKmh: clampSpeed(seg.speedKmh),
+              inclinePct: clampIncline(seg.inclinePct)
+            }))
+          };
+        }
+        return {
+          id: item.id || `seg-${Date.now()}-${i}`,
+          type: 'segment',
+          name: item.name || `Úsek ${i + 1}`,
+          durationSec: Math.max(10, Math.min(10800, Number(item.durationSec) || 180)),
+          speedKmh: clampSpeed(item.speedKmh),
+          inclinePct: clampIncline(item.inclinePct)
+        };
+      });
+    }
+
+    /**
+     * ============================================================================
+     * STAV APLIKACE
+     * ============================================================================
+     */
+    let plans = [];
+    let selectedPlanId = '';
+    let runHistory = [];
+
+    let btTreadmillDevice = null;
+    let treadmillDataChar = null;
+    let controlPointChar = null;
+    let isTreadmillConnected = false;
+
+    let btHrDevice = null;
+    let hrMeasurementChar = null;
+    let isHrConnected = false;
+    let liveHrBpm = null;
+    let demoHrFloat = 112.0;
+
+    let isDemoMode = false;
+    let wakeLockSentinel = null;
+    let audioCtx = null;
+    let timerInterval = null;
+
+    let profileBarBounds = [];
+    let hoveredSegmentIndex = null;
+    let highlightedSegmentIndex = null;
+
+    const workout = {
+      status: 'idle', // 'idle' | 'running' | 'paused' | 'finished'
+      startTime: null,
+      totalElapsedSec: 0,
+      currentSegIdx: 0,
+      segElapsedSec: 0,
+      targetSpeedKmh: 0,
+      targetInclinePct: 0,
+      actualSpeedKmh: 0,
+      actualInclinePct: 0,
+      hasLiveSpeedFromBelt: false,
+      hasLiveInclineFromBelt: false,
+      totalDistanceM: 0,
+      currentAltitudeM: 200.0,
+      totalAscentM: 0,
+      records: [],
+      planSnapshot: null
+    };
+
+    /**
+     * ============================================================================
+     * INICIALIZACE A PŘIPOJENÍ EVENT LISTENERŮ
+     * ============================================================================
+     */
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        renderSingleDateBadge();
+        loadPlansFromStorage();
+        loadHistoryFromStorage();
+        bindAllEvents();
+        renderPlanSelector();
+        renderSegmentsEditor();
+        renderHistoryList();
+        updateConnectionBadges();
+        updateControlButtons();
+        updateTelemetryUI();
+        drawProfileChart();
+        addBtLog('APP', 'Aplikace inicializována a připravena.');
+      } catch (err) {
+        console.error('Chyba inicializace:', err);
+        showToast(`Chyba při spouštění aplikace: ${err.message}`, 'error');
+      }
+    });
+
+    function renderSingleDateBadge() {
+      const el = document.getElementById('singleDateBadge');
+      if (!el) return;
+      const now = new Date();
+      el.textContent = now.toLocaleDateString('cs-CZ', {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric'
+      });
+    }
+
+    function bindAllEvents() {
+      // Horní lišta
+      document.getElementById('demoToggle')?.addEventListener('change', onDemoToggleChange);
+      document.getElementById('btnConnectTreadmill')?.addEventListener('click', toggleTreadmillConnection);
+      document.getElementById('btnConnectHR')?.addEventListener('click', toggleHRConnection);
+
+      // Ovládání tréninku
+      document.getElementById('btnStartPause')?.addEventListener('click', handleStartPause);
+      document.getElementById('btnNextSeg')?.addEventListener('click', handleNextSegment);
+      document.getElementById('btnFinish')?.addEventListener('click', handleFinishWorkout);
+
+      // Správa plánů
+      document.getElementById('planSelector')?.addEventListener('change', (e) => selectPlan(e.target.value));
+      document.getElementById('planNameInput')?.addEventListener('input', (e) => updateCurrentPlanName(e.target.value));
+      document.getElementById('btnNewPlan')?.addEventListener('click', createNewPlan);
+      document.getElementById('btnDeletePlan')?.addEventListener('click', deleteCurrentPlan);
+      document.getElementById('btnResetPlans')?.addEventListener('click', resetDefaultPlans);
+
+      // Rychlé úseky a přidání úseku
+      document.querySelectorAll('.quick-seg-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const spec = btn.getAttribute('data-quick-seg') || '';
+          const [name, durStr, spdStr, incStr] = spec.split('|');
+          addSegment({
+            name: name || 'Nový úsek',
+            durationSec: Math.max(10, parseInt(durStr, 10) || 180),
+            speedKmh: clampSpeed(parseFloat(spdStr) || 9.0),
+            inclinePct: clampIncline(parseFloat(incStr) || 0.0)
+          });
+        });
+      });
+
+      document.getElementById('btnAddSegment')?.addEventListener('click', () => {
+        addSegment();
+      });
+
+      document.getElementById('btnAddLoop')?.addEventListener('click', () => {
+        addLoopBlock();
+      });
+
+      // Graf profilu
+      const canvas = document.getElementById('profileCanvas');
+      if (canvas) {
+        canvas.addEventListener('mousemove', handleProfileCanvasHover);
+        canvas.addEventListener('mouseleave', clearProfileHover);
+        canvas.addEventListener('click', handleProfileCanvasClick);
+      }
+
+      // Historie a log
+      document.getElementById('btnClearHistory')?.addEventListener('click', clearRunHistory);
+      document.getElementById('btnToggleLog')?.addEventListener('click', toggleLogPanel);
+      document.getElementById('btnClearLog')?.addEventListener('click', clearBtLog);
+
+      // Resize grafu a WakeLock
+      window.addEventListener('resize', () => drawProfileChart());
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && workout.status === 'running') {
+          requestWakeLock();
+        }
+      });
+    }
+
+    async function onDemoToggleChange(e) {
+      try {
+        isDemoMode = Boolean(e.target.checked);
+        if (isDemoMode) {
+          if (btTreadmillDevice?.gatt?.connected) {
+            btTreadmillDevice.gatt.disconnect();
+          }
+          if (btHrDevice?.gatt?.connected) {
+            btHrDevice.gatt.disconnect();
+          }
+          demoHrFloat = 112.0;
+          liveHrBpm = 112;
+          addBtLog('DEMO', 'Demo režim zapnut (simulace rychlosti, sklonu, vzdálenosti a tepovky).');
+          showToast('Demo režim zapnut.', 'info');
+        } else {
+          if (!isHrConnected) liveHrBpm = null;
+          addBtLog('DEMO', 'Demo režim vypnut.');
+          showToast('Demo režim vypnut.', 'info');
+        }
+        updateConnectionBadges();
+        updateTelemetryUI();
+      } catch (err) {
+        showToast(`Chyba přepnutí Demo režimu: ${err.message}`, 'error');
+      }
+    }
+
+    /**
+     * ============================================================================
+     * WEB BLUETOOTH – PÁS (FTMS 0x1826) A TEPÁK (HRM 0x180D)
+     * ============================================================================
+     */
+    async function toggleTreadmillConnection() {
+      try {
+        if (isDemoMode) {
+          const toggle = document.getElementById('demoToggle');
+          if (toggle) toggle.checked = false;
+          isDemoMode = false;
+          updateConnectionBadges();
+        }
+
+        if (btTreadmillDevice?.gatt?.connected) {
+          btTreadmillDevice.gatt.disconnect();
+          return;
+        }
+
+        if (!navigator.bluetooth) {
+          showToast('Web Bluetooth není v tomto prohlížeči podporován. Použijte Chrome na Androidu nebo zapněte Demo režim.', 'warning');
+          return;
+        }
+
+        addBtLog('FTMS', 'Vyhledávám běžecký pás se službou 0x1826...');
+        btTreadmillDevice = await navigator.bluetooth.requestDevice({
+          filters: [{ services: [FTMS_SERVICE_UUID] }],
+          optionalServices: [FTMS_SERVICE_UUID]
+        });
+
+        btTreadmillDevice.addEventListener('gattserverdisconnected', () => {
+          isTreadmillConnected = false;
+          treadmillDataChar = null;
+          controlPointChar = null;
+          workout.hasLiveSpeedFromBelt = false;
+          workout.hasLiveInclineFromBelt = false;
+          updateConnectionBadges();
+          addBtLog('FTMS', 'Běžecký pás byl odpojen.');
+          showToast('Běžecký pás byl odpojen.', 'warning');
+        });
+
+        const server = await btTreadmillDevice.gatt.connect();
+        const service = await server.getPrimaryService(FTMS_SERVICE_UUID);
+
+        try {
+          treadmillDataChar = await service.getCharacteristic(FTMS_TREADMILL_DATA_UUID);
+          await treadmillDataChar.startNotifications();
+          treadmillDataChar.addEventListener('characteristicvaluechanged', handleTreadmillDataNotification);
+          addBtLog('FTMS', 'Notifikace Treadmill Data (0x2ACD) zapnuty.');
+        } catch (err) {
+          addBtLog('WARN', `Charakteristika 0x2ACD nedostupná: ${err.message}`);
+        }
+
+        try {
+          controlPointChar = await service.getCharacteristic(FTMS_CONTROL_POINT_UUID);
+          try {
+            await controlPointChar.startNotifications();
+            controlPointChar.addEventListener('characteristicvaluechanged', (ev) => {
+              const bytes = new Uint8Array(ev.target.value.buffer);
+              addBtLog('FTMS-RX', `Odpověď pásu: [${Array.from(bytes).map(b => '0x' + b.toString(16).padStart(2, '0')).join(', ')}]`);
+            });
+          } catch (_) {}
+          addBtLog('FTMS', 'Control Point (0x2AD9) připraven.');
+        } catch (err) {
+          addBtLog('ERR', `Control Point (0x2AD9) nenalezen: ${err.message}`);
+        }
+
+        isTreadmillConnected = true;
+        updateConnectionBadges();
+        showToast(`Připojen pás: ${btTreadmillDevice.name || 'FTMS pás'}`, 'success');
+      } catch (err) {
+        if (err.name !== 'NotFoundError') {
+          addBtLog('ERR', `Chyba připojení pásu: ${err.message}`);
+          showToast(`Chyba Bluetooth (pás): ${err.message}`, 'error');
+        }
+      }
+    }
+
+    function handleTreadmillDataNotification(event) {
+      try {
+        const dv = event.target.value;
+        if (!dv || dv.byteLength < 4) return;
+
+        const flags = dv.getUint16(0, true);
+        let offset = 2;
+
+        if ((flags & 0x0001) === 0 && dv.byteLength >= offset + 2) {
+          const rawSpeed = dv.getUint16(offset, true);
+          workout.actualSpeedKmh = +(rawSpeed / 100).toFixed(2);
+          workout.hasLiveSpeedFromBelt = true;
+          offset += 2;
+        }
+
+        if ((flags & 0x0002) !== 0) offset += 2;
+        if ((flags & 0x0004) !== 0) offset += 3;
+
+        if ((flags & 0x0008) !== 0 && dv.byteLength >= offset + 4) {
+          const rawIncline = dv.getInt16(offset, true);
+          workout.actualInclinePct = +(rawIncline / 10).toFixed(1);
+          workout.hasLiveInclineFromBelt = true;
+          offset += 4;
+        }
+      } catch (err) {
+        addBtLog('ERR', `Chyba čtení dat z pásu: ${err.message}`);
+      }
+    }
+
+    async function sendTreadmillTargets(speedKmh, inclinePct) {
+      const safeSpeed = clampSpeed(speedKmh);
+      const safeIncline = clampIncline(inclinePct);
+      workout.targetSpeedKmh = safeSpeed;
+      workout.targetInclinePct = safeIncline;
+
+      if (isDemoMode) {
+        addBtLog('DEMO-TX', `Cíl -> Rychlost: ${safeSpeed.toFixed(1)} km/h | Sklon: ${safeIncline.toFixed(1)} %`);
+        return;
+      }
+
+      if (!isTreadmillConnected || !controlPointChar) {
+        addBtLog('WARN', `Cíl připraven (${safeSpeed.toFixed(1)} km/h, ${safeIncline.toFixed(1)} %), pás není připojen.`);
+        return;
+      }
+
+      try {
+        // Request Control (0x00)
+        await writeControlPoint(new Uint8Array([0x00]));
+        await sleepMs(80);
+
+        // Set Target Speed (0x02, uint16 LE v 0.01 km/h)
+        const speedVal = Math.max(0, Math.min(65535, Math.round(safeSpeed * 100)));
+        const speedBuf = new ArrayBuffer(3);
+        const speedView = new DataView(speedBuf);
+        speedView.setUint8(0, 0x02);
+        speedView.setUint16(1, speedVal, true);
+        await writeControlPoint(new Uint8Array(speedBuf));
+        addBtLog('FTMS-TX', `Set Target Speed: ${safeSpeed.toFixed(1)} km/h`);
+        await sleepMs(80);
+
+        // Set Target Inclination (0x03, sint16 LE v 0.1 %)
+        const incVal = Math.max(-32768, Math.min(32767, Math.round(safeIncline * 10)));
+        const incBuf = new ArrayBuffer(3);
+        const incView = new DataView(incBuf);
+        incView.setUint8(0, 0x03);
+        incView.setInt16(1, incVal, true);
+        await writeControlPoint(new Uint8Array(incBuf));
+        addBtLog('FTMS-TX', `Set Target Inclination: ${safeIncline.toFixed(1)} %`);
+      } catch (err) {
+        addBtLog('ERR', `Chyba zápisu do pásu: ${err.message}`);
+      }
+    }
+
+    async function sendTreadmillControlCommand(opCode) {
+      if (!isTreadmillConnected || !controlPointChar || isDemoMode) return;
+      try {
+        await writeControlPoint(new Uint8Array([0x00]));
+        await sleepMs(70);
+        await writeControlPoint(new Uint8Array([opCode]));
+        addBtLog('FTMS-TX', `Příkaz OpCode 0x${opCode.toString(16).padStart(2, '0')}`);
+      } catch (err) {
+        addBtLog('WARN', `Příkaz 0x${opCode.toString(16)} nebyl potvrzen: ${err.message}`);
+      }
+    }
+
+    async function writeControlPoint(uint8Arr) {
+      if (controlPointChar.properties.writeWithResponse || controlPointChar.properties.write) {
+        await controlPointChar.writeValue(uint8Arr);
+      } else if (controlPointChar.properties.writeWithoutResponse) {
+        await controlPointChar.writeValueWithoutResponse(uint8Arr);
+      } else {
+        await controlPointChar.writeValue(uint8Arr);
+      }
+    }
+
+    async function toggleHRConnection() {
+      try {
+        if (isDemoMode) {
+          const toggle = document.getElementById('demoToggle');
+          if (toggle) toggle.checked = false;
+          isDemoMode = false;
+          updateConnectionBadges();
+        }
+
+        if (btHrDevice?.gatt?.connected) {
+          btHrDevice.gatt.disconnect();
+          return;
+        }
+
+        if (!navigator.bluetooth) {
+          showToast('Web Bluetooth není v tomto prohlížeči podporován.', 'warning');
+          return;
+        }
+
+        addBtLog('HRM', 'Vyhledávám snímač tepu (0x180D)...');
+        btHrDevice = await navigator.bluetooth.requestDevice({
+          filters: [{ services: [HRM_SERVICE_UUID] }],
+          optionalServices: [HRM_SERVICE_UUID]
+        });
+
+        btHrDevice.addEventListener('gattserverdisconnected', () => {
+          isHrConnected = false;
+          hrMeasurementChar = null;
+          if (!isDemoMode) liveHrBpm = null;
+          updateConnectionBadges();
+          updateTelemetryUI();
+          addBtLog('HRM', 'Snímač tepu odpojen.');
+          showToast('Snímač tepu byl odpojen.', 'warning');
+        });
+
+        const server = await btHrDevice.gatt.connect();
+        const service = await server.getPrimaryService(HRM_SERVICE_UUID);
+        hrMeasurementChar = await service.getCharacteristic(HRM_MEASUREMENT_UUID);
+
+        await hrMeasurementChar.startNotifications();
+        hrMeasurementChar.addEventListener('characteristicvaluechanged', handleHeartRateNotification);
+
+        isHrConnected = true;
+        updateConnectionBadges();
+        addBtLog('HRM', `Připojen snímač tepu: ${btHrDevice.name || 'HRM'}`);
+        showToast(`Připojen tepák: ${btHrDevice.name || 'HRM'}`, 'success');
+      } catch (err) {
+        if (err.name !== 'NotFoundError') {
+          addBtLog('ERR', `Chyba připojení tepáku: ${err.message}`);
+          showToast(`Chyba Bluetooth (tepák): ${err.message}`, 'error');
+        }
+      }
+    }
+
+    function handleHeartRateNotification(event) {
+      try {
+        const dv = event.target.value;
+        if (!dv || dv.byteLength < 2) return;
+
+        const flags = dv.getUint8(0);
+        const is16Bit = (flags & 0x01) !== 0;
+        const bpm = is16Bit && dv.byteLength >= 3 ? dv.getUint16(1, true) : dv.getUint8(1);
+
+        if (bpm > 25 && bpm < 245) {
+          liveHrBpm = bpm;
+          updateConnectionBadges();
+          if (workout.status !== 'running') {
+            updateTelemetryUI();
+          }
+        }
+      } catch (err) {
+        addBtLog('ERR', `Chyba čtení tepovky: ${err.message}`);
+      }
+    }
+
+    function updateConnectionBadges() {
+      const dotT = document.getElementById('dotTreadmill');
+      const lblT = document.getElementById('labelTreadmillBtn');
+      const subT = document.getElementById('subTreadmillBtn');
+
+      const dotH = document.getElementById('dotHR');
+      const lblH = document.getElementById('labelHRBtn');
+      const subH = document.getElementById('subHRBtn');
+
+      if (!dotT || !lblT || !subT || !dotH || !lblH || !subH) return;
+
+      if (isDemoMode) {
+        dotT.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0';
+        lblT.textContent = 'Demo pás připraven';
+        subT.textContent = 'Simuluje rychlost, sklon i vzdálenost';
+
+        dotH.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0';
+        lblH.textContent = 'Demo tepák připraven';
+        subH.textContent = liveHrBpm ? `Simulovaný tep: ${liveHrBpm} BPM` : 'Simuluje tepovku';
+        return;
+      }
+
+      if (isTreadmillConnected) {
+        dotT.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0';
+        lblT.textContent = 'Odpojit pás';
+        subT.textContent = btTreadmillDevice?.name || 'FTMS připojeno';
+      } else {
+        dotT.className = 'w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0';
+        lblT.textContent = 'Připojit pás';
+        subT.textContent = 'FTMS (0x1826) odpojeno';
+      }
+
+      if (isHrConnected) {
+        dotH.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0';
+        lblH.textContent = 'Odpojit tepák';
+        subH.textContent = `${btHrDevice?.name || 'HRM'} • ${liveHrBpm ? `${liveHrBpm} BPM` : 'čekám na tep'}`;
+      } else {
+        dotH.className = 'w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0';
+        lblH.textContent = 'Připojit tepák';
+        subH.textContent = 'HRM (0x180D) odpojeno';
+      }
+    }
+
+    /**
+     * ============================================================================
+     * ŽIVÝ TRÉNINK A ČASOVAČ
+     * ============================================================================
+     */
+    function getActivePlan() {
+      return plans.find((p) => p.id === selectedPlanId) || plans[0];
+    }
+
+    async function handleStartPause() {
+      try {
+        initAudio();
+
+        if (workout.status === 'idle' || workout.status === 'finished') {
+          const plan = getActivePlan();
+          const expandedSegments = flattenPlanItems(plan?.segments || []);
+          if (!plan || expandedSegments.length === 0) {
+            showToast('Plán neobsahuje žádné úseky.', 'warning');
+            return;
+          }
+
+          workout.planSnapshot = {
+            id: plan.id,
+            name: plan.name,
+            segments: expandedSegments
+          };
+          workout.status = 'running';
+          workout.startTime = new Date();
+          workout.totalElapsedSec = 0;
+          workout.currentSegIdx = 0;
+          workout.segElapsedSec = 0;
+          workout.totalDistanceM = 0;
+          workout.currentAltitudeM = 200.0;
+          workout.totalAscentM = 0;
+          workout.records = [];
+
+          if (isDemoMode) {
+            workout.actualSpeedKmh = 0;
+            workout.actualInclinePct = 0;
+            demoHrFloat = 112;
+            liveHrBpm = 112;
+          }
+
+          await requestWakeLock();
+          await sendTreadmillControlCommand(0x07); // Start / Resume FTMS
+          const firstSeg = workout.planSnapshot.segments[0];
+          await sendTreadmillTargets(firstSeg.speedKmh, firstSeg.inclinePct);
+          playTone(660, 0.14);
+
+          startTicker();
+          updateControlButtons();
+          updateTelemetryUI();
+          drawProfileChart();
+          showToast(`Spuštěn plán: ${plan.name} (${expandedSegments.length} úseků)`, 'success');
+        } else if (workout.status === 'running') {
+          workout.status = 'paused';
+          stopTicker();
+          await sendTreadmillTargets(0, 0);
+          await sendTreadmillControlCommand(0x08); // Stop / Pause FTMS
+          updateControlButtons();
+          updateTelemetryUI();
+          showToast('Trénink pozastaven.', 'info');
+        } else if (workout.status === 'paused') {
+          workout.status = 'running';
+          await requestWakeLock();
+          await sendTreadmillControlCommand(0x07);
+          const curSeg = workout.planSnapshot.segments[workout.currentSegIdx];
+          await sendTreadmillTargets(curSeg.speedKmh, curSeg.inclinePct);
+          startTicker();
+          updateControlButtons();
+          updateTelemetryUI();
+          showToast('Trénink pokračuje.', 'success');
+        }
+      } catch (err) {
+        showToast(`Chyba řízení běhu: ${err.message}`, 'error');
+      }
+    }
+
+    async function handleNextSegment() {
+      try {
+        if (workout.status !== 'running' && workout.status !== 'paused') return;
+        const segs = workout.planSnapshot?.segments || [];
+        if (workout.currentSegIdx + 1 < segs.length) {
+          workout.currentSegIdx++;
+          workout.segElapsedSec = 0;
+          const nextSeg = segs[workout.currentSegIdx];
+          playTone(780, 0.16);
+          await sendTreadmillTargets(nextSeg.speedKmh, nextSeg.inclinePct);
+          updateTelemetryUI();
+          drawProfileChart();
+        } else {
+          await handleFinishWorkout();
+        }
+      } catch (err) {
+        showToast(`Chyba přechodu na další úsek: ${err.message}`, 'error');
+      }
+    }
+
+    async function handleFinishWorkout() {
+      try {
+        if (workout.status === 'idle') return;
+        stopTicker();
+        workout.status = 'finished';
+        releaseWakeLock();
+
+        await sendTreadmillTargets(0, 0);
+        await sendTreadmillControlCommand(0x08);
+        playTone(520, 0.25);
+
+        saveFinishedWorkoutToHistory();
+        renderHistoryList();
+        updateControlButtons();
+        updateTelemetryUI();
+        drawProfileChart();
+        showToast('Trénink dokončen a uložen do historie.', 'success');
+      } catch (err) {
+        showToast(`Chyba při ukládání tréninku: ${err.message}`, 'error');
+      }
+    }
+
+    function startTicker() {
+      stopTicker();
+      timerInterval = setInterval(onWorkoutTick, 1000);
+    }
+
+    function stopTicker() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    async function onWorkoutTick() {
+      if (workout.status !== 'running' || !workout.planSnapshot) return;
+
+      const segs = workout.planSnapshot.segments;
+      const currentSeg = segs[workout.currentSegIdx];
+      if (!currentSeg) return;
+
+      workout.totalElapsedSec++;
+      workout.segElapsedSec++;
+
+      if (isDemoMode) {
+        const sDiff = workout.targetSpeedKmh - workout.actualSpeedKmh;
+        workout.actualSpeedKmh = +(workout.actualSpeedKmh + sDiff * 0.55).toFixed(2);
+        if (Math.abs(sDiff) < 0.15) workout.actualSpeedKmh = workout.targetSpeedKmh;
+
+        const iDiff = workout.targetInclinePct - workout.actualInclinePct;
+        workout.actualInclinePct = +(workout.actualInclinePct + iDiff * 0.5).toFixed(1);
+        if (Math.abs(iDiff) < 0.2) workout.actualInclinePct = workout.targetInclinePct;
+
+        const desiredHr = Math.min(
+          188,
+          Math.max(95, 76 + workout.actualSpeedKmh * 6.4 + Math.max(0, workout.actualInclinePct) * 3.2)
+        );
+        demoHrFloat += (desiredHr - demoHrFloat) * 0.1 + (Math.random() - 0.5) * 1.2;
+        liveHrBpm = Math.round(demoHrFloat);
+        updateConnectionBadges();
+      }
+
+      const effSpeedKmh = (isDemoMode || workout.hasLiveSpeedFromBelt) ? workout.actualSpeedKmh : workout.targetSpeedKmh;
+      const effInclinePct = (isDemoMode || workout.hasLiveInclineFromBelt) ? workout.actualInclinePct : workout.targetInclinePct;
+
+      const speedMs = Math.max(0, effSpeedKmh / 3.6);
+      const stepDistM = speedMs;
+      workout.totalDistanceM += stepDistM;
+
+      const deltaAltM = stepDistM * (effInclinePct / 100);
+      workout.currentAltitudeM += deltaAltM;
+      if (deltaAltM > 0) {
+        workout.totalAscentM += deltaAltM;
+      }
+
+      const currentHr = (isHrConnected || isDemoMode) && liveHrBpm !== null ? Math.round(liveHrBpm) : null;
+      workout.records.push({
+        timestamp: new Date(workout.startTime.getTime() + workout.totalElapsedSec * 1000),
+        speedMs,
+        speedKmh: effSpeedKmh,
+        distanceM: workout.totalDistanceM,
+        inclinePct: effInclinePct,
+        altitudeM: workout.currentAltitudeM,
+        heartRate: currentHr
+      });
+
+      const remainingInSeg = currentSeg.durationSec - workout.segElapsedSec;
+      if (remainingInSeg > 0 && remainingInSeg <= 3) {
+        playTone(440, 0.08);
+      }
+
+      if (workout.segElapsedSec >= currentSeg.durationSec) {
+        if (workout.currentSegIdx + 1 < segs.length) {
+          workout.currentSegIdx++;
+          workout.segElapsedSec = 0;
+          const nextSeg = segs[workout.currentSegIdx];
+          playTone(880, 0.18);
+          await sendTreadmillTargets(nextSeg.speedKmh, nextSeg.inclinePct);
+          drawProfileChart();
+        } else {
+          updateTelemetryUI();
+          await handleFinishWorkout();
+          return;
+        }
+      }
+
+      updateTelemetryUI();
+    }
+
+    function updateControlButtons() {
+      const btnStart = document.getElementById('btnStartPause');
+      const lblStart = document.getElementById('labelStartPause');
+      const btnNext = document.getElementById('btnNextSeg');
+      const btnFinish = document.getElementById('btnFinish');
+      const badge = document.getElementById('runStatusBadge');
+
+      if (!btnStart || !lblStart || !btnNext || !btnFinish || !badge) return;
+
+      if (workout.status === 'running') {
+        btnStart.className = 'bg-amber-500 hover:bg-amber-400 active:scale-[0.99] text-slate-950 font-extrabold text-sm py-3.5 px-4 rounded-xl shadow transition flex items-center justify-center gap-2';
+        lblStart.textContent = 'Pauza';
+        btnNext.disabled = false;
+        btnFinish.disabled = false;
+        badge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold uppercase tracking-wider bg-emerald-500/20 text-emerald-400 border border-emerald-500/30';
+        badge.textContent = 'Běží';
+      } else if (workout.status === 'paused') {
+        btnStart.className = 'bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-white font-extrabold text-sm py-3.5 px-4 rounded-xl shadow transition flex items-center justify-center gap-2';
+        lblStart.textContent = 'Pokračovat';
+        btnNext.disabled = false;
+        btnFinish.disabled = false;
+        badge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold uppercase tracking-wider bg-amber-500/20 text-amber-400 border border-amber-500/30';
+        badge.textContent = 'Pozastaveno';
+      } else {
+        btnStart.className = 'bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-white font-extrabold text-sm py-3.5 px-4 rounded-xl shadow transition flex items-center justify-center gap-2';
+        lblStart.textContent = 'Start';
+        btnNext.disabled = true;
+        btnFinish.disabled = true;
+        badge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold uppercase tracking-wider bg-slate-800 text-slate-300';
+        badge.textContent = workout.status === 'finished' ? 'Dokončeno' : 'Připraveno';
+      }
+    }
+
+    function updateTelemetryUI() {
+      const activePlan = (workout.status === 'running' || workout.status === 'paused') && workout.planSnapshot
+        ? workout.planSnapshot
+        : {
+            name: getActivePlan()?.name || '',
+            segments: flattenPlanItems(getActivePlan()?.segments || [])
+          };
+
+      const segs = activePlan?.segments || [];
+      const idx = Math.min(workout.currentSegIdx, Math.max(0, segs.length - 1));
+      const curSeg = segs[idx];
+      const nextSeg = segs[idx + 1];
+
+      const counterEl = document.getElementById('segmentCounterText');
+      const curNameEl = document.getElementById('currentSegmentName');
+      const nextInfoEl = document.getElementById('nextSegmentInfo');
+      const progBarEl = document.getElementById('segmentProgressBar');
+
+      if (counterEl) counterEl.textContent = segs.length > 0 ? `Úsek ${idx + 1} / ${segs.length}` : 'Úsek 0 / 0';
+      if (curNameEl) curNameEl.textContent = curSeg ? curSeg.name : 'Žádný úsek';
+      if (nextInfoEl) {
+        nextInfoEl.textContent = nextSeg
+          ? `${nextSeg.name} (${formatMMSS(nextSeg.durationSec)} • ${nextSeg.speedKmh.toFixed(1)} km/h • ${nextSeg.inclinePct.toFixed(1)} %)`
+          : 'Konec plánu';
+      }
+
+      const segTotal = curSeg ? curSeg.durationSec : 0;
+      const segRem = (workout.status === 'running' || workout.status === 'paused')
+        ? Math.max(0, segTotal - workout.segElapsedSec)
+        : segTotal;
+      const pctDone = segTotal > 0 && (workout.status === 'running' || workout.status === 'paused')
+        ? Math.min(100, Math.max(0, (workout.segElapsedSec / segTotal) * 100))
+        : 0;
+      if (progBarEl) progBarEl.style.width = `${pctDone}%`;
+
+      const dispSpeed = (workout.status === 'running' || workout.status === 'paused')
+        ? ((isDemoMode || workout.hasLiveSpeedFromBelt) ? workout.actualSpeedKmh : workout.targetSpeedKmh)
+        : 0;
+      const dispIncline = (workout.status === 'running' || workout.status === 'paused')
+        ? ((isDemoMode || workout.hasLiveInclineFromBelt) ? workout.actualInclinePct : workout.targetInclinePct)
+        : 0;
+
+      setText('valSpeed', dispSpeed.toFixed(1));
+      setText('subSpeed', `Cíl: ${(curSeg ? curSeg.speedKmh : 0).toFixed(1)} km/h`);
+
+      setText('valIncline', dispIncline.toFixed(1));
+      setText('subIncline', `Cíl: ${(curSeg ? curSeg.inclinePct : 0).toFixed(1)} %`);
+
+      const hrVisible = (isHrConnected || isDemoMode) && liveHrBpm !== null;
+      setText('valHR', hrVisible ? String(liveHrBpm) : '--');
+
+      const hrs = workout.records.map((r) => r.heartRate).filter((h) => typeof h === 'number' && h > 0);
+      if (hrs.length > 0) {
+        const avgHr = Math.round(hrs.reduce((a, b) => a + b, 0) / hrs.length);
+        const maxHr = Math.max(...hrs);
+        setText('subHR', `Prům: ${avgHr} • Max: ${maxHr}`);
+      } else {
+        setText('subHR', (isHrConnected || isDemoMode) ? 'Živý signál připraven' : 'Tepák nepřipojen');
+      }
+
+      setText('valSegRemaining', formatMMSS(segRem));
+      setText('valTotalTime', formatMMSS(workout.totalElapsedSec));
+      setText('valDistance', (workout.totalDistanceM / 1000).toFixed(2));
+      setText('valPace', `Tempo: ${formatPace(dispSpeed)}`);
+      setText('valElevation', String(Math.round(workout.totalAscentM)));
+    }
+
+    /**
+     * ============================================================================
+     * EDITOR WORKOUTU, INTERVALOVÁ KOLA ("KOLO") A LOCALSTORAGE
+     * ============================================================================
+     */
+    function loadPlansFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_PLANS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            plans = parsed.map((p) => ({
+              id: p.id || `plan-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`,
+              name: p.name || 'Vlastní workout',
+              segments: normalizePlanItems(p.segments)
+            }));
+          }
+        }
+      } catch (_) {}
+
+      if (plans.length === 0) {
+        plans = getDefaultPlans();
+      }
+
+      try {
+        const savedId = localStorage.getItem(STORAGE_SELECTED_KEY);
+        selectedPlanId = plans.some((p) => p.id === savedId) ? savedId : plans[0].id;
+      } catch (_) {
+        selectedPlanId = plans[0].id;
+      }
+      savePlansToStorage();
+    }
+
+    function savePlansToStorage() {
+      try {
+        localStorage.setItem(STORAGE_PLANS_KEY, JSON.stringify(plans));
+        localStorage.setItem(STORAGE_SELECTED_KEY, selectedPlanId);
+      } catch (_) {}
+    }
+
+    function renderPlanSelector() {
+      const sel = document.getElementById('planSelector');
+      const nameInput = document.getElementById('planNameInput');
+      if (!sel || !nameInput) return;
+
+      sel.innerHTML = '';
+      plans.forEach((plan) => {
+        const opt = document.createElement('option');
+        opt.value = plan.id;
+        opt.textContent = plan.name;
+        if (plan.id === selectedPlanId) opt.selected = true;
+        sel.appendChild(opt);
+      });
+
+      const active = getActivePlan();
+      nameInput.value = active ? active.name : '';
+    }
+
+    function selectPlan(planId) {
+      selectedPlanId = planId;
+      highlightedSegmentIndex = null;
+      savePlansToStorage();
+      renderPlanSelector();
+      renderSegmentsEditor();
+      if (workout.status === 'idle' || workout.status === 'finished') {
+        workout.currentSegIdx = 0;
+        workout.segElapsedSec = 0;
+        updateTelemetryUI();
+      }
+      drawProfileChart();
+    }
+
+    function updateCurrentPlanName(newName) {
+      const active = getActivePlan();
+      if (!active) return;
+      active.name = newName.trim() || 'Vlastní workout';
+      savePlansToStorage();
+      const opt = document.querySelector(`#planSelector option[value="${CSS.escape(active.id)}"]`);
+      if (opt) opt.textContent = active.name;
+    }
+
+    function createNewPlan() {
+      const id = `plan-${Date.now()}`;
+      const newPlan = {
+        id,
+        name: `Vlastní workout ${plans.length + 1}`,
+        segments: [
+          { id: `seg-${Date.now()}-1`, name: 'Rozklus', durationSec: 240, speedKmh: 8.5, inclinePct: 1.0 },
+          { id: `seg-${Date.now()}-2`, name: 'Hlavní úsek', durationSec: 480, speedKmh: 10.8, inclinePct: 2.0 },
+          { id: `seg-${Date.now()}-3`, name: 'Výklus', durationSec: 240, speedKmh: 7.5, inclinePct: 0.0 }
+        ]
+      };
+      plans.push(newPlan);
+      selectedPlanId = id;
+      highlightedSegmentIndex = null;
+      savePlansToStorage();
+      renderPlanSelector();
+      renderSegmentsEditor();
+      updateTelemetryUI();
+      drawProfileChart();
+      showToast(`Vytvořen: ${newPlan.name}`, 'success');
+    }
+
+    function deleteCurrentPlan() {
+      if (plans.length <= 1) {
+        showToast('Musí zůstat alespoň jeden tréninkový plán.', 'warning');
+        return;
+      }
+      plans = plans.filter((p) => p.id !== selectedPlanId);
+      selectedPlanId = plans[0].id;
+      highlightedSegmentIndex = null;
+      savePlansToStorage();
+      renderPlanSelector();
+      renderSegmentsEditor();
+      updateTelemetryUI();
+      drawProfileChart();
+      showToast('Plán byl odstraněn.', 'info');
+    }
+
+    function resetDefaultPlans() {
+      plans = getDefaultPlans();
+      selectedPlanId = plans[0].id;
+      highlightedSegmentIndex = null;
+      savePlansToStorage();
+      renderPlanSelector();
+      renderSegmentsEditor();
+      updateTelemetryUI();
+      drawProfileChart();
+      showToast('Výchozí šablony workoutů byly obnoveny.', 'success');
+    }
+
+    function addSegment(customSeg = null) {
+      const active = getActivePlan();
+      if (!active) return;
+
+      const lastSeg = active.segments[active.segments.length - 1];
+      const baseSpeed = lastSeg?.type === 'loop'
+        ? (lastSeg.segments?.[0]?.speedKmh ?? 9.5)
+        : (lastSeg?.speedKmh ?? 9.5);
+      const baseIncline = lastSeg?.type === 'loop'
+        ? (lastSeg.segments?.[0]?.inclinePct ?? 1.0)
+        : (lastSeg?.inclinePct ?? 1.0);
+      const baseDur = lastSeg?.type === 'loop'
+        ? (lastSeg.segments?.[0]?.durationSec ?? 180)
+        : (lastSeg?.durationSec ?? 180);
+
+      const newSeg = customSeg || {
+        id: `seg-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        type: 'segment',
+        name: `Úsek ${active.segments.length + 1}`,
+        durationSec: baseDur,
+        speedKmh: baseSpeed,
+        inclinePct: baseIncline
+      };
+
+      active.segments.push({
+        id: newSeg.id || `seg-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        type: 'segment',
+        name: newSeg.name,
+        durationSec: Math.max(10, Math.min(10800, Number(newSeg.durationSec) || 180)),
+        speedKmh: clampSpeed(newSeg.speedKmh),
+        inclinePct: clampIncline(newSeg.inclinePct)
+      });
+
+      highlightedSegmentIndex = active.segments.length - 1;
+      savePlansToStorage();
+      renderSegmentsEditor();
+      updateTelemetryUI();
+      drawProfileChart();
+      showToast(`Přidán úsek: ${newSeg.name}`, 'success');
+    }
+
+    function addLoopBlock() {
+      const active = getActivePlan();
+      if (!active) return;
+
+      const stamp = `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+      const loopCount = active.segments.filter((s) => s.type === 'loop').length + 1;
+      const newLoop = {
+        id: `loop-${stamp}`,
+        type: 'loop',
+        name: `Kolo ${loopCount}`,
+        repeatCount: 4,
+        segments: [
+          { id: `lseg-${stamp}-1`, type: 'segment', name: 'Rychlý úsek', durationSec: 60, speedKmh: 13.5, inclinePct: 1.0 },
+          { id: `lseg-${stamp}-2`, type: 'segment', name: 'Volný úsek', durationSec: 60, speedKmh: 8.5, inclinePct: 0.0 }
+        ]
+      };
+
+      active.segments.push(newLoop);
+      highlightedSegmentIndex = active.segments.length - 1;
+      savePlansToStorage();
+      renderSegmentsEditor();
+      updateTelemetryUI();
+      drawProfileChart();
+      showToast(`Přidáno nové kolo (${newLoop.repeatCount}× opakování).`, 'success');
+    }
+
+    function updateLoopMeta(loopIdx, field, value) {
+      const active = getActivePlan();
+      const loopItem = active?.segments?.[loopIdx];
+      if (!loopItem || loopItem.type !== 'loop') return;
+
+      if (field === 'name') {
+        loopItem.name = String(value);
+      } else if (field === 'repeatCount') {
+        loopItem.repeatCount = Math.max(2, Math.min(30, parseInt(value, 10) || 2));
+      }
+
+      savePlansToStorage();
+      renderSegmentsEditor();
+      updateTelemetryUI();
+      drawProfileChart();
+    }
+
+    function adjustLoopRepeatCount(loopIdx, delta) {
+      const active = getActivePlan();
+      const loopItem = active?.segments?.[loopIdx];
+      if (!loopItem || loopItem.type !== 'loop') return;
+      loopItem.repeatCount = Math.max(2, Math.min(30, (parseInt(loopItem.repeatCount, 10) || 2) + delta));
+      savePlansToStorage();
+      renderSegmentsEditor();
+      updateTelemetryUI();
+      drawProfileChart();
+    }
+
+    function addInnerSegmentToLoop(loopIdx) {
+      const active = getActivePlan();
+      const loopItem = active?.segments?.[loopIdx];
+      if (!loopItem || loopItem.type !== 'loop') return;
+      if (!Array.isArray(loopItem.segments)) loopItem.segments = [];
+
+      const prev = loopItem.segments[loopItem.segments.length - 1];
+      loopItem.segments.push({
+        id: `lseg-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        type: 'segment',
+        name: `Úsek ${loopItem.segments.length + 1}`,
+        durationSec: prev ? prev.durationSec : 60,
+        speedKmh: prev ? prev.speedKmh : 10.0,
+        inclinePct: prev ? prev.inclinePct : 0.0
+      });
+
+      savePlansToStorage();
+      renderSegmentsEditor();
+      updateTelemetryUI();
+      drawProfileChart();
+    }
+
+    function updateInnerSegmentField(loopIdx, innerIdx, field, value) {
+      const active = getActivePlan();
+      const seg = active?.segments?.[loopIdx]?.segments?.[innerIdx];
+      if (!seg) return;
+
+      if (field === 'name') seg.name = String(value);
+      else if (field === 'speedKmh') {
+        const parsed = parseFloat(value);
+        if (!Number.isNaN(parsed)) seg.speedKmh = clampSpeed(parsed);
+      } else if (field === 'inclinePct') {
+        const parsed = parseFloat(value);
+        if (!Number.isNaN(parsed)) seg.inclinePct = clampIncline(parsed);
+      }
+
+      savePlansToStorage();
+      updatePlanStatsOnly();
+      updateTelemetryUI();
+      drawProfileChart();
+    }
+
+    function updateInnerSegmentTime(loopIdx, innerIdx, newMin, newSec) {
+      const active = getActivePlan();
+      const seg = active?.segments?.[loopIdx]?.segments?.[innerIdx];
+      if (!seg) return;
+      const curMin = Math.floor(seg.durationSec / 60);
+      const curSec = seg.durationSec % 60;
+      const mins = newMin !== null ? Math.max(0, Math.min(180, parseInt(newMin, 10) || 0)) : curMin;
+      const secs = newSec !== null ? Math.max(0, Math.min(59, parseInt(newSec, 10) || 0)) : curSec;
+      seg.durationSec = Math.max(10, Math.min(10800, mins * 60 + secs));
+      savePlansToStorage();
+      renderSegmentsEditor();
+      updateTelemetryUI();
+      drawProfileChart();
+    }
+
+    function adjustInnerDuration(loopIdx, innerIdx, deltaSec) {
+      const active = getActivePlan();
+      const seg = active?.segments?.[loopIdx]?.segments?.[innerIdx];
+      if (!seg) return;
+      seg.durationSec = Math.max(10, Math.min(10800, seg.durationSec + deltaSec));
+      savePlansToStorage();
+      renderSegmentsEditor();
+      updateTelemetryUI();
+      drawProfileChart();
+    }
+
+    function adjustInnerSpeed(loopIdx, innerIdx, deltaKmh) {
+      const active = getActivePlan();
+      const seg = active?.segments?.[loopIdx]?.segments?.[innerIdx];
+      if (!seg) return;
+      seg.speedKmh = clampSpeed(seg.speedKmh + deltaKmh);
+      savePlansToStorage();
+      renderSegmentsEditor();
+      updateTelemetryUI();
+      drawProfileChart();
+    }
+
+    function adjustInnerIncline(loopIdx, innerIdx, deltaPct, forceZero = false) {
+      const active = getActivePlan();
+      const seg = active?.segments?.[loopIdx]?.segments?.[innerIdx];
+      if (!seg) return;
+      seg.inclinePct = forceZero ? 0.0 : clampIncline(seg.inclinePct + deltaPct);
+      savePlansToStorage();
+      renderSegmentsEditor();
+      updateTelemetryUI();
+      drawProfileChart();
+    }
+
+    function duplicateInnerSegment(loopIdx, innerIdx) {
+      const active = getActivePlan();
+      const loopItem = active?.segments?.[loopIdx];
+      const src = loopItem?.segments?.[innerIdx];
+      if (!src) return;
+      loopItem.segments.splice(innerIdx + 1, 0, {
+        id: `lseg-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        type: 'segment',
+        name: `${src.name} (kopie)`,
+        durationSec: src.durationSec,
+        speedKmh: src.speedKmh,
+        inclinePct: src.inclinePct
+      });
+      savePlansToStorage();
+      renderSegmentsEditor();
+      updateTelemetryUI();
+      drawProfileChart();
+    }
+
+    function moveInnerSegment(loopIdx, innerIdx, dir) {
+      const active = getActivePlan();
+      const list = active?.segments?.[loopIdx]?.segments;
+      if (!Array.isArray(list)) return;
+      const target = innerIdx + dir;
+      if (target < 0 || target >= list.length) return;
+      const tmp = list[innerIdx];
+      list[innerIdx] = list[target];
+      list[target] = tmp;
+      savePlansToStorage();
+      renderSegmentsEditor();
+      updateTelemetryUI();
+      drawProfileChart();
+    }
+
+    function removeInnerSegment(loopIdx, innerIdx) {
+      const active = getActivePlan();
+      const loopItem = active?.segments?.[loopIdx];
+      if (!loopItem || !Array.isArray(loopItem.segments)) return;
+      if (loopItem.segments.length <= 2) {
+        showToast('Kolo musí obsahovat alespoň 2 úseky.', 'warning');
+        return;
+      }
+      loopItem.segments.splice(innerIdx, 1);
+      savePlansToStorage();
+      renderSegmentsEditor();
+      updateTelemetryUI();
+      drawProfileChart();
+    }
+
+    /**
+     * Seskupí navazující samostatné úseky od indexu `startIdx` (včetně následujícího samostatného úseku) do bloku "Kolo".
+     */
+    function groupFollowingSegmentsIntoLoop(startIdx) {
+      const active = getActivePlan();
+      if (!active || !Array.isArray(active.segments)) return;
+
+      const s1 = active.segments[startIdx];
+      const s2 = active.segments[startIdx + 1];
+      if (!s1 || s1.type === 'loop' || !s2 || s2.type === 'loop') {
+        showToast('Pro vytvoření kola potřebujete alespoň dva navazující samostatné úseky.', 'warning');
+        return;
+      }
+
+      const grouped = [
+        {
+          id: `lseg-${Date.now()}-a`,
+          type: 'segment',
+          name: s1.name,
+          durationSec: s1.durationSec,
+          speedKmh: s1.speedKmh,
+          inclinePct: s1.inclinePct
+        },
+        {
+          id: `lseg-${Date.now()}-b`,
+          type: 'segment',
+          name: s2.name,
+          durationSec: s2.durationSec,
+          speedKmh: s2.speedKmh,
+          inclinePct: s2.inclinePct
+        }
+      ];
+
+      const loopBlock = {
+        id: `loop-${Date.now()}`,
+        type: 'loop',
+        name: `Kolo (${s1.name} + ${s2.name})`,
+        repeatCount: 3,
+        segments: grouped
+      };
+
+      active.segments.splice(startIdx, 2, loopBlock);
+      highlightedSegmentIndex = startIdx;
+      savePlansToStorage();
+      renderSegmentsEditor();
+      updateTelemetryUI();
+      drawProfileChart();
+      showToast('Úseky seskupeny do kola (3× opakování).', 'success');
+    }
+
+    /**
+     * Rozbalí blok "Kolo" zpět na jednotlivé samostatné úseky (všechna opakování).
+     */
+    function ungroupLoopToSegments(loopIdx) {
+      const active = getActivePlan();
+      const loopItem = active?.segments?.[loopIdx];
+      if (!loopItem || loopItem.type !== 'loop') return;
+
+      const expanded = flattenPlanItems([loopItem]).map((seg, i) => ({
+        id: `seg-${Date.now()}-${i}-${Math.random().toString(36).slice(2, 5)}`,
+        type: 'segment',
+        name: seg.name,
+        durationSec: seg.durationSec,
+        speedKmh: seg.speedKmh,
+        inclinePct: seg.inclinePct
+      }));
+
+      active.segments.splice(loopIdx, 1, ...expanded);
+      highlightedSegmentIndex = loopIdx;
+      savePlansToStorage();
+      renderSegmentsEditor();
+      updateTelemetryUI();
+      drawProfileChart();
+      showToast('Kolo bylo rozbaleno na jednotlivé úseky.', 'info');
+    }
+
+    function updateSegmentField(index, field, value) {
+      const active = getActivePlan();
+      if (!active || !active.segments[index]) return;
+      const seg = active.segments[index];
+
+      if (field === 'name') {
+        seg.name = String(value);
+      } else if (field === 'speedKmh') {
+        const parsed = parseFloat(value);
+        if (!Number.isNaN(parsed)) seg.speedKmh = clampSpeed(parsed);
+      } else if (field === 'inclinePct') {
+        const parsed = parseFloat(value);
+        if (!Number.isNaN(parsed)) seg.inclinePct = clampIncline(parsed);
+      }
+
+      savePlansToStorage();
+      updatePlanStatsOnly();
+      updateTelemetryUI();
+      drawProfileChart();
+    }
+
+    function updateSegmentTime(index, newMin, newSec) {
+      const active = getActivePlan();
+      if (!active || !active.segments[index]) return;
+      const seg = active.segments[index];
+      const curMin = Math.floor(seg.durationSec / 60);
+      const curSec = seg.durationSec % 60;
+
+      const mins = newMin !== null ? Math.max(0, Math.min(180, parseInt(newMin, 10) || 0)) : curMin;
+      const secs = newSec !== null ? Math.max(0, Math.min(59, parseInt(newSec, 10) || 0)) : curSec;
+      const total = mins * 60 + secs;
+      seg.durationSec = Math.max(10, Math.min(10800, total));
+
+      savePlansToStorage();
+      renderSegmentsEditor();
+      updateTelemetryUI();
+      drawProfileChart();
+    }
+
+    function adjustSegmentDuration(index, deltaSec) {
+      const active = getActivePlan();
+      if (!active || !active.segments[index]) return;
+      active.segments[index].durationSec = Math.max(10, Math.min(10800, active.segments[index].durationSec + deltaSec));
+      savePlansToStorage();
+      renderSegmentsEditor();
+      updateTelemetryUI();
+      drawProfileChart();
+    }
+
+    function adjustSegmentSpeed(index, deltaKmh) {
+      const active = getActivePlan();
+      if (!active || !active.segments[index]) return;
+      active.segments[index].speedKmh = clampSpeed(active.segments[index].speedKmh + deltaKmh);
+      savePlansToStorage();
+      renderSegmentsEditor();
+      updateTelemetryUI();
+      drawProfileChart();
+    }
+
+    function adjustSegmentIncline(index, deltaPct, forceZero = false) {
+      const active = getActivePlan();
+      if (!active || !active.segments[index]) return;
+      active.segments[index].inclinePct = forceZero ? 0.0 : clampIncline(active.segments[index].inclinePct + deltaPct);
+      savePlansToStorage();
+      renderSegmentsEditor();
+      updateTelemetryUI();
+      drawProfileChart();
+    }
+
+    function duplicateSegment(index) {
+      const active = getActivePlan();
+      if (!active || !active.segments[index]) return;
+      const src = active.segments[index];
+      const copy = {
+        id: `seg-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        name: `${src.name} (kopie)`,
+        durationSec: src.durationSec,
+        speedKmh: src.speedKmh,
+        inclinePct: src.inclinePct
+      };
+      active.segments.splice(index + 1, 0, copy);
+      highlightedSegmentIndex = index + 1;
+      savePlansToStorage();
+      renderSegmentsEditor();
+      updateTelemetryUI();
+      drawProfileChart();
+      showToast(`Úsek duplikován.`, 'info');
+    }
+
+    function moveSegment(index, dir) {
+      const active = getActivePlan();
+      if (!active) return;
+      const targetIdx = index + dir;
+      if (targetIdx < 0 || targetIdx >= active.segments.length) return;
+      const temp = active.segments[index];
+      active.segments[index] = active.segments[targetIdx];
+      active.segments[targetIdx] = temp;
+      highlightedSegmentIndex = targetIdx;
+      savePlansToStorage();
+      renderSegmentsEditor();
+      updateTelemetryUI();
+      drawProfileChart();
+    }
+
+    function removeSegment(index) {
+      const active = getActivePlan();
+      if (!active || !active.segments[index]) return;
+      if (active.segments.length <= 1) {
+        active.segments[0] = {
+          id: `seg-${Date.now()}`,
+          name: 'Rozklus',
+          durationSec: 180,
+          speedKmh: 8.5,
+          inclinePct: 1.0
+        };
+        highlightedSegmentIndex = 0;
+        showToast('Poslední úsek byl resetován na výchozí hodnotu.', 'info');
+      } else {
+        active.segments.splice(index, 1);
+        highlightedSegmentIndex = Math.min(index, active.segments.length - 1);
+        showToast('Úsek odstraněn.', 'info');
+      }
+      savePlansToStorage();
+      renderSegmentsEditor();
+      updateTelemetryUI();
+      drawProfileChart();
+    }
+
+    function updatePlanStatsOnly() {
+      const active = getActivePlan();
+      if (!active) return;
+      const expanded = flattenPlanItems(active.segments);
+      let totalSec = 0;
+      let estDistKm = 0;
+      let estAscentM = 0;
+
+      expanded.forEach((seg) => {
+        totalSec += seg.durationSec;
+        const m = seg.speedKmh * (seg.durationSec / 3600) * 1000;
+        estDistKm += m / 1000;
+        if (seg.inclinePct > 0) estAscentM += m * (seg.inclinePct / 100);
+      });
+
+      setText('planStatDuration', formatMMSS(totalSec));
+      setText('planStatDistance', `${estDistKm.toFixed(2)} km`);
+      setText('planStatAscent', `+${Math.round(estAscentM)} m`);
+      setText('planStatSegments', String(expanded.length));
+    }
+
+    function buildSingleSegmentEditorCard(seg, onFieldChange, onTimeChange, onDurStep, onSpeedStep, onIncStep, controls = {}) {
+      const mins = Math.floor(seg.durationSec / 60);
+      const secs = seg.durationSec % 60;
+
+      const card = document.createElement('div');
+      card.className = 'bg-[#0b101b] border border-slate-800/90 rounded-xl p-3 space-y-2.5';
+
+      const topRow = document.createElement('div');
+      topRow.className = 'flex items-center justify-between gap-2';
+
+      const nameInp = document.createElement('input');
+      nameInp.type = 'text';
+      nameInp.value = seg.name;
+      nameInp.className = 'flex-1 min-w-0 bg-[#131b2e] border border-slate-700/80 focus:border-emerald-500 rounded-lg px-2.5 py-1.5 text-xs sm:text-sm font-bold text-white focus:outline-none';
+      nameInp.addEventListener('input', (e) => onFieldChange('name', e.target.value));
+      topRow.appendChild(nameInp);
+
+      if (controls.showRowButtons) {
+        const actionsGroup = document.createElement('div');
+        actionsGroup.className = 'flex items-center gap-1 shrink-0';
+        actionsGroup.appendChild(makeActionBtn('↑', 'Posunout výše', Boolean(controls.disableUp), controls.onUp));
+        actionsGroup.appendChild(makeActionBtn('↓', 'Posunout níže', Boolean(controls.disableDown), controls.onDown));
+        if (controls.onGroupNext) {
+          actionsGroup.appendChild(makeActionBtn('↻ Seskupit s dalším', 'Spojit tento a další úsek do opakovaného kola', false, controls.onGroupNext));
+        }
+        actionsGroup.appendChild(makeActionBtn('Kopie', 'Duplikovat úsek', false, controls.onDup));
+        actionsGroup.appendChild(makeActionBtn('×', 'Smazat úsek', Boolean(controls.disableDel), controls.onDel, true));
+        topRow.appendChild(actionsGroup);
+      }
+
+      const grid = document.createElement('div');
+      grid.className = 'grid grid-cols-1 sm:grid-cols-3 gap-2';
+
+      // Čas
+      const timeBox = document.createElement('div');
+      timeBox.className = 'bg-[#131b2e]/90 border border-slate-800 rounded-xl p-2 space-y-1.5';
+      timeBox.innerHTML = `<div class="flex items-center justify-between text-[11px] font-bold text-slate-300"><span>Čas (min:sek)</span><span class="font-mono tabular-nums text-slate-400">${formatMMSS(seg.durationSec)}</span></div>`;
+
+      const timeInputs = document.createElement('div');
+      timeInputs.className = 'flex items-center gap-1';
+      const minInp = document.createElement('input');
+      minInp.type = 'number';
+      minInp.min = '0';
+      minInp.max = '180';
+      minInp.value = String(mins);
+      minInp.className = 'w-full bg-[#0b101b] border border-slate-700/80 rounded-lg px-2 py-1 text-xs font-mono tabular-nums font-bold text-white text-center focus:outline-none focus:border-emerald-500';
+      minInp.addEventListener('change', (e) => onTimeChange(e.target.value, null));
+
+      const colon = document.createElement('span');
+      colon.className = 'text-slate-500 font-bold';
+      colon.textContent = ':';
+
+      const secInp = document.createElement('input');
+      secInp.type = 'number';
+      secInp.min = '0';
+      secInp.max = '59';
+      secInp.value = String(secs);
+      secInp.className = 'w-full bg-[#0b101b] border border-slate-700/80 rounded-lg px-2 py-1 text-xs font-mono tabular-nums font-bold text-white text-center focus:outline-none focus:border-emerald-500';
+      secInp.addEventListener('change', (e) => onTimeChange(null, e.target.value));
+
+      timeInputs.appendChild(minInp);
+      timeInputs.appendChild(colon);
+      timeInputs.appendChild(secInp);
+
+      const timeSteps = document.createElement('div');
+      timeSteps.className = 'flex items-center gap-1';
+      timeSteps.appendChild(makeStepBtn('-30s', () => onDurStep(-30)));
+      timeSteps.appendChild(makeStepBtn('+30s', () => onDurStep(30)));
+      timeSteps.appendChild(makeStepBtn('+1m', () => onDurStep(60)));
+
+      timeBox.appendChild(timeInputs);
+      timeBox.appendChild(timeSteps);
+
+      // Rychlost
+      const speedBox = document.createElement('div');
+      speedBox.className = 'bg-[#131b2e]/90 border border-slate-800 rounded-xl p-2 space-y-1.5';
+      speedBox.innerHTML = `<div class="flex items-center justify-between text-[11px] font-bold text-emerald-400"><span>Rychlost (km/h)</span><span class="font-mono tabular-nums text-slate-400">${formatPace(seg.speedKmh).replace(' /km', '')}</span></div>`;
+
+      const speedInp = document.createElement('input');
+      speedInp.type = 'number';
+      speedInp.step = '0.1';
+      speedInp.min = '0.5';
+      speedInp.max = '25';
+      speedInp.value = seg.speedKmh.toFixed(1);
+      speedInp.className = 'w-full bg-[#0b101b] border border-slate-700/80 rounded-lg px-2 py-1 text-xs font-mono tabular-nums font-bold text-emerald-400 text-center focus:outline-none focus:border-emerald-500';
+      speedInp.addEventListener('change', (e) => {
+        onFieldChange('speedKmh', e.target.value);
+        renderSegmentsEditor();
+      });
+
+      const speedSteps = document.createElement('div');
+      speedSteps.className = 'flex items-center gap-1';
+      speedSteps.appendChild(makeStepBtn('-0.5', () => onSpeedStep(-0.5)));
+      speedSteps.appendChild(makeStepBtn('+0.5', () => onSpeedStep(0.5)));
+      speedSteps.appendChild(makeStepBtn('+1.0', () => onSpeedStep(1.0)));
+
+      speedBox.appendChild(speedInp);
+      speedBox.appendChild(speedSteps);
+
+      // Sklon
+      const incBox = document.createElement('div');
+      incBox.className = 'bg-[#131b2e]/90 border border-slate-800 rounded-xl p-2 space-y-1.5';
+      incBox.innerHTML = `<div class="flex items-center justify-between text-[11px] font-bold text-amber-400"><span>Sklon (%)</span><span class="font-mono tabular-nums text-slate-400">${seg.inclinePct > 0 ? '+' : ''}${seg.inclinePct.toFixed(1)} %</span></div>`;
+
+      const incInp = document.createElement('input');
+      incInp.type = 'number';
+      incInp.step = '0.5';
+      incInp.min = '-5';
+      incInp.max = '20';
+      incInp.value = seg.inclinePct.toFixed(1);
+      incInp.className = 'w-full bg-[#0b101b] border border-slate-700/80 rounded-lg px-2 py-1 text-xs font-mono tabular-nums font-bold text-amber-400 text-center focus:outline-none focus:border-amber-500';
+      incInp.addEventListener('change', (e) => {
+        onFieldChange('inclinePct', e.target.value);
+        renderSegmentsEditor();
+      });
+
+      const incSteps = document.createElement('div');
+      incSteps.className = 'flex items-center gap-1';
+      incSteps.appendChild(makeStepBtn('-1.0', () => onIncStep(-1.0, false)));
+      incSteps.appendChild(makeStepBtn('+1.0', () => onIncStep(1.0, false)));
+      incSteps.appendChild(makeStepBtn('0%', () => onIncStep(0, true)));
+
+      incBox.appendChild(incInp);
+      incBox.appendChild(incSteps);
+
+      grid.appendChild(timeBox);
+      grid.appendChild(speedBox);
+      grid.appendChild(incBox);
+
+      card.appendChild(topRow);
+      card.appendChild(grid);
+      return card;
+    }
+
+    function renderSegmentsEditor() {
+      const list = document.getElementById('segmentsList');
+      const active = getActivePlan();
+      if (!list || !active) return;
+
+      list.innerHTML = '';
+      updatePlanStatsOnly();
+
+      const isActiveRun = workout.status === 'running' || workout.status === 'paused';
+      const activeFlatSeg = isActiveRun && workout.planSnapshot?.segments?.[workout.currentSegIdx];
+      const activeSourceIdx = activeFlatSeg ? activeFlatSeg.sourceItemIndex : null;
+
+      active.segments.forEach((item, idx) => {
+        const isRunningHere = activeSourceIdx === idx;
+        const isHighlighted = highlightedSegmentIndex === idx || hoveredSegmentIndex === idx;
+
+        if (item.type === 'loop') {
+          const reps = Math.max(2, Math.min(30, parseInt(item.repeatCount, 10) || 2));
+          const innerSegs = Array.isArray(item.segments) ? item.segments : [];
+          const singleRoundSec = innerSegs.reduce((s, x) => s + (Number(x.durationSec) || 0), 0);
+          const totalLoopSec = singleRoundSec * reps;
+
+          const loopCard = document.createElement('div');
+          loopCard.id = `segment-card-${idx}`;
+          loopCard.className = `bg-[#161c33] border rounded-2xl p-3.5 sm:p-4 space-y-3 transition ${
+            isRunningHere
+              ? 'border-cyan-400 ring-1 ring-cyan-400/50'
+              : isHighlighted
+                ? 'border-indigo-400 ring-1 ring-indigo-400/40'
+                : 'border-indigo-500/45'
+          }`;
+
+          // Hlavička kola
+          const headerRow = document.createElement('div');
+          headerRow.className = 'flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-2.5 border-b border-indigo-500/20';
+
+          const leftSide = document.createElement('div');
+          leftSide.className = 'flex items-center gap-2 flex-1 min-w-0';
+
+          const loopBadge = document.createElement('span');
+          loopBadge.className = 'px-2.5 py-1 rounded-lg bg-indigo-500/20 border border-indigo-400/40 text-indigo-300 font-mono text-xs font-extrabold shrink-0';
+          loopBadge.textContent = `↻ ${reps}×`;
+
+          const loopNameInp = document.createElement('input');
+          loopNameInp.type = 'text';
+          loopNameInp.value = item.name || `Kolo ${idx + 1}`;
+          loopNameInp.className = 'flex-1 min-w-0 bg-[#0b101b] border border-indigo-500/30 focus:border-indigo-400 rounded-lg px-2.5 py-1.5 text-xs sm:text-sm font-extrabold text-white focus:outline-none';
+          loopNameInp.addEventListener('input', (e) => updateLoopMeta(idx, 'name', e.target.value));
+
+          leftSide.appendChild(loopBadge);
+          leftSide.appendChild(loopNameInp);
+
+          const rightSide = document.createElement('div');
+          rightSide.className = 'flex items-center flex-wrap gap-1.5 shrink-0';
+
+          const repControls = document.createElement('div');
+          repControls.className = 'flex items-center gap-1 bg-[#0b101b] border border-slate-700/80 rounded-lg px-2 py-1';
+          const repLabel = document.createElement('span');
+          repLabel.className = 'text-[11px] font-bold text-slate-400';
+          repLabel.textContent = 'Opakování:';
+
+          const btnDecRep = makeActionBtn('-', 'Snížit počet opakování', reps <= 2, () => adjustLoopRepeatCount(idx, -1));
+          const repNumInp = document.createElement('input');
+          repNumInp.type = 'number';
+          repNumInp.min = '2';
+          repNumInp.max = '30';
+          repNumInp.value = String(reps);
+          repNumInp.className = 'w-11 bg-transparent text-center font-mono tabular-nums text-xs font-extrabold text-indigo-300 focus:outline-none';
+          repNumInp.addEventListener('change', (e) => updateLoopMeta(idx, 'repeatCount', e.target.value));
+          const btnIncRep = makeActionBtn('+', 'Zvýšit počet opakování', reps >= 30, () => adjustLoopRepeatCount(idx, 1));
+
+          repControls.appendChild(repLabel);
+          repControls.appendChild(btnDecRep);
+          repControls.appendChild(repNumInp);
+          repControls.appendChild(btnIncRep);
+
+          rightSide.appendChild(repControls);
+          rightSide.appendChild(makeActionBtn('Rozbalit', 'Rozložit kolo na samostatné úseky', false, () => ungroupLoopToSegments(idx)));
+          rightSide.appendChild(makeActionBtn('↑', 'Posunout kolo výše', idx === 0, () => moveSegment(idx, -1)));
+          rightSide.appendChild(makeActionBtn('↓', 'Posunout kolo níže', idx === active.segments.length - 1, () => moveSegment(idx, 1)));
+          rightSide.appendChild(makeActionBtn('Kopie', 'Duplikovat kolo', false, () => duplicateSegment(idx)));
+          rightSide.appendChild(makeActionBtn('×', 'Smazat kolo', false, () => removeSegment(idx), true));
+
+          headerRow.appendChild(leftSide);
+          headerRow.appendChild(rightSide);
+
+          // Souhrn kola
+          const metaSummary = document.createElement('div');
+          metaSummary.className = 'flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono tabular-nums text-indigo-200/90 bg-indigo-950/35 border border-indigo-500/20 rounded-xl px-3 py-2';
+          const previewText = innerSegs.map((s) => `${s.name} (${formatMMSS(s.durationSec)} @ ${s.speedKmh.toFixed(1)} km/h, ${s.inclinePct.toFixed(1)}%)`).join('  →  ');
+          metaSummary.innerHTML = `
+            <span>1 kolo: <strong>${formatMMSS(singleRoundSec)}</strong> • Celkem ${reps}×: <strong>${formatMMSS(totalLoopSec)}</strong></span>
+            <span class="text-indigo-300/80 truncate max-w-full">${escapeXml(previewText)}</span>
+          `;
+
+          // Vnořené úseky kola
+          const innerContainer = document.createElement('div');
+          innerContainer.className = 'space-y-2 pl-2 sm:pl-3 border-l-2 border-indigo-400/50';
+
+          innerSegs.forEach((innerSeg, innerIdx) => {
+            const innerCard = buildSingleSegmentEditorCard(
+              innerSeg,
+              (field, val) => updateInnerSegmentField(idx, innerIdx, field, val),
+              (m, s) => updateInnerSegmentTime(idx, innerIdx, m, s),
+              (d) => adjustInnerDuration(idx, innerIdx, d),
+              (d) => adjustInnerSpeed(idx, innerIdx, d),
+              (d, z) => adjustInnerIncline(idx, innerIdx, d, z),
+              {
+                showRowButtons: true,
+                disableUp: innerIdx === 0,
+                disableDown: innerIdx === innerSegs.length - 1,
+                disableDel: innerSegs.length <= 2,
+                onUp: () => moveInnerSegment(idx, innerIdx, -1),
+                onDown: () => moveInnerSegment(idx, innerIdx, 1),
+                onDup: () => duplicateInnerSegment(idx, innerIdx),
+                onDel: () => removeInnerSegment(idx, innerIdx)
+              }
+            );
+            innerContainer.appendChild(innerCard);
+          });
+
+          const addInnerBtn = document.createElement('button');
+          addInnerBtn.type = 'button';
+          addInnerBtn.className = 'w-full py-2 rounded-xl bg-[#0b101b]/80 hover:bg-indigo-950/60 border border-dashed border-indigo-500/40 text-xs font-bold text-indigo-300 transition';
+          addInnerBtn.textContent = '+ Přidat další úsek do tohoto kola';
+          addInnerBtn.addEventListener('click', () => addInnerSegmentToLoop(idx));
+
+          loopCard.appendChild(headerRow);
+          loopCard.appendChild(metaSummary);
+          loopCard.appendChild(innerContainer);
+          loopCard.appendChild(addInnerBtn);
+          list.appendChild(loopCard);
+          return;
+        }
+
+        // Samostatný úsek
+        const nextItem = active.segments[idx + 1];
+        const canGroupWithNext = Boolean(nextItem && nextItem.type !== 'loop');
+
+        const segCard = buildSingleSegmentEditorCard(
+          item,
+          (field, val) => updateSegmentField(idx, field, val),
+          (m, s) => updateSegmentTime(idx, m, s),
+          (d) => adjustSegmentDuration(idx, d),
+          (d) => adjustSegmentSpeed(idx, d),
+          (d, z) => adjustSegmentIncline(idx, d, z),
+          {
+            showRowButtons: true,
+            disableUp: idx === 0,
+            disableDown: idx === active.segments.length - 1,
+            disableDel: false,
+            onGroupNext: canGroupWithNext ? () => groupFollowingSegmentsIntoLoop(idx) : null,
+            onUp: () => moveSegment(idx, -1),
+            onDown: () => moveSegment(idx, 1),
+            onDup: () => duplicateSegment(idx),
+            onDel: () => removeSegment(idx)
+          }
+        );
+
+        segCard.id = `segment-card-${idx}`;
+        if (isRunningHere) {
+          segCard.classList.add('border-cyan-400', 'ring-1', 'ring-cyan-400/40');
+        } else if (isHighlighted) {
+          segCard.classList.add('border-emerald-400/70');
+        }
+
+        const headerBadgeRow = document.createElement('div');
+        headerBadgeRow.className = 'flex items-center gap-2 mb-1';
+        const numBadge = document.createElement('span');
+        numBadge.className = `w-6 h-6 rounded-lg font-mono tabular-nums text-xs font-extrabold flex items-center justify-center ${
+          isRunningHere ? 'bg-cyan-400 text-slate-950' : 'bg-slate-800 text-slate-200'
+        }`;
+        numBadge.textContent = String(idx + 1);
+        headerBadgeRow.appendChild(numBadge);
+        segCard.insertBefore(headerBadgeRow, segCard.firstChild);
+
+        list.appendChild(segCard);
+      });
+    }
+
+    function makeActionBtn(label, title, disabled, onClick, isDanger = false) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = label;
+      btn.title = title;
+      btn.disabled = disabled;
+      btn.className = `px-2.5 py-1.5 rounded-lg text-xs font-bold border transition disabled:opacity-30 ${
+        isDanger
+          ? 'bg-[#131b2e] hover:bg-rose-950/70 text-slate-300 hover:text-rose-400 border-slate-800'
+          : 'bg-[#131b2e] hover:bg-slate-800 text-slate-200 border-slate-800'
+      }`;
+      btn.addEventListener('click', onClick);
+      return btn;
+    }
+
+    function makeStepBtn(label, onClick) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.textContent = label;
+      btn.className = 'flex-1 py-1.5 rounded-lg bg-[#0b101b] hover:bg-slate-800 active:scale-[0.98] text-[11px] font-mono tabular-nums font-bold text-slate-200 border border-slate-800 transition';
+      btn.addEventListener('click', onClick);
+      return btn;
+    }
+
+    /**
+     * ============================================================================
+     * INTERAKTIVNÍ GRAF PROFILU WORKOUTU
+     * ============================================================================
+     */
+    function drawProfileChart() {
+      const canvas = document.getElementById('profileCanvas');
+      if (!canvas || !canvas.parentElement) return;
+      const w = canvas.parentElement.clientWidth;
+      const h = canvas.parentElement.clientHeight;
+      if (w <= 0 || h <= 0) return;
+
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+
+      const ctx = canvas.getContext('2d');
+      ctx.save();
+      ctx.scale(dpr, dpr);
+      ctx.clearRect(0, 0, w, h);
+      profileBarBounds = [];
+
+      const activePlan = (workout.status === 'running' || workout.status === 'paused') && workout.planSnapshot
+        ? workout.planSnapshot
+        : {
+            name: getActivePlan()?.name || '',
+            segments: flattenPlanItems(getActivePlan()?.segments || [])
+          };
+      const segs = activePlan?.segments || [];
+      if (segs.length === 0) {
+        ctx.restore();
+        return;
+      }
+
+      const totalSec = Math.max(1, segs.reduce((sum, s) => sum + s.durationSec, 0));
+      const maxSpeed = Math.max(15, ...segs.map((s) => s.speedKmh));
+      const maxIncline = Math.max(10, ...segs.map((s) => s.inclinePct));
+
+      // Mřížka
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.12)';
+      ctx.lineWidth = 1;
+      for (let i = 1; i <= 3; i++) {
+        const y = (h / 4) * i;
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(w, y);
+        ctx.stroke();
+      }
+
+      let curX = 0;
+      const isActiveRun = workout.status === 'running' || workout.status === 'paused';
+
+      segs.forEach((seg, idx) => {
+        const segW = (seg.durationSec / totalSec) * w;
+        const barH = Math.max(10, (seg.speedKmh / maxSpeed) * (h - 18));
+        const y = h - barH;
+        const srcIdx = typeof seg.sourceItemIndex === 'number' ? seg.sourceItemIndex : idx;
+
+        profileBarBounds.push({ idx, sourceItemIndex: srcIdx, x: curX, width: segW, seg });
+
+        const isRunningSeg = isActiveRun && idx === workout.currentSegIdx;
+        const isSelectedSeg = hoveredSegmentIndex === idx || highlightedSegmentIndex === srcIdx;
+        const isInLoop = Boolean(seg.loopRound);
+
+        if (isInLoop) {
+          ctx.fillStyle = isRunningSeg
+            ? 'rgba(34, 211, 238, 0.45)'
+            : isSelectedSeg
+              ? 'rgba(129, 140, 248, 0.48)'
+              : 'rgba(99, 102, 241, 0.28)';
+          ctx.strokeStyle = isRunningSeg ? '#22d3ee' : isSelectedSeg ? '#a5b4fc' : '#818cf8';
+        } else {
+          ctx.fillStyle = isRunningSeg
+            ? 'rgba(34, 211, 238, 0.42)'
+            : isSelectedSeg
+              ? 'rgba(52, 211, 153, 0.45)'
+              : 'rgba(16, 185, 129, 0.25)';
+          ctx.strokeStyle = isRunningSeg ? '#22d3ee' : isSelectedSeg ? '#6ee7b7' : '#10b981';
+        }
+
+        ctx.fillRect(curX + 2, y, Math.max(2, segW - 4), barH);
+        ctx.lineWidth = isRunningSeg || isSelectedSeg ? 2 : 1.3;
+        ctx.strokeRect(curX + 2, y, Math.max(2, segW - 4), barH);
+
+        curX += segW;
+      });
+
+      // Sklonová křivka
+      ctx.beginPath();
+      let incX = 0;
+      segs.forEach((seg, idx) => {
+        const segW = (seg.durationSec / totalSec) * w;
+        const normInc = Math.max(0, seg.inclinePct) / maxIncline;
+        const incY = h - 8 - normInc * (h - 22);
+        if (idx === 0) ctx.moveTo(incX, incY);
+        else ctx.lineTo(incX, incY);
+        ctx.lineTo(incX + segW, incY);
+        incX += segW;
+      });
+      ctx.strokeStyle = '#fbbf24';
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+
+      ctx.restore();
+    }
+
+    function findSegmentAtClientX(clientX) {
+      const canvas = document.getElementById('profileCanvas');
+      if (!canvas) return null;
+      const rect = canvas.getBoundingClientRect();
+      const x = clientX - rect.left;
+      const hit = profileBarBounds.find((b) => x >= b.x && x <= b.x + b.width);
+      return hit ? hit.idx : null;
+    }
+
+    function handleProfileCanvasHover(e) {
+      const idx = findSegmentAtClientX(e.clientX);
+      const readout = document.getElementById('profileHoverReadout');
+      if (idx !== null && profileBarBounds[idx]) {
+        const s = profileBarBounds[idx].seg;
+        if (readout) {
+          readout.textContent = `#${idx + 1} ${s.name}: ${formatMMSS(s.durationSec)} • ${s.speedKmh.toFixed(1)} km/h • ${s.inclinePct.toFixed(1)} %`;
+        }
+        if (hoveredSegmentIndex !== idx) {
+          hoveredSegmentIndex = idx;
+          drawProfileChart();
+        }
+      }
+    }
+
+    function clearProfileHover() {
+      hoveredSegmentIndex = null;
+      const readout = document.getElementById('profileHoverReadout');
+      if (readout) readout.textContent = 'Celý tréninkový plán';
+      drawProfileChart();
+    }
+
+    function handleProfileCanvasClick(e) {
+      const idx = findSegmentAtClientX(e.clientX);
+      if (idx === null || !profileBarBounds[idx]) return;
+      const targetItemIdx = profileBarBounds[idx].sourceItemIndex;
+      highlightedSegmentIndex = targetItemIdx;
+      renderSegmentsEditor();
+      drawProfileChart();
+      const card = document.getElementById(`segment-card-${targetItemIdx}`);
+      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    /**
+     * ============================================================================
+     * HISTORIE BĚHŮ A EXPORT (.FIT + .TCX PRO STRAVU)
+     * ============================================================================
+     */
+    function loadHistoryFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_HISTORY_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            runHistory = parsed.map((item) => ({
+              ...item,
+              startTime: new Date(item.startTime),
+              records: Array.isArray(item.records)
+                ? item.records.map((r) => ({ ...r, timestamp: new Date(r.timestamp) }))
+                : []
+            }));
+          }
+        }
+      } catch (_) {
+        runHistory = [];
+      }
+    }
+
+    function saveHistoryToStorage() {
+      try {
+        localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(runHistory.slice(0, 20)));
+      } catch (_) {}
+    }
+
+    function saveFinishedWorkoutToHistory() {
+      const hrs = workout.records.map((r) => r.heartRate).filter((h) => typeof h === 'number' && h > 0);
+      const avgHr = hrs.length > 0 ? Math.round(hrs.reduce((a, b) => a + b, 0) / hrs.length) : null;
+      const maxHr = hrs.length > 0 ? Math.max(...hrs) : null;
+      const distKm = workout.totalDistanceM / 1000;
+      const avgSpeedKmh = workout.totalElapsedSec > 0 ? distKm / (workout.totalElapsedSec / 3600) : 0;
+
+      const entry = {
+        id: `run-${Date.now()}`,
+        planName: workout.planSnapshot?.name || 'Běžecký trénink',
+        startTime: workout.startTime ? new Date(workout.startTime) : new Date(),
+        totalElapsedSec: workout.totalElapsedSec,
+        totalDistanceM: workout.totalDistanceM,
+        totalAscentM: workout.totalAscentM,
+        avgSpeedKmh,
+        avgHr,
+        maxHr,
+        records: workout.records.map((r) => ({
+          timestamp: r.timestamp.toISOString(),
+          speedMs: r.speedMs,
+          speedKmh: r.speedKmh,
+          distanceM: r.distanceM,
+          inclinePct: r.inclinePct,
+          altitudeM: r.altitudeM,
+          heartRate: r.heartRate
+        }))
+      };
+
+      runHistory.unshift(entry);
+      runHistory = runHistory.slice(0, 20);
+      saveHistoryToStorage();
+    }
+
+    function renderHistoryList() {
+      const container = document.getElementById('historyList');
+      if (!container) return;
+
+      container.innerHTML = '';
+      if (!runHistory || runHistory.length === 0) {
+        container.innerHTML = `<div class="metric-box border rounded-xl p-4 text-center text-xs text-slate-400">Zatím žádné uložené běhy. Dokončete běh nebo použijte Demo režim a klikněte na „Ukončit a uložit“.</div>`;
+        return;
+      }
+
+      runHistory.forEach((run) => {
+        const card = document.createElement('div');
+        card.className = 'metric-box border rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+
+        const info = document.createElement('div');
+        info.className = 'space-y-1 min-w-0';
+
+        const title = document.createElement('div');
+        title.className = 'text-sm font-extrabold text-white truncate';
+        const dStr = run.startTime instanceof Date && !Number.isNaN(run.startTime.getTime())
+          ? run.startTime.toLocaleString('cs-CZ', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+          : '';
+        title.textContent = `${run.planName} ${dStr ? `• ${dStr}` : ''}`;
+
+        const stats = document.createElement('div');
+        stats.className = 'text-xs font-mono tabular-nums text-slate-300 flex flex-wrap gap-x-3 gap-y-1';
+        const hrLabel = run.avgHr ? `Tep: ${run.avgHr}/${run.maxHr} BPM` : 'Tep: --';
+        stats.innerHTML = `
+          <span>Čas: <strong>${formatMMSS(run.totalElapsedSec)}</strong></span>
+          <span class="text-cyan-400">Vzdálenost: <strong>${(run.totalDistanceM / 1000).toFixed(2)} km</strong></span>
+          <span>Tempo: <strong>${formatPace(run.avgSpeedKmh)}</strong></span>
+          <span class="text-teal-400">Stoupání: <strong>+${Math.round(run.totalAscentM)} m</strong></span>
+          <span class="text-rose-400">${hrLabel}</span>
+        `;
+
+        info.appendChild(title);
+        info.appendChild(stats);
+
+        const btns = document.createElement('div');
+        btns.className = 'flex items-center gap-2 shrink-0';
+
+        const fitBtn = document.createElement('button');
+        fitBtn.type = 'button';
+        fitBtn.className = 'bg-[#FC4C02] hover:bg-[#e34402] text-white font-bold text-xs px-3.5 py-2.5 rounded-xl transition';
+        fitBtn.textContent = 'Stáhnout .FIT';
+        fitBtn.addEventListener('click', () => downloadFitForRun(run));
+
+        const tcxBtn = document.createElement('button');
+        tcxBtn.type = 'button';
+        tcxBtn.className = 'bg-slate-800 hover:bg-slate-700 text-slate-100 font-bold text-xs px-3.5 py-2.5 rounded-xl border border-slate-700 transition';
+        tcxBtn.textContent = 'Stáhnout .TCX';
+        tcxBtn.addEventListener('click', () => downloadTcxForRun(run));
+
+        btns.appendChild(fitBtn);
+        btns.appendChild(tcxBtn);
+
+        card.appendChild(info);
+        card.appendChild(btns);
+        container.appendChild(card);
+      });
+    }
+
+    function clearRunHistory() {
+      runHistory = [];
+      saveHistoryToStorage();
+      renderHistoryList();
+      showToast('Historie běhů byla vymazána.', 'info');
+    }
+
+    function downloadFitForRun(run) {
+      try {
+        const bytes = buildFitBuffer(run);
+        const blob = new Blob([bytes], { type: 'application/octet-stream' });
+        triggerFileDownload(blob, `beh-pas-${formatFileDate(run.startTime || new Date())}.fit`);
+        showToast('Soubor .FIT připraven pro nahrání na Stravu.', 'success');
+      } catch (err) {
+        showToast(`Chyba exportu .FIT: ${err.message}`, 'error');
+      }
+    }
+
+    function downloadTcxForRun(run) {
+      try {
+        const xml = buildTcxXml(run);
+        const blob = new Blob([xml], { type: 'application/vnd.garmin.tcx+xml;charset=utf-8' });
+        triggerFileDownload(blob, `beh-pas-${formatFileDate(run.startTime || new Date())}.tcx`);
+        showToast('Záložní soubor .TCX připraven.', 'success');
+      } catch (err) {
+        showToast(`Chyba exportu .TCX: ${err.message}`, 'error');
+      }
+    }
+
+    function triggerFileDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    /**
+     * Binární generátor souboru .FIT (Activity, Session, Lap, Record s rychlostí, výškou a tepovkou)
+     */
+    function buildFitBuffer(run) {
+      const FIT_EPOCH_MS = Date.UTC(1989, 11, 31, 0, 0, 0);
+      const startMs = (run.startTime instanceof Date ? run.startTime.getTime() : Date.now());
+      const startFitSec = Math.max(0, Math.floor((startMs - FIT_EPOCH_MS) / 1000));
+      const elapsedSec = Math.max(1, Math.round(run.totalElapsedSec || 1));
+      const endFitSec = startFitSec + elapsedSec;
+      const distM = Math.max(0, run.totalDistanceM || 0);
+      const avgSpeedMs = distM / elapsedSec;
+      const ascentM = Math.max(0, Math.round(run.totalAscentM || 0));
+
+      const dataParts = [];
+
+      // Definition File ID (mesg 0)
+      dataParts.push(new Uint8Array([
+        0x40, 0x00, 0x00, 0x00, 0x00, 0x04,
+        0x00, 0x01, 0x00,
+        0x01, 0x02, 0x84,
+        0x02, 0x02, 0x84,
+        0x04, 0x04, 0x86
+      ]));
+      // Data File ID
+      const fileIdData = new Uint8Array(11);
+      const dvFileId = new DataView(fileIdData.buffer);
+      fileIdData[0] = 0x00;
+      dvFileId.setUint16(1, 1, true);
+      dvFileId.setUint16(3, 255, true);
+      dvFileId.setUint16(5, 1, true);
+      dvFileId.setUint32(7, startFitSec, true);
+      dataParts.push(fileIdData);
+
+      // Definition Record (mesg 20): timestamp(253), distance(5), speed(6), heart_rate(3), altitude(2)
+      dataParts.push(new Uint8Array([
+        0x41, 0x00, 0x00, 20, 0x00, 0x05,
+        253, 0x04, 0x86,
+        5, 0x04, 0x86,
+        6, 0x02, 0x84,
+        3, 0x01, 0x02,
+        2, 0x02, 0x84
+      ]));
+
+      const recs = Array.isArray(run.records) && run.records.length > 0
+        ? run.records
+        : [{
+            timestamp: new Date(startMs + elapsedSec * 1000),
+            speedMs: avgSpeedMs,
+            distanceM: distM,
+            altitudeM: 200,
+            heartRate: run.avgHr || null
+          }];
+
+      recs.forEach((rec, idx) => {
+        const tsMs = rec.timestamp instanceof Date ? rec.timestamp.getTime() : Date.parse(rec.timestamp) || (startMs + (idx + 1) * 1000);
+        const tsFit = Math.max(startFitSec, Math.floor((tsMs - FIT_EPOCH_MS) / 1000));
+        const rDistCm = Math.round((rec.distanceM || 0) * 100);
+        const rSpeed1000 = Math.max(0, Math.min(65535, Math.round((rec.speedMs || 0) * 1000)));
+        const hrVal = typeof rec.heartRate === 'number' && rec.heartRate > 0 ? Math.min(255, Math.round(rec.heartRate)) : 0xff;
+        const altEncoded = Math.max(0, Math.min(65535, Math.round(((rec.altitudeM ?? 200) + 500) * 5)));
+
+        const buf = new Uint8Array(1 + 4 + 4 + 2 + 1 + 2);
+        const dv = new DataView(buf.buffer);
+        buf[0] = 0x01;
+        dv.setUint32(1, tsFit, true);
+        dv.setUint32(5, rDistCm, true);
+        dv.setUint16(9, rSpeed1000, true);
+        buf[11] = hrVal;
+        dv.setUint16(12, altEncoded, true);
+        dataParts.push(buf);
+      });
+
+      // Definition Lap (mesg 19): timestamp(253), start_time(2), total_elapsed_time(7), total_distance(9), avg_speed(13), total_ascent(22), avg_hr(15), max_hr(16)
+      dataParts.push(new Uint8Array([
+        0x42, 0x00, 0x00, 19, 0x00, 0x08,
+        253, 0x04, 0x86,
+        2, 0x04, 0x86,
+        7, 0x04, 0x86,
+        9, 0x04, 0x86,
+        13, 0x02, 0x84,
+        22, 0x02, 0x84,
+        15, 0x01, 0x02,
+        16, 0x01, 0x02
+      ]));
+      const lapBuf = new Uint8Array(1 + 4 + 4 + 4 + 4 + 2 + 2 + 1 + 1);
+      const dvLap = new DataView(lapBuf.buffer);
+      lapBuf[0] = 0x02;
+      dvLap.setUint32(1, endFitSec, true);
+      dvLap.setUint32(5, startFitSec, true);
+      dvLap.setUint32(9, elapsedSec * 1000, true);
+      dvLap.setUint32(13, Math.round(distM * 100), true);
+      dvLap.setUint16(17, Math.min(65535, Math.round(avgSpeedMs * 1000)), true);
+      dvLap.setUint16(19, Math.min(65535, ascentM), true);
+      lapBuf[21] = run.avgHr ? Math.min(255, Math.round(run.avgHr)) : 0xff;
+      lapBuf[22] = run.maxHr ? Math.min(255, Math.round(run.maxHr)) : 0xff;
+      dataParts.push(lapBuf);
+
+      // Definition Session (mesg 18): timestamp(253), start_time(2), total_elapsed_time(7), total_distance(9), avg_speed(14), total_ascent(22), sport(5), avg_hr(16), max_hr(17)
+      dataParts.push(new Uint8Array([
+        0x43, 0x00, 0x00, 18, 0x00, 0x09,
+        253, 0x04, 0x86,
+        2, 0x04, 0x86,
+        7, 0x04, 0x86,
+        9, 0x04, 0x86,
+        14, 0x02, 0x84,
+        22, 0x02, 0x84,
+        5, 0x01, 0x00,
+        16, 0x01, 0x02,
+        17, 0x01, 0x02
+      ]));
+      const sesBuf = new Uint8Array(1 + 4 + 4 + 4 + 4 + 2 + 2 + 1 + 1 + 1);
+      const dvSes = new DataView(sesBuf.buffer);
+      sesBuf[0] = 0x03;
+      dvSes.setUint32(1, endFitSec, true);
+      dvSes.setUint32(5, startFitSec, true);
+      dvSes.setUint32(9, elapsedSec * 1000, true);
+      dvSes.setUint32(13, Math.round(distM * 100), true);
+      dvSes.setUint16(17, Math.min(65535, Math.round(avgSpeedMs * 1000)), true);
+      dvSes.setUint16(19, Math.min(65535, ascentM), true);
+      sesBuf[21] = 1; // Running
+      sesBuf[22] = run.avgHr ? Math.min(255, Math.round(run.avgHr)) : 0xff;
+      sesBuf[23] = run.maxHr ? Math.min(255, Math.round(run.maxHr)) : 0xff;
+      dataParts.push(sesBuf);
+
+      // Definition Activity (mesg 34): timestamp(253), total_timer_time(0), num_sessions(1), type(2), event(3), event_type(4)
+      dataParts.push(new Uint8Array([
+        0x44, 0x00, 0x00, 34, 0x00, 0x06,
+        253, 0x04, 0x86,
+        0, 0x04, 0x86,
+        1, 0x02, 0x84,
+        2, 0x01, 0x00,
+        3, 0x01, 0x00,
+        4, 0x01, 0x00
+      ]));
+      const actBuf = new Uint8Array(1 + 4 + 4 + 2 + 1 + 1 + 1);
+      const dvAct = new DataView(actBuf.buffer);
+      actBuf[0] = 0x04;
+      dvAct.setUint32(1, endFitSec, true);
+      dvAct.setUint32(5, elapsedSec * 1000, true);
+      dvAct.setUint16(9, 1, true);
+      actBuf[11] = 0; // manual
+      actBuf[12] = 26; // activity
+      actBuf[13] = 1; // stop
+      dataParts.push(actBuf);
+
+      const totalDataBytes = dataParts.reduce((s, p) => s + p.length, 0);
+      const header = new Uint8Array(14);
+      const dvHdr = new DataView(header.buffer);
+      header[0] = 14;
+      header[1] = 0x20;
+      dvHdr.setUint16(2, 2110, true);
+      dvHdr.setUint32(4, totalDataBytes, true);
+      header[8] = 46; header[9] = 70; header[10] = 73; header[11] = 84; // ".FIT"
+      dvHdr.setUint16(12, computeFitCrc(header, 0, 12), true);
+
+      const full = new Uint8Array(14 + totalDataBytes + 2);
+      full.set(header, 0);
+      let pos = 14;
+      dataParts.forEach((p) => {
+        full.set(p, pos);
+        pos += p.length;
+      });
+      const crcVal = computeFitCrc(full, 0, full.length - 2);
+      new DataView(full.buffer).setUint16(full.length - 2, crcVal, true);
+      return full;
+    }
+
+    function computeFitCrc(bytes, start, end) {
+      const crcTable = [
+        0x0000, 0xCC01, 0xD801, 0x1400, 0xF001, 0x3C00, 0x2800, 0xE401,
+        0xA001, 0x6C00, 0x7800, 0xB401, 0x5000, 0x9C01, 0x8801, 0x4400
+      ];
+      let crc = 0;
+      for (let i = start; i < end; i++) {
+        const b = bytes[i];
+        let tmp = crcTable[crc & 0x0F];
+        crc = (crc >> 4) & 0x0FFF;
+        crc = crc ^ tmp ^ crcTable[b & 0x0F];
+        tmp = crcTable[crc & 0x0F];
+        crc = (crc >> 4) & 0x0FFF;
+        crc = crc ^ tmp ^ crcTable[(b >> 4) & 0x0F];
+      }
+      return crc;
+    }
+
+    function buildTcxXml(run) {
+      const startIso = (run.startTime instanceof Date ? run.startTime : new Date()).toISOString();
+      const totalSec = Math.max(1, Math.round(run.totalElapsedSec || 1));
+      const distM = Math.max(0, run.totalDistanceM || 0);
+      const startMs = Date.parse(startIso);
+
+      const recs = Array.isArray(run.records) && run.records.length > 0
+        ? run.records
+        : [{
+            timestamp: new Date(startMs + totalSec * 1000).toISOString(),
+            speedMs: distM / totalSec,
+            distanceM: distM,
+            altitudeM: 200,
+            heartRate: run.avgHr || null
+          }];
+
+      const tpXml = recs.map((r, idx) => {
+        const tStr = r.timestamp instanceof Date ? r.timestamp.toISOString() : (r.timestamp || new Date(startMs + (idx + 1) * 1000).toISOString());
+        const hrBlock = typeof r.heartRate === 'number' && r.heartRate > 0
+          ? `\n            <HeartRateBpm><Value>${Math.round(r.heartRate)}</Value></HeartRateBpm>`
+          : '';
+        return `          <Trackpoint>
+            <Time>${escapeXml(tStr)}</Time>
+            <AltitudeMeters>${Number(r.altitudeM ?? 200).toFixed(1)}</AltitudeMeters>
+            <DistanceMeters>${Number(r.distanceM ?? 0).toFixed(1)}</DistanceMeters>${hrBlock}
+            <Extensions>
+              <TPX xmlns="http://www.garmin.com/xmlschemas/ActivityExtension/v2">
+                <Speed>${Number(r.speedMs ?? 0).toFixed(2)}</Speed>
+              </TPX>
+            </Extensions>
+          </Trackpoint>`;
+      }).join('\n');
+
+      return `<?xml version="1.0" encoding="UTF-8"?>
+<TrainingCenterDatabase xmlns="http://www.garmin.com/xmlschemas/TrainingCenterDatabase/v2">
+  <Activities>
+    <Activity Sport="Running">
+      <Id>${escapeXml(startIso)}</Id>
+      <Lap StartTime="${escapeXml(startIso)}">
+        <TotalTimeSeconds>${totalSec}</TotalTimeSeconds>
+        <DistanceMeters>${distM.toFixed(1)}</DistanceMeters>
+        <Calories>0</Calories>
+        <Intensity>Active</Intensity>
+        <TriggerMethod>Manual</TriggerMethod>
+        <Track>
+${tpXml}
+        </Track>
+      </Lap>
+    </Activity>
+  </Activities>
+</TrainingCenterDatabase>`;
+    }
+
+    /**
+     * ============================================================================
+     * POMOCNÉ FUNKCE (WAKELOCK, ZVUK, FORMÁTOVÁNÍ, LOG, TOAST)
+     * ============================================================================
+     */
+    async function requestWakeLock() {
+      try {
+        if ('wakeLock' in navigator && navigator.wakeLock?.request) {
+          wakeLockSentinel = await navigator.wakeLock.request('screen');
+        }
+      } catch (_) {}
+    }
+
+    function releaseWakeLock() {
+      try {
+        if (wakeLockSentinel) {
+          wakeLockSentinel.release().catch(() => {});
+          wakeLockSentinel = null;
+        }
+      } catch (_) {}
+    }
+
+    function initAudio() {
+      try {
+        if (!audioCtx) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) audioCtx = new Ctx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+      } catch (_) {}
+    }
+
+    function playTone(freq, durSec) {
+      try {
+        if (!audioCtx) return;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + durSec);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + durSec);
+      } catch (_) {}
+    }
+
+    function clampSpeed(val) {
+      const n = Number(val);
+      if (Number.isNaN(n)) return 8.5;
+      return +Math.max(0.5, Math.min(25.0, n)).toFixed(1);
+    }
+
+    function clampIncline(val) {
+      const n = Number(val);
+      if (Number.isNaN(n)) return 0.0;
+      return +Math.max(-5.0, Math.min(20.0, n)).toFixed(1);
+    }
+
+    function setText(id, text) {
+      const el = document.getElementById(id);
+      if (el) el.textContent = text;
+    }
+
+    function formatMMSS(totalSec) {
+      const s = Math.max(0, Math.floor(Number(totalSec) || 0));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const sec = s % 60;
+      if (h > 0) return `${h}:${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
+      return `${String(m).padStart(2, '0')}:${String(sec).padStart(2, '0')}`;
+    }
+
+    function formatPace(speedKmh) {
+      if (!speedKmh || speedKmh <= 0.3) return '--:-- /km';
+      const pace = 60 / speedKmh;
+      const m = Math.floor(pace);
+      const s = Math.round((pace - m) * 60);
+      if (s === 60) return `${m + 1}:00 /km`;
+      return `${m}:${String(s).padStart(2, '0')} /km`;
+    }
+
+    function formatFileDate(d) {
+      const dt = d instanceof Date && !Number.isNaN(d.getTime()) ? d : new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${dt.getFullYear()}-${pad(dt.getMonth() + 1)}-${pad(dt.getDate())}_${pad(dt.getHours())}-${pad(dt.getMinutes())}`;
+    }
+
+    function sleepMs(ms) {
+      return new Promise((r) => setTimeout(r, ms));
+    }
+
+    function escapeXml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&apos;');
+    }
+
+    function showToast(msg, type = 'info') {
+      const box = document.getElementById('toastContainer');
+      if (!box) return;
+      const styles = {
+        info: 'bg-slate-800 border-slate-700 text-slate-100',
+        success: 'bg-emerald-950/95 border-emerald-600/70 text-emerald-200',
+        warning: 'bg-amber-950/95 border-amber-600/70 text-amber-200',
+        error: 'bg-rose-950/95 border-rose-600/70 text-rose-200'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto border px-3.5 py-2.5 rounded-xl shadow-2xl text-xs sm:text-sm font-semibold transition-opacity ${styles[type] || styles.info}`;
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 280);
+      }, 3400);
+    }
+
+    function toggleLogPanel() {
+      const body = document.getElementById('logPanelBody');
+      const arrow = document.getElementById('logToggleArrow');
+      if (!body || !arrow) return;
+      const hidden = body.classList.contains('hidden');
+      body.classList.toggle('hidden');
+      arrow.textContent = hidden ? 'Skrýt ▲' : 'Zobrazit ▼';
+    }
+
+    function addBtLog(tag, msg) {
+      const box = document.getElementById('btLogBox');
+      if (!box) return;
+      const now = new Date();
+      const ts = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+      const row = document.createElement('div');
+      row.textContent = `[${ts}] [${tag}] ${msg}`;
+      box.appendChild(row);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function clearBtLog() {
+      const box = document.getElementById('btLogBox');
+      if (box) box.innerHTML = '';
+    }
+  </script>
+</body>
+</html>
