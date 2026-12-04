@@ -275,51 +275,65 @@
     </section>
 
     <!-- Editor vlastního workoutu -->
-    <section class="surface-card rounded-2xl p-4 sm:p-5 space-y-4">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+    <section class="surface-card rounded-2xl p-4 sm:p-6 space-y-5 border border-slate-800/90">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 pb-4 border-b border-slate-800/80">
         <div>
-          <h3 class="text-base font-bold text-white">Editor tréninkového plánu</h3>
-          <p class="text-xs text-slate-400">Vytvořte si jednotlivé úseky nebo opakovaná kola pro intervaly</p>
+          <div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            Skladba tréninku
+          </div>
+          <h3 class="text-base sm:text-lg font-bold text-white">Editor tréninkového plánu</h3>
+          <p class="text-xs text-slate-400 mt-0.5">Stavte trénink z jednotlivých úseků nebo opakovaných kol • automaticky se ukládá</p>
         </div>
 
         <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-          <select id="presetSelect" onchange="loadSelectedPreset()" class="touch-btn bg-slate-800 border border-slate-700 text-slate-200 text-xs rounded-xl px-3 py-2 focus:outline-none focus:border-emerald-500">
-            <option value="">-- Načíst šablonu --</option>
+          <select id="presetSelect" onchange="loadSelectedPreset()" class="touch-btn bg-[#0a0f1c] border border-slate-700/90 hover:border-slate-600 text-slate-200 text-xs font-medium rounded-xl px-3.5 py-2 focus:outline-none focus:border-emerald-500 transition">
+            <option value="">Šablony tréninků…</option>
             <option value="intervals_400">Intervaly 6× (2 min rychle + 1:30 klus)</option>
             <option value="hills">Kopce 5× (2 min 6% sklon + 2 min rovina)</option>
             <option value="tempo">Tempový běh (10 min rozklus + 20 min tempo + 5 min výklus)</option>
             <option value="easy">Lehký regenerační běh (30 min)</option>
           </select>
-          <button onclick="resetToBlankPlan()" class="touch-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 active:scale-[0.99] border border-slate-700 text-slate-300 transition">
-            Nový prázdný plán
+          <button onclick="resetToBlankPlan()" class="touch-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 active:scale-[0.99] border border-slate-700/90 text-slate-300 transition">
+            Vyčistit plán
           </button>
         </div>
       </div>
 
-      <!-- Rychlé přidání úseků a kol -->
-      <div class="flex flex-wrap items-center gap-2 pt-1">
-        <button onclick="addStandaloneStep('Rozklus', 300, 8.5, 0)" class="step-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-500/25 active:scale-[0.98] text-emerald-300 border border-emerald-500/30 transition">
-          + Úsek
-        </button>
-        <button onclick="addLoopBlock()" class="step-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-500/20 hover:bg-indigo-500/30 active:scale-[0.98] text-indigo-300 border border-indigo-500/40 transition">
-          + Přidat kolo (intervaly)
-        </button>
-        <button onclick="addStandaloneStep('Rozklus', 600, 8.5, 0)" class="step-btn px-2.5 py-1.5 rounded-xl text-xs bg-slate-800 hover:bg-slate-700 active:scale-[0.98] text-slate-300 border border-slate-700 transition">
-          + Rozklus (10m)
-        </button>
-        <button onclick="addStandaloneStep('Rychlý úsek', 120, 13.5, 0)" class="step-btn px-2.5 py-1.5 rounded-xl text-xs bg-slate-800 hover:bg-slate-700 active:scale-[0.98] text-slate-300 border border-slate-700 transition">
-          + Interval (2m)
-        </button>
-        <button onclick="addStandaloneStep('Kopec', 180, 9.5, 6.0)" class="step-btn px-2.5 py-1.5 rounded-xl text-xs bg-slate-800 hover:bg-slate-700 active:scale-[0.98] text-slate-300 border border-slate-700 transition">
-          + Kopec 6% (3m)
-        </button>
-        <button onclick="addStandaloneStep('Výklus', 300, 7.5, 0)" class="step-btn px-2.5 py-1.5 rounded-xl text-xs bg-slate-800 hover:bg-slate-700 active:scale-[0.98] text-slate-300 border border-slate-700 transition">
-          + Výklus (5m)
-        </button>
+      <!-- Panel rychlého přidávání úseků a kol -->
+      <div class="bg-[#090d18]/75 border border-slate-800/80 rounded-2xl p-3 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Přidat do plánu</span>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button onclick="addStandaloneStep('Rozklus', 600, 8.5, 0)" class="step-btn px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-slate-300 border border-slate-800 transition">
+              + Rozklus 10m
+            </button>
+            <button onclick="addStandaloneStep('Rychlý úsek', 120, 13.5, 0)" class="step-btn px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-slate-300 border border-slate-800 transition">
+              + Interval 2m
+            </button>
+            <button onclick="addStandaloneStep('Kopec', 180, 9.5, 6.0)" class="step-btn px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-slate-300 border border-slate-800 transition">
+              + Kopec 6%
+            </button>
+            <button onclick="addStandaloneStep('Výklus', 300, 7.5, 0)" class="step-btn px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-slate-300 border border-slate-800 transition">
+              + Výklus 5m
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <button onclick="addStandaloneStep('Nový úsek', 180, 10.0, 0)" class="touch-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-emerald-500/15 hover:bg-emerald-500/25 active:scale-[0.99] text-emerald-300 border border-emerald-500/35 transition flex items-center justify-center gap-2">
+            <span class="text-base leading-none">+</span>
+            <span>Samostatný úsek</span>
+          </button>
+          <button onclick="addLoopBlock()" class="touch-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-indigo-500/15 hover:bg-indigo-500/25 active:scale-[0.99] text-indigo-300 border border-indigo-500/35 transition flex items-center justify-center gap-2">
+            <span class="text-sm leading-none">↻</span>
+            <span>Opakované kolo (intervaly)</span>
+          </button>
+        </div>
       </div>
 
       <!-- Seznam položek plánu (samostatné úseky i kola) -->
-      <div id="planItemsContainer" class="space-y-3"></div>
+      <div id="planItemsContainer" class="space-y-3.5"></div>
     </section>
 
     <!-- Historie dokončených běhů a export -->
@@ -343,8 +357,8 @@
     // =========================================================================
     // 1. DATOVÝ MODEL A STAV APLIKACE
     // =========================================================================
-    const STORAGE_PLAN_KEY = 'ftms_treadmill_plan_v6';
-    const STORAGE_HISTORY_KEY = 'ftms_treadmill_history_v6';
+    const STORAGE_PLAN_KEY = 'ftms_treadmill_plan_v7';
+    const STORAGE_HISTORY_KEY = 'ftms_treadmill_history_v7';
 
     function uid() {
       return 'id_' + Math.random().toString(36).slice(2, 10);
@@ -1066,7 +1080,7 @@
 
           const card = document.createElement('div');
           card.id = `plan_item_${idx}`;
-          card.className = 'bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 space-y-3';
+          card.className = 'bg-[#090d18]/85 border border-slate-800/85 hover:border-slate-700/90 rounded-2xl p-3.5 sm:p-4 space-y-3 transition';
           card.innerHTML = `
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2 flex-1 min-w-[180px]">
