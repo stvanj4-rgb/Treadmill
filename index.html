@@ -37,19 +37,34 @@
     }
     html, body {
       overflow-x: hidden;
-      background-color: #090e1a;
-      color: #f1f5f9;
-      font-family: system-ui, -apple-system, 'Roboto', 'Segoe UI', sans-serif;
+      background-color: #070b14;
+      color: #f8fafc;
+      font-family: 'Inter', system-ui, -apple-system, 'Roboto', 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
     }
     body {
       padding-bottom: calc(5.5rem + var(--safe-bottom));
+      background-image: radial-gradient(circle at 50% -10%, rgba(16, 185, 129, 0.08), transparent 48%);
     }
     .safe-header {
-      padding-top: calc(0.65rem + var(--safe-top));
+      padding-top: calc(0.7rem + var(--safe-top));
+    }
+    .surface-card {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.13);
+      box-shadow: 0 12px 32px -16px rgba(0, 0, 0, 0.65);
+    }
+    .metric-tile {
+      background: rgba(9, 13, 24, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.11);
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+    .metric-tile:hover {
+      border-color: rgba(148, 163, 184, 0.22);
     }
     .tabular-nums { font-variant-numeric: tabular-nums; }
     input[type="number"] {
-      font-size: 16px; /* Zamezuje automatickému zoomování inputů na Android/mobilních prohlížečích */
+      font-size: 16px;
     }
     @media (min-width: 640px) {
       input[type="number"] {
@@ -57,7 +72,7 @@
       }
     }
     input[type="number"]::-webkit-inner-spin-button,
-    input[type="number"]::-webkit-outer-spin-button { opacity: 1; }
+    input[type="number"]::-webkit-outer-spin-button { opacity: 0.75; }
     .touch-btn {
       min-height: 44px;
     }
@@ -66,14 +81,14 @@
       min-width: 36px;
     }
     ::-webkit-scrollbar { width: 5px; height: 5px; }
-    ::-webkit-scrollbar-track { background: #0f172a; }
-    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+    ::-webkit-scrollbar-track { background: #090e1a; }
+    ::-webkit-scrollbar-thumb { background: #263349; border-radius: 9999px; }
   </style>
 </head>
 <body class="min-h-screen selection:bg-emerald-500/30">
 
   <!-- Horní lišta optimalizovaná pro Android -->
-  <header class="sticky top-0 z-30 bg-slate-900/95 backdrop-blur-md border-b border-slate-800/90 safe-header">
+  <header class="sticky top-0 z-30 bg-[#0b101d]/90 backdrop-blur-xl border-b border-slate-800/75 safe-header">
     <div class="max-w-5xl mx-auto px-3.5 sm:px-4 pb-2.5 flex flex-col gap-2">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
@@ -89,6 +104,11 @@
         </div>
 
         <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btnAlertToggle" onclick="toggleAlerts()" class="step-btn flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-medium bg-slate-800 hover:bg-slate-700 active:scale-[0.98] border border-slate-700 text-slate-300 transition" title="Zvukové a vibrační upozornění 3 s před koncem úseku">
+            <span id="alertDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span id="alertText">Signály</span>
+          </button>
+
           <button id="btnWakeLock" onclick="toggleWakeLock()" class="step-btn flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11px] font-medium bg-slate-800 hover:bg-slate-700 active:scale-[0.98] border border-slate-700 text-slate-300 transition" title="Udržet displej zapnutý během běhu">
             <span id="wakeLockDot" class="w-2 h-2 rounded-full bg-slate-500"></span>
             <span id="wakeLockText">Auto</span>
@@ -127,7 +147,7 @@
     </div>
 
     <!-- Hlavní panel probíhajícího tréninku -->
-    <section class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 shadow-xl">
+    <section class="surface-card rounded-2xl p-4 sm:p-6">
       <div class="flex items-start justify-between gap-3 mb-4">
         <div class="min-w-0">
           <div class="flex flex-wrap items-center gap-1.5">
@@ -159,7 +179,7 @@
 
       <!-- 6 karet živé telemetrie -->
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3 mb-4">
-        <div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-3">
+        <div class="metric-tile rounded-xl p-3.5">
           <div class="text-[11px] text-slate-400 font-medium">Rychlost</div>
           <div class="flex items-baseline gap-1 mt-1">
             <span id="liveSpeed" class="text-2xl font-bold text-emerald-400 tabular-nums">0.0</span>
@@ -168,7 +188,7 @@
           <div class="text-[11px] text-slate-500 mt-0.5 tabular-nums">Tempo: <span id="livePace">--:--</span> /km</div>
         </div>
 
-        <div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-3">
+        <div class="metric-tile rounded-xl p-3.5">
           <div class="text-[11px] text-slate-400 font-medium">Sklon (Incline)</div>
           <div class="flex items-baseline gap-1 mt-1">
             <span id="liveIncline" class="text-2xl font-bold text-amber-400 tabular-nums">0.0</span>
@@ -177,7 +197,7 @@
           <div class="text-[11px] text-slate-500 mt-0.5 tabular-nums">Cíl: <span id="targetInclineLabel">0.0</span> %</div>
         </div>
 
-        <div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-3">
+        <div class="metric-tile rounded-xl p-3.5">
           <div class="text-[11px] text-slate-400 font-medium">Tepová frekvence</div>
           <div class="flex items-baseline gap-1 mt-1">
             <span id="liveHR" class="text-2xl font-bold text-rose-400 tabular-nums">--</span>
@@ -186,7 +206,7 @@
           <div class="text-[11px] text-slate-500 mt-0.5 tabular-nums">Ø <span id="avgHR">--</span> / Max <span id="maxHR">--</span></div>
         </div>
 
-        <div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-3">
+        <div class="metric-tile rounded-xl p-3.5">
           <div class="text-[11px] text-slate-400 font-medium">Uplynulý čas</div>
           <div class="flex items-baseline gap-1 mt-1">
             <span id="liveElapsed" class="text-2xl font-bold text-white tabular-nums">00:00</span>
@@ -194,7 +214,7 @@
           <div class="text-[11px] text-slate-500 mt-0.5 tabular-nums">Plán: <span id="planTotalDuration">00:00</span></div>
         </div>
 
-        <div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-3">
+        <div class="metric-tile rounded-xl p-3.5">
           <div class="text-[11px] text-slate-400 font-medium">Vzdálenost</div>
           <div class="flex items-baseline gap-1 mt-1">
             <span id="liveDistance" class="text-2xl font-bold text-sky-400 tabular-nums">0.00</span>
@@ -203,7 +223,7 @@
           <div class="text-[11px] text-slate-500 mt-0.5 tabular-nums">Odhad: <span id="planTotalDistance">0.00</span> km</div>
         </div>
 
-        <div class="bg-slate-950/80 border border-slate-800/90 rounded-xl p-3">
+        <div class="metric-tile rounded-xl p-3.5">
           <div class="text-[11px] text-slate-400 font-medium">Nastoupáno</div>
           <div class="flex items-baseline gap-1 mt-1">
             <span id="liveElevation" class="text-2xl font-bold text-purple-400 tabular-nums">0</span>
@@ -242,7 +262,7 @@
     </section>
 
     <!-- Graf profilu tréninku -->
-    <section class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5">
+    <section class="surface-card rounded-2xl p-4 sm:p-5">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
         <div>
           <h3 class="text-sm font-bold text-white">Profil tréninku (rozbalené úseky)</h3>
@@ -251,11 +271,11 @@
         <div id="profileSummaryStats" class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-300 tabular-nums"></div>
       </div>
 
-      <div id="workoutChart" class="h-36 bg-slate-950/80 border border-slate-800/80 rounded-xl p-3 flex items-end gap-1 overflow-x-auto"></div>
+      <div id="workoutChart" class="h-36 bg-[#090d18]/80 border border-slate-800/75 rounded-xl p-3.5 flex items-end gap-1.5 overflow-x-auto"></div>
     </section>
 
     <!-- Editor vlastního workoutu -->
-    <section class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
+    <section class="surface-card rounded-2xl p-4 sm:p-5 space-y-4">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h3 class="text-base font-bold text-white">Editor tréninkového plánu</h3>
@@ -303,7 +323,7 @@
     </section>
 
     <!-- Historie dokončených běhů a export -->
-    <section class="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5">
+    <section class="surface-card rounded-2xl p-4 sm:p-5">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
         <div>
           <h3 class="text-base font-bold text-white">Historie běhů a export pro Stravu</h3>
@@ -323,8 +343,8 @@
     // =========================================================================
     // 1. DATOVÝ MODEL A STAV APLIKACE
     // =========================================================================
-    const STORAGE_PLAN_KEY = 'ftms_treadmill_plan_v4';
-    const STORAGE_HISTORY_KEY = 'ftms_treadmill_history_v4';
+    const STORAGE_PLAN_KEY = 'ftms_treadmill_plan_v6';
+    const STORAGE_HISTORY_KEY = 'ftms_treadmill_history_v6';
 
     function uid() {
       return 'id_' + Math.random().toString(36).slice(2, 10);
@@ -392,6 +412,80 @@
     let wakeLockSentinel = null;
     let wakeLockDesired = true;
 
+    // Zvukové a vibrační upozornění (Web Audio API + Vibration API)
+    let alertsEnabled = true;
+    let audioCtx = null;
+
+    function ensureAudioContext() {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return null;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function playCueBeep(freq = 880, durationSec = 0.14) {
+      if (!alertsEnabled) return;
+      const ctx = ensureAudioContext();
+      if (!ctx) return;
+      try {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.18, ctx.currentTime + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + durationSec);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime);
+        osc.stop(ctx.currentTime + durationSec + 0.02);
+      } catch (e) {}
+    }
+
+    function triggerCountdownAlert(secondsLeft) {
+      if (!alertsEnabled) return;
+      // 3, 2, 1 sekundy před koncem úseku: krátké pípnutí + lehká vibrace
+      const pitch = secondsLeft === 1 ? 1174.66 : secondsLeft === 2 ? 987.77 : 880;
+      playCueBeep(pitch, secondsLeft === 1 ? 0.2 : 0.12);
+      try {
+        if ('vibrate' in navigator) {
+          navigator.vibrate(secondsLeft === 1 ? [120] : [60]);
+        }
+      } catch (e) {}
+    }
+
+    function triggerStepChangeAlert() {
+      if (!alertsEnabled) return;
+      playCueBeep(1318.5, 0.22);
+      try {
+        if ('vibrate' in navigator) {
+          navigator.vibrate([90, 60, 140]);
+        }
+      } catch (e) {}
+    }
+
+    function toggleAlerts() {
+      alertsEnabled = !alertsEnabled;
+      const dot = document.getElementById('alertDot');
+      const txt = document.getElementById('alertText');
+      if (alertsEnabled) {
+        ensureAudioContext();
+        playCueBeep(880, 0.1);
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+        txt.textContent = 'Signály';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-slate-500';
+        txt.textContent = 'Vypnuto';
+      }
+    }
+
     // Stav běžícího tréninku
     let runState = {
       status: 'idle', // 'idle' | 'running' | 'paused'
@@ -408,6 +502,11 @@
       elevationGainMeters: 0,
       startTime: null,
       records: [],
+      laps: [],
+      lapStartSec: 0,
+      lapStartDistM: 0,
+      lapStartElevM: 0,
+      lapStartRecordIdx: 0,
       timerInterval: null
     };
 
@@ -1344,6 +1443,7 @@
       const expanded = getExpandedSteps();
       if (expanded.length === 0) return;
 
+      ensureAudioContext();
       runState = {
         status: 'running',
         expandedSteps: expanded,
@@ -1359,6 +1459,11 @@
         elevationGainMeters: 0,
         startTime: new Date(),
         records: [],
+        laps: [],
+        lapStartSec: 0,
+        lapStartDistM: 0,
+        lapStartElevM: 0,
+        lapStartRecordIdx: 0,
         timerInterval: null
       };
 
@@ -1405,11 +1510,55 @@
       updatePlanStatsAndChart();
     }
 
+    function finalizeCurrentLap(endTimestamp) {
+      const step = runState.expandedSteps[runState.currentStepIndex];
+      const lapDurationSec = Math.max(1, runState.totalElapsedSec - runState.lapStartSec);
+      const lapDistM = Math.max(0, runState.distanceMeters - runState.lapStartDistM);
+      const lapElevM = Math.max(0, runState.elevationGainMeters - runState.lapStartElevM);
+
+      const startRecIdx = Math.max(0, Math.min(runState.lapStartRecordIdx, runState.records.length));
+      const sliceRecs = runState.records.slice(startRecIdx);
+
+      const validHrs = sliceRecs.map(r => r.heartRate).filter(h => typeof h === 'number' && h > 0);
+      const lapAvgHR = validHRs.length ? Math.round(validHRs.reduce((a, b) => a + b, 0) / validHrs.length) : null;
+      const lapMaxHR = validHRs.length ? Math.max(...validHRs) : null;
+
+      const avgSpeedMs = lapDistM / lapDurationSec;
+      const maxSpeedMs = sliceRecs.reduce(
+        (m, r) => Math.max(m, (r.speedKmh || 0) / 3.6),
+        avgSpeedMs
+      );
+
+      const startMs = (runState.startTime || new Date()).getTime() + runState.lapStartSec * 1000;
+      const endMs = endTimestamp ? endTimestamp.getTime() : ((runState.startTime || new Date()).getTime() + runState.totalElapsedSec * 1000);
+
+      runState.laps.push({
+        lapIndex: runState.laps.length + 1,
+        stepName: step ? step.name : `Kolo ${runState.laps.length + 1}`,
+        startTimeIso: new Date(startMs).toISOString(),
+        endTimeIso: new Date(Math.max(startMs + 1000, endMs)).toISOString(),
+        durationSec: lapDurationSec,
+        distanceMeters: Number(lapDistM.toFixed(2)),
+        elevationMeters: Number(lapElevM.toFixed(2)),
+        avgSpeedMs,
+        maxSpeedMs,
+        avgHR: lapAvgHR,
+        maxHR: lapMaxHR
+      });
+
+      runState.lapStartSec = runState.totalElapsedSec;
+      runState.lapStartDistM = runState.distanceMeters;
+      runState.lapStartElevM = runState.elevationGainMeters;
+      runState.lapStartRecordIdx = runState.records.length;
+    }
+
     function skipToNextStep() {
       if (runState.status === 'idle') return;
+      finalizeCurrentLap(new Date());
       if (runState.currentStepIndex < runState.expandedSteps.length - 1) {
         runState.currentStepIndex++;
         runState.stepElapsedSec = 0;
+        triggerStepChangeAlert();
         applyCurrentStepTargets();
         updateTelemetryDisplay();
       } else {
@@ -1459,8 +1608,9 @@
       runState.distanceMeters += deltaDist;
       runState.elevationGainMeters += deltaElev;
 
+      const nowTs = new Date();
       runState.records.push({
-        timestamp: new Date(),
+        timestamp: nowTs,
         speedKmh: effSpeed,
         inclinePct: effIncline,
         distanceMeters: runState.distanceMeters,
@@ -1468,10 +1618,17 @@
         heartRate: runState.currentHR
       });
 
+      const remBeforeTransition = step.duration - runState.stepElapsedSec;
+      if (remBeforeTransition === 3 || remBeforeTransition === 2 || remBeforeTransition === 1) {
+        triggerCountdownAlert(remBeforeTransition);
+      }
+
       if (runState.stepElapsedSec >= step.duration) {
+        finalizeCurrentLap(nowTs);
         if (runState.currentStepIndex < runState.expandedSteps.length - 1) {
           runState.currentStepIndex++;
           runState.stepElapsedSec = 0;
+          triggerStepChangeAlert();
           applyCurrentStepTargets();
         } else {
           updateTelemetryDisplay();
@@ -1555,6 +1712,10 @@
         const avgHR = validHRs.length ? Math.round(validHRs.reduce((a, b) => a + b, 0) / validHRs.length) : null;
         const maxHR = validHRs.length ? Math.max(...validHRs) : null;
 
+        if (runState.totalElapsedSec > runState.lapStartSec) {
+          finalizeCurrentLap(new Date());
+        }
+
         const entry = {
           id: uid(),
           dateIso: (runState.startTime || new Date()).toISOString(),
@@ -1563,6 +1724,7 @@
           elevationMeters: Math.round(runState.elevationGainMeters),
           avgHR,
           maxHR,
+          laps: Array.isArray(runState.laps) ? runState.laps : [],
           records: runState.records.map(r => ({
             t: r.timestamp.toISOString(),
             s: Number(r.speedKmh.toFixed(2)),
@@ -1790,12 +1952,26 @@
 
       const finalEndTs = Math.max(endTs, prevTs);
 
-      // 3. Local 2: lap (global message 19)
+      // 3. Local 2: lap (global message 19) – samostatný záznam pro každé kolo / úsek
       // timestamp(253,4,0x86), start_time(2,4,0x86), total_elapsed_time(7,4,0x86),
       // total_timer_time(8,4,0x86), total_distance(9,4,0x86), avg_speed(13,2,0x84),
       // max_speed(14,2,0x84), total_ascent(22,2,0x84), avg_heart_rate(15,1,0x02),
       // max_heart_rate(16,1,0x02), event(0,1,0x00), event_type(1,1,0x00), sport(25,1,0x00)
       // Součet délek: 4+4+4+4+4 + 2+2+2 + 1+1+1+1+1 = 29 bajtů dat
+      const rawLaps = (Array.isArray(w.laps) && w.laps.length > 0)
+        ? w.laps
+        : [{
+            startTimeIso: w.dateIso,
+            endTimeIso: new Date(new Date(w.dateIso).getTime() + elapsedSec * 1000).toISOString(),
+            durationSec: elapsedSec,
+            distanceMeters: totalDistM,
+            elevationMeters: totalElevM,
+            avgSpeedMs,
+            maxSpeedMs,
+            avgHR: avgHr === 0xff ? null : avgHr,
+            maxHR: maxHr === 0xff ? null : maxHr
+          }];
+
       pushDef(2, 19, [
         [253, 4, 0x86],
         [2,   4, 0x86],
@@ -1811,20 +1987,38 @@
         [1,   1, 0x00],
         [25,  1, 0x00]
       ]);
-      pushU8(0x02);
-      pushU32(finalEndTs);
-      pushU32(startTs);
-      pushU32(elapsedSec * 1000);
-      pushU32(elapsedSec * 1000);
-      pushU32(Math.round(totalDistM * 100));
-      pushU16(Math.round(avgSpeedMs * 1000));
-      pushU16(Math.round(maxSpeedMs * 1000));
-      pushU16(Math.round(totalElevM));
-      pushU8(avgHr);
-      pushU8(maxHr);
-      pushU8(9);  // event = lap
-      pushU8(1);  // event_type = stop
-      pushU8(1);  // sport = running
+
+      let lapCursorTs = startTs;
+      rawLaps.forEach((lp) => {
+        const lDurSec = Math.max(1, Math.round(lp.durationSec || 1));
+        const lStartTs = Math.max(lapCursorTs, lp.startTimeIso ? toFitTs(lp.startTimeIso) : lapCursorTs);
+        const lEndTs = Math.max(lStartTs + 1, lp.endTimeIso ? toFitTs(lp.endTimeIso) : (lStartTs + lDurSec));
+        lapCursorTs = lEndTs;
+
+        const lDistM = Math.max(0, Number(lp.distanceMeters || 0));
+        const lElevM = Math.max(0, Number(lp.elevationMeters || 0));
+        const lAvgSpd = typeof lp.avgSpeedMs === 'number' && Number.isFinite(lp.avgSpeedMs) ? lp.avgSpeedMs : (lDistM / lDurSec);
+        const lMaxSpd = typeof lp.maxSpeedMs === 'number' && Number.isFinite(lp.maxSpeedMs) ? lp.maxSpeedMs : lAvgSpd;
+        const lAvgHr = (typeof lp.avgHR === 'number' && lp.avgHR >= 1 && lp.avgHR <= 254) ? Math.round(lp.avgHR) : avgHr;
+        const lMaxHr = (typeof lp.maxHR === 'number' && lp.maxHR >= 1 && lp.maxHR <= 254) ? Math.round(lp.maxHR) : maxHr;
+
+        pushU8(0x02);
+        pushU32(lEndTs);
+        pushU32(lStartTs);
+        pushU32(lDurSec * 1000);
+        pushU32(lDurSec * 1000);
+        pushU32(Math.round(lDistM * 100));
+        pushU16(Math.round(lAvgSpd * 1000));
+        pushU16(Math.round(lMaxSpd * 1000));
+        pushU16(Math.round(lElevM));
+        pushU8(lAvgHr);
+        pushU8(lMaxHr);
+        pushU8(9);  // event = lap
+        pushU8(1);  // event_type = stop
+        pushU8(1);  // sport = running
+      });
+
+      const sessionEndTs = Math.max(finalEndTs, lapCursorTs);
 
       // 4. Local 3: session (global message 18)
       // timestamp(253,4,0x86), start_time(2,4,0x86), total_elapsed_time(7,4,0x86),
@@ -1851,7 +2045,7 @@
         [1,   1, 0x00]
       ]);
       pushU8(0x03);
-      pushU32(finalEndTs);
+      pushU32(sessionEndTs);
       pushU32(startTs);
       pushU32(elapsedSec * 1000);
       pushU32(elapsedSec * 1000);
@@ -1859,7 +2053,7 @@
       pushU16(Math.round(avgSpeedMs * 1000));
       pushU16(Math.round(maxSpeedMs * 1000));
       pushU16(Math.round(totalElevM));
-      pushU16(1);  // num_laps = 1
+      pushU16(rawLaps.length);  // num_laps
       pushU8(1);  // sport = running
       pushU8(1);  // sub_sport = treadmill
       pushU8(avgHr);
@@ -1880,7 +2074,7 @@
         [4,   1, 0x00]
       ]);
       pushU8(0x04);
-      pushU32(finalEndTs);
+      pushU32(sessionEndTs);
       pushU32(elapsedSec * 1000);
       pushU16(1);  // num_sessions = 1
       pushU8(0);  // type = manual
