@@ -143,6 +143,24 @@
       <div id="btWarningText"></div>
     </div>
 
+    <section class="surface-card rounded-2xl p-4 sm:p-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="min-w-0">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400">Aktivní workout</div>
+          <div id="activeWorkoutTitleDisplay" class="text-sm sm:text-base font-bold text-white truncate mt-0.5">Načítám…</div>
+        </div>
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+          <select id="savedWorkoutQuickSelect" onchange="selectSavedWorkoutFromHome(this.value)"
+            class="touch-btn bg-slate-950 border border-slate-700/90 hover:border-slate-600 text-slate-200 text-xs font-medium rounded-xl px-3 py-2 focus:outline-none focus:border-emerald-500 transition">
+            <option value="">Uložené workouty…</option>
+          </select>
+          <a href="plan.html" class="touch-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 transition flex items-center justify-center gap-1.5 shrink-0">
+            <span>+ Vytvořit / Uložit</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <section class="telemetry-hero rounded-3xl p-4 sm:p-6">
       <div class="flex items-start justify-between gap-3 mb-4">
         <div class="min-w-0">
@@ -394,6 +412,7 @@
         document.getElementById('btWarningBanner').classList.remove('hidden');
         document.getElementById('btWarningText').innerHTML = '<strong>Web Bluetooth není v tomto prohlížeči aktivní.</strong> Pro připojení pásu otevřete stránku přes <strong>HTTPS</strong> (např. GitHub Pages) v <strong>Google Chrome</strong>. Pro testování můžete zapnout <strong>Demo</strong>.';
       }
+      refreshSavedWorkoutsPicker();
       updatePlanStatsAndChart();
       document.addEventListener('visibilitychange', async () => {
         if (document.visibilityState === 'visible' && wakeLockDesired && runState.status === 'running') {
@@ -888,6 +907,46 @@
       document.getElementById('stepProgressBar').style.width = '0%';
       document.getElementById('totalProgressBar').style.width = '0%';
       updateRunButtonsUI(); updatePlanStatsAndChart();
+    }
+
+
+    const STORAGE_PLAN_NAME_KEY = 'ftms_treadmill_active_plan_name_v13';
+    const STORAGE_WORKOUTS_KEY = 'ftms_treadmill_saved_workouts_v13';
+
+    function getActivePlanName() {
+      try { return localStorage.getItem(STORAGE_PLAN_NAME_KEY) || 'Aktuální trénink'; } catch (e) { return 'Aktuální trénink'; }
+    }
+
+    function getSavedWorkoutsList() {
+      try {
+        const raw = localStorage.getItem(STORAGE_WORKOUTS_KEY);
+        if (raw) { const arr = JSON.parse(raw); if (Array.isArray(arr)) return arr; }
+      } catch (e) {}
+      return [];
+    }
+
+    function refreshSavedWorkoutsPicker() {
+      const displayEl = document.getElementById('activeWorkoutTitleDisplay');
+      const selectEl = document.getElementById('savedWorkoutQuickSelect');
+      if (displayEl) displayEl.textContent = getActivePlanName();
+      if (!selectEl) return;
+      const list = getSavedWorkoutsList();
+      selectEl.innerHTML = '<option value="">Uložené workouty (' + list.length + ')…</option>' +
+        list.map(w => `<option value="${w.id}">${String(w.name || 'Workout').replace(/</g, '&lt;')}</option>`).join('');
+    }
+
+    function selectSavedWorkoutFromHome(workoutId) {
+      if (!workoutId || runState.status !== 'idle') return;
+      const list = getSavedWorkoutsList();
+      const found = list.find(w => w.id === workoutId);
+      if (!found || !Array.isArray(found.items) || !found.items.length) return;
+      planItems = JSON.parse(JSON.stringify(found.items));
+      try {
+        localStorage.setItem(STORAGE_PLAN_KEY, JSON.stringify(planItems));
+        localStorage.setItem(STORAGE_PLAN_NAME_KEY, found.name || 'Uložený workout');
+      } catch (e) {}
+      refreshSavedWorkoutsPicker();
+      updatePlanStatsAndChart();
     }
 
     window.addEventListener('DOMContentLoaded', init);

@@ -27,8 +27,8 @@
     .nav-idle { background: rgba(15, 23, 42, 0.55); border-color: rgba(148, 163, 184, 0.12); color: #94a3b8; }
     .nav-idle:hover { border-color: rgba(148, 163, 184, 0.25); color: #e2e8f0; }
     .tabular-nums { font-variant-numeric: tabular-nums; }
-    input[type="number"] { font-size: 16px; }
-    @media (min-width: 640px) { input[type="number"] { font-size: 14px; } }
+    input[type="number"], input[type="text"] { font-size: 16px; }
+    @media (min-width: 640px) { input[type="number"], input[type="text"] { font-size: 14px; } }
     .touch-btn { min-height: 44px; }
     .step-btn { min-height: 36px; min-width: 36px; }
   </style>
@@ -44,7 +44,7 @@
           </div>
           <div class="min-w-0">
             <h1 class="text-sm sm:text-base font-bold text-white leading-tight truncate">Plán tréninku</h1>
-            <p class="text-[11px] text-slate-400 leading-tight truncate">Skladba úseků a opakovaných kol</p>
+            <p class="text-[11px] text-slate-400 leading-tight truncate">Skladba úseků, kol a ukládání workoutů</p>
           </div>
         </div>
         <a href="index.html" class="step-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition flex items-center gap-1">
@@ -89,9 +89,41 @@
             <option value="tempo">Tempový běh (10 min rozklus + 20 min tempo + 5 min výklus)</option>
             <option value="easy">Lehký regenerační běh (30 min)</option>
           </select>
-          <button onclick="resetToBlankPlan()" class="touch-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 border border-slate-700/90 text-slate-300 transition">
-            Vyčistit plán
+          <button onclick="createNewWorkout()" class="touch-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/35 text-sky-300 transition">
+            + Nový workout
           </button>
+          <button onclick="resetToBlankPlan()" class="touch-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 border border-slate-700/90 text-slate-300 transition">
+            Vyčistit úseky
+          </button>
+        </div>
+      </div>
+
+      <!-- Vytvoření a uložení vlastního workoutu do knihovny -->
+      <div class="bg-[#090d18]/85 border border-emerald-500/25 rounded-2xl p-3.5 sm:p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-emerald-400">Uložit aktuální workout do knihovny</span>
+          <span id="saveFeedbackBanner" class="text-[11px] font-medium text-emerald-300 hidden"></span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+          <input id="workoutNameInput" type="text" placeholder="Název workoutu (např. Ranní intervaly 6×2 min)"
+            onkeydown="if(event.key==='Enter'){event.preventDefault();saveWorkoutToLibrary(false);}"
+            class="touch-btn flex-1 bg-slate-950 border border-slate-700/90 focus:border-emerald-500 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold text-white placeholder-slate-500 focus:outline-none" />
+          <button id="btnSaveWorkout" onclick="saveWorkoutToLibrary(false)"
+            class="touch-btn px-4 py-2 rounded-xl text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition shrink-0">
+            💾 Uložit workout
+          </button>
+          <button id="btnSaveAsCopy" onclick="saveWorkoutToLibrary(true)"
+            class="touch-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition shrink-0">
+            Uložit jako nový
+          </button>
+        </div>
+
+        <div class="space-y-2 pt-1">
+          <div class="flex items-center justify-between text-[11px] text-slate-400">
+            <span>Uložené workouty (<strong id="savedWorkoutsCount" class="text-slate-200">0</strong>) – kliknutím načtete do aktivního plánu:</span>
+          </div>
+          <div id="savedWorkoutsContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2"></div>
         </div>
       </div>
 
@@ -147,47 +179,86 @@
 
   <script>
     const STORAGE_PLAN_KEY = 'ftms_treadmill_plan_v13';
+    const STORAGE_PLAN_NAME_KEY = 'ftms_treadmill_active_plan_name_v13';
+    const STORAGE_WORKOUTS_KEY = 'ftms_treadmill_saved_workouts_v13';
     const STORAGE_HISTORY_KEY = 'ftms_treadmill_history_v13';
     const ftmsLimits = { minSpeedKmh: 0.5, maxSpeedKmh: 25.0, minInclinePct: 0.0, maxInclinePct: 20.0 };
 
     function uid() { return 'id_' + Math.random().toString(36).slice(2, 10); }
 
     const PRESETS = {
-      intervals_400: [
-        { id: uid(), type: 'step', name: 'Rozklus', duration: 480, speed: 9.0, incline: 0.0 },
-        { id: uid(), type: 'loop', repeatCount: 6, steps: [
-          { id: uid(), name: 'Rychlý interval', duration: 120, speed: 14.0, incline: 0.0 },
-          { id: uid(), name: 'Meziklus', duration: 90, speed: 8.5, incline: 0.0 }
-        ]},
-        { id: uid(), type: 'step', name: 'Výklus', duration: 300, speed: 8.0, incline: 0.0 }
-      ],
-      hills: [
-        { id: uid(), type: 'step', name: 'Rozklus po rovině', duration: 480, speed: 9.0, incline: 0.0 },
-        { id: uid(), type: 'loop', repeatCount: 5, steps: [
-          { id: uid(), name: 'Výběh do kopce', duration: 120, speed: 10.0, incline: 6.0 },
-          { id: uid(), name: 'Srovnání / odpočinek', duration: 120, speed: 8.5, incline: 0.0 }
-        ]},
-        { id: uid(), type: 'step', name: 'Výklus', duration: 300, speed: 8.0, incline: 0.0 }
-      ],
-      tempo: [
-        { id: uid(), type: 'step', name: 'Rozklus', duration: 600, speed: 9.0, incline: 0.0 },
-        { id: uid(), type: 'step', name: 'Tempový úsek', duration: 1200, speed: 12.5, incline: 0.5 },
-        { id: uid(), type: 'step', name: 'Výklus', duration: 300, speed: 8.0, incline: 0.0 }
-      ],
-      easy: [
-        { id: uid(), type: 'step', name: 'Volný běh', duration: 1800, speed: 9.5, incline: 0.5 }
-      ]
+      intervals_400: {
+        name: 'Intervaly 6× (2 min rychle + 1:30 klus)',
+        items: [
+          { id: uid(), type: 'step', name: 'Rozklus', duration: 480, speed: 9.0, incline: 0.0 },
+          { id: uid(), type: 'loop', repeatCount: 6, steps: [
+            { id: uid(), name: 'Rychlý interval', duration: 120, speed: 14.0, incline: 0.0 },
+            { id: uid(), name: 'Meziklus', duration: 90, speed: 8.5, incline: 0.0 }
+          ]},
+          { id: uid(), type: 'step', name: 'Výklus', duration: 300, speed: 8.0, incline: 0.0 }
+        ]
+      },
+      hills: {
+        name: 'Kopce 5× (2 min 6% sklon + 2 min rovina)',
+        items: [
+          { id: uid(), type: 'step', name: 'Rozklus po rovině', duration: 480, speed: 9.0, incline: 0.0 },
+          { id: uid(), type: 'loop', repeatCount: 5, steps: [
+            { id: uid(), name: 'Výběh do kopce', duration: 120, speed: 10.0, incline: 6.0 },
+            { id: uid(), name: 'Srovnání / odpočinek', duration: 120, speed: 8.5, incline: 0.0 }
+          ]},
+          { id: uid(), type: 'step', name: 'Výklus', duration: 300, speed: 8.0, incline: 0.0 }
+        ]
+      },
+      tempo: {
+        name: 'Tempový běh (10 min rozklus + 20 min tempo + 5 min výklus)',
+        items: [
+          { id: uid(), type: 'step', name: 'Rozklus', duration: 600, speed: 9.0, incline: 0.0 },
+          { id: uid(), type: 'step', name: 'Tempový úsek', duration: 1200, speed: 12.5, incline: 0.5 },
+          { id: uid(), type: 'step', name: 'Výklus', duration: 300, speed: 8.0, incline: 0.0 }
+        ]
+      },
+      easy: {
+        name: 'Lehký regenerační běh (30 min)',
+        items: [
+          { id: uid(), type: 'step', name: 'Volný běh', duration: 1800, speed: 9.5, incline: 0.5 }
+        ]
+      }
     };
 
     let planItems = loadPlan();
+    let activePlanName = loadActivePlanName();
+    let savedWorkouts = loadSavedWorkouts();
     let workoutHistory = loadHistory();
+    let activeWorkoutId = null;
 
     function loadPlan() {
       try {
         const raw = localStorage.getItem(STORAGE_PLAN_KEY) || localStorage.getItem('ftms_treadmill_plan_v3');
         if (raw) { const p = JSON.parse(raw); if (Array.isArray(p) && p.length > 0) return p; }
       } catch (e) {}
-      return JSON.parse(JSON.stringify(PRESETS.intervals_400));
+      return JSON.parse(JSON.stringify(PRESETS.intervals_400.items));
+    }
+
+    function loadActivePlanName() {
+      try {
+        return localStorage.getItem(STORAGE_PLAN_NAME_KEY) || 'Intervaly 6× (2 min rychle + 1:30 klus)';
+      } catch (e) { return 'Můj workout'; }
+    }
+
+    function loadSavedWorkouts() {
+      try {
+        const raw = localStorage.getItem(STORAGE_WORKOUTS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) {}
+      return [];
+    }
+
+    function persistSavedWorkouts() {
+      try { localStorage.setItem(STORAGE_WORKOUTS_KEY, JSON.stringify(savedWorkouts)); } catch (e) {}
+      renderSavedWorkouts();
     }
 
     function loadHistory() {
@@ -199,8 +270,156 @@
     }
 
     function savePlan() {
-      try { localStorage.setItem(STORAGE_PLAN_KEY, JSON.stringify(planItems)); } catch (e) {}
+      try {
+        localStorage.setItem(STORAGE_PLAN_KEY, JSON.stringify(planItems));
+        localStorage.setItem(STORAGE_PLAN_NAME_KEY, activePlanName);
+      } catch (e) {}
       updatePlanSummary();
+    }
+
+    function showSaveFeedback(msg, isError = false) {
+      const el = document.getElementById('saveFeedbackBanner');
+      if (!el) return;
+      el.textContent = msg;
+      el.className = isError
+        ? 'text-[11px] font-medium text-rose-300'
+        : 'text-[11px] font-medium text-emerald-300';
+      el.classList.remove('hidden');
+      clearTimeout(window.__saveFeedbackTimer);
+      window.__saveFeedbackTimer = setTimeout(() => { el.classList.add('hidden'); }, 3500);
+    }
+
+    function computeItemsStats(items) {
+      let sec = 0, distKm = 0, elevM = 0;
+      (items || []).forEach(item => {
+        const list = item.type === 'loop'
+          ? Array.from({ length: Math.max(1, parseInt(item.repeatCount, 10) || 1) }).flatMap(() => item.steps || [])
+          : [item];
+        list.forEach(s => {
+          sec += Number(s.duration || 0);
+          const d = Number(s.speed || 0) * (Number(s.duration || 0) / 3600);
+          distKm += d;
+          elevM += (d * 1000) * (Number(s.incline || 0) / 100);
+        });
+      });
+      return { sec, distKm, elevM };
+    }
+
+    function createNewWorkout() {
+      activeWorkoutId = null;
+      activePlanName = `Vlastní workout ${savedWorkouts.length + 1}`;
+      planItems = [
+        { id: uid(), type: 'step', name: 'Rozklus', duration: 300, speed: 9.0, incline: 0.0 },
+        { id: uid(), type: 'step', name: 'Hlavní úsek', duration: 600, speed: 11.5, incline: 0.0 },
+        { id: uid(), type: 'step', name: 'Výklus', duration: 300, speed: 8.0, incline: 0.0 }
+      ];
+      const nameInput = document.getElementById('workoutNameInput');
+      if (nameInput) { nameInput.value = activePlanName; nameInput.focus(); nameInput.select(); }
+      savePlan();
+      renderPlanEditor();
+      showSaveFeedback('Připraven nový workout – upravte název i úseky a uložte.');
+    }
+
+    function saveWorkoutToLibrary(forceNewCopy = false) {
+      const nameInput = document.getElementById('workoutNameInput');
+      const rawName = (nameInput?.value || activePlanName || '').trim();
+      const finalName = rawName || `Workout ${new Date().toLocaleDateString('cs-CZ')}`;
+      activePlanName = finalName;
+      if (nameInput) nameInput.value = finalName;
+
+      if (!Array.isArray(planItems) || planItems.length === 0) {
+        showSaveFeedback('Plán neobsahuje žádné úseky.', true);
+        return;
+      }
+
+      const clonedItems = JSON.parse(JSON.stringify(planItems));
+      const nowIso = new Date().toISOString();
+
+      if (!forceNewCopy && activeWorkoutId) {
+        const existingIdx = savedWorkouts.findIndex(w => w.id === activeWorkoutId);
+        if (existingIdx !== -1) {
+          savedWorkouts[existingIdx] = {
+            ...savedWorkouts[existingIdx],
+            name: finalName,
+            updatedAt: nowIso,
+            items: clonedItems
+          };
+          savePlan();
+          persistSavedWorkouts();
+          showSaveFeedback(`Uloženy změny ve workoutu „${finalName}“.`);
+          return;
+        }
+      }
+
+      const newEntry = {
+        id: uid(),
+        name: finalName,
+        createdAt: nowIso,
+        updatedAt: nowIso,
+        items: clonedItems
+      };
+      activeWorkoutId = newEntry.id;
+      savedWorkouts.unshift(newEntry);
+      if (savedWorkouts.length > 40) savedWorkouts.pop();
+      savePlan();
+      persistSavedWorkouts();
+      showSaveFeedback(`Workout „${finalName}“ byl uložen do knihovny.`);
+    }
+
+    function loadSavedWorkout(workoutId) {
+      const found = savedWorkouts.find(w => w.id === workoutId);
+      if (!found) return;
+      activeWorkoutId = found.id;
+      activePlanName = found.name || 'Uložený workout';
+      planItems = JSON.parse(JSON.stringify(found.items || []));
+      const nameInput = document.getElementById('workoutNameInput');
+      if (nameInput) nameInput.value = activePlanName;
+      savePlan();
+      renderPlanEditor();
+      renderSavedWorkouts();
+      showSaveFeedback(`Načten workout „${activePlanName}“.`);
+    }
+
+    function deleteSavedWorkout(workoutId, event) {
+      if (event) event.stopPropagation();
+      const idx = savedWorkouts.findIndex(w => w.id === workoutId);
+      if (idx === -1) return;
+      const removed = savedWorkouts[idx];
+      savedWorkouts.splice(idx, 1);
+      if (activeWorkoutId === workoutId) activeWorkoutId = null;
+      persistSavedWorkouts();
+      showSaveFeedback(`Smazán workout „${removed.name}“.`);
+    }
+
+    function renderSavedWorkouts() {
+      const box = document.getElementById('savedWorkoutsContainer');
+      const countEl = document.getElementById('savedWorkoutsCount');
+      if (!box) return;
+      if (countEl) countEl.textContent = String(savedWorkouts.length);
+
+      if (!savedWorkouts.length) {
+        box.innerHTML = '<div class="col-span-full text-xs text-slate-500 bg-slate-950/70 border border-slate-800/80 rounded-xl p-3">Zatím nemáte uložený žádný vlastní workout. Zadejte název výše a klikněte na <strong>Uložit workout</strong>.</div>';
+        return;
+      }
+
+      box.innerHTML = savedWorkouts.map(w => {
+        const stats = computeItemsStats(w.items);
+        const isActive = w.id === activeWorkoutId;
+        return `
+          <div onclick="loadSavedWorkout('${w.id}')" class="cursor-pointer rounded-xl p-3 border transition flex items-start justify-between gap-2 ${
+            isActive
+              ? 'bg-emerald-500/10 border-emerald-500/40'
+              : 'bg-slate-950/80 hover:bg-slate-900 border-slate-800'
+          }">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-white truncate">${escapeHtml(w.name)}</div>
+              <div class="text-[11px] text-slate-400 mt-0.5 tabular-nums">${formatTime(stats.sec)} • ${stats.distKm.toFixed(2)} km • +${Math.round(stats.elevM)} m</div>
+            </div>
+            <button onclick="deleteSavedWorkout('${w.id}', event)" title="Smazat workout"
+              class="step-btn rounded-lg bg-slate-800/90 hover:bg-rose-500/20 text-xs text-rose-400 shrink-0">✕</button>
+          </div>
+        `;
+      }).join('');
     }
 
     function clampSpeed(v) {
@@ -232,30 +451,25 @@
     }
 
     function updatePlanSummary() {
-      let sec = 0, distKm = 0, elevM = 0;
-      planItems.forEach(item => {
-        const list = item.type === 'loop'
-          ? Array.from({ length: Math.max(1, parseInt(item.repeatCount, 10) || 1) }).flatMap(() => item.steps || [])
-          : [item];
-        list.forEach(s => {
-          sec += Number(s.duration || 0);
-          const d = Number(s.speed || 0) * (Number(s.duration || 0) / 3600);
-          distKm += d; elevM += (d * 1000) * (Number(s.incline || 0) / 100);
-        });
-      });
+      const { sec, distKm, elevM } = computeItemsStats(planItems);
       document.getElementById('planSummaryLine').textContent =
-        `Celkem: ${formatTime(sec)} • Odhad ${distKm.toFixed(2)} km • +${Math.round(elevM)} m • Ukládá se automaticky`;
+        `Workout: ${activePlanName} • Celkem: ${formatTime(sec)} • Odhad ${distKm.toFixed(2)} km • +${Math.round(elevM)} m • Ukládá se automaticky`;
     }
 
     function loadSelectedPreset() {
       const val = document.getElementById('presetSelect').value;
       if (!val || !PRESETS[val]) return;
-      planItems = JSON.parse(JSON.stringify(PRESETS[val]));
+      activeWorkoutId = null;
+      activePlanName = PRESETS[val].name;
+      planItems = JSON.parse(JSON.stringify(PRESETS[val].items));
+      const nameInput = document.getElementById('workoutNameInput');
+      if (nameInput) nameInput.value = activePlanName;
       savePlan(); renderPlanEditor();
       document.getElementById('presetSelect').value = '';
     }
 
     function resetToBlankPlan() {
+      activeWorkoutId = null;
       planItems = [{ id: uid(), type: 'step', name: 'Úsek 1', duration: 300, speed: 9.0, incline: 0.0 }];
       savePlan(); renderPlanEditor();
     }
@@ -639,11 +853,18 @@
     function applySmartRecommendation(recIdx) {
       const chosen = (window.__smartRecsCache || [])[recIdx];
       if (!chosen) return;
+      activeWorkoutId = null;
+      activePlanName = chosen.title;
       planItems = JSON.parse(JSON.stringify(chosen.items));
+      const nameInput = document.getElementById('workoutNameInput');
+      if (nameInput) nameInput.value = activePlanName;
       savePlan(); renderPlanEditor();
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      const nameInput = document.getElementById('workoutNameInput');
+      if (nameInput) nameInput.value = activePlanName;
+      renderSavedWorkouts();
       renderPlanEditor();
       updatePlanSummary();
       buildSmartRecommendations();
