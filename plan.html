@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="cs" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#090e1a" />
+  <title>Plán • Běžecký Pás FTMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+  <style>
+    :root { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-inset-bottom, 0px); }
+    * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+    html, body {
+      overflow-x: hidden; background-color: #070b14; color: #f8fafc;
+      font-family: 'Inter', system-ui, -apple-system, 'Roboto', 'Segoe UI', sans-serif;
+    }
+    body { padding-bottom: calc(6.2rem + var(--safe-bottom)); }
+    .safe-header { padding-top: calc(0.65rem + var(--safe-top)); }
+    .safe-bottom-nav { padding-bottom: calc(0.45rem + var(--safe-bottom)); }
+    .surface-card {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.86) 0%, rgba(10, 15, 28, 0.90) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+    }
+    .nav-active { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.42); color: #ecfdf5; }
+    .nav-idle { background: rgba(15, 23, 42, 0.55); border-color: rgba(148, 163, 184, 0.12); color: #94a3b8; }
+    .nav-idle:hover { border-color: rgba(148, 163, 184, 0.25); color: #e2e8f0; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    input[type="number"] { font-size: 16px; }
+    @media (min-width: 640px) { input[type="number"] { font-size: 14px; } }
+    .touch-btn { min-height: 44px; }
+    .step-btn { min-height: 36px; min-width: 36px; }
+  </style>
+</head>
+<body class="min-h-screen selection:bg-emerald-500/30">
+
+  <header class="sticky top-0 z-30 bg-[#0b101d]/92 backdrop-blur-xl border-b border-slate-800/75 safe-header">
+    <div class="max-w-5xl mx-auto px-3.5 sm:px-4 pb-2.5 flex flex-col gap-2">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 shrink-0 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center">
+            <span class="text-base">🛠️</span>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-base font-bold text-white leading-tight truncate">Plán tréninku</h1>
+            <p class="text-[11px] text-slate-400 leading-tight truncate">Skladba úseků a opakovaných kol</p>
+          </div>
+        </div>
+        <a href="index.html" class="step-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition flex items-center gap-1">
+          <span>🏃 Na běh</span>
+        </a>
+      </div>
+
+      <nav aria-label="Hlavní stránky" class="hidden sm:grid grid-cols-4 gap-2 pt-0.5">
+        <a href="index.html" class="touch-btn rounded-xl border px-3 py-2 text-xs font-bold flex items-center justify-center gap-2 transition nav-idle">
+          <span>🏃</span><span>Běh</span>
+        </a>
+        <a href="plan.html" class="touch-btn rounded-xl border px-3 py-2 text-xs font-bold flex items-center justify-center gap-2 transition nav-active">
+          <span>🛠️</span><span>Plán</span>
+        </a>
+        <a href="vykon.html" class="touch-btn rounded-xl border px-3 py-2 text-xs font-bold flex items-center justify-center gap-2 transition nav-idle">
+          <span>📈</span><span>Výkon &amp; Predikce</span>
+        </a>
+        <a href="historie.html" class="touch-btn rounded-xl border px-3 py-2 text-xs font-bold flex items-center justify-center gap-2 transition nav-idle">
+          <span>📁</span><span>Historie &amp; Export</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-3.5 sm:px-4 pt-4 space-y-4">
+    <section class="surface-card rounded-2xl p-4 sm:p-6 space-y-5">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 pb-4 border-b border-slate-800/80">
+        <div>
+          <div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+            Skladba tréninku
+          </div>
+          <h2 class="text-base sm:text-lg font-bold text-white">Editor tréninkového plánu</h2>
+          <p id="planSummaryLine" class="text-xs text-slate-400 mt-0.5 tabular-nums"></p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+          <select id="presetSelect" onchange="loadSelectedPreset()" class="touch-btn bg-[#0a0f1c] border border-slate-700/90 hover:border-slate-600 text-slate-200 text-xs font-medium rounded-xl px-3.5 py-2 focus:outline-none focus:border-emerald-500 transition">
+            <option value="">Šablony tréninků…</option>
+            <option value="intervals_400">Intervaly 6× (2 min rychle + 1:30 klus)</option>
+            <option value="hills">Kopce 5× (2 min 6% sklon + 2 min rovina)</option>
+            <option value="tempo">Tempový běh (10 min rozklus + 20 min tempo + 5 min výklus)</option>
+            <option value="easy">Lehký regenerační běh (30 min)</option>
+          </select>
+          <button onclick="resetToBlankPlan()" class="touch-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 border border-slate-700/90 text-slate-300 transition">
+            Vyčistit plán
+          </button>
+        </div>
+      </div>
+
+      <div class="space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-sky-400">Doporučené běhy podle historie</span>
+          <span id="smartRecContext" class="text-[11px] text-slate-400"></span>
+        </div>
+        <div id="smartRecommendationsContainer" class="grid grid-cols-1 md:grid-cols-3 gap-2.5"></div>
+      </div>
+
+      <div class="bg-[#090d18]/75 border border-slate-800/80 rounded-2xl p-3 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Přidat do plánu</span>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button onclick="addStandaloneStep('Rozklus', 600, 8.5, 0)" class="step-btn px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition">+ Rozklus 10m</button>
+            <button onclick="addStandaloneStep('Rychlý úsek', 120, 13.5, 0)" class="step-btn px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition">+ Interval 2m</button>
+            <button onclick="addStandaloneStep('Kopec', 180, 9.5, 6.0)" class="step-btn px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition">+ Kopec 6%</button>
+            <button onclick="addStandaloneStep('Výklus', 300, 7.5, 0)" class="step-btn px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition">+ Výklus 5m</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <button onclick="addStandaloneStep('Nový úsek', 180, 10.0, 0)" class="touch-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 transition flex items-center justify-center gap-2">
+            <span class="text-base leading-none">+</span><span>Samostatný úsek</span>
+          </button>
+          <button onclick="addLoopBlock()" class="touch-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-indigo-500/15 hover:bg-indigo-500/25 text-indigo-300 border border-indigo-500/35 transition flex items-center justify-center gap-2">
+            <span class="text-sm leading-none">↻</span><span>Opakované kolo (intervaly)</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="planItemsContainer" class="space-y-3.5"></div>
+    </section>
+  </main>
+
+  <nav aria-label="Rychlá navigace" class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-[#090e1a]/95 backdrop-blur-xl border-t border-slate-800/80 safe-bottom-nav">
+    <div class="max-w-5xl mx-auto px-2 pt-1.5 grid grid-cols-4 gap-1">
+      <a href="index.html" class="flex flex-col items-center justify-center py-1.5 rounded-xl border text-[11px] font-bold nav-idle">
+        <span class="text-sm leading-none mb-0.5">🏃</span><span>Běh</span>
+      </a>
+      <a href="plan.html" class="flex flex-col items-center justify-center py-1.5 rounded-xl border text-[11px] font-bold nav-active">
+        <span class="text-sm leading-none mb-0.5">🛠️</span><span>Plán</span>
+      </a>
+      <a href="vykon.html" class="flex flex-col items-center justify-center py-1.5 rounded-xl border text-[11px] font-bold nav-idle">
+        <span class="text-sm leading-none mb-0.5">📈</span><span>Výkon</span>
+      </a>
+      <a href="historie.html" class="flex flex-col items-center justify-center py-1.5 rounded-xl border text-[11px] font-bold nav-idle">
+        <span class="text-sm leading-none mb-0.5">📁</span><span>Historie</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    const STORAGE_PLAN_KEY = 'ftms_treadmill_plan_v13';
+    const STORAGE_HISTORY_KEY = 'ftms_treadmill_history_v13';
+    const ftmsLimits = { minSpeedKmh: 0.5, maxSpeedKmh: 25.0, minInclinePct: 0.0, maxInclinePct: 20.0 };
+
+    function uid() { return 'id_' + Math.random().toString(36).slice(2, 10); }
+
+    const PRESETS = {
+      intervals_400: [
+        { id: uid(), type: 'step', name: 'Rozklus', duration: 480, speed: 9.0, incline: 0.0 },
+        { id: uid(), type: 'loop', repeatCount: 6, steps: [
+          { id: uid(), name: 'Rychlý interval', duration: 120, speed: 14.0, incline: 0.0 },
+          { id: uid(), name: 'Meziklus', duration: 90, speed: 8.5, incline: 0.0 }
+        ]},
+        { id: uid(), type: 'step', name: 'Výklus', duration: 300, speed: 8.0, incline: 0.0 }
+      ],
+      hills: [
+        { id: uid(), type: 'step', name: 'Rozklus po rovině', duration: 480, speed: 9.0, incline: 0.0 },
+        { id: uid(), type: 'loop', repeatCount: 5, steps: [
+          { id: uid(), name: 'Výběh do kopce', duration: 120, speed: 10.0, incline: 6.0 },
+          { id: uid(), name: 'Srovnání / odpočinek', duration: 120, speed: 8.5, incline: 0.0 }
+        ]},
+        { id: uid(), type: 'step', name: 'Výklus', duration: 300, speed: 8.0, incline: 0.0 }
+      ],
+      tempo: [
+        { id: uid(), type: 'step', name: 'Rozklus', duration: 600, speed: 9.0, incline: 0.0 },
+        { id: uid(), type: 'step', name: 'Tempový úsek', duration: 1200, speed: 12.5, incline: 0.5 },
+        { id: uid(), type: 'step', name: 'Výklus', duration: 300, speed: 8.0, incline: 0.0 }
+      ],
+      easy: [
+        { id: uid(), type: 'step', name: 'Volný běh', duration: 1800, speed: 9.5, incline: 0.5 }
+      ]
+    };
+
+    let planItems = loadPlan();
+    let workoutHistory = loadHistory();
+
+    function loadPlan() {
+      try {
+        const raw = localStorage.getItem(STORAGE_PLAN_KEY) || localStorage.getItem('ftms_treadmill_plan_v3');
+        if (raw) { const p = JSON.parse(raw); if (Array.isArray(p) && p.length > 0) return p; }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(PRESETS.intervals_400));
+    }
+
+    function loadHistory() {
+      try {
+        const raw = localStorage.getItem(STORAGE_HISTORY_KEY) || localStorage.getItem('ftms_treadmill_history_v3');
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return [];
+    }
+
+    function savePlan() {
+      try { localStorage.setItem(STORAGE_PLAN_KEY, JSON.stringify(planItems)); } catch (e) {}
+      updatePlanSummary();
+    }
+
+    function clampSpeed(v) {
+      const n = parseFloat(v);
+      if (Number.isNaN(n)) return ftmsLimits.minSpeedKmh;
+      return Math.max(ftmsLimits.minSpeedKmh, Math.min(ftmsLimits.maxSpeedKmh, Math.round(n * 10) / 10));
+    }
+
+    function clampIncline(v) {
+      const n = parseFloat(v);
+      if (Number.isNaN(n)) return ftmsLimits.minInclinePct;
+      return Math.max(ftmsLimits.minInclinePct, Math.min(ftmsLimits.maxInclinePct, Math.round(n * 10) / 10));
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.round(sec));
+      const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), rem = s % 60;
+      return h > 0 ? `${h}:${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}` : `${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+    }
+
+    function formatPace(speedKmh) {
+      if (!speedKmh || speedKmh <= 0.2) return '--:--';
+      const minPerKm = 60 / speedKmh, mins = Math.floor(minPerKm), secs = Math.round((minPerKm - mins) * 60);
+      return secs === 60 ? `${mins + 1}:00` : `${mins}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function updatePlanSummary() {
+      let sec = 0, distKm = 0, elevM = 0;
+      planItems.forEach(item => {
+        const list = item.type === 'loop'
+          ? Array.from({ length: Math.max(1, parseInt(item.repeatCount, 10) || 1) }).flatMap(() => item.steps || [])
+          : [item];
+        list.forEach(s => {
+          sec += Number(s.duration || 0);
+          const d = Number(s.speed || 0) * (Number(s.duration || 0) / 3600);
+          distKm += d; elevM += (d * 1000) * (Number(s.incline || 0) / 100);
+        });
+      });
+      document.getElementById('planSummaryLine').textContent =
+        `Celkem: ${formatTime(sec)} • Odhad ${distKm.toFixed(2)} km • +${Math.round(elevM)} m • Ukládá se automaticky`;
+    }
+
+    function loadSelectedPreset() {
+      const val = document.getElementById('presetSelect').value;
+      if (!val || !PRESETS[val]) return;
+      planItems = JSON.parse(JSON.stringify(PRESETS[val]));
+      savePlan(); renderPlanEditor();
+      document.getElementById('presetSelect').value = '';
+    }
+
+    function resetToBlankPlan() {
+      planItems = [{ id: uid(), type: 'step', name: 'Úsek 1', duration: 300, speed: 9.0, incline: 0.0 }];
+      savePlan(); renderPlanEditor();
+    }
+
+    function addStandaloneStep(name = 'Úsek', duration = 180, speed = 10.0, incline = 0.0) {
+      planItems.push({ id: uid(), type: 'step', name, duration, speed: clampSpeed(speed), incline: clampIncline(incline) });
+      savePlan(); renderPlanEditor();
+    }
+
+    function addLoopBlock() {
+      planItems.push({
+        id: uid(), type: 'loop', repeatCount: 4,
+        steps: [
+          { id: uid(), name: 'Rychlý úsek', duration: 120, speed: clampSpeed(13.5), incline: clampIncline(0.0) },
+          { id: uid(), name: 'Odpočinek / klus', duration: 90, speed: clampSpeed(8.5), incline: clampIncline(0.0) }
+        ]
+      });
+      savePlan(); renderPlanEditor();
+    }
+
+    function groupWithNext(index) {
+      if (index < 0 || index >= planItems.length - 1) return;
+      const first = planItems[index], second = planItems[index + 1];
+      if (first.type !== 'step' || second.type !== 'step') return;
+      planItems.splice(index, 2, {
+        id: uid(), type: 'loop', repeatCount: 3,
+        steps: [
+          { id: first.id, name: first.name, duration: first.duration, speed: first.speed, incline: first.incline },
+          { id: second.id, name: second.name, duration: second.duration, speed: second.speed, incline: second.incline }
+        ]
+      });
+      savePlan(); renderPlanEditor();
+    }
+
+    function ungroupLoop(index) {
+      const item = planItems[index];
+      if (!item || item.type !== 'loop') return;
+      planItems.splice(index, 1, ...item.steps.map(s => ({ id: uid(), type: 'step', name: s.name, duration: s.duration, speed: s.speed, incline: s.incline })));
+      savePlan(); renderPlanEditor();
+    }
+
+    function movePlanItem(index, dir) {
+      const target = index + dir;
+      if (target < 0 || target >= planItems.length) return;
+      const [moved] = planItems.splice(index, 1);
+      planItems.splice(target, 0, moved);
+      savePlan(); renderPlanEditor();
+    }
+
+    function duplicatePlanItem(index) {
+      const copy = JSON.parse(JSON.stringify(planItems[index]));
+      copy.id = uid();
+      if (copy.type === 'loop' && Array.isArray(copy.steps)) copy.steps.forEach(s => s.id = uid());
+      planItems.splice(index + 1, 0, copy);
+      savePlan(); renderPlanEditor();
+    }
+
+    function deletePlanItem(index) {
+      if (planItems.length <= 1) return;
+      planItems.splice(index, 1);
+      savePlan(); renderPlanEditor();
+    }
+
+    function updateTopStepField(index, field, value) {
+      const item = planItems[index];
+      if (!item || item.type !== 'step') return;
+      if (field === 'name') item.name = value;
+      if (field === 'speed') item.speed = clampSpeed(value);
+      if (field === 'incline') item.incline = clampIncline(value);
+      savePlan(); renderPlanEditor();
+    }
+
+    function updateTopStepTime(index, mins, secs) {
+      const item = planItems[index];
+      if (!item || item.type !== 'step') return;
+      item.duration = Math.max(5, (parseInt(mins, 10) || 0) * 60 + (parseInt(secs, 10) || 0));
+      savePlan(); renderPlanEditor();
+    }
+
+    function adjustTopStep(index, dSec, dSpeed, dIncline) {
+      const item = planItems[index];
+      if (!item || item.type !== 'step') return;
+      if (dSec) item.duration = Math.max(5, item.duration + dSec);
+      if (dSpeed) item.speed = clampSpeed(item.speed + dSpeed);
+      if (dIncline !== null && dIncline !== undefined) item.incline = dIncline === 'zero' ? clampIncline(0) : clampIncline(item.incline + dIncline);
+      savePlan(); renderPlanEditor();
+    }
+
+    function updateLoopRepeat(loopIdx, val) {
+      const loop = planItems[loopIdx];
+      if (!loop || loop.type !== 'loop') return;
+      loop.repeatCount = Math.max(1, Math.min(50, parseInt(val, 10) || 1));
+      savePlan(); renderPlanEditor();
+    }
+
+    function addSubStep(loopIdx) {
+      const loop = planItems[loopIdx];
+      if (!loop || loop.type !== 'loop') return;
+      loop.steps.push({ id: uid(), name: 'Úsek kola', duration: 60, speed: clampSpeed(11.0), incline: clampIncline(0.0) });
+      savePlan(); renderPlanEditor();
+    }
+
+    function updateSubStepField(loopIdx, subIdx, field, value) {
+      const sub = planItems[loopIdx]?.steps?.[subIdx];
+      if (!sub) return;
+      if (field === 'name') sub.name = value;
+      if (field === 'speed') sub.speed = clampSpeed(value);
+      if (field === 'incline') sub.incline = clampIncline(value);
+      savePlan(); renderPlanEditor();
+    }
+
+    function updateSubStepTime(loopIdx, subIdx, mins, secs) {
+      const sub = planItems[loopIdx]?.steps?.[subIdx];
+      if (!sub) return;
+      sub.duration = Math.max(5, (parseInt(mins, 10) || 0) * 60 + (parseInt(secs, 10) || 0));
+      savePlan(); renderPlanEditor();
+    }
+
+    function adjustSubStep(loopIdx, subIdx, dSec, dSpeed, dIncline) {
+      const sub = planItems[loopIdx]?.steps?.[subIdx];
+      if (!sub) return;
+      if (dSec) sub.duration = Math.max(5, sub.duration + dSec);
+      if (dSpeed) sub.speed = clampSpeed(sub.speed + dSpeed);
+      if (dIncline !== null && dIncline !== undefined) sub.incline = dIncline === 'zero' ? clampIncline(0) : clampIncline(sub.incline + dIncline);
+      savePlan(); renderPlanEditor();
+    }
+
+    function moveSubStep(loopIdx, subIdx, dir) {
+      const steps = planItems[loopIdx]?.steps;
+      if (!steps) return;
+      const target = subIdx + dir;
+      if (target < 0 || target >= steps.length) return;
+      const [moved] = steps.splice(subIdx, 1);
+      steps.splice(target, 0, moved);
+      savePlan(); renderPlanEditor();
+    }
+
+    function duplicateSubStep(loopIdx, subIdx) {
+      const steps = planItems[loopIdx]?.steps;
+      if (!steps) return;
+      steps.splice(subIdx + 1, 0, { ...steps[subIdx], id: uid() });
+      savePlan(); renderPlanEditor();
+    }
+
+    function deleteSubStep(loopIdx, subIdx) {
+      const steps = planItems[loopIdx]?.steps;
+      if (!steps || steps.length <= 1) return;
+      steps.splice(subIdx, 1);
+      savePlan(); renderPlanEditor();
+    }
+
+    function renderPlanEditor() {
+      const container = document.getElementById('planItemsContainer');
+      container.innerHTML = '';
+      planItems.forEach((item, idx) => {
+        if (item.type === 'loop') {
+          const loopDuration = item.steps.reduce((acc, s) => acc + s.duration, 0) * item.repeatCount;
+          const card = document.createElement('div');
+          card.className = 'rounded-xl border border-indigo-500/40 bg-indigo-950/20 p-3.5 space-y-3';
+          const subHtml = item.steps.map((sub, sIdx) => {
+            const mins = Math.floor(sub.duration / 60), secs = sub.duration % 60;
+            return `
+              <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-3 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 flex-1 min-w-0">
+                    <span class="w-6 h-6 shrink-0 rounded-md bg-indigo-500/20 text-indigo-300 text-xs font-bold flex items-center justify-center">${sIdx + 1}</span>
+                    <input type="text" value="${escapeHtml(sub.name)}" onchange="updateSubStepField(${idx}, ${sIdx}, 'name', this.value)"
+                      class="step-btn w-full bg-slate-900 border border-slate-700/80 rounded-lg px-2.5 py-1 text-xs font-semibold text-white" />
+                  </div>
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button onclick="moveSubStep(${idx}, ${sIdx}, -1)" ${sIdx === 0 ? 'disabled' : ''} class="step-btn rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-30 text-xs text-slate-300">↑</button>
+                    <button onclick="moveSubStep(${idx}, ${sIdx}, 1)" ${sIdx === item.steps.length - 1 ? 'disabled' : ''} class="step-btn rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-30 text-xs text-slate-300">↓</button>
+                    <button onclick="duplicateSubStep(${idx}, ${sIdx})" class="step-btn rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-300">⧉</button>
+                    <button onclick="deleteSubStep(${idx}, ${sIdx})" ${item.steps.length <= 1 ? 'disabled' : ''} class="step-btn rounded-lg bg-slate-800 hover:bg-rose-500/20 disabled:opacity-30 text-xs text-rose-400">✕</button>
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                  <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-2.5">
+                    <div class="flex justify-between text-[11px] text-slate-400 mb-1.5">
+                      <span>Čas (min : sek)</span>
+                      <div class="flex items-center gap-2">
+                        <button onclick="adjustSubStep(${idx}, ${sIdx}, -15, 0, null)" class="text-slate-300 hover:text-white font-semibold">-15s</button>
+                        <button onclick="adjustSubStep(${idx}, ${sIdx}, 30, 0, null)" class="text-emerald-400 hover:text-emerald-300 font-semibold">+30s</button>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                      <input type="number" min="0" max="180" value="${mins}" onchange="updateSubStepTime(${idx}, ${sIdx}, this.value, ${secs})" class="touch-btn w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-center font-bold text-white tabular-nums" />
+                      <span class="text-slate-500 font-bold">:</span>
+                      <input type="number" min="0" max="59" value="${secs}" onchange="updateSubStepTime(${idx}, ${sIdx}, ${mins}, this.value)" class="touch-btn w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-center font-bold text-white tabular-nums" />
+                    </div>
+                  </div>
+                  <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-2.5">
+                    <div class="flex justify-between items-center text-[11px] text-slate-400 mb-1.5">
+                      <span>Rychlost (${formatPace(sub.speed)} /km)</span>
+                      <div class="flex items-center gap-1">
+                        <button onclick="adjustSubStep(${idx}, ${sIdx}, 0, -0.5, null)" class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 font-semibold">-0.5</button>
+                        <button onclick="adjustSubStep(${idx}, ${sIdx}, 0, 0.5, null)" class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-semibold">+0.5</button>
+                      </div>
+                    </div>
+                    <div class="flex items-center gap-1">
+                      <button onclick="adjustSubStep(${idx}, ${sIdx}, 0, -0.1, null)" class="step-btn rounded-lg text-indigo-400 text-sm font-bold">▼</button>
+                      <input type="number" step="0.1" min="0.5" max="25" value="${sub.speed}" onchange="updateSubStepField(${idx}, ${sIdx}, 'speed', this.value)" class="touch-btn w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-center font-bold text-emerald-400 tabular-nums" />
+                      <button onclick="adjustSubStep(${idx}, ${sIdx}, 0, 0.1, null)" class="step-btn rounded-lg text-violet-400 text-sm font-bold">▲</button>
+                    </div>
+                  </div>
+                  <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-2.5">
+                    <div class="flex justify-between text-[11px] text-slate-400 mb-1.5">
+                      <span>Sklon (%)</span>
+                      <div class="flex items-center gap-2">
+                        <button onclick="adjustSubStep(${idx}, ${sIdx}, 0, 0, 'zero')" class="text-slate-400 hover:text-white font-semibold">0%</button>
+                        <button onclick="adjustSubStep(${idx}, ${sIdx}, 0, 0, -1)" class="text-slate-300 hover:text-white font-semibold">-1</button>
+                        <button onclick="adjustSubStep(${idx}, ${sIdx}, 0, 0, 1)" class="text-amber-400 hover:text-amber-300 font-semibold">+1</button>
+                      </div>
+                    </div>
+                    <input type="number" step="0.5" min="0" max="20" value="${sub.incline}" onchange="updateSubStepField(${idx}, ${sIdx}, 'incline', this.value)" class="touch-btn w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-center font-bold text-amber-400 tabular-nums" />
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join('');
+          card.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-indigo-500/20">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-indigo-500/25 border border-indigo-400/40 text-indigo-200 text-xs font-bold">↻ KOLO</span>
+                <label class="flex items-center gap-1.5 text-xs text-slate-200 font-semibold">
+                  <span>Opakovat:</span>
+                  <button onclick="updateLoopRepeat(${idx}, ${item.repeatCount - 1})" class="step-btn w-8 h-8 rounded-lg bg-slate-800 text-white font-bold">-</button>
+                  <input type="number" min="1" max="50" value="${item.repeatCount}" onchange="updateLoopRepeat(${idx}, this.value)" class="w-12 h-8 bg-slate-950 border border-indigo-500/40 rounded-lg px-1 text-center font-bold text-indigo-300 tabular-nums" />
+                  <button onclick="updateLoopRepeat(${idx}, ${item.repeatCount + 1})" class="step-btn w-8 h-8 rounded-lg bg-slate-800 text-white font-bold">+</button>
+                  <span>×</span>
+                </label>
+                <span class="text-[11px] text-slate-400 tabular-nums">(${formatTime(loopDuration)})</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button onclick="addSubStep(${idx})" class="step-btn px-2.5 py-1 rounded-lg bg-indigo-500/20 text-indigo-200 text-xs font-semibold border border-indigo-500/30">+ Úsek</button>
+                <button onclick="ungroupLoop(${idx})" class="step-btn px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 text-xs border border-slate-700">Rozbalit</button>
+                <button onclick="movePlanItem(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="step-btn rounded-lg bg-slate-800 disabled:opacity-30 text-xs text-slate-300">↑</button>
+                <button onclick="movePlanItem(${idx}, 1)" ${idx === planItems.length - 1 ? 'disabled' : ''} class="step-btn rounded-lg bg-slate-800 disabled:opacity-30 text-xs text-slate-300">↓</button>
+                <button onclick="duplicatePlanItem(${idx})" class="step-btn rounded-lg bg-slate-800 text-xs text-slate-300">⧉</button>
+                <button onclick="deletePlanItem(${idx})" ${planItems.length <= 1 ? 'disabled' : ''} class="step-btn rounded-lg bg-slate-800 disabled:opacity-30 text-xs text-rose-400">✕</button>
+              </div>
+            </div>
+            <div class="space-y-2.5 pl-1.5 sm:pl-3 border-l-2 border-indigo-500/40">${subHtml}</div>
+          `;
+          container.appendChild(card);
+        } else {
+          const mins = Math.floor(item.duration / 60), secs = item.duration % 60;
+          const canGroupNext = idx < planItems.length - 1 && planItems[idx + 1].type === 'step';
+          const card = document.createElement('div');
+          card.className = 'bg-[#090d18]/85 border border-slate-800/85 rounded-2xl p-3.5 sm:p-4 space-y-3';
+          card.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 flex-1 min-w-[180px]">
+                <span class="w-7 h-7 shrink-0 rounded-lg bg-slate-800 text-slate-300 text-xs font-bold flex items-center justify-center">${idx + 1}</span>
+                <input type="text" value="${escapeHtml(item.name)}" onchange="updateTopStepField(${idx}, 'name', this.value)" class="touch-btn w-full bg-slate-900 border border-slate-700/80 rounded-lg px-3 py-1.5 text-xs font-semibold text-white" />
+              </div>
+              <div class="flex flex-wrap items-center gap-1">
+                ${canGroupNext ? `<button onclick="groupWithNext(${idx})" class="step-btn px-2.5 py-1 rounded-lg bg-indigo-500/15 text-indigo-300 text-[11px] font-semibold border border-indigo-500/30">↻ Seskupit</button>` : ''}
+                <button onclick="movePlanItem(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="step-btn rounded-lg bg-slate-800 disabled:opacity-30 text-xs text-slate-300">↑</button>
+                <button onclick="movePlanItem(${idx}, 1)" ${idx === planItems.length - 1 ? 'disabled' : ''} class="step-btn rounded-lg bg-slate-800 disabled:opacity-30 text-xs text-slate-300">↓</button>
+                <button onclick="duplicatePlanItem(${idx})" class="step-btn rounded-lg bg-slate-800 text-xs text-slate-300">⧉</button>
+                <button onclick="deletePlanItem(${idx})" ${planItems.length <= 1 ? 'disabled' : ''} class="step-btn rounded-lg bg-slate-800 disabled:opacity-30 text-xs text-rose-400">✕</button>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+              <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-2.5">
+                <div class="flex justify-between text-[11px] text-slate-400 mb-1.5">
+                  <span>Délka (min : sek)</span>
+                  <div class="flex items-center gap-2">
+                    <button onclick="adjustTopStep(${idx}, -30, 0, null)" class="text-slate-300 hover:text-white font-semibold">-30s</button>
+                    <button onclick="adjustTopStep(${idx}, 30, 0, null)" class="text-emerald-400 hover:text-emerald-300 font-semibold">+30s</button>
+                    <button onclick="adjustTopStep(${idx}, 60, 0, null)" class="text-emerald-400 hover:text-emerald-300 font-semibold">+1m</button>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <input type="number" min="0" max="180" value="${mins}" onchange="updateTopStepTime(${idx}, this.value, ${secs})" class="touch-btn w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-center font-bold text-white tabular-nums" />
+                  <span class="text-slate-500 font-bold">:</span>
+                  <input type="number" min="0" max="59" value="${secs}" onchange="updateTopStepTime(${idx}, ${mins}, this.value)" class="touch-btn w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-center font-bold text-white tabular-nums" />
+                </div>
+              </div>
+              <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-2.5">
+                <div class="flex justify-between items-center text-[11px] text-slate-400 mb-1.5">
+                  <span>Rychlost (${formatPace(item.speed)} /km)</span>
+                  <div class="flex items-center gap-1.5">
+                    <button onclick="adjustTopStep(${idx}, 0, -0.5, null)" class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 font-semibold">-0.5</button>
+                    <button onclick="adjustTopStep(${idx}, 0, 0.5, null)" class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-semibold">+0.5</button>
+                    <button onclick="adjustTopStep(${idx}, 0, 1.0, null)" class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-semibold">+1.0</button>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1">
+                  <button onclick="adjustTopStep(${idx}, 0, -0.1, null)" class="step-btn rounded-lg text-indigo-400 text-sm font-bold">▼</button>
+                  <input type="number" step="0.1" min="0.5" max="25" value="${item.speed}" onchange="updateTopStepField(${idx}, 'speed', this.value)" class="touch-btn w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-center font-bold text-emerald-400 tabular-nums" />
+                  <button onclick="adjustTopStep(${idx}, 0, 0.1, null)" class="step-btn rounded-lg text-violet-400 text-sm font-bold">▲</button>
+                </div>
+              </div>
+              <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-2.5">
+                <div class="flex justify-between text-[11px] text-slate-400 mb-1.5">
+                  <span>Sklon (%)</span>
+                  <div class="flex items-center gap-2">
+                    <button onclick="adjustTopStep(${idx}, 0, 0, 'zero')" class="text-slate-400 hover:text-white font-semibold">0%</button>
+                    <button onclick="adjustTopStep(${idx}, 0, 0, -1)" class="text-slate-300 hover:text-white font-semibold">-1</button>
+                    <button onclick="adjustTopStep(${idx}, 0, 0, 1)" class="text-amber-400 hover:text-amber-300 font-semibold">+1</button>
+                  </div>
+                </div>
+                <input type="number" step="0.5" min="0" max="20" value="${item.incline}" onchange="updateTopStepField(${idx}, 'incline', this.value)" class="touch-btn w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-center font-bold text-amber-400 tabular-nums" />
+              </div>
+            </div>
+          `;
+          container.appendChild(card);
+        }
+      });
+    }
+
+    function buildSmartRecommendations() {
+      const ctxEl = document.getElementById('smartRecContext'), boxEl = document.getElementById('smartRecommendationsContainer');
+      let baseSpeed = 10.0, baseDurationSec = 1800, avgElev = 0;
+      if (workoutHistory.length > 0) {
+        const slice = workoutHistory.slice(0, 5);
+        const speeds = slice.filter(w => (w.durationSec || 0) > 0).map(w => ((w.distanceMeters || 0) / 1000) / ((w.durationSec || 1) / 3600));
+        if (speeds.length) baseSpeed = speeds.reduce((a, b) => a + b, 0) / speeds.length;
+        baseDurationSec = Math.round(slice.reduce((a, w) => a + Math.max(600, Number(w.durationSec || 1800)), 0) / slice.length);
+        avgElev = slice.reduce((a, w) => a + Number(w.elevationMeters || 0), 0) / slice.length;
+        ctxEl.textContent = `Vychází z posledních ${slice.length} běhů (Ø ${baseSpeed.toFixed(1)} km/h)`;
+      } else {
+        ctxEl.textContent = 'Výchozí doporučení (doplní se po prvním běhu)';
+      }
+      const easySpeed = clampSpeed(Math.max(6.5, baseSpeed * 0.86)), warmSpeed = clampSpeed(Math.max(6.5, baseSpeed * 0.88));
+      const fastSpeed = clampSpeed(baseSpeed * 1.16), recSpeed = clampSpeed(baseSpeed * 1.05);
+      const hillSpeed = clampSpeed(Math.max(6.5, baseSpeed * 0.94)), hillIncline = clampIncline(avgElev > 120 ? 6.5 : 5.0);
+      window.__smartRecsCache = [
+        {
+          tag: 'Regenerace', tagClass: 'bg-sky-500/15 text-sky-300 border-sky-500/30', title: 'Uvolňovací běh',
+          reason: `Klidnější tempo (${easySpeed.toFixed(1)} km/h) pro aktivní odpočinek.`,
+          durationLabel: formatTime(Math.max(1200, Math.min(2700, Math.round(baseDurationSec * 0.85)))),
+          items: [
+            { id: uid(), type: 'step', name: 'Pozvolný rozklus', duration: 300, speed: clampSpeed(easySpeed - 0.5), incline: 0.0 },
+            { id: uid(), type: 'step', name: 'Lehký běh v pohodlí', duration: Math.max(900, Math.min(2100, Math.round(baseDurationSec * 0.85) - 600)), speed: easySpeed, incline: 0.5 },
+            { id: uid(), type: 'step', name: 'Výklus', duration: 300, speed: clampSpeed(easySpeed - 1.0), incline: 0.0 }
+          ]
+        },
+        {
+          tag: 'Rychlost', tagClass: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30', title: 'Svižné intervaly 5×',
+          reason: `Krátké úseky ${fastSpeed.toFixed(1)} km/h pro oživení tempa.`, durationLabel: '26:00',
+          items: [
+            { id: uid(), type: 'step', name: 'Rozklus', duration: 420, speed: warmSpeed, incline: 0.0 },
+            { id: uid(), type: 'loop', repeatCount: 5, steps: [
+              { id: uid(), name: 'Svižný úsek', duration: 90, speed: fastSpeed, incline: 0.0 },
+              { id: uid(), name: 'Klidný meziklus', duration: 90, speed: recSpeed, incline: 0.0 }
+            ]},
+            { id: uid(), type: 'step', name: 'Výklus', duration: 240, speed: clampSpeed(warmSpeed - 0.8), incline: 0.0 }
+          ]
+        },
+        {
+          tag: 'Síla', tagClass: 'bg-amber-500/15 text-amber-300 border-amber-500/30', title: `Kopcový trénink (${hillIncline.toFixed(1)} %)`,
+          reason: `Silové výběhy do sklonu ${hillIncline.toFixed(1)} % s návratem na rovinu.`, durationLabel: '25:00',
+          items: [
+            { id: uid(), type: 'step', name: 'Rozklus', duration: 420, speed: warmSpeed, incline: 0.0 },
+            { id: uid(), type: 'loop', repeatCount: 4, steps: [
+              { id: uid(), name: 'Kopec', duration: 120, speed: hillSpeed, incline: hillIncline },
+              { id: uid(), name: 'Rovina', duration: 120, speed: recSpeed, incline: 0.0 }
+            ]},
+            { id: uid(), type: 'step', name: 'Výklus', duration: 240, speed: clampSpeed(warmSpeed - 0.8), incline: 0.0 }
+          ]
+        }
+      ];
+      boxEl.innerHTML = window.__smartRecsCache.map((rec, rIdx) => `
+        <div class="bg-[#090d18]/85 border border-slate-800/85 rounded-xl p-3.5 flex flex-col justify-between gap-3">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2 py-0.5 rounded-md text-[10px] font-bold border ${rec.tagClass}">${rec.tag}</span>
+              <span class="text-[11px] text-slate-400 tabular-nums">${rec.durationLabel}</span>
+            </div>
+            <div class="text-xs font-bold text-white">${rec.title}</div>
+            <p class="text-[11px] text-slate-400">${rec.reason}</p>
+          </div>
+          <button onclick="applySmartRecommendation(${rIdx})" class="step-btn w-full rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 transition">Použít plán</button>
+        </div>
+      `).join('');
+    }
+
+    function applySmartRecommendation(recIdx) {
+      const chosen = (window.__smartRecsCache || [])[recIdx];
+      if (!chosen) return;
+      planItems = JSON.parse(JSON.stringify(chosen.items));
+      savePlan(); renderPlanEditor();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderPlanEditor();
+      updatePlanSummary();
+      buildSmartRecommendations();
+    });
+  </script>
+</body>
+</html>

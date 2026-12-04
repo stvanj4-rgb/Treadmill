@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="cs" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#090e1a" />
+  <title>Historie &amp; Export • Běžecký Pás FTMS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' };
+  </script>
+  <style>
+    :root { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-inset-bottom, 0px); }
+    * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+    html, body {
+      overflow-x: hidden; background-color: #070b14; color: #f8fafc;
+      font-family: 'Inter', system-ui, -apple-system, 'Roboto', 'Segoe UI', sans-serif;
+    }
+    body { padding-bottom: calc(6.2rem + var(--safe-bottom)); }
+    .safe-header { padding-top: calc(0.65rem + var(--safe-top)); }
+    .safe-bottom-nav { padding-bottom: calc(0.45rem + var(--safe-bottom)); }
+    .surface-card {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.86) 0%, rgba(10, 15, 28, 0.90) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+    }
+    .nav-active { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.42); color: #ecfdf5; }
+    .nav-idle { background: rgba(15, 23, 42, 0.55); border-color: rgba(148, 163, 184, 0.12); color: #94a3b8; }
+    .nav-idle:hover { border-color: rgba(148, 163, 184, 0.25); color: #e2e8f0; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .touch-btn { min-height: 44px; }
+    .step-btn { min-height: 36px; min-width: 36px; }
+  </style>
+</head>
+<body class="min-h-screen selection:bg-emerald-500/30">
+
+  <header class="sticky top-0 z-30 bg-[#0b101d]/92 backdrop-blur-xl border-b border-slate-800/75 safe-header">
+    <div class="max-w-5xl mx-auto px-3.5 sm:px-4 pb-2.5 flex flex-col gap-2">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 shrink-0 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center">
+            <span class="text-base">📁</span>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-sm sm:text-base font-bold text-white leading-tight truncate">Historie &amp; Export</h1>
+            <p class="text-[11px] text-slate-400 leading-tight truncate">Uložené běhy a export pro Stravu</p>
+          </div>
+        </div>
+        <a href="index.html" class="step-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition flex items-center gap-1">
+          <span>🏃 Na běh</span>
+        </a>
+      </div>
+
+      <nav aria-label="Hlavní stránky" class="hidden sm:grid grid-cols-4 gap-2 pt-0.5">
+        <a href="index.html" class="touch-btn rounded-xl border px-3 py-2 text-xs font-bold flex items-center justify-center gap-2 transition nav-idle">
+          <span>🏃</span><span>Běh</span>
+        </a>
+        <a href="plan.html" class="touch-btn rounded-xl border px-3 py-2 text-xs font-bold flex items-center justify-center gap-2 transition nav-idle">
+          <span>🛠️</span><span>Plán</span>
+        </a>
+        <a href="vykon.html" class="touch-btn rounded-xl border px-3 py-2 text-xs font-bold flex items-center justify-center gap-2 transition nav-idle">
+          <span>📈</span><span>Výkon &amp; Predikce</span>
+        </a>
+        <a href="historie.html" class="touch-btn rounded-xl border px-3 py-2 text-xs font-bold flex items-center justify-center gap-2 transition nav-active">
+          <span>📁</span><span>Historie &amp; Export</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-3.5 sm:px-4 pt-4 space-y-4">
+    <section class="surface-card rounded-2xl p-4 sm:p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <div>
+          <h2 class="text-base font-bold text-white">Historie běhů a export pro Stravu</h2>
+          <p class="text-xs text-slate-400">Stáhněte soubor .FIT (doporučeno) nebo .TCX a nahrajte na strava.com/upload/select</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="exportAllBackupJSON()" class="step-btn px-2.5 py-1 rounded-lg text-xs text-sky-400 hover:text-sky-300 bg-slate-950/60 border border-slate-800 transition">Záloha (.JSON)</button>
+          <button onclick="clearHistory()" class="step-btn px-2.5 py-1 rounded-lg text-xs text-slate-400 hover:text-rose-400 bg-slate-950/60 border border-slate-800 transition">Smazat</button>
+        </div>
+      </div>
+      <div id="historyContainer" class="space-y-2.5"></div>
+    </section>
+  </main>
+
+  <nav aria-label="Rychlá navigace" class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-[#090e1a]/95 backdrop-blur-xl border-t border-slate-800/80 safe-bottom-nav">
+    <div class="max-w-5xl mx-auto px-2 pt-1.5 grid grid-cols-4 gap-1">
+      <a href="index.html" class="flex flex-col items-center justify-center py-1.5 rounded-xl border text-[11px] font-bold nav-idle">
+        <span class="text-sm leading-none mb-0.5">🏃</span><span>Běh</span>
+      </a>
+      <a href="plan.html" class="flex flex-col items-center justify-center py-1.5 rounded-xl border text-[11px] font-bold nav-idle">
+        <span class="text-sm leading-none mb-0.5">🛠️</span><span>Plán</span>
+      </a>
+      <a href="vykon.html" class="flex flex-col items-center justify-center py-1.5 rounded-xl border text-[11px] font-bold nav-idle">
+        <span class="text-sm leading-none mb-0.5">📈</span><span>Výkon</span>
+      </a>
+      <a href="historie.html" class="flex flex-col items-center justify-center py-1.5 rounded-xl border text-[11px] font-bold nav-active">
+        <span class="text-sm leading-none mb-0.5">📁</span><span>Historie</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    const STORAGE_PLAN_KEY = 'ftms_treadmill_plan_v13';
+    const STORAGE_HISTORY_KEY = 'ftms_treadmill_history_v13';
+
+    function loadPlan() {
+      try {
+        const raw = localStorage.getItem(STORAGE_PLAN_KEY) || localStorage.getItem('ftms_treadmill_plan_v3');
+        if (raw) { const p = JSON.parse(raw); if (Array.isArray(p)) return p; }
+      } catch (e) {}
+      return [];
+    }
+
+    function loadHistory() {
+      try {
+        const raw = localStorage.getItem(STORAGE_HISTORY_KEY) || localStorage.getItem('ftms_treadmill_history_v3');
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return [];
+    }
+
+    let workoutHistory = loadHistory();
+
+    function saveHistory() {
+      try { localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(workoutHistory)); } catch (e) {}
+      renderHistory();
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.round(sec));
+      const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), rem = s % 60;
+      return h > 0 ? `${h}:${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}` : `${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+    }
+
+    function triggerDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click();
+      setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 100);
+    }
+
+    function exportAllBackupJSON() {
+      triggerDownload(
+        new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), plan: loadPlan(), history: workoutHistory }, null, 2)], { type: 'application/json' }),
+        `bezecky_pas_zaloha_${new Date().toISOString().slice(0, 10)}.json`
+      );
+    }
+
+    function clearHistory() {
+      if (!workoutHistory.length) return;
+      if (!confirm('Opravdu chcete smazat historii uložených běhů?')) return;
+      workoutHistory = [];
+      saveHistory();
+    }
+
+    function renderHistory() {
+      const container = document.getElementById('historyContainer');
+      if (!workoutHistory.length) {
+        container.innerHTML = '<div class="text-xs text-slate-500 bg-slate-950/60 border border-slate-800/80 rounded-xl p-4 text-center">Zatím nemáte žádné dokončené tréninky. Spusťte trénink na stránce Běh (klidně v Demo režimu).</div>';
+        return;
+      }
+      container.innerHTML = workoutHistory.map((w, idx) => {
+        const dt = new Date(w.dateIso);
+        const dateStr = dt.toLocaleString('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+        const distKm = (w.distanceMeters / 1000).toFixed(2);
+        const avgSpeed = w.durationSec > 0 ? ((w.distanceMeters / 1000) / (w.durationSec / 3600)).toFixed(1) : '0.0';
+        const hrText = w.avgHR ? ` • Ø ${w.avgHR} bpm` : '';
+        return `
+          <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <div class="text-xs font-bold text-white">${dateStr}</div>
+              <div class="text-xs text-slate-400 mt-0.5 tabular-nums">
+                Čas: <strong class="text-slate-200">${formatTime(w.durationSec)}</strong> •
+                Vzdálenost: <strong class="text-sky-400">${distKm} km</strong> •
+                Ø Rychlost: <strong class="text-emerald-400">${avgSpeed} km/h</strong> •
+                Převýšení: <strong class="text-purple-400">+${w.elevationMeters} m</strong>${hrText}
+              </div>
+            </div>
+            <div class="grid grid-cols-2 sm:flex items-center gap-2">
+              <button onclick="downloadWorkoutFIT(${idx})" class="touch-btn px-3 py-2 sm:py-1.5 rounded-xl sm:rounded-lg text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition">Stáhnout .FIT</button>
+              <button onclick="downloadWorkoutTCX(${idx})" class="touch-btn px-3 py-2 sm:py-1.5 rounded-xl sm:rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">Stáhnout .TCX</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function downloadWorkoutTCX(index) {
+      const w = workoutHistory[index];
+      if (!w) return;
+      const trackpoints = (w.records || []).map(r => `
+        <Trackpoint>
+          <Time>${r.t}</Time>
+          <AltitudeMeters>${(200 + r.e).toFixed(1)}</AltitudeMeters>
+          <DistanceMeters>${r.d.toFixed(2)}</DistanceMeters>
+          ${r.hr ? `<HeartRateBpm><Value>${r.hr}</Value></HeartRateBpm>` : ''}
+          <Extensions><TPX xmlns="http://www.garmin.com/xmlschemas/ActivityExtension/v2"><Speed>${(r.s / 3.6).toFixed(3)}</Speed></TPX></Extensions>
+        </Trackpoint>`).join('');
+      const tcx = `<?xml version="1.0" encoding="UTF-8"?>
+<TrainingCenterDatabase xmlns="http://www.garmin.com/xmlschemas/TrainingCenterDatabase/v2">
+  <Activities><Activity Sport="Running"><Id>${w.dateIso}</Id>
+    <Lap StartTime="${w.dateIso}">
+      <TotalTimeSeconds>${w.durationSec}</TotalTimeSeconds>
+      <DistanceMeters>${w.distanceMeters}</DistanceMeters>
+      <Calories>${Math.round((w.distanceMeters / 1000) * 65)}</Calories>
+      <Intensity>Active</Intensity><TriggerMethod>Manual</TriggerMethod>
+      <Track>${trackpoints}</Track>
+    </Lap>
+  </Activity></Activities>
+</TrainingCenterDatabase>`;
+      triggerDownload(new Blob([tcx], { type: 'application/vnd.garmin.tcx+xml' }), `treadmill_${w.dateIso.slice(0, 10)}.tcx`);
+    }
+
+    function fitCRC(uint8Arr) {
+      const crcTable = [
+        0x0000, 0xCC01, 0xD801, 0x1400, 0xF001, 0x3C00, 0x2800, 0xE401,
+        0xA001, 0x6C00, 0x7800, 0xB401, 0x5000, 0x9C01, 0x8801, 0x4400
+      ];
+      let crc = 0;
+      for (let i = 0; i < uint8Arr.length; i++) {
+        const byte = uint8Arr[i];
+        let tmp = crcTable[crc & 0xF];
+        crc = ((crc >> 4) & 0x0FFF) ^ tmp ^ crcTable[byte & 0xF];
+        tmp = crcTable[crc & 0xF];
+        crc = ((crc >> 4) & 0x0FFF) ^ tmp ^ crcTable[(byte >> 4) & 0xF];
+      }
+      return crc;
+    }
+
+    function downloadWorkoutFIT(index) {
+      const w = workoutHistory[index];
+      if (!w) return;
+      const fitEpochMs = Date.UTC(1989, 11, 31, 0, 0, 0);
+      const toFitTs = (iso) => Math.max(0, Math.round((new Date(iso).getTime() - fitEpochMs) / 1000));
+      const bytes = [];
+      const pushU8 = (v) => bytes.push(v & 0xff);
+      const pushU16 = (v) => { const val = Math.max(0, Math.min(0xffff, Math.round(v))); bytes.push(val & 0xff, (val >> 8) & 0xff); };
+      const pushU32 = (v) => { const val = Math.max(0, Math.min(0xffffffff, Math.round(v))); bytes.push(val & 0xff, (val >> 8) & 0xff, (val >> 16) & 0xff, (val >> 24) & 0xff); };
+      const pushDef = (localNum, globalMesgNum, fieldDefs) => {
+        pushU8(0x40 | (localNum & 0x0f)); pushU8(0x00); pushU8(0x00); pushU16(globalMesgNum); pushU8(fieldDefs.length);
+        for (const [fNum, size, baseType] of fieldDefs) { pushU8(fNum); pushU8(size); pushU8(baseType); }
+      };
+
+      const records = Array.isArray(w.records) ? w.records : [];
+      const startTs = toFitTs(w.dateIso);
+      const elapsedSec = Math.max(1, Math.round(w.durationSec || 1));
+      const totalDistM = Math.max(0, Number(w.distanceMeters || 0));
+      const totalElevM = Math.max(0, Number(w.elevationMeters || 0));
+      const avgSpeedMs = totalDistM / elapsedSec;
+      const maxSpeedMs = records.reduce((acc, r) => Math.max(acc, Math.max(0, Number(r.s || 0) / 3.6)), avgSpeedMs);
+      const validHrs = records.map(r => r.hr).filter(h => typeof h === 'number' && Number.isFinite(h) && h >= 1 && h <= 254).map(h => Math.round(h));
+      const avgHr = typeof w.avgHR === 'number' ? Math.round(w.avgHR) : (validHrs.length ? Math.round(validHrs.reduce((a, b) => a + b, 0) / validHrs.length) : 0xff);
+      const maxHr = typeof w.maxHR === 'number' ? Math.round(w.maxHR) : (validHrs.length ? Math.max(...validHrs) : 0xff);
+
+      pushDef(0, 0, [[0, 1, 0x00], [1, 2, 0x84], [2, 2, 0x84], [4, 4, 0x86]]);
+      pushU8(0x00); pushU8(4); pushU16(1); pushU16(1); pushU32(startTs);
+
+      pushDef(1, 20, [[253, 4, 0x86], [5, 4, 0x86], [6, 2, 0x84], [2, 2, 0x84], [3, 1, 0x02]]);
+      let prevTs = startTs;
+      records.forEach((r, idx) => {
+        let ts = Math.max(prevTs, toFitTs(r.t));
+        if (idx > 0 && ts === prevTs) ts = prevTs + 1;
+        prevTs = ts;
+        pushU8(0x01); pushU32(ts);
+        pushU32(Math.max(0, Math.round(Number(r.d || 0) * 100)));
+        pushU16(Math.max(0, Math.min(65534, Math.round((Number(r.s || 0) / 3.6) * 1000))));
+        pushU16(Math.max(0, Math.min(65534, Math.round((200 + Number(r.e || 0) + 500) * 5))));
+        pushU8(typeof r.hr === 'number' && r.hr >= 1 && r.hr <= 254 ? Math.round(r.hr) : 0xff);
+      });
+
+      const rawLaps = (Array.isArray(w.laps) && w.laps.length > 0) ? w.laps : [{
+        startTimeIso: w.dateIso, endTimeIso: new Date(new Date(w.dateIso).getTime() + elapsedSec * 1000).toISOString(),
+        durationSec: elapsedSec, distanceMeters: totalDistM, elevationMeters: totalElevM, avgSpeedMs, maxSpeedMs,
+        avgHR: avgHr === 0xff ? null : avgHr, maxHR: maxHr === 0xff ? null : maxHr
+      }];
+
+      pushDef(2, 19, [[253, 4, 0x86], [2, 4, 0x86], [7, 4, 0x86], [8, 4, 0x86], [9, 4, 0x86], [13, 2, 0x84], [14, 2, 0x84], [22, 2, 0x84], [15, 1, 0x02], [16, 1, 0x02], [0, 1, 0x00], [1, 1, 0x00], [25, 1, 0x00]]);
+      let lapCursorTs = startTs;
+      rawLaps.forEach(lp => {
+        const lDurSec = Math.max(1, Math.round(lp.durationSec || 1));
+        const lStartTs = Math.max(lapCursorTs, lp.startTimeIso ? toFitTs(lp.startTimeIso) : lapCursorTs);
+        const lEndTs = Math.max(lStartTs + 1, lp.endTimeIso ? toFitTs(lp.endTimeIso) : (lStartTs + lDurSec));
+        lapCursorTs = lEndTs;
+        pushU8(0x02); pushU32(lEndTs); pushU32(lStartTs); pushU32(lDurSec * 1000); pushU32(lDurSec * 1000);
+        pushU32(Math.round(Math.max(0, Number(lp.distanceMeters || 0)) * 100));
+        pushU16(Math.round((typeof lp.avgSpeedMs === 'number' ? lp.avgSpeedMs : avgSpeedMs) * 1000));
+        pushU16(Math.round((typeof lp.maxSpeedMs === 'number' ? lp.maxSpeedMs : maxSpeedMs) * 1000));
+        pushU16(Math.round(Math.max(0, Number(lp.elevationMeters || 0))));
+        pushU8(typeof lp.avgHR === 'number' ? Math.round(lp.avgHR) : avgHr);
+        pushU8(typeof lp.maxHR === 'number' ? Math.round(lp.maxHR) : maxHr);
+        pushU8(9); pushU8(1); pushU8(1);
+      });
+
+      const sessionEndTs = Math.max(startTs + elapsedSec, prevTs, lapCursorTs);
+      pushDef(3, 18, [[253, 4, 0x86], [2, 4, 0x86], [7, 4, 0x86], [8, 4, 0x86], [9, 4, 0x86], [14, 2, 0x84], [15, 2, 0x84], [22, 2, 0x84], [26, 2, 0x84], [5, 1, 0x00], [6, 1, 0x00], [16, 1, 0x02], [17, 1, 0x02], [0, 1, 0x00], [1, 1, 0x00]]);
+      pushU8(0x03); pushU32(sessionEndTs); pushU32(startTs); pushU32(elapsedSec * 1000); pushU32(elapsedSec * 1000);
+      pushU32(Math.round(totalDistM * 100)); pushU16(Math.round(avgSpeedMs * 1000)); pushU16(Math.round(maxSpeedMs * 1000));
+      pushU16(Math.round(totalElevM)); pushU16(rawLaps.length); pushU8(1); pushU8(1); pushU8(avgHr); pushU8(maxHr); pushU8(24); pushU8(1);
+
+      pushDef(4, 34, [[253, 4, 0x86], [0, 4, 0x86], [1, 2, 0x84], [2, 1, 0x00], [3, 1, 0x00], [4, 1, 0x00]]);
+      pushU8(0x04); pushU32(sessionEndTs); pushU32(elapsedSec * 1000); pushU16(1); pushU8(0); pushU8(26); pushU8(1);
+
+      const dataBytes = new Uint8Array(bytes), dataSize = dataBytes.length, header = new Uint8Array(14);
+      header[0] = 14; header[1] = 0x20; header[2] = 0x54; header[3] = 0x08;
+      header[4] = dataSize & 0xff; header[5] = (dataSize >> 8) & 0xff; header[6] = (dataSize >> 16) & 0xff; header[7] = (dataSize >> 24) & 0xff;
+      header[8] = 0x2e; header[9] = 0x46; header[10] = 0x49; header[11] = 0x54;
+      const headerCrc = fitCRC(header.subarray(0, 12));
+      header[12] = headerCrc & 0xff; header[13] = (headerCrc >> 8) & 0xff;
+
+      const fileCrc = fitCRC(dataBytes);
+      const fullFile = new Uint8Array(header.length + dataBytes.length + 2);
+      fullFile.set(header, 0); fullFile.set(dataBytes, header.length);
+      fullFile[header.length + dataBytes.length] = fileCrc & 0xff;
+      fullFile[header.length + dataBytes.length + 1] = (fileCrc >> 8) & 0xff;
+
+      triggerDownload(new Blob([fullFile], { type: 'application/octet-stream' }), `treadmill_${w.dateIso.slice(0, 10)}.fit`);
+    }
+
+    window.addEventListener('DOMContentLoaded', renderHistory);
+  </script>
+</body>
+</html>
