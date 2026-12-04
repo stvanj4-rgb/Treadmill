@@ -345,6 +345,25 @@
       <div id="planItemsContainer" class="space-y-3.5"></div>
     </section>
 
+    <!-- Predikce běžeckých časů (Riegelův model + odhad plánu a historie) -->
+    <section class="surface-card rounded-2xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800/80">
+        <div>
+          <div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-cyan-400 mb-0.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+            Odhad tempa a výkonnosti
+          </div>
+          <h3 class="text-base font-bold text-white">Predikce času běhu</h3>
+          <p id="racePredictionBasis" class="text-xs text-slate-400">Odhaduje cílové časy z vašeho tréninku a historie běhů</p>
+        </div>
+        <div class="flex items-center gap-2 bg-[#090d18]/80 border border-slate-800/80 rounded-xl px-3 py-2 text-xs tabular-nums">
+          <span class="text-slate-400">Referenční tempo:</span>
+          <strong id="predictionRefPace" class="text-cyan-300">--:-- /km</strong>
+        </div>
+      </div>
+      <div id="racePredictionsContainer" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs"></div>
+    </section>
+
     <!-- Bodování výkonu v aplikaci (neovlivňuje export pro Stravu) -->
     <section class="surface-card rounded-2xl p-4 sm:p-5 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800/80">
@@ -392,8 +411,8 @@
     // =========================================================================
     // 1. DATOVÝ MODEL A STAV APLIKACE
     // =========================================================================
-    const STORAGE_PLAN_KEY = 'ftms_treadmill_plan_v8';
-    const STORAGE_HISTORY_KEY = 'ftms_treadmill_history_v8';
+    const STORAGE_PLAN_KEY = 'ftms_treadmill_plan_v10';
+    const STORAGE_HISTORY_KEY = 'ftms_treadmill_history_v10';
 
     function uid() {
       return 'id_' + Math.random().toString(36).slice(2, 10);
@@ -662,6 +681,7 @@
         localStorage.setItem(STORAGE_PLAN_KEY, JSON.stringify(planItems));
       } catch (e) {}
       updatePlanStatsAndChart();
+      if (typeof renderRacePredictions === 'function') renderRacePredictions();
     }
 
     function loadHistory() {
@@ -1048,10 +1068,10 @@
                       </div>
                     </div>
                     <div class="flex items-center gap-1">
-                      <button onclick="adjustSubStep(${idx}, ${sIdx}, 0, -0.1, null)" title="Snížit rychlost o 0.1 km/h" class="step-btn rounded-lg bg-slate-800 hover:bg-slate-700 active:scale-[0.96] border border-slate-700 text-slate-200 font-bold flex items-center justify-center">▼</button>
+                      <button onclick="adjustSubStep(${idx}, ${sIdx}, 0, -0.1, null)" title="Snížit rychlost o 0.1 km/h" class="step-btn rounded-lg bg-transparent hover:bg-indigo-500/10 active:scale-[0.95] text-indigo-400 hover:text-indigo-300 text-sm font-bold flex items-center justify-center transition">▼</button>
                       <input type="number" step="0.1" min="${ftmsLimits.minSpeedKmh}" max="${ftmsLimits.maxSpeedKmh}" value="${sub.speed}" onchange="updateSubStepField(${idx}, ${sIdx}, 'speed', this.value)"
                         class="touch-btn w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-center font-bold text-emerald-400 tabular-nums" />
-                      <button onclick="adjustSubStep(${idx}, ${sIdx}, 0, 0.1, null)" title="Zvýšit rychlost o 0.1 km/h" class="step-btn rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 active:scale-[0.96] border border-emerald-500/35 text-emerald-300 font-bold flex items-center justify-center">▲</button>
+                      <button onclick="adjustSubStep(${idx}, ${sIdx}, 0, 0.1, null)" title="Zvýšit rychlost o 0.1 km/h" class="step-btn rounded-lg bg-transparent hover:bg-violet-500/10 active:scale-[0.95] text-violet-400 hover:text-violet-300 text-sm font-bold flex items-center justify-center transition">▲</button>
                       <span class="text-[11px] text-slate-500 shrink-0 pl-0.5">km/h</span>
                     </div>
                   </div>
@@ -1170,10 +1190,10 @@
                   </div>
                 </div>
                 <div class="flex items-center gap-1">
-                  <button onclick="adjustTopStep(${idx}, 0, -0.1, null)" title="Snížit rychlost o 0.1 km/h" class="step-btn rounded-lg bg-slate-800 hover:bg-slate-700 active:scale-[0.96] border border-slate-700 text-slate-200 font-bold flex items-center justify-center">▼</button>
+                  <button onclick="adjustTopStep(${idx}, 0, -0.1, null)" title="Snížit rychlost o 0.1 km/h" class="step-btn rounded-lg bg-transparent hover:bg-indigo-500/10 active:scale-[0.95] text-indigo-400 hover:text-indigo-300 text-sm font-bold flex items-center justify-center transition">▼</button>
                   <input type="number" step="0.1" min="${ftmsLimits.minSpeedKmh}" max="${ftmsLimits.maxSpeedKmh}" value="${item.speed}" onchange="updateTopStepField(${idx}, 'speed', this.value)"
                     class="touch-btn w-full bg-slate-950 border border-slate-700 rounded-lg px-2 py-1 text-center font-bold text-emerald-400 tabular-nums" />
-                  <button onclick="adjustTopStep(${idx}, 0, 0.1, null)" title="Zvýšit rychlost o 0.1 km/h" class="step-btn rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 active:scale-[0.96] border border-emerald-500/35 text-emerald-300 font-bold flex items-center justify-center">▲</button>
+                  <button onclick="adjustTopStep(${idx}, 0, 0.1, null)" title="Zvýšit rychlost o 0.1 km/h" class="step-btn rounded-lg bg-transparent hover:bg-violet-500/10 active:scale-[0.95] text-violet-400 hover:text-violet-300 text-sm font-bold flex items-center justify-center transition">▲</button>
                   <span class="text-[11px] text-slate-500 shrink-0 pl-0.5">km/h</span>
                 </div>
               </div>
@@ -1809,7 +1829,7 @@
 
 
     // =========================================================================
-    // 5B. DOPORUČENÉ BĚHY PODLE HISTORIE A BODOVÁNÍ VÝKONU V APLIKACI
+    // 5B. DOPORUČENÉ BĚHY, PREDIKCE ČASU A HODNOCENÍ (STRAVA / HUAWEI STYLE)
     // =========================================================================
     function computeWorkoutScore(w) {
       const durMin = Math.max(0, Number(w.durationSec || 0) / 60);
@@ -1817,33 +1837,47 @@
       const elevM = Math.max(0, Number(w.elevationMeters || 0));
       const avgSpeedKmh = durMin > 0 ? (distKm / (durMin / 60)) : 0;
 
-      // Body za vzdálenost (35 b/km), převýšení (0.8 b/m), rychlostní bonus (nad 8 km/h) a konzistenci délky
-      const distPts = distKm * 35;
-      const elevPts = elevM * 0.8;
-      const speedBonus = avgSpeedKmh > 8 ? (avgSpeedKmh - 8) * durMin * 1.4 : 0;
-      const timePts = durMin * 1.5;
-      const hrBonus = (typeof w.avgHR === 'number' && w.avgHR >= 110 && w.avgHR <= 185) ? Math.round(durMin * 0.6) : 0;
+      // 1) Základní zátěž (inspirováno Strava Relative Effort / TRIMP):
+      // Pokud je k dispozici tep, zohlední intenzitu vůči ~190 bpm; jinak odhad z rychlosti a sklonu.
+      const hrRatio = (typeof w.avgHR === 'number' && w.avgHR > 45 && w.avgHR < 220)
+        ? Math.max(0.45, Math.min(1.35, (w.avgHR - 65) / 115))
+        : Math.max(0.5, Math.min(1.25, (avgSpeedKmh + elevM * 0.04) / 11.5));
 
-      const total = Math.max(10, Math.round(distPts + elevPts + speedBonus + timePts + hrBonus));
+      const effortLoad = Math.round(durMin * hrRatio * 4.2);
+
+      // 2) Běžecký index (inspirováno Huawei Health Running Ability Index):
+      // Kombinuje efektivní rychlost (včetně ekvivalentu převýšení) a případnou nižší tepovou odezvu.
+      const eqSpeedKmh = avgSpeedKmh + (elevM / Math.max(1, durMin * 60)) * 8.0;
+      const hrEfficiency = (typeof w.avgHR === 'number' && w.avgHR > 70 && w.avgHR < 210 && eqSpeedKmh > 3)
+        ? Math.max(0.85, Math.min(1.25, (eqSpeedKmh * 13.5) / w.avgHR))
+        : 1.0;
+
+      const runningIndex = Math.max(15, Math.min(85, Math.round((eqSpeedKmh * 3.1 + Math.min(20, distKm * 1.4)) * hrEfficiency)));
+
+      // 3) Celkové body tréninku (vzdálenost + převýšení + zátěž + běžecký index)
+      const distPts = distKm * 35;
+      const elevPts = elevM * 0.85;
+      const speedBonus = avgSpeedKmh > 8 ? (avgSpeedKmh - 8) * durMin * 1.35 : 0;
+      const total = Math.max(15, Math.round(distPts + elevPts + speedBonus + effortLoad * 0.45));
 
       let grade = 'C';
-      let label = 'Solidní běh';
+      let label = 'Udržovací zátěž';
       let badgeClass = 'bg-slate-800 text-slate-200 border-slate-700';
       if (total >= 650) {
         grade = 'S';
-        label = 'Špičkový výkon';
+        label = 'Vrcholová zátěž';
         badgeClass = 'bg-amber-500/20 text-amber-300 border-amber-500/40';
       } else if (total >= 420) {
         grade = 'A';
-        label = 'Výborný výkon';
+        label = 'Produktivní trénink';
         badgeClass = 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40';
       } else if (total >= 220) {
         grade = 'B';
-        label = 'Dobrá práce';
+        label = 'Vyvážený rozvoj';
         badgeClass = 'bg-sky-500/20 text-sky-300 border-sky-500/40';
       }
 
-      return { total, grade, label, badgeClass };
+      return { total, grade, label, badgeClass, effortLoad, runningIndex };
     }
 
     function getRankFromPoints(pts) {
@@ -1854,18 +1888,111 @@
       return 'Začátečník';
     }
 
+    function getFormStatusLabel(recentEfforts, avgRunningIndex) {
+      if (!recentEfforts.length) return { text: 'Čeká na první běh', tone: 'text-slate-300' };
+      const avgLoad = recentEfforts.reduce((a, b) => a + b, 0) / recentEfforts.length;
+      if (avgLoad >= 150) return { text: 'Vysoká zátěž – hlídejte regeneraci', tone: 'text-amber-300' };
+      if (avgLoad >= 75 && avgRunningIndex >= 42) return { text: 'Optimální forma a rozvoj', tone: 'text-emerald-300' };
+      return { text: 'Stabilní základ – prostor pro intervaly', tone: 'text-sky-300' };
+    }
+
+    function renderRacePredictions() {
+      const basisEl = document.getElementById('racePredictionBasis');
+      const refPaceEl = document.getElementById('predictionRefPace');
+      const boxEl = document.getElementById('racePredictionsContainer');
+      if (!basisEl || !refPaceEl || !boxEl) return;
+
+      // Vezme nejlepší/nejrelevantnější odkaz z historie, nebo aktuální plán
+      let refDistKm = 0;
+      let refTimeSec = 0;
+      let basisText = '';
+
+      const validRuns = (workoutHistory || []).filter(w => (w.distanceMeters || 0) >= 500 && (w.durationSec || 0) >= 60);
+      if (validRuns.length > 0) {
+        // Vybere nejrychlejší průměrné tempo na vzdálenosti >= 1 km z posledních běhů
+        const bestRun = validRuns.reduce((best, cur) => {
+          const curSpeed = (cur.distanceMeters / 1000) / (cur.durationSec / 3600);
+          const bestSpeed = (best.distanceMeters / 1000) / (best.durationSec / 3600);
+          return curSpeed > bestSpeed ? cur : best;
+        }, validRuns[0]);
+        refDistKm = bestRun.distanceMeters / 1000;
+        refTimeSec = bestRun.durationSec;
+        basisText = `Riegelův model z nejrychlejšího běhu (${refDistKm.toFixed(2)} km za ${formatTime(refTimeSec)})`;
+      } else {
+        const steps = getExpandedSteps();
+        const planDistKm = steps.reduce((acc, s) => acc + s.speed * (s.duration / 3600), 0);
+        const planSec = steps.reduce((acc, s) => acc + s.duration, 0);
+        if (planDistKm >= 0.5 && planSec > 0) {
+          refDistKm = planDistKm;
+          refTimeSec = planSec;
+          basisText = `Orientační odhad z aktuálního plánu (${planDistKm.toFixed(2)} km za ${formatTime(planSec)})`;
+        }
+      }
+
+      if (refDistKm <= 0 || refTimeSec <= 0) {
+        refPaceEl.textContent = '--:-- /km';
+        basisEl.textContent = 'Přidejte úseky do plánu nebo dokončete první běh pro výpočet časů.';
+        boxEl.innerHTML = '';
+        return;
+      }
+
+      const refSpeedKmh = refDistKm / (refTimeSec / 3600);
+      refPaceEl.textContent = `${formatPace(refSpeedKmh)} /km`;
+      basisEl.textContent = basisText;
+
+      // Riegelův exponent 1.06 pro vytrvalostní běh: T2 = T1 * (D2 / D1)^1.06
+      const exponent = 1.06;
+      const targets = [
+        { label: '1 km', km: 1 },
+        { label: '5 km', km: 5 },
+        { label: '10 km', km: 10 },
+        { label: 'Půlmaraton', km: 21.0975 }
+      ];
+
+      boxEl.innerHTML = targets.map(t => {
+        const predSec = Math.max(10, Math.round(refTimeSec * Math.pow(t.km / refDistKm, exponent)));
+        const predSpeedKmh = t.km / (predSec / 3600);
+        return `
+          <div class="metric-tile rounded-xl p-3">
+            <div class="text-[11px] text-slate-400 font-medium">${t.label}</div>
+            <div class="text-base sm:text-lg font-bold text-white mt-0.5 tabular-nums">${formatTime(predSec)}</div>
+            <div class="text-[11px] text-cyan-300 mt-0.5 tabular-nums">${formatPace(predSpeedKmh)} /km</div>
+          </div>
+        `;
+      }).join('');
+    }
+
     function renderPerformanceScoreboard() {
       const totalEl = document.getElementById('totalPerformancePoints');
       const rankEl = document.getElementById('performanceRankBadge');
       const boxEl = document.getElementById('performanceScoreboardContainer');
       if (!totalEl || !rankEl || !boxEl) return;
 
+      renderRacePredictions();
+
       if (!workoutHistory.length) {
         totalEl.textContent = '0 b';
         rankEl.textContent = 'Začátečník';
         boxEl.innerHTML = `
-          <div class="sm:col-span-3 bg-[#090d18]/75 border border-slate-800/80 rounded-xl p-3.5 text-slate-400">
-            Dokončete první běh (nebo otestujte Demo) a aplikace spočítá body za vzdálenost, rychlost i kopce.
+          <div class="metric-tile rounded-xl p-3.5">
+            <div class="text-[11px] text-slate-400">Stav hodnocení</div>
+            <div class="text-base font-bold text-white mt-1">Zatím bez odběhnutého tréninku</div>
+            <p class="text-[11px] text-slate-400 mt-1">Body se přičtou ve chvíli, kdy dokončíte a uložíte běh (nebo běh v Demo režimu).</p>
+          </div>
+          <div class="metric-tile rounded-xl p-3.5">
+            <div class="text-[11px] text-slate-400">Zátěž a běžecký index</div>
+            <p class="text-[11px] text-slate-300 mt-1.5 leading-relaxed">
+              Kombinuje tréninkovou zátěž (styl Strava) a efektivitu tempa / tepu (styl Huawei Health).
+            </p>
+          </div>
+          <div class="metric-tile rounded-xl p-3.5">
+            <div class="text-[11px] text-slate-400">Třídy výkonu</div>
+            <div class="flex flex-wrap gap-1.5 mt-2">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">S ≥ 650 b</span>
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">A ≥ 420 b</span>
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-sky-500/20 text-sky-300 border border-sky-500/40">B ≥ 220 b</span>
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-800 text-slate-300 border border-slate-700">C &lt; 220 b</span>
+            </div>
           </div>
         `;
         return;
@@ -1876,11 +2003,15 @@
       const bestItem = scored.reduce((best, cur) => cur.score.total > best.score.total ? cur : best, scored[0]);
       const latestItem = scored[0];
 
+      const recentSlice = scored.slice(0, 5);
+      const avgEffort = Math.round(recentSlice.reduce((a, b) => a + b.score.effortLoad, 0) / recentSlice.length);
+      const avgRunIdx = Math.round(recentSlice.reduce((a, b) => a + b.score.runningIndex, 0) / recentSlice.length);
+      const formStatus = getFormStatusLabel(recentSlice.map(x => x.score.effortLoad), avgRunIdx);
+
       totalEl.textContent = `${sumPts.toLocaleString('cs-CZ')} b`;
       rankEl.textContent = getRankFromPoints(sumPts);
 
       const latestDt = new Date(latestItem.w.dateIso).toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric' });
-      const bestDt = new Date(bestItem.w.dateIso).toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric' });
 
       boxEl.innerHTML = `
         <div class="metric-tile rounded-xl p-3.5">
@@ -1889,22 +2020,22 @@
             <span class="px-2 py-0.5 rounded-md text-[10px] font-bold border ${latestItem.score.badgeClass}">Třída ${latestItem.score.grade}</span>
           </div>
           <div class="text-xl font-bold text-white mt-1 tabular-nums">${latestItem.score.total} b</div>
-          <div class="text-[11px] text-slate-400 mt-0.5">${latestItem.score.label}</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">${latestItem.score.label} • Zátěž ${latestItem.score.effortLoad}</div>
         </div>
 
         <div class="metric-tile rounded-xl p-3.5">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] text-slate-400">Nejlepší běh (${bestDt})</span>
-            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold border ${bestItem.score.badgeClass}">Třída ${bestItem.score.grade}</span>
+            <span class="text-[11px] text-slate-400">Běžecký index (Ø 5 běhů)</span>
+            <span class="text-[11px] font-bold text-emerald-300 tabular-nums">RAI ${avgRunIdx}</span>
           </div>
-          <div class="text-xl font-bold text-amber-300 mt-1 tabular-nums">${bestItem.score.total} b</div>
-          <div class="text-[11px] text-slate-400 mt-0.5">${((bestItem.w.distanceMeters || 0) / 1000).toFixed(2)} km • ${formatTime(bestItem.w.durationSec || 0)}</div>
+          <div class="text-xl font-bold text-amber-300 mt-1 tabular-nums">Zátěž ${avgEffort}</div>
+          <div class="text-[11px] mt-0.5 ${formStatus.tone}">${formStatus.text}</div>
         </div>
 
         <div class="metric-tile rounded-xl p-3.5">
-          <div class="text-[11px] text-slate-400">Průměr na trénink</div>
-          <div class="text-xl font-bold text-sky-400 mt-1 tabular-nums">${Math.round(sumPts / scored.length)} b</div>
-          <div class="text-[11px] text-slate-400 mt-0.5">Počet hodnocených běhů: ${scored.length}</div>
+          <div class="text-[11px] text-slate-400">Nejlepší běh v historii</div>
+          <div class="text-xl font-bold text-sky-400 mt-1 tabular-nums">${bestItem.score.total} b</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">${((bestItem.w.distanceMeters || 0) / 1000).toFixed(2)} km • ${formatTime(bestItem.w.durationSec || 0)}</div>
         </div>
       `;
     }
