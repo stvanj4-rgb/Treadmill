@@ -43,42 +43,14 @@
       -webkit-font-smoothing: antialiased;
     }
     body {
-      padding-bottom: calc(5.5rem + var(--safe-bottom));
+      padding-bottom: calc(6.2rem + var(--safe-bottom));
       background-image: radial-gradient(circle at 50% -10%, rgba(16, 185, 129, 0.08), transparent 48%);
     }
     .safe-header {
-      padding-top: calc(0.7rem + var(--safe-top));
+      padding-top: calc(0.65rem + var(--safe-top));
     }
-    .surface-card {
-      background: rgba(15, 23, 42, 0.78);
-      border: 1px solid rgba(148, 163, 184, 0.13);
-      box-shadow: 0 12px 32px -16px rgba(0, 0, 0, 0.65);
-    }
-    .metric-tile {
-      background: rgba(9, 13, 24, 0.72);
-      border: 1px solid rgba(148, 163, 184, 0.11);
-      transition: border-color 0.18s ease, background-color 0.18s ease;
-    }
-    .metric-tile:hover {
-      border-color: rgba(148, 163, 184, 0.22);
-    }
-    .tabular-nums { font-variant-numeric: tabular-nums; }
-    input[type="number"] {
-      font-size: 16px;
-    }
-    @media (min-width: 640px) {
-      input[type="number"] {
-        font-size: 14px;
-      }
-    }
-    input[type="number"]::-webkit-inner-spin-button,
-    input[type="number"]::-webkit-outer-spin-button { opacity: 0.75; }
-    .touch-btn {
-      min-height: 44px;
-    }
-    .step-btn {
-      min-height: 36px;
-      min-width: 36px;
+    .safe-bottom-nav {
+      padding-bottom: calc(0.45rem + var(--safe-bottom));
     }
     .telemetry-hero {
       background:
@@ -119,6 +91,39 @@
       border: 1px solid rgba(245, 158, 11, 0.28);
       color: #fcd34d;
     }
+    .tab-btn-active {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.42);
+      color: #ecfdf5;
+      box-shadow: 0 6px 18px -10px rgba(16, 185, 129, 0.55);
+    }
+    .tab-btn-idle {
+      background: rgba(15, 23, 42, 0.55);
+      border-color: rgba(148, 163, 184, 0.12);
+      color: #94a3b8;
+    }
+    .tab-btn-idle:hover {
+      border-color: rgba(148, 163, 184, 0.25);
+      color: #e2e8f0;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    input[type="number"] {
+      font-size: 16px;
+    }
+    @media (min-width: 640px) {
+      input[type="number"] {
+        font-size: 14px;
+      }
+    }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button { opacity: 0.75; }
+    .touch-btn {
+      min-height: 44px;
+    }
+    .step-btn {
+      min-height: 36px;
+      min-width: 36px;
+    }
     ::-webkit-scrollbar { width: 5px; height: 5px; }
     ::-webkit-scrollbar-track { background: #090e1a; }
     ::-webkit-scrollbar-thumb { background: #263349; border-radius: 9999px; }
@@ -126,8 +131,8 @@
 </head>
 <body class="min-h-screen selection:bg-emerald-500/30">
 
-  <!-- Horní lišta optimalizovaná pro Android -->
-  <header class="sticky top-0 z-30 bg-[#0b101d]/90 backdrop-blur-xl border-b border-slate-800/75 safe-header">
+  <!-- Horní lišta: zařízení + přepínání ploch na desktopu -->
+  <header class="sticky top-0 z-30 bg-[#0b101d]/92 backdrop-blur-xl border-b border-slate-800/75 safe-header">
     <div class="max-w-5xl mx-auto px-3.5 sm:px-4 pb-2.5 flex flex-col gap-2">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
@@ -160,7 +165,7 @@
         </div>
       </div>
 
-      <!-- Připojení zařízení v plné šířce na mobilu -->
+      <!-- Připojení zařízení -->
       <div class="grid grid-cols-2 gap-2">
         <button id="btnConnectTreadmill" onclick="toggleTreadmillConnection()" class="touch-btn flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 active:scale-[0.99] border border-slate-700 text-slate-100 transition truncate">
           <span id="treadmillDot" class="w-2.5 h-2.5 shrink-0 rounded-full bg-slate-500"></span>
@@ -172,314 +177,386 @@
           <span id="hrmStatusText" class="truncate">Připojit tepák</span>
         </button>
       </div>
+
+      <!-- Desktop/tablet přepínač ploch -->
+      <nav aria-label="Plochy aplikace" class="hidden sm:grid grid-cols-4 gap-2 pt-0.5">
+        <button data-screen="live" onclick="switchScreen('live')" class="screen-tab touch-btn rounded-xl border px-3 py-2 text-xs font-bold flex items-center justify-center gap-2 transition tab-btn-active">
+          <span>🏃</span>
+          <span>Běh</span>
+        </button>
+        <button data-screen="plan" onclick="switchScreen('plan')" class="screen-tab touch-btn rounded-xl border px-3 py-2 text-xs font-bold flex items-center justify-center gap-2 transition tab-btn-idle">
+          <span>🛠️</span>
+          <span>Plán</span>
+        </button>
+        <button data-screen="performance" onclick="switchScreen('performance')" class="screen-tab touch-btn rounded-xl border px-3 py-2 text-xs font-bold flex items-center justify-center gap-2 transition tab-btn-idle">
+          <span>📈</span>
+          <span>Výkon &amp; Predikce</span>
+        </button>
+        <button data-screen="history" onclick="switchScreen('history')" class="screen-tab touch-btn rounded-xl border px-3 py-2 text-xs font-bold flex items-center justify-center gap-2 transition tab-btn-idle">
+          <span>📁</span>
+          <span>Historie &amp; Export</span>
+        </button>
+      </nav>
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-3.5 sm:px-4 pt-4 space-y-5">
+  <main class="max-w-5xl mx-auto px-3.5 sm:px-4 pt-4">
 
     <!-- Upozornění pro Web Bluetooth -->
-    <div id="btWarningBanner" class="hidden bg-amber-500/10 border border-amber-500/30 rounded-xl p-3.5 text-xs text-amber-200 flex items-start gap-2.5">
+    <div id="btWarningBanner" class="hidden mb-4 bg-amber-500/10 border border-amber-500/30 rounded-xl p-3.5 text-xs text-amber-200 flex items-start gap-2.5">
       <svg class="w-4 h-4 text-amber-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
       </svg>
       <div id="btWarningText"></div>
     </div>
 
-    <!-- Hlavní panel probíhajícího tréninku -->
-    <section class="telemetry-hero rounded-3xl p-4 sm:p-6">
-      <div class="flex items-start justify-between gap-3 mb-4">
-        <div class="min-w-0">
-          <div class="flex flex-wrap items-center gap-1.5">
-            <span id="workoutBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-300 border border-slate-700">Připraveno</span>
-            <span id="ftmsRangeInfo" class="hidden text-[11px] text-slate-400 bg-slate-950/80 border border-slate-800 px-2 py-0.5 rounded-full tabular-nums"></span>
+    <!-- PLOCHA 1: BĚH -->
+    <div id="screen-live" data-screen-panel="live" class="space-y-4">
+      <section class="telemetry-hero rounded-3xl p-4 sm:p-6">
+        <div class="flex items-start justify-between gap-3 mb-4">
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span id="workoutBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-300 border border-slate-700">Připraveno</span>
+              <span id="ftmsRangeInfo" class="hidden text-[11px] text-slate-400 bg-slate-950/80 border border-slate-800 px-2 py-0.5 rounded-full tabular-nums"></span>
+            </div>
+            <h2 id="currentStepTitle" class="text-base sm:text-xl font-bold text-white mt-1.5 leading-snug">Vyberte plán nebo stiskněte Start</h2>
+            <p id="nextStepPreview" class="text-xs text-slate-400 mt-0.5 tabular-nums"></p>
           </div>
-          <h2 id="currentStepTitle" class="text-base sm:text-xl font-bold text-white mt-1.5 leading-snug">Vyberte plán nebo stiskněte Start</h2>
-          <p id="nextStepPreview" class="text-xs text-slate-400 mt-0.5 tabular-nums"></p>
-        </div>
-        <div class="text-right shrink-0">
-          <div class="text-[10px] uppercase tracking-wider text-slate-400">Úsek</div>
-          <div id="stepCounter" class="text-sm font-bold text-slate-200 tabular-nums">0 / 0</div>
-        </div>
-      </div>
-
-      <!-- Progress bar aktuálního úseku a celého tréninku -->
-      <div class="space-y-2 mb-4">
-        <div class="flex justify-between text-xs text-slate-400 tabular-nums">
-          <span>Zbývá v úseku: <strong id="stepRemaining" class="text-slate-200">00:00</strong></span>
-          <span>Průběh: <strong id="totalProgressPct" class="text-emerald-400">0 %</strong></span>
-        </div>
-        <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden">
-          <div id="stepProgressBar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-300" style="width: 0%"></div>
-        </div>
-        <div class="w-full h-1.5 bg-slate-800/80 rounded-full overflow-hidden">
-          <div id="totalProgressBar" class="h-full bg-sky-500 transition-all duration-300" style="width: 0%"></div>
-        </div>
-      </div>
-
-      <!-- 6 karet živé telemetrie -->
-      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3 mb-4">
-        <div class="metric-tile rounded-xl p-3.5">
-          <div class="text-[11px] text-slate-400 font-medium">Rychlost</div>
-          <div class="flex items-baseline gap-1 mt-1">
-            <span id="liveSpeed" class="text-2xl font-bold text-emerald-400 tabular-nums">0.0</span>
-            <span class="text-xs text-slate-500">km/h</span>
+          <div class="text-right shrink-0">
+            <div class="text-[10px] uppercase tracking-wider text-slate-400">Úsek</div>
+            <div id="stepCounter" class="text-sm font-bold text-slate-200 tabular-nums">0 / 0</div>
           </div>
-          <div class="text-[11px] text-slate-500 mt-0.5 tabular-nums">Tempo: <span id="livePace">--:--</span> /km</div>
         </div>
 
-        <div class="metric-tile rounded-xl p-3.5">
-          <div class="text-[11px] text-slate-400 font-medium">Sklon (Incline)</div>
-          <div class="flex items-baseline gap-1 mt-1">
-            <span id="liveIncline" class="text-2xl font-bold text-amber-400 tabular-nums">0.0</span>
-            <span class="text-xs text-slate-500">%</span>
+        <div class="space-y-2 mb-4">
+          <div class="flex justify-between text-xs text-slate-400 tabular-nums">
+            <span>Zbývá v úseku: <strong id="stepRemaining" class="text-slate-200">00:00</strong></span>
+            <span>Průběh: <strong id="totalProgressPct" class="text-emerald-400">0 %</strong></span>
           </div>
-          <div class="text-[11px] text-slate-500 mt-0.5 tabular-nums">Cíl: <span id="targetInclineLabel">0.0</span> %</div>
-        </div>
-
-        <div class="metric-tile rounded-xl p-3.5">
-          <div class="text-[11px] text-slate-400 font-medium">Tepová frekvence</div>
-          <div class="flex items-baseline gap-1 mt-1">
-            <span id="liveHR" class="text-2xl font-bold text-rose-400 tabular-nums">--</span>
-            <span class="text-xs text-slate-500">bpm</span>
+          <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden">
+            <div id="stepProgressBar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all duration-300" style="width: 0%"></div>
           </div>
-          <div class="text-[11px] text-slate-500 mt-0.5 tabular-nums">Ø <span id="avgHR">--</span> / Max <span id="maxHR">--</span></div>
-        </div>
-
-        <div class="metric-tile rounded-xl p-3.5">
-          <div class="text-[11px] text-slate-400 font-medium">Uplynulý čas</div>
-          <div class="flex items-baseline gap-1 mt-1">
-            <span id="liveElapsed" class="text-2xl font-bold text-white tabular-nums">00:00</span>
+          <div class="w-full h-1.5 bg-slate-800/80 rounded-full overflow-hidden">
+            <div id="totalProgressBar" class="h-full bg-sky-500 transition-all duration-300" style="width: 0%"></div>
           </div>
-          <div class="text-[11px] text-slate-500 mt-0.5 tabular-nums">Plán: <span id="planTotalDuration">00:00</span></div>
         </div>
 
-        <div class="metric-tile rounded-xl p-3.5">
-          <div class="text-[11px] text-slate-400 font-medium">Vzdálenost</div>
-          <div class="flex items-baseline gap-1 mt-1">
-            <span id="liveDistance" class="text-2xl font-bold text-sky-400 tabular-nums">0.00</span>
-            <span class="text-xs text-slate-500">km</span>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3 mb-4">
+          <div class="metric-tile rounded-xl p-3.5">
+            <div class="text-[11px] text-slate-400 font-medium">Rychlost</div>
+            <div class="flex items-baseline gap-1 mt-1">
+              <span id="liveSpeed" class="text-2xl font-bold text-emerald-400 tabular-nums">0.0</span>
+              <span class="text-xs text-slate-500">km/h</span>
+            </div>
+            <div class="text-[11px] text-slate-500 mt-0.5 tabular-nums">Tempo: <span id="livePace">--:--</span> /km</div>
           </div>
-          <div class="text-[11px] text-slate-500 mt-0.5 tabular-nums">Odhad: <span id="planTotalDistance">0.00</span> km</div>
-        </div>
 
-        <div class="metric-tile rounded-xl p-3.5">
-          <div class="text-[11px] text-slate-400 font-medium">Nastoupáno</div>
-          <div class="flex items-baseline gap-1 mt-1">
-            <span id="liveElevation" class="text-2xl font-bold text-purple-400 tabular-nums">0</span>
-            <span class="text-xs text-slate-500">m</span>
+          <div class="metric-tile rounded-xl p-3.5">
+            <div class="text-[11px] text-slate-400 font-medium">Sklon (Incline)</div>
+            <div class="flex items-baseline gap-1 mt-1">
+              <span id="liveIncline" class="text-2xl font-bold text-amber-400 tabular-nums">0.0</span>
+              <span class="text-xs text-slate-500">%</span>
+            </div>
+            <div class="text-[11px] text-slate-500 mt-0.5 tabular-nums">Cíl: <span id="targetInclineLabel">0.0</span> %</div>
           </div>
-          <div class="text-[11px] text-slate-500 mt-0.5 tabular-nums">Odhad: <span id="planTotalElevation">0</span> m</div>
-        </div>
-      </div>
 
-      <!-- Hlavní ovládací tlačítka běhu -->
-      <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5">
-        <button id="btnStartPause" onclick="toggleRun()" class="touch-btn col-span-2 sm:col-span-1 sm:min-w-[155px] px-5 py-3 rounded-xl font-bold text-sm bg-emerald-500 hover:bg-emerald-400 active:scale-[0.99] text-slate-950 shadow-lg shadow-emerald-500/20 transition flex items-center justify-center gap-2">
-          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
-          <span id="btnStartPauseText">Start tréninku</span>
-        </button>
-
-        <button id="btnNextStep" onclick="skipToNextStep()" disabled class="touch-btn px-4 py-3 rounded-xl font-semibold text-xs sm:text-sm bg-slate-800 hover:bg-slate-700 active:scale-[0.99] disabled:opacity-40 disabled:pointer-events-none text-slate-200 border border-slate-700 transition">
-          Další úsek ⏭
-        </button>
-
-        <button id="btnFinishSave" onclick="finishWorkout()" disabled class="touch-btn px-4 py-3 rounded-xl font-semibold text-xs sm:text-sm bg-rose-500/15 hover:bg-rose-500/25 active:scale-[0.99] disabled:opacity-40 disabled:pointer-events-none text-rose-300 border border-rose-500/30 transition">
-          Ukončit a uložit
-        </button>
-      </div>
-
-      <!-- Rychlá korekce během běhu (snadné ovládání za pohybu) -->
-      <div class="mt-3.5 pt-3.5 border-t border-slate-800/80">
-        <div class="text-[11px] text-slate-400 mb-2 font-medium">Rychlá korekce během běhu</div>
-        <div class="grid grid-cols-4 gap-2">
-          <button onclick="nudgeTarget(0, -0.5)" class="touch-btn px-2 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 active:scale-[0.98] border border-slate-800 text-xs font-bold text-slate-200 tabular-nums">-0.5 km/h</button>
-          <button onclick="nudgeTarget(0, 0.5)" class="touch-btn px-2 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 active:scale-[0.98] border border-slate-800 text-xs font-bold text-emerald-400 tabular-nums">+0.5 km/h</button>
-          <button onclick="nudgeTarget(-1, 0)" class="touch-btn px-2 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 active:scale-[0.98] border border-slate-800 text-xs font-bold text-amber-300 tabular-nums">-1% sklon</button>
-          <button onclick="nudgeTarget(1, 0)" class="touch-btn px-2 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 active:scale-[0.98] border border-slate-800 text-xs font-bold text-amber-300 tabular-nums">+1% sklon</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Graf profilu tréninku -->
-    <section class="surface-card rounded-2xl p-4 sm:p-5">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <div>
-          <h3 class="text-sm font-bold text-white">Profil tréninku (rozbalené úseky)</h3>
-          <p class="text-xs text-slate-400">Sloupce zobrazují rychlost (zelená / fialová u kol) a sklon v %</p>
-        </div>
-        <div id="profileSummaryStats" class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-300 tabular-nums"></div>
-      </div>
-
-      <div id="workoutChart" class="h-36 bg-[#090d18]/80 border border-slate-800/75 rounded-xl p-3.5 flex items-end gap-1.5 overflow-x-auto"></div>
-    </section>
-
-    <!-- Editor vlastního workoutu -->
-    <section class="surface-card rounded-2xl p-4 sm:p-6 space-y-5 border border-slate-800/90">
-      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 pb-4 border-b border-slate-800/80">
-        <div>
-          <div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-            Skladba tréninku
+          <div class="metric-tile rounded-xl p-3.5">
+            <div class="text-[11px] text-slate-400 font-medium">Tepová frekvence</div>
+            <div class="flex items-baseline gap-1 mt-1">
+              <span id="liveHR" class="text-2xl font-bold text-rose-400 tabular-nums">--</span>
+              <span class="text-xs text-slate-500">bpm</span>
+            </div>
+            <div class="text-[11px] text-slate-500 mt-0.5 tabular-nums">Ø <span id="avgHR">--</span> / Max <span id="maxHR">--</span></div>
           </div>
-          <h3 class="text-base sm:text-lg font-bold text-white">Editor tréninkového plánu</h3>
-          <p class="text-xs text-slate-400 mt-0.5">Stavte trénink z jednotlivých úseků nebo opakovaných kol • automaticky se ukládá</p>
+
+          <div class="metric-tile rounded-xl p-3.5">
+            <div class="text-[11px] text-slate-400 font-medium">Uplynulý čas</div>
+            <div class="flex items-baseline gap-1 mt-1">
+              <span id="liveElapsed" class="text-2xl font-bold text-white tabular-nums">00:00</span>
+            </div>
+            <div class="text-[11px] text-slate-500 mt-0.5 tabular-nums">Plán: <span id="planTotalDuration">00:00</span></div>
+          </div>
+
+          <div class="metric-tile rounded-xl p-3.5">
+            <div class="text-[11px] text-slate-400 font-medium">Vzdálenost</div>
+            <div class="flex items-baseline gap-1 mt-1">
+              <span id="liveDistance" class="text-2xl font-bold text-sky-400 tabular-nums">0.00</span>
+              <span class="text-xs text-slate-500">km</span>
+            </div>
+            <div class="text-[11px] text-slate-500 mt-0.5 tabular-nums">Odhad: <span id="planTotalDistance">0.00</span> km</div>
+          </div>
+
+          <div class="metric-tile rounded-xl p-3.5">
+            <div class="text-[11px] text-slate-400 font-medium">Nastoupáno</div>
+            <div class="flex items-baseline gap-1 mt-1">
+              <span id="liveElevation" class="text-2xl font-bold text-purple-400 tabular-nums">0</span>
+              <span class="text-xs text-slate-500">m</span>
+            </div>
+            <div class="text-[11px] text-slate-500 mt-0.5 tabular-nums">Odhad: <span id="planTotalElevation">0</span> m</div>
+          </div>
         </div>
 
-        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-          <select id="presetSelect" onchange="loadSelectedPreset()" class="touch-btn bg-[#0a0f1c] border border-slate-700/90 hover:border-slate-600 text-slate-200 text-xs font-medium rounded-xl px-3.5 py-2 focus:outline-none focus:border-emerald-500 transition">
-            <option value="">Šablony tréninků…</option>
-            <option value="intervals_400">Intervaly 6× (2 min rychle + 1:30 klus)</option>
-            <option value="hills">Kopce 5× (2 min 6% sklon + 2 min rovina)</option>
-            <option value="tempo">Tempový běh (10 min rozklus + 20 min tempo + 5 min výklus)</option>
-            <option value="easy">Lehký regenerační běh (30 min)</option>
-          </select>
-          <button onclick="resetToBlankPlan()" class="touch-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 active:scale-[0.99] border border-slate-700/90 text-slate-300 transition">
-            Vyčistit plán
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5">
+          <button id="btnStartPause" onclick="toggleRun()" class="touch-btn col-span-2 sm:col-span-1 sm:min-w-[155px] px-5 py-3 rounded-xl font-bold text-sm bg-emerald-500 hover:bg-emerald-400 active:scale-[0.99] text-slate-950 shadow-lg shadow-emerald-500/20 transition flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
+            <span id="btnStartPauseText">Start tréninku</span>
+          </button>
+
+          <button id="btnNextStep" onclick="skipToNextStep()" disabled class="touch-btn px-4 py-3 rounded-xl font-semibold text-xs sm:text-sm bg-slate-800 hover:bg-slate-700 active:scale-[0.99] disabled:opacity-40 disabled:pointer-events-none text-slate-200 border border-slate-700 transition">
+            Další úsek ⏭
+          </button>
+
+          <button id="btnFinishSave" onclick="finishWorkout()" disabled class="touch-btn px-4 py-3 rounded-xl font-semibold text-xs sm:text-sm bg-rose-500/15 hover:bg-rose-500/25 active:scale-[0.99] disabled:opacity-40 disabled:pointer-events-none text-rose-300 border border-rose-500/30 transition">
+            Ukončit a uložit
           </button>
         </div>
-      </div>
 
-      <!-- 3 doporučené běhy na míru minulým běhům -->
-      <div class="space-y-2.5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="text-[11px] font-semibold uppercase tracking-wider text-sky-400">Doporučené běhy podle historie</span>
-          <span id="smartRecContext" class="text-[11px] text-slate-400"></span>
-        </div>
-        <div id="smartRecommendationsContainer" class="grid grid-cols-1 md:grid-cols-3 gap-2.5"></div>
-      </div>
-
-      <!-- Panel rychlého přidávání úseků a kol -->
-      <div class="bg-[#090d18]/75 border border-slate-800/80 rounded-2xl p-3 space-y-2.5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Přidat do plánu</span>
-          <div class="flex flex-wrap items-center gap-1.5">
-            <button onclick="addStandaloneStep('Rozklus', 600, 8.5, 0)" class="step-btn px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-slate-300 border border-slate-800 transition">
-              + Rozklus 10m
-            </button>
-            <button onclick="addStandaloneStep('Rychlý úsek', 120, 13.5, 0)" class="step-btn px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-slate-300 border border-slate-800 transition">
-              + Interval 2m
-            </button>
-            <button onclick="addStandaloneStep('Kopec', 180, 9.5, 6.0)" class="step-btn px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-slate-300 border border-slate-800 transition">
-              + Kopec 6%
-            </button>
-            <button onclick="addStandaloneStep('Výklus', 300, 7.5, 0)" class="step-btn px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-slate-300 border border-slate-800 transition">
-              + Výklus 5m
-            </button>
+        <div class="mt-3.5 pt-3.5 border-t border-slate-800/80">
+          <div class="text-[11px] text-slate-400 mb-2 font-medium">Rychlá korekce během běhu</div>
+          <div class="grid grid-cols-4 gap-2">
+            <button onclick="nudgeTarget(0, -0.5)" class="touch-btn px-2 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 active:scale-[0.98] border border-slate-800 text-xs font-bold text-slate-200 tabular-nums">-0.5 km/h</button>
+            <button onclick="nudgeTarget(0, 0.5)" class="touch-btn px-2 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 active:scale-[0.98] border border-slate-800 text-xs font-bold text-emerald-400 tabular-nums">+0.5 km/h</button>
+            <button onclick="nudgeTarget(-1, 0)" class="touch-btn px-2 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 active:scale-[0.98] border border-slate-800 text-xs font-bold text-amber-300 tabular-nums">-1% sklon</button>
+            <button onclick="nudgeTarget(1, 0)" class="touch-btn px-2 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 active:scale-[0.98] border border-slate-800 text-xs font-bold text-amber-300 tabular-nums">+1% sklon</button>
           </div>
         </div>
+      </section>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          <button onclick="addStandaloneStep('Nový úsek', 180, 10.0, 0)" class="touch-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-emerald-500/15 hover:bg-emerald-500/25 active:scale-[0.99] text-emerald-300 border border-emerald-500/35 transition flex items-center justify-center gap-2">
-            <span class="text-base leading-none">+</span>
-            <span>Samostatný úsek</span>
-          </button>
-          <button onclick="addLoopBlock()" class="touch-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-indigo-500/15 hover:bg-indigo-500/25 active:scale-[0.99] text-indigo-300 border border-indigo-500/35 transition flex items-center justify-center gap-2">
-            <span class="text-sm leading-none">↻</span>
-            <span>Opakované kolo (intervaly)</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Seznam položek plánu (samostatné úseky i kola) -->
-      <div id="planItemsContainer" class="space-y-3.5"></div>
-    </section>
-
-    <!-- Predikce běžeckých časů (vážený Riegelův model + korekce převýšení a spolehlivosti) -->
-    <section class="surface-card rounded-3xl p-4 sm:p-6 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-slate-800/80">
-        <div>
-          <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider accent-pill-cyan mb-1.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-cyan-300"></span>
-            Prediktivní model tempa
-          </div>
-          <h3 class="text-base sm:text-lg font-bold text-white">Predikce času běhu</h3>
-          <p id="racePredictionBasis" class="text-xs text-slate-400 mt-0.5">Vážený odhad z více běhů s korekcí převýšení a délky úseku</p>
-        </div>
-        <div class="flex flex-wrap items-center gap-2 text-xs tabular-nums">
-          <div class="flex items-center gap-1.5 bg-[#070b14]/90 border border-slate-800 rounded-xl px-3 py-2">
-            <span class="text-slate-400">Ekv. tempo:</span>
-            <strong id="predictionRefPace" class="text-cyan-300">--:-- /km</strong>
-          </div>
-          <div class="flex items-center gap-1.5 bg-[#070b14]/90 border border-slate-800 rounded-xl px-3 py-2">
-            <span class="text-slate-400">Spolehlivost:</span>
-            <strong id="predictionConfidenceVal" class="text-emerald-300">Orientační</strong>
-          </div>
-        </div>
-      </div>
-      <div id="racePredictionsContainer" class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs"></div>
-      <p id="racePredictionNote" class="text-[11px] text-slate-400 leading-relaxed"></p>
-    </section>
-
-    <!-- Bodování výkonu v aplikaci (neovlivňuje export pro Stravu) -->
-    <section class="surface-card rounded-3xl p-4 sm:p-6 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-slate-800/80">
-        <div>
-          <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider accent-pill-amber mb-1.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
-            Zátěž, index &amp; srovnání s běžci
-          </div>
-          <h3 class="text-base sm:text-lg font-bold text-white">Bodování a srovnání výkonu</h3>
-          <p class="text-xs text-slate-400 mt-0.5">Kombinuje tréninkovou zátěž (TRIMP/Strava), běžecký index (RAI) a kontextové srovnání s hobby běžci.</p>
-        </div>
-        <div class="flex items-center gap-3 bg-[#070b14]/90 border border-slate-800 rounded-xl px-3.5 py-2 tabular-nums">
+      <section class="surface-card rounded-2xl p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div>
-            <div class="text-[10px] uppercase tracking-wider text-slate-400">Celkem bodů</div>
-            <div id="totalPerformancePoints" class="text-lg font-bold text-emerald-400">0 b</div>
+            <h3 class="text-sm font-bold text-white">Profil tréninku (rozbalené úseky)</h3>
+            <p class="text-xs text-slate-400">Sloupce zobrazují rychlost (zelená / fialová u kol) a sklon v %</p>
           </div>
-          <div class="h-7 w-px bg-slate-800"></div>
+          <div id="profileSummaryStats" class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-300 tabular-nums"></div>
+        </div>
+
+        <div id="workoutChart" class="h-36 bg-[#090d18]/80 border border-slate-800/75 rounded-xl p-3.5 flex items-end gap-1.5 overflow-x-auto"></div>
+      </section>
+    </div>
+
+    <!-- PLOCHA 2: PLÁN -->
+    <div id="screen-plan" data-screen-panel="plan" class="hidden space-y-4">
+      <section class="surface-card rounded-2xl p-4 sm:p-6 space-y-5 border border-slate-800/90">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 pb-4 border-b border-slate-800/80">
           <div>
-            <div class="text-[10px] uppercase tracking-wider text-slate-400">Srovnání / Úroveň</div>
-            <div id="performanceRankBadge" class="text-xs font-bold text-amber-300">Začátečník</div>
+            <div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-emerald-400 mb-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              Skladba tréninku
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-white">Editor tréninkového plánu</h3>
+            <p class="text-xs text-slate-400 mt-0.5">Stavte trénink z jednotlivých úseků nebo opakovaných kol • automaticky se ukládá</p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+            <select id="presetSelect" onchange="loadSelectedPreset()" class="touch-btn bg-[#0a0f1c] border border-slate-700/90 hover:border-slate-600 text-slate-200 text-xs font-medium rounded-xl px-3.5 py-2 focus:outline-none focus:border-emerald-500 transition">
+              <option value="">Šablony tréninků…</option>
+              <option value="intervals_400">Intervaly 6× (2 min rychle + 1:30 klus)</option>
+              <option value="hills">Kopce 5× (2 min 6% sklon + 2 min rovina)</option>
+              <option value="tempo">Tempový běh (10 min rozklus + 20 min tempo + 5 min výklus)</option>
+              <option value="easy">Lehký regenerační běh (30 min)</option>
+            </select>
+            <button onclick="resetToBlankPlan()" class="touch-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 active:scale-[0.99] border border-slate-700/90 text-slate-300 transition">
+              Vyčistit plán
+            </button>
           </div>
         </div>
-      </div>
 
-      <!-- Kalibrace tepových limitů pro přesnější TRIMP zátěž -->
-      <div class="flex flex-wrap items-center justify-between gap-2 bg-[#070b14]/70 border border-slate-800/80 rounded-xl px-3.5 py-2.5 text-xs">
-        <span class="text-slate-400 font-medium">Kalibrace tepu pro zátěž (volitelné):</span>
-        <div class="flex flex-wrap items-center gap-3 tabular-nums">
-          <label class="flex items-center gap-1.5 text-slate-300">
-            <span>Max TF:</span>
-            <input id="hrMaxInput" type="number" min="130" max="230" value="192" onchange="updatePhysioSettings()"
-              class="w-16 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-center font-bold text-rose-300" />
-            <span class="text-[11px] text-slate-500">bpm</span>
-          </label>
-          <label class="flex items-center gap-1.5 text-slate-300">
-            <span>Klidová TF:</span>
-            <input id="hrRestInput" type="number" min="35" max="110" value="60" onchange="updatePhysioSettings()"
-              class="w-16 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-center font-bold text-sky-300" />
-            <span class="text-[11px] text-slate-500">bpm</span>
-          </label>
+        <div class="space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-sky-400">Doporučené běhy podle historie</span>
+            <span id="smartRecContext" class="text-[11px] text-slate-400"></span>
+          </div>
+          <div id="smartRecommendationsContainer" class="grid grid-cols-1 md:grid-cols-3 gap-2.5"></div>
         </div>
-      </div>
 
-      <div id="performanceScoreboardContainer" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs"></div>
-      <div id="peerBenchmarkContainer" class="bg-[#070b14]/80 border border-slate-800/80 rounded-2xl p-3.5 space-y-2.5 text-xs"></div>
-    </section>
+        <div class="bg-[#090d18]/75 border border-slate-800/80 rounded-2xl p-3 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Přidat do plánu</span>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button onclick="addStandaloneStep('Rozklus', 600, 8.5, 0)" class="step-btn px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-slate-300 border border-slate-800 transition">
+                + Rozklus 10m
+              </button>
+              <button onclick="addStandaloneStep('Rychlý úsek', 120, 13.5, 0)" class="step-btn px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-slate-300 border border-slate-800 transition">
+                + Interval 2m
+              </button>
+              <button onclick="addStandaloneStep('Kopec', 180, 9.5, 6.0)" class="step-btn px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-slate-300 border border-slate-800 transition">
+                + Kopec 6%
+              </button>
+              <button onclick="addStandaloneStep('Výklus', 300, 7.5, 0)" class="step-btn px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-slate-300 border border-slate-800 transition">
+                + Výklus 5m
+              </button>
+            </div>
+          </div>
 
-    <!-- Historie dokončených běhů a export -->
-    <section class="surface-card rounded-2xl p-4 sm:p-5">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <div>
-          <h3 class="text-base font-bold text-white">Historie běhů a export pro Stravu</h3>
-          <p class="text-xs text-slate-400">Stáhněte soubor .FIT (doporučeno) nebo .TCX a nahrajte na strava.com/upload/select</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button onclick="addStandaloneStep('Nový úsek', 180, 10.0, 0)" class="touch-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-emerald-500/15 hover:bg-emerald-500/25 active:scale-[0.99] text-emerald-300 border border-emerald-500/35 transition flex items-center justify-center gap-2">
+              <span class="text-base leading-none">+</span>
+              <span>Samostatný úsek</span>
+            </button>
+            <button onclick="addLoopBlock()" class="touch-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-indigo-500/15 hover:bg-indigo-500/25 active:scale-[0.99] text-indigo-300 border border-indigo-500/35 transition flex items-center justify-center gap-2">
+              <span class="text-sm leading-none">↻</span>
+              <span>Opakované kolo (intervaly)</span>
+            </button>
+          </div>
         </div>
-        <div class="flex items-center gap-3">
-          <button onclick="exportAllBackupJSON()" class="step-btn px-2.5 py-1 rounded-lg text-xs text-sky-400 hover:text-sky-300 bg-slate-950/60 border border-slate-800 transition">Záloha (.JSON)</button>
-          <button onclick="clearHistory()" class="step-btn px-2.5 py-1 rounded-lg text-xs text-slate-400 hover:text-rose-400 bg-slate-950/60 border border-slate-800 transition">Smazat</button>
+
+        <div id="planItemsContainer" class="space-y-3.5"></div>
+      </section>
+    </div>
+
+    <!-- PLOCHA 3: VÝKON & PREDIKCE -->
+    <div id="screen-performance" data-screen-panel="performance" class="hidden space-y-4">
+      <section class="surface-card rounded-3xl p-4 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-slate-800/80">
+          <div>
+            <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider accent-pill-cyan mb-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-cyan-300"></span>
+              Prediktivní model tempa
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-white">Predikce času běhu</h3>
+            <p id="racePredictionBasis" class="text-xs text-slate-400 mt-0.5">Vážený odhad z více běhů s korekcí převýšení a délky úseku</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs tabular-nums">
+            <div class="flex items-center gap-1.5 bg-[#070b14]/90 border border-slate-800 rounded-xl px-3 py-2">
+              <span class="text-slate-400">Ekv. tempo:</span>
+              <strong id="predictionRefPace" class="text-cyan-300">--:-- /km</strong>
+            </div>
+            <div class="flex items-center gap-1.5 bg-[#070b14]/90 border border-slate-800 rounded-xl px-3 py-2">
+              <span class="text-slate-400">Spolehlivost:</span>
+              <strong id="predictionConfidenceVal" class="text-emerald-300">Orientační</strong>
+            </div>
+          </div>
         </div>
-      </div>
-      <div id="historyContainer" class="space-y-2.5"></div>
-    </section>
+        <div id="racePredictionsContainer" class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs"></div>
+        <p id="racePredictionNote" class="text-[11px] text-slate-400 leading-relaxed"></p>
+      </section>
+
+      <section class="surface-card rounded-3xl p-4 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-slate-800/80">
+          <div>
+            <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider accent-pill-amber mb-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
+              Zátěž, index &amp; srovnání s běžci
+            </div>
+            <h3 class="text-base sm:text-lg font-bold text-white">Bodování a srovnání výkonu</h3>
+            <p class="text-xs text-slate-400 mt-0.5">Kombinuje tréninkovou zátěž (TRIMP/Strava), běžecký index (RAI) a kontextové srovnání s hobby běžci.</p>
+          </div>
+          <div class="flex items-center gap-3 bg-[#070b14]/90 border border-slate-800 rounded-xl px-3.5 py-2 tabular-nums">
+            <div>
+              <div class="text-[10px] uppercase tracking-wider text-slate-400">Celkem bodů</div>
+              <div id="totalPerformancePoints" class="text-lg font-bold text-emerald-400">0 b</div>
+            </div>
+            <div class="h-7 w-px bg-slate-800"></div>
+            <div>
+              <div class="text-[10px] uppercase tracking-wider text-slate-400">Srovnání / Úroveň</div>
+              <div id="performanceRankBadge" class="text-xs font-bold text-amber-300">Začátečník</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 bg-[#070b14]/70 border border-slate-800/80 rounded-xl px-3.5 py-2.5 text-xs">
+          <span class="text-slate-400 font-medium">Kalibrace tepu pro zátěž (volitelné):</span>
+          <div class="flex flex-wrap items-center gap-3 tabular-nums">
+            <label class="flex items-center gap-1.5 text-slate-300">
+              <span>Max TF:</span>
+              <input id="hrMaxInput" type="number" min="130" max="230" value="192" onchange="updatePhysioSettings()"
+                class="w-16 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-center font-bold text-rose-300" />
+              <span class="text-[11px] text-slate-500">bpm</span>
+            </label>
+            <label class="flex items-center gap-1.5 text-slate-300">
+              <span>Klidová TF:</span>
+              <input id="hrRestInput" type="number" min="35" max="110" value="60" onchange="updatePhysioSettings()"
+                class="w-16 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-center font-bold text-sky-300" />
+              <span class="text-[11px] text-slate-500">bpm</span>
+            </label>
+          </div>
+        </div>
+
+        <div id="performanceScoreboardContainer" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs"></div>
+        <div id="peerBenchmarkContainer" class="bg-[#070b14]/80 border border-slate-800/80 rounded-2xl p-3.5 space-y-2.5 text-xs"></div>
+      </section>
+    </div>
+
+    <!-- PLOCHA 4: HISTORIE & EXPORT -->
+    <div id="screen-history" data-screen-panel="history" class="hidden space-y-4">
+      <section class="surface-card rounded-2xl p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h3 class="text-base font-bold text-white">Historie běhů a export pro Stravu</h3>
+            <p class="text-xs text-slate-400">Stáhněte soubor .FIT (doporučeno) nebo .TCX a nahrajte na strava.com/upload/select</p>
+          </div>
+          <div class="flex items-center gap-3">
+            <button onclick="exportAllBackupJSON()" class="step-btn px-2.5 py-1 rounded-lg text-xs text-sky-400 hover:text-sky-300 bg-slate-950/60 border border-slate-800 transition">Záloha (.JSON)</button>
+            <button onclick="clearHistory()" class="step-btn px-2.5 py-1 rounded-lg text-xs text-slate-400 hover:text-rose-400 bg-slate-950/60 border border-slate-800 transition">Smazat</button>
+          </div>
+        </div>
+        <div id="historyContainer" class="space-y-2.5"></div>
+      </section>
+    </div>
 
   </main>
 
+  <!-- Spodní navigace pro mobil -->
+  <nav aria-label="Rychlá navigace mezi plochami" class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-[#090e1a]/95 backdrop-blur-xl border-t border-slate-800/80 safe-bottom-nav">
+    <div class="max-w-5xl mx-auto px-2 pt-1.5 grid grid-cols-4 gap-1">
+      <button data-screen="live" onclick="switchScreen('live')" class="screen-tab flex flex-col items-center justify-center py-1.5 rounded-xl border text-[11px] font-bold transition tab-btn-active">
+        <span class="text-sm leading-none mb-0.5">🏃</span>
+        <span>Běh</span>
+      </button>
+      <button data-screen="plan" onclick="switchScreen('plan')" class="screen-tab flex flex-col items-center justify-center py-1.5 rounded-xl border text-[11px] font-bold transition tab-btn-idle">
+        <span class="text-sm leading-none mb-0.5">🛠️</span>
+        <span>Plán</span>
+      </button>
+      <button data-screen="performance" onclick="switchScreen('performance')" class="screen-tab flex flex-col items-center justify-center py-1.5 rounded-xl border text-[11px] font-bold transition tab-btn-idle">
+        <span class="text-sm leading-none mb-0.5">📈</span>
+        <span>Výkon</span>
+      </button>
+      <button data-screen="history" onclick="switchScreen('history')" class="screen-tab flex flex-col items-center justify-center py-1.5 rounded-xl border text-[11px] font-bold transition tab-btn-idle">
+        <span class="text-sm leading-none mb-0.5">📁</span>
+        <span>Historie</span>
+      </button>
+    </div>
+  </nav>
+
   <script>
-    // =========================================================================
+    const STORAGE_SCREEN_KEY = 'ftms_treadmill_screen_v13';
+    let currentScreen = 'live';
+
+    function switchScreen(screenName, persist = true) {
+      const valid = ['live', 'plan', 'performance', 'history'];
+      const target = valid.includes(screenName) ? screenName : 'live';
+      currentScreen = target;
+
+      document.querySelectorAll('[data-screen-panel]').forEach((panel) => {
+        const isMatch = panel.getAttribute('data-screen-panel') === target;
+        panel.classList.toggle('hidden', !isMatch);
+      });
+
+      document.querySelectorAll('.screen-tab').forEach((btn) => {
+        const isMatch = btn.getAttribute('data-screen') === target;
+        btn.classList.toggle('tab-btn-active', isMatch);
+        btn.classList.toggle('tab-btn-idle', !isMatch);
+      });
+
+      if (persist) {
+        try { localStorage.setItem(STORAGE_SCREEN_KEY, target); } catch (e) {}
+      }
+
+      if (target === 'live' && typeof updatePlanStatsAndChart === 'function') {
+        updatePlanStatsAndChart();
+      } else if (target === 'performance' && typeof renderPerformanceScoreboard === 'function') {
+        renderPerformanceScoreboard();
+      } else if (target === 'history' && typeof renderHistory === 'function') {
+        renderHistory();
+      }
+    }
+
+// =========================================================================
     // 1. DATOVÝ MODEL A STAV APLIKACE
     // =========================================================================
-    const STORAGE_PLAN_KEY = 'ftms_treadmill_plan_v12';
-    const STORAGE_HISTORY_KEY = 'ftms_treadmill_history_v12';
+    const STORAGE_PLAN_KEY = 'ftms_treadmill_plan_v13';
+    const STORAGE_HISTORY_KEY = 'ftms_treadmill_history_v13';
 
     function uid() {
       return 'id_' + Math.random().toString(36).slice(2, 10);
@@ -1898,7 +1975,7 @@
     // =========================================================================
     // 5B. PREDIKCE ČASU, POKROČILÉ HODNOCENÍ A SROVNÁNÍ S VEŘEJNÝMI BĚŽCI
     // =========================================================================
-    const STORAGE_PHYSIO_KEY = 'ftms_treadmill_physio_v12';
+    const STORAGE_PHYSIO_KEY = 'ftms_treadmill_physio_v13';
 
     function loadPhysioSettings() {
       try {
@@ -2794,7 +2871,14 @@
       }, 100);
     }
 
-    window.addEventListener('DOMContentLoaded', init);
+    
+
+    window.addEventListener('DOMContentLoaded', () => {
+      init();
+      let savedScreen = 'live';
+      try { savedScreen = localStorage.getItem(STORAGE_SCREEN_KEY) || 'live'; } catch (e) {}
+      switchScreen(savedScreen, false);
+    });
   </script>
 </body>
 </html>
