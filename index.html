@@ -80,6 +80,45 @@
       min-height: 36px;
       min-width: 36px;
     }
+    .telemetry-hero {
+      background:
+        radial-gradient(900px 260px at 85% -20%, rgba(16, 185, 129, 0.14), transparent 60%),
+        radial-gradient(700px 220px at 15% 0%, rgba(56, 189, 248, 0.10), transparent 60%),
+        linear-gradient(180deg, rgba(17, 26, 46, 0.92) 0%, rgba(10, 15, 29, 0.95) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      box-shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.85), inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+    }
+    .surface-card {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.86) 0%, rgba(10, 15, 28, 0.90) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      box-shadow: 0 18px 42px -24px rgba(0, 0, 0, 0.78), inset 0 1px 0 0 rgba(255, 255, 255, 0.03);
+    }
+    .metric-tile {
+      background: linear-gradient(180deg, rgba(12, 19, 36, 0.88) 0%, rgba(7, 11, 22, 0.92) 100%);
+      border: 1px solid rgba(148, 163, 184, 0.13);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.03);
+      transition: transform 0.16s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .metric-tile:hover {
+      border-color: rgba(56, 189, 248, 0.32);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px -16px rgba(16, 185, 129, 0.25);
+    }
+    .accent-pill-emerald {
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      color: #6ee7b7;
+    }
+    .accent-pill-cyan {
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.28);
+      color: #67e8f9;
+    }
+    .accent-pill-amber {
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.28);
+      color: #fcd34d;
+    }
     ::-webkit-scrollbar { width: 5px; height: 5px; }
     ::-webkit-scrollbar-track { background: #090e1a; }
     ::-webkit-scrollbar-thumb { background: #263349; border-radius: 9999px; }
@@ -147,7 +186,7 @@
     </div>
 
     <!-- Hlavní panel probíhajícího tréninku -->
-    <section class="surface-card rounded-2xl p-4 sm:p-6">
+    <section class="telemetry-hero rounded-3xl p-4 sm:p-6">
       <div class="flex items-start justify-between gap-3 mb-4">
         <div class="min-w-0">
           <div class="flex flex-wrap items-center gap-1.5">
@@ -345,44 +384,44 @@
       <div id="planItemsContainer" class="space-y-3.5"></div>
     </section>
 
-    <!-- Predikce běžeckých časů (Riegelův model + korekce převýšení a tréninkové zátěže) -->
-    <section class="surface-card rounded-2xl p-4 sm:p-5 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800/80">
+    <!-- Predikce běžeckých časů (vážený Riegelův model + korekce převýšení a spolehlivosti) -->
+    <section class="surface-card rounded-3xl p-4 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-slate-800/80">
         <div>
-          <div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-cyan-400 mb-0.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
-            Odhad tempa a výkonnosti
+          <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider accent-pill-cyan mb-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-cyan-300"></span>
+            Prediktivní model tempa
           </div>
-          <h3 class="text-base font-bold text-white">Predikce času běhu</h3>
-          <p id="racePredictionBasis" class="text-xs text-slate-400">Riegelův model s ekvivalentem převýšení a vytrvalostní korekcí</p>
+          <h3 class="text-base sm:text-lg font-bold text-white">Predikce času běhu</h3>
+          <p id="racePredictionBasis" class="text-xs text-slate-400 mt-0.5">Vážený odhad z více běhů s korekcí převýšení a délky úseku</p>
         </div>
         <div class="flex flex-wrap items-center gap-2 text-xs tabular-nums">
-          <div class="flex items-center gap-1.5 bg-[#090d18]/80 border border-slate-800/80 rounded-xl px-3 py-2">
+          <div class="flex items-center gap-1.5 bg-[#070b14]/90 border border-slate-800 rounded-xl px-3 py-2">
             <span class="text-slate-400">Ekv. tempo:</span>
             <strong id="predictionRefPace" class="text-cyan-300">--:-- /km</strong>
           </div>
-          <div class="flex items-center gap-1.5 bg-[#090d18]/80 border border-slate-800/80 rounded-xl px-3 py-2">
-            <span class="text-slate-400">Exponent:</span>
-            <strong id="predictionExponentVal" class="text-emerald-300">1.06</strong>
+          <div class="flex items-center gap-1.5 bg-[#070b14]/90 border border-slate-800 rounded-xl px-3 py-2">
+            <span class="text-slate-400">Spolehlivost:</span>
+            <strong id="predictionConfidenceVal" class="text-emerald-300">Orientační</strong>
           </div>
         </div>
       </div>
-      <div id="racePredictionsContainer" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs"></div>
+      <div id="racePredictionsContainer" class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs"></div>
       <p id="racePredictionNote" class="text-[11px] text-slate-400 leading-relaxed"></p>
     </section>
 
     <!-- Bodování výkonu v aplikaci (neovlivňuje export pro Stravu) -->
-    <section class="surface-card rounded-2xl p-4 sm:p-5 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800/80">
+    <section class="surface-card rounded-3xl p-4 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-slate-800/80">
         <div>
-          <div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-amber-400 mb-0.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+          <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider accent-pill-amber mb-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
             Zátěž, index &amp; srovnání s běžci
           </div>
-          <h3 class="text-base font-bold text-white">Bodování a srovnání výkonu</h3>
-          <p class="text-xs text-slate-400">Kombinuje zátěž (styl Strava), běžecký index (styl Huawei Health) a orientační srovnání s veřejnými běžeckými statistikami.</p>
+          <h3 class="text-base sm:text-lg font-bold text-white">Bodování a srovnání výkonu</h3>
+          <p class="text-xs text-slate-400 mt-0.5">Kombinuje tréninkovou zátěž (TRIMP/Strava), běžecký index (RAI) a kontextové srovnání s hobby běžci.</p>
         </div>
-        <div class="flex items-center gap-3 bg-[#090d18]/80 border border-slate-800/80 rounded-xl px-3.5 py-2 tabular-nums">
+        <div class="flex items-center gap-3 bg-[#070b14]/90 border border-slate-800 rounded-xl px-3.5 py-2 tabular-nums">
           <div>
             <div class="text-[10px] uppercase tracking-wider text-slate-400">Celkem bodů</div>
             <div id="totalPerformancePoints" class="text-lg font-bold text-emerald-400">0 b</div>
@@ -394,8 +433,28 @@
           </div>
         </div>
       </div>
-      <div id="performanceScoreboardContainer" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs"></div>
-      <div id="peerBenchmarkContainer" class="bg-[#090d18]/75 border border-slate-800/80 rounded-xl p-3.5 space-y-2.5 text-xs"></div>
+
+      <!-- Kalibrace tepových limitů pro přesnější TRIMP zátěž -->
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-[#070b14]/70 border border-slate-800/80 rounded-xl px-3.5 py-2.5 text-xs">
+        <span class="text-slate-400 font-medium">Kalibrace tepu pro zátěž (volitelné):</span>
+        <div class="flex flex-wrap items-center gap-3 tabular-nums">
+          <label class="flex items-center gap-1.5 text-slate-300">
+            <span>Max TF:</span>
+            <input id="hrMaxInput" type="number" min="130" max="230" value="192" onchange="updatePhysioSettings()"
+              class="w-16 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-center font-bold text-rose-300" />
+            <span class="text-[11px] text-slate-500">bpm</span>
+          </label>
+          <label class="flex items-center gap-1.5 text-slate-300">
+            <span>Klidová TF:</span>
+            <input id="hrRestInput" type="number" min="35" max="110" value="60" onchange="updatePhysioSettings()"
+              class="w-16 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-center font-bold text-sky-300" />
+            <span class="text-[11px] text-slate-500">bpm</span>
+          </label>
+        </div>
+      </div>
+
+      <div id="performanceScoreboardContainer" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs"></div>
+      <div id="peerBenchmarkContainer" class="bg-[#070b14]/80 border border-slate-800/80 rounded-2xl p-3.5 space-y-2.5 text-xs"></div>
     </section>
 
     <!-- Historie dokončených běhů a export -->
@@ -419,8 +478,8 @@
     // =========================================================================
     // 1. DATOVÝ MODEL A STAV APLIKACE
     // =========================================================================
-    const STORAGE_PLAN_KEY = 'ftms_treadmill_plan_v11';
-    const STORAGE_HISTORY_KEY = 'ftms_treadmill_history_v11';
+    const STORAGE_PLAN_KEY = 'ftms_treadmill_plan_v12';
+    const STORAGE_HISTORY_KEY = 'ftms_treadmill_history_v12';
 
     function uid() {
       return 'id_' + Math.random().toString(36).slice(2, 10);
@@ -1839,26 +1898,59 @@
     // =========================================================================
     // 5B. PREDIKCE ČASU, POKROČILÉ HODNOCENÍ A SROVNÁNÍ S VEŘEJNÝMI BĚŽCI
     // =========================================================================
-    // Orientační referenční hodnoty z veřejně dostupných rekreačních běžeckých statistik
-    // (např. Strava Year in Sport / veřejné výsledkové listiny hobby běžců):
-    // - typický rekreační průměr na 5 km: ~28–31 min (~9.7–10.7 km/h), na 10 km: ~60–66 min
-    // - pokročilý hobby běžec (cca top 15–20 %): 5 km kolem ~22–24 min (~12.5–13.6 km/h)
+    const STORAGE_PHYSIO_KEY = 'ftms_treadmill_physio_v12';
+
+    function loadPhysioSettings() {
+      try {
+        const raw = localStorage.getItem(STORAGE_PHYSIO_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          return {
+            hrMax: Math.max(130, Math.min(230, parseInt(p.hrMax, 10) || 192)),
+            hrRest: Math.max(35, Math.min(110, parseInt(p.hrRest, 10) || 60))
+          };
+        }
+      } catch (e) {}
+      return { hrMax: 192, hrRest: 60 };
+    }
+
+    let physioSettings = loadPhysioSettings();
+
+    function syncPhysioInputs() {
+      const maxEl = document.getElementById('hrMaxInput');
+      const restEl = document.getElementById('hrRestInput');
+      if (maxEl) maxEl.value = physioSettings.hrMax;
+      if (restEl) restEl.value = physioSettings.hrRest;
+    }
+
+    function updatePhysioSettings() {
+      const maxEl = document.getElementById('hrMaxInput');
+      const restEl = document.getElementById('hrRestInput');
+      const hrMax = Math.max(130, Math.min(230, parseInt(maxEl?.value, 10) || 192));
+      const hrRest = Math.max(35, Math.min(110, parseInt(restEl?.value, 10) || Math.max(35, hrMax - 60)));
+      physioSettings = {
+        hrMax,
+        hrRest: Math.min(hrRest, hrMax - 40)
+      };
+      try {
+        localStorage.setItem(STORAGE_PHYSIO_KEY, JSON.stringify(physioSettings));
+      } catch (e) {}
+      syncPhysioInputs();
+      renderPerformanceScoreboard();
+    }
+
     const PUBLIC_BENCHMARKS = {
-      km5AvgMin: 29.5,      // průměr hobby běžců (min)
-      km5GoodMin: 23.0,     // svižný hobby běžec (min)
+      km5AvgMin: 29.5,
+      km5GoodMin: 23.0,
       km10AvgMin: 62.0,
-      km10GoodMin: 48.0,
-      avgRunDistKm: 5.4,    // běžná délka jednoho rekreačního běhu
-      avgRunSpeedKmh: 10.2  // běžné průměrné tempo rekreačního běhu
+      km10GoodMin: 48.0
     };
 
     function getEquivalentFlatSpeedKmh(w) {
       const durSec = Math.max(1, Number(w.durationSec || 0));
       const distKm = Math.max(0, Number(w.distanceMeters || 0) / 1000);
       const elevM = Math.max(0, Number(w.elevationMeters || 0));
-      const speedKmh = distKm / (durSec / 3600);
-      // Přibližný ekvivalent roviny: každých 100 m nastoupaných přidá přibližně ekvivalent ~0.7 km rovinné náročnosti
-      const eqDistKm = distKm + (elevM / 100) * 0.7;
+      const eqDistKm = distKm + (elevM / 100) * 0.65;
       return eqDistKm / (durSec / 3600);
     }
 
@@ -1869,27 +1961,28 @@
       const avgSpeedKmh = durMin > 0 ? (distKm / (durMin / 60)) : 0;
       const eqSpeedKmh = getEquivalentFlatSpeedKmh(w);
 
-      // 1) Tréninková zátěž (inspirováno Strava Relative Effort / TRIMP)
-      const hrRatio = (typeof w.avgHR === 'number' && w.avgHR > 45 && w.avgHR < 220)
-        ? Math.max(0.45, Math.min(1.4, (w.avgHR - 65) / 115))
-        : Math.max(0.45, Math.min(1.3, (eqSpeedKmh + elevM * 0.03) / 11.5));
+      const hrrSpan = Math.max(40, physioSettings.hrMax - physioSettings.hrRest);
+      let intensityFactor;
+      if (typeof w.avgHR === 'number' && w.avgHR > 35 && w.avgHR < 235) {
+        const hrr = Math.max(0.15, Math.min(1.15, (w.avgHR - physioSettings.hrRest) / hrrSpan));
+        intensityFactor = 0.55 + hrr * 1.15;
+      } else {
+        intensityFactor = Math.max(0.5, Math.min(1.35, eqSpeedKmh / 10.5));
+      }
 
-      const effortLoad = Math.round(durMin * hrRatio * 4.2);
+      const effortLoad = Math.round(durMin * intensityFactor * 3.8);
 
-      // 2) Běžecký index RAI (inspirováno Huawei Health Running Ability Index)
-      // Zohledňuje ekvivalentní rychlost, délku tréninku a případnou tepovou efektivitu
-      const enduranceFactor = 1 + Math.min(0.14, Math.max(0, (distKm - 3) * 0.015));
-      const hrEfficiency = (typeof w.avgHR === 'number' && w.avgHR > 70 && w.avgHR < 210 && eqSpeedKmh > 3)
-        ? Math.max(0.85, Math.min(1.25, (eqSpeedKmh * 13.5) / w.avgHR))
+      const enduranceFactor = 1 + Math.min(0.12, Math.max(0, (distKm - 3) * 0.012));
+      const hrEfficiency = (typeof w.avgHR === 'number' && w.avgHR > 70 && w.avgHR < 215 && eqSpeedKmh > 3)
+        ? Math.max(0.85, Math.min(1.22, (eqSpeedKmh * 13.5) / w.avgHR))
         : 1.0;
 
-      const runningIndex = Math.max(15, Math.min(85, Math.round((eqSpeedKmh * 3.15 * enduranceFactor + Math.min(16, distKm * 1.2)) * hrEfficiency)));
+      const runningIndex = Math.max(15, Math.min(85, Math.round((eqSpeedKmh * 3.1 * enduranceFactor + Math.min(14, distKm * 1.1)) * hrEfficiency)));
 
-      // 3) Celkové body tréninku
-      const distPts = distKm * 35;
+      const distPts = distKm * 36;
       const elevPts = elevM * 0.85;
-      const speedBonus = avgSpeedKmh > 8 ? (avgSpeedKmh - 8) * durMin * 1.35 : 0;
-      const total = Math.max(15, Math.round(distPts + elevPts + speedBonus + effortLoad * 0.45));
+      const tempoPts = avgSpeedKmh > 8.5 ? (avgSpeedKmh - 8.5) * Math.min(45, durMin) * 1.1 : 0;
+      const total = Math.max(15, Math.round(distPts + elevPts + tempoPts + effortLoad * 0.4));
 
       let grade = 'C';
       let label = 'Udržovací zátěž';
@@ -1928,12 +2021,9 @@
     }
 
     function estimatePeerPercentile(eqSpeedKmh, avgDistKm) {
-      // Orientační odhad percentilu (0–99 %) vůči veřejným hobby statistikám:
-      // kombinuje ekvivalentní rychlost (váha 70 %) a objem běhu (váha 30 %).
-      const speedScore = Math.max(0, Math.min(100, ((eqSpeedKmh - 6.5) / (15.5 - 6.5)) * 100));
-      const distScore = Math.max(0, Math.min(100, (avgDistKm / 12.0) * 100));
-      const rawPct = Math.round(speedScore * 0.7 + distScore * 0.3);
-      const percentile = Math.max(5, Math.min(99, rawPct));
+      const speedScore = Math.max(0, Math.min(100, ((eqSpeedKmh - 7.0) / (15.0 - 7.0)) * 100));
+      const distScore = Math.max(0, Math.min(100, (avgDistKm / 10.0) * 100));
+      const percentile = Math.max(5, Math.min(99, Math.round(speedScore * 0.75 + distScore * 0.25)));
 
       let summary = 'Rekreační rozběh – pod průměrem hobby běžců';
       let tone = 'text-slate-300';
@@ -1951,10 +2041,34 @@
       return { percentile, summary, tone };
     }
 
+    function computeWeightedReference(runs) {
+      const slice = runs.slice(0, 6);
+      let weightSum = 0;
+      let weightedSpeedSum = 0;
+      let weightedDistSum = 0;
+
+      slice.forEach((w, idx) => {
+        const distKm = Math.max(0.5, (w.distanceMeters || 0) / 1000);
+        const recencyWeight = Math.pow(0.85, idx);
+        const distWeight = Math.min(2.2, 0.7 + distKm * 0.25);
+        const weight = recencyWeight * distWeight;
+        const eqSpd = getEquivalentFlatSpeedKmh(w);
+
+        weightSum += weight;
+        weightedSpeedSum += eqSpd * weight;
+        weightedDistSum += distKm * weight;
+      });
+
+      const refEqSpeedKmh = weightSum > 0 ? (weightedSpeedSum / weightSum) : 10.0;
+      const refDistKm = weightSum > 0 ? (weightedDistSum / weightSum) : 5.0;
+      const refTimeSec = Math.max(30, Math.round((refDistKm / Math.max(0.5, refEqSpeedKmh)) * 3600));
+      return { refDistKm, refTimeSec, refEqSpeedKmh, sampleCount: slice.length };
+    }
+
     function renderRacePredictions() {
       const basisEl = document.getElementById('racePredictionBasis');
       const refPaceEl = document.getElementById('predictionRefPace');
-      const expEl = document.getElementById('predictionExponentVal');
+      const confEl = document.getElementById('predictionConfidenceVal');
       const boxEl = document.getElementById('racePredictionsContainer');
       const noteEl = document.getElementById('racePredictionNote');
       if (!basisEl || !refPaceEl || !boxEl) return;
@@ -1963,47 +2077,52 @@
       let refTimeSec = 0;
       let refEqSpeedKmh = 0;
       let basisText = '';
+      let confidenceLabel = 'Orientační';
       let isFromHistory = false;
 
       const validRuns = (workoutHistory || []).filter(w => (w.distanceMeters || 0) >= 500 && (w.durationSec || 0) >= 60);
       if (validRuns.length > 0) {
         isFromHistory = true;
-        // Vybere běh s nejvyšší ekvivalentní rychlostí (včetně převýšení)
-        const bestRun = validRuns.reduce((best, cur) => {
-          return getEquivalentFlatSpeedKmh(cur) > getEquivalentFlatSpeedKmh(best) ? cur : best;
-        }, validRuns[0]);
+        const wRef = computeWeightedReference(validRuns);
+        refDistKm = wRef.refDistKm;
+        refTimeSec = wRef.refTimeSec;
+        refEqSpeedKmh = wRef.refEqSpeedKmh;
+        basisText = `Vážený průměr z ${wRef.sampleCount} běhů (Ø délka ${refDistKm.toFixed(2)} km, ekv. ${refEqSpeedKmh.toFixed(1)} km/h)`;
 
-        refDistKm = bestRun.distanceMeters / 1000;
-        refEqSpeedKmh = getEquivalentFlatSpeedKmh(bestRun);
-        refTimeSec = Math.max(30, Math.round((refDistKm / Math.max(0.5, refEqSpeedKmh)) * 3600));
-        basisText = `Z nejefektivnějšího běhu (${refDistKm.toFixed(2)} km, ekv. ${refEqSpeedKmh.toFixed(1)} km/h)`;
+        const maxDist = Math.max(...validRuns.map(r => (r.distanceMeters || 0) / 1000));
+        if (maxDist >= 10 && validRuns.length >= 3) {
+          confidenceLabel = 'Vyšší (delší běhy)';
+        } else if (maxDist >= 5 && validRuns.length >= 2) {
+          confidenceLabel = 'Střední';
+        } else {
+          confidenceLabel = 'Orientační (kratší běhy)';
+        }
       } else {
         const steps = getExpandedSteps();
         const planDistKm = steps.reduce((acc, s) => acc + s.speed * (s.duration / 3600), 0);
         const planElevM = steps.reduce((acc, s) => acc + (s.speed * (s.duration / 3600) * 1000) * (s.incline / 100), 0);
         const planSec = steps.reduce((acc, s) => acc + s.duration, 0);
         if (planDistKm >= 0.5 && planSec > 0) {
-          const eqDistKm = planDistKm + (planElevM / 100) * 0.7;
+          const eqDistKm = planDistKm + (planElevM / 100) * 0.65;
           refDistKm = planDistKm;
           refEqSpeedKmh = eqDistKm / (planSec / 3600);
           refTimeSec = Math.max(30, Math.round((refDistKm / Math.max(0.5, refEqSpeedKmh)) * 3600));
-          basisText = `Z aktuálního plánu (${planDistKm.toFixed(2)} km • +${Math.round(planElevM)} m)`;
+          basisText = `Odhad z aktuálního plánu (${planDistKm.toFixed(2)} km • +${Math.round(planElevM)} m)`;
+          confidenceLabel = 'Z plánu';
         }
       }
 
       if (refDistKm <= 0 || refTimeSec <= 0) {
         refPaceEl.textContent = '--:-- /km';
+        if (confEl) confEl.textContent = 'Bez dat';
         basisEl.textContent = 'Přidejte úseky do plánu nebo dokončete první běh pro výpočet časů.';
         boxEl.innerHTML = '';
         if (noteEl) noteEl.textContent = '';
         return;
       }
 
-      // Jemná úprava exponentu podle toho, jak dlouhý byl referenční úsek:
-      // kratší než 3 km -> mírně konzervativnější (1.08), delší úseky -> 1.05–1.06
+      if (confEl) confEl.textContent = confidenceLabel;
       const exponent = refDistKm < 2.0 ? 1.08 : (refDistKm < 5.0 ? 1.065 : 1.055);
-      if (expEl) expEl.textContent = exponent.toFixed(3).replace(/0+$/, '').replace(/\.$/, '');
-
       refPaceEl.textContent = `${formatPace(refEqSpeedKmh)} /km`;
       basisEl.textContent = basisText;
 
@@ -2017,12 +2136,11 @@
       boxEl.innerHTML = targets.map(t => {
         const basePredSec = Math.max(10, Math.round(refTimeSec * Math.pow(t.km / refDistKm, exponent)));
         const predSpeedKmh = t.km / (basePredSec / 3600);
-        // Rozmezí ±4 % (příznivé podmínky vs. únava / delší vzdálenost)
         const fastSec = Math.max(10, Math.round(basePredSec * 0.96));
         const slowSec = Math.max(10, Math.round(basePredSec * 1.04));
 
         return `
-          <div class="metric-tile rounded-xl p-3">
+          <div class="metric-tile rounded-2xl p-3.5">
             <div class="text-[11px] text-slate-400 font-medium">${t.label}</div>
             <div class="text-base sm:text-lg font-bold text-white mt-0.5 tabular-nums">${formatTime(basePredSec)}</div>
             <div class="text-[11px] text-cyan-300 mt-0.5 tabular-nums">${formatPace(predSpeedKmh)} /km</div>
@@ -2033,12 +2151,13 @@
 
       if (noteEl) {
         noteEl.textContent = isFromHistory
-          ? 'Výpočet převádí výkon na ekvivalentní rovinu (sklon započítán) a uplatňuje Riegelův model. Čím delší je váš nejrychlejší souvislý běh, tím přesnější je odhad na 10 km a půlmaraton.'
-          : 'Orientační odhad podle aktuálního plánu. Jakmile uložíte první odběhnutý běh, predikce se přepne na reálná data z historie.';
+          ? 'Vážený Riegelův model s ekvivalentem převýšení. Běh na pásu postrádá odpor vzduchu a venkovní podmínky, proto berte delší tratě (10 km / půlmaraton) jako orientační.'
+          : 'Orientační odhad z aktuálního plánu. Jakmile uložíte první odběhnutý běh, predikce se přepne na reálná data z historie.';
       }
     }
 
     function renderPerformanceScoreboard() {
+      syncPhysioInputs();
       const totalEl = document.getElementById('totalPerformancePoints');
       const rankEl = document.getElementById('performanceRankBadge');
       const boxEl = document.getElementById('performanceScoreboardContainer');
@@ -2051,18 +2170,18 @@
         totalEl.textContent = '0 b';
         rankEl.textContent = 'Začátečník';
         boxEl.innerHTML = `
-          <div class="metric-tile rounded-xl p-3.5">
+          <div class="metric-tile rounded-2xl p-3.5">
             <div class="text-[11px] text-slate-400">Stav hodnocení</div>
             <div class="text-base font-bold text-white mt-1">Zatím bez odběhnutého tréninku</div>
             <p class="text-[11px] text-slate-400 mt-1">Body se přičtou ve chvíli, kdy dokončíte a uložíte běh (nebo běh v Demo režimu).</p>
           </div>
-          <div class="metric-tile rounded-xl p-3.5">
-            <div class="text-[11px] text-slate-400">Zátěž a běžecký index</div>
+          <div class="metric-tile rounded-2xl p-3.5">
+            <div class="text-[11px] text-slate-400">Zátěž (HRR TRIMP) &amp; RAI</div>
             <p class="text-[11px] text-slate-300 mt-1.5 leading-relaxed">
-              Kombinuje tréninkovou zátěž (styl Strava) a efektivitu tempa / tepu (styl Huawei Health).
+              Zátěž počítá z trvání a tepové rezervy (případně rychlosti a sklonu), RAI hodnotí efektivitu běhu.
             </p>
           </div>
-          <div class="metric-tile rounded-xl p-3.5">
+          <div class="metric-tile rounded-2xl p-3.5">
             <div class="text-[11px] text-slate-400">Třídy výkonu</div>
             <div class="flex flex-wrap gap-1.5 mt-2">
               <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">S ≥ 650 b</span>
@@ -2079,7 +2198,7 @@
               <span class="text-[11px] text-slate-400">Čeká na data</span>
             </div>
             <p class="text-[11px] text-slate-400 leading-relaxed">
-              Po dokončení běhu porovná vaše ekvivalentní tempo a vzdálenost s orientačními veřejnými průměry (např. 5 km kolem ~29,5 min u hobby běžců, svižnější úroveň kolem ~23 min).
+              Po dokončení běhu porovná vaše ekvivalentní tempo a objem s orientačními veřejnými průměry hobby běžců (5 km běžně kolem ~29,5 min, svižnější hobby úroveň kolem ~23 min).
             </p>
           `;
         }
@@ -2105,7 +2224,7 @@
       const latestDt = new Date(latestItem.w.dateIso).toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric' });
 
       boxEl.innerHTML = `
-        <div class="metric-tile rounded-xl p-3.5">
+        <div class="metric-tile rounded-2xl p-3.5">
           <div class="flex items-center justify-between gap-2">
             <span class="text-[11px] text-slate-400">Poslední běh (${latestDt})</span>
             <span class="px-2 py-0.5 rounded-md text-[10px] font-bold border ${latestItem.score.badgeClass}">Třída ${latestItem.score.grade}</span>
@@ -2114,7 +2233,7 @@
           <div class="text-[11px] text-slate-400 mt-0.5">${latestItem.score.label} • Zátěž ${latestItem.score.effortLoad}</div>
         </div>
 
-        <div class="metric-tile rounded-xl p-3.5">
+        <div class="metric-tile rounded-2xl p-3.5">
           <div class="flex items-center justify-between gap-2">
             <span class="text-[11px] text-slate-400">Běžecký index (Ø 5 běhů)</span>
             <span class="text-[11px] font-bold text-emerald-300 tabular-nums">RAI ${avgRunIdx}</span>
@@ -2123,7 +2242,7 @@
           <div class="text-[11px] mt-0.5 ${formStatus.tone}">${formStatus.text}</div>
         </div>
 
-        <div class="metric-tile rounded-xl p-3.5">
+        <div class="metric-tile rounded-2xl p-3.5">
           <div class="text-[11px] text-slate-400">Nejlepší běh v historii</div>
           <div class="text-xl font-bold text-sky-400 mt-1 tabular-nums">${bestItem.score.total} b</div>
           <div class="text-[11px] text-slate-400 mt-0.5">${((bestItem.w.distanceMeters || 0) / 1000).toFixed(2)} km • ${formatTime(bestItem.w.durationSec || 0)}</div>
@@ -2142,22 +2261,22 @@
             <span class="font-semibold text-white">Srovnání s veřejnými statistikami hobby běžců</span>
             <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-900 border border-slate-700 ${peer.tone}">${peer.summary}</span>
           </div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 text-[11px] tabular-nums">
-            <div class="bg-slate-950/70 border border-slate-800/80 rounded-lg p-2.5">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1 text-[11px] tabular-nums">
+            <div class="bg-slate-950/80 border border-slate-800/80 rounded-xl p-2.5">
               <div class="text-slate-400">Vaše ekv. tempo (Ø 5 běhů)</div>
               <div class="text-sm font-bold text-cyan-300 mt-0.5">${formatPace(avgEqSpeed)} /km (${avgEqSpeed.toFixed(1)} km/h)</div>
             </div>
-            <div class="bg-slate-950/70 border border-slate-800/80 rounded-lg p-2.5">
+            <div class="bg-slate-950/80 border border-slate-800/80 rounded-xl p-2.5">
               <div class="text-slate-400">Odhad 5 km vs. hobby průměr</div>
               <div class="text-sm font-bold text-white mt-0.5">${formatTime(Math.round(est5kMin * 60))} <span class="text-[11px] font-normal text-slate-400">vs. ${PUBLIC_BENCHMARKS.km5AvgMin}:00</span></div>
             </div>
-            <div class="bg-slate-950/70 border border-slate-800/80 rounded-lg p-2.5">
+            <div class="bg-slate-950/80 border border-slate-800/80 rounded-xl p-2.5">
               <div class="text-slate-400">Orientace vůči veřejným datům</div>
               <div class="text-xs font-semibold mt-0.5 ${peer.tone}">${diffLabel}</div>
             </div>
           </div>
           <p class="text-[10px] text-slate-500 leading-relaxed">
-            Pozn.: Srovnání vychází z orientačních veřejných statistik rekreačních běžců (hobby průměr na 5 km ~29,5 min, svižnější hobby úroveň ~23 min) a z vašich dat z pásu. Nejde o oficiální závodní žebříček.
+            Orientační benchmark vychází z veřejných hobby statistik (rekreační 5 km ~29,5 min, svižnější hobby běžec ~23 min). Jde o informativní srovnání pro běh na pásu, nikoliv o oficiální závodní klasifikaci.
           </p>
         `;
       }
