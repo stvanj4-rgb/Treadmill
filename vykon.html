@@ -1,162 +1,192 @@
 <!DOCTYPE html>
-<html lang="cs" class="dark">
+<html lang="cs" class="dark scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#090e1a" />
-  <title>Výkon &amp; Predikce • Běžecký Pás FTMS</title>
+  <meta name="theme-color" content="#0b0917" />
+  <title>Výkon &amp; Predikce • PaceDeck</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = { darkMode: 'class' };
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            surface: {
+              950: '#07060d',
+              900: '#0d0b18',
+              850: '#141026',
+              800: '#1c1633',
+            }
+          }
+        }
+      }
+    };
   </script>
   <style>
     :root { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-inset-bottom, 0px); }
     * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
     html, body {
-      overflow-x: hidden; background-color: #070b14; color: #f8fafc;
-      font-family: 'Inter', system-ui, -apple-system, 'Roboto', 'Segoe UI', sans-serif;
+      overflow-x: hidden;
+      background-color: #07060d;
+      color: #f5f3ff;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
     }
-    body { padding-bottom: calc(6.2rem + var(--safe-bottom)); }
+    body {
+      padding-bottom: calc(5.25rem + var(--safe-bottom));
+      background-image:
+        radial-gradient(860px 360px at 82% -10%, rgba(168, 85, 247, 0.16), transparent 60%),
+        radial-gradient(640px 280px at 14% 6%, rgba(217, 70, 239, 0.10), transparent 60%);
+    }
     .safe-header { padding-top: calc(0.65rem + var(--safe-top)); }
-    .safe-bottom-nav { padding-bottom: calc(0.45rem + var(--safe-bottom)); }
-    .surface-card {
-      background: linear-gradient(180deg, rgba(15, 23, 42, 0.86) 0%, rgba(10, 15, 28, 0.90) 100%);
-      border: 1px solid rgba(148, 163, 184, 0.15);
+    .safe-bottom-nav { padding-bottom: calc(0.35rem + var(--safe-bottom)); }
+    .glass-panel {
+      background: linear-gradient(180deg, rgba(20, 16, 38, 0.88) 0%, rgba(11, 9, 22, 0.94) 100%);
+      border: 1px solid rgba(167, 139, 250, 0.16);
+      box-shadow: 0 20px 48px -28px rgba(0, 0, 0, 0.85), inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
     }
-    .metric-tile {
-      background: linear-gradient(180deg, rgba(12, 19, 36, 0.88) 0%, rgba(7, 11, 22, 0.92) 100%);
-      border: 1px solid rgba(148, 163, 184, 0.13);
+    .stat-tile {
+      background: linear-gradient(180deg, rgba(16, 13, 31, 0.9) 0%, rgba(9, 7, 18, 0.95) 100%);
+      border: 1px solid rgba(167, 139, 250, 0.14);
     }
-    .accent-pill-cyan { background: rgba(34, 211, 238, 0.12); border: 1px solid rgba(34, 211, 238, 0.28); color: #67e8f9; }
-    .accent-pill-amber { background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.28); color: #fcd34d; }
-    .nav-active { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.42); color: #ecfdf5; }
-    .nav-idle { background: rgba(15, 23, 42, 0.55); border-color: rgba(148, 163, 184, 0.12); color: #94a3b8; }
-    .nav-idle:hover { border-color: rgba(148, 163, 184, 0.25); color: #e2e8f0; }
+    .min-nav-link {
+      position: relative;
+      color: #8b85a3;
+      transition: color 0.25s ease;
+    }
+    .min-nav-link:hover { color: #e9d5ff; }
+    .min-nav-link.is-active { color: #f5f3ff; font-weight: 700; }
+    .min-nav-link.is-active::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 24%;
+      right: 24%;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #a855f7, #e879f9);
+    }
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .scroll-reveal.is-visible { opacity: 1; transform: translateY(0); }
     .tabular-nums { font-variant-numeric: tabular-nums; }
     .touch-btn { min-height: 44px; }
     .step-btn { min-height: 36px; min-width: 36px; }
   </style>
 </head>
-<body class="min-h-screen selection:bg-emerald-500/30">
+<body class="min-h-screen selection:bg-violet-500/30">
 
-  <header class="sticky top-0 z-30 bg-[#0b101d]/92 backdrop-blur-xl border-b border-slate-800/75 safe-header">
-    <div class="max-w-5xl mx-auto px-3.5 sm:px-4 pb-2.5 flex flex-col gap-2">
+  <header class="sticky top-0 z-30 bg-[#0c0917]/92 backdrop-blur-xl border-b border-violet-500/15 safe-header">
+    <div class="max-w-5xl mx-auto px-3.5 sm:px-5 pb-2.5 flex flex-col gap-2">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-9 h-9 shrink-0 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center">
-            <span class="text-base">📈</span>
+          <div class="w-9 h-9 shrink-0 rounded-xl bg-gradient-to-br from-violet-500 via-purple-600 to-fuchsia-500 flex items-center justify-center shadow-lg shadow-violet-600/25">
+            <span class="text-xs font-extrabold text-white">PD</span>
           </div>
           <div class="min-w-0">
-            <h1 class="text-sm sm:text-base font-bold text-white leading-tight truncate">Výkon &amp; Predikce</h1>
-            <p class="text-[11px] text-slate-400 leading-tight truncate">Predikce časů, zátěž a srovnání</p>
+            <h1 class="text-sm sm:text-base font-extrabold text-white leading-tight truncate">PaceDeck • Výkon &amp; Predikce</h1>
+            <p class="text-[11px] text-violet-200/60 leading-tight truncate">Predikce časů, zátěž a srovnání</p>
           </div>
         </div>
-        <a href="historie.html" class="step-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1">
-          <span>📁 Historie</span>
+        <a href="historie.html" class="step-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-surface-850 hover:bg-surface-800 text-violet-200 border border-violet-500/25 transition flex items-center">
+          Historie
         </a>
       </div>
 
-      <nav aria-label="Hlavní stránky" class="hidden sm:grid grid-cols-4 gap-2 pt-0.5">
-        <a href="index.html" class="touch-btn rounded-xl border px-3 py-2 text-xs font-bold flex items-center justify-center gap-2 transition nav-idle">
-          <span>🏃</span><span>Běh</span>
-        </a>
-        <a href="plan.html" class="touch-btn rounded-xl border px-3 py-2 text-xs font-bold flex items-center justify-center gap-2 transition nav-idle">
-          <span>🛠️</span><span>Plán</span>
-        </a>
-        <a href="vykon.html" class="touch-btn rounded-xl border px-3 py-2 text-xs font-bold flex items-center justify-center gap-2 transition nav-active">
-          <span>📈</span><span>Výkon &amp; Predikce</span>
-        </a>
-        <a href="historie.html" class="touch-btn rounded-xl border px-3 py-2 text-xs font-bold flex items-center justify-center gap-2 transition nav-idle">
-          <span>📁</span><span>Historie &amp; Export</span>
-        </a>
+      <nav aria-label="Hlavní navigace" class="hidden sm:flex items-center justify-between border-t border-violet-500/15 pt-1.5 gap-6">
+        <a href="index.html" class="min-nav-link py-1.5 px-1 text-xs tracking-wide">Běh</a>
+        <a href="plan.html" class="min-nav-link py-1.5 px-1 text-xs tracking-wide">Plán</a>
+        <a href="vykon.html" class="min-nav-link is-active py-1.5 px-1 text-xs tracking-wide">Výkon &amp; Predikce</a>
+        <a href="historie.html" class="min-nav-link py-1.5 px-1 text-xs tracking-wide">Historie &amp; Export</a>
       </nav>
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-3.5 sm:px-4 pt-4 space-y-4">
-    <section class="surface-card rounded-3xl p-4 sm:p-6 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-slate-800/80">
+  <main id="vykonSwipeContainer" class="max-w-5xl mx-auto px-3.5 sm:px-5 pt-4 space-y-4">
+    <section class="glass-panel rounded-3xl p-4 sm:p-6 space-y-4 scroll-reveal">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-violet-500/15">
         <div>
-          <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider accent-pill-cyan mb-1.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-cyan-300"></span>
+          <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-violet-500/15 border border-violet-400/30 text-violet-200 mb-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-violet-400"></span>
             Prediktivní model tempa
           </div>
-          <h2 class="text-base sm:text-lg font-bold text-white">Predikce času běhu</h2>
-          <p id="racePredictionBasis" class="text-xs text-slate-400 mt-0.5">Vážený odhad z více běhů s korekcí převýšení a délky úseku</p>
+          <h2 class="text-base sm:text-lg font-extrabold text-white">Predikce času běhu</h2>
+          <p id="racePredictionBasis" class="text-xs text-violet-200/70 mt-0.5">Vážený odhad z více běhů s korekcí převýšení a délky úseku</p>
         </div>
         <div class="flex flex-wrap items-center gap-2 text-xs tabular-nums">
-          <div class="flex items-center gap-1.5 bg-[#070b14]/90 border border-slate-800 rounded-xl px-3 py-2">
-            <span class="text-slate-400">Ekv. tempo:</span>
-            <strong id="predictionRefPace" class="text-cyan-300">--:-- /km</strong>
+          <div class="flex items-center gap-1.5 bg-surface-950/90 border border-violet-500/20 rounded-xl px-3 py-2">
+            <span class="text-violet-200/65">Ekv. tempo:</span>
+            <strong id="predictionRefPace" class="text-violet-300">--:-- /km</strong>
           </div>
-          <div class="flex items-center gap-1.5 bg-[#070b14]/90 border border-slate-800 rounded-xl px-3 py-2">
-            <span class="text-slate-400">Spolehlivost:</span>
-            <strong id="predictionConfidenceVal" class="text-emerald-300">Orientační</strong>
+          <div class="flex items-center gap-1.5 bg-surface-950/90 border border-violet-500/20 rounded-xl px-3 py-2">
+            <span class="text-violet-200/65">Spolehlivost:</span>
+            <strong id="predictionConfidenceVal" class="text-fuchsia-300">Orientační</strong>
           </div>
         </div>
       </div>
       <div id="racePredictionsContainer" class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs"></div>
-      <p id="racePredictionNote" class="text-[11px] text-slate-400 leading-relaxed"></p>
+      <p id="racePredictionNote" class="text-[11px] text-violet-200/65 leading-relaxed"></p>
     </section>
 
-    <section class="surface-card rounded-3xl p-4 sm:p-6 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-slate-800/80">
+    <section class="glass-panel rounded-3xl p-4 sm:p-6 space-y-4 scroll-reveal">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-violet-500/15">
         <div>
-          <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider accent-pill-amber mb-1.5">
-            <span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span>
+          <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-fuchsia-500/15 border border-fuchsia-400/30 text-fuchsia-200 mb-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-fuchsia-400"></span>
             Zátěž, index &amp; srovnání s běžci
           </div>
-          <h2 class="text-base sm:text-lg font-bold text-white">Bodování a srovnání výkonu</h2>
-          <p class="text-xs text-slate-400 mt-0.5">Kombinuje tréninkovou zátěž (TRIMP), běžecký index (RAI) a srovnání s hobby běžci.</p>
+          <h2 class="text-base sm:text-lg font-extrabold text-white">Bodování a srovnání výkonu</h2>
+          <p class="text-xs text-violet-200/70 mt-0.5">Kombinuje tréninkovou zátěž (TRIMP), běžecký index (RAI) a srovnání s hobby běžci.</p>
         </div>
-        <div class="flex items-center gap-3 bg-[#070b14]/90 border border-slate-800 rounded-xl px-3.5 py-2 tabular-nums">
+        <div class="flex items-center gap-3 bg-surface-950/90 border border-violet-500/20 rounded-xl px-3.5 py-2 tabular-nums">
           <div>
-            <div class="text-[10px] uppercase tracking-wider text-slate-400">Celkem bodů</div>
-            <div id="totalPerformancePoints" class="text-lg font-bold text-emerald-400">0 b</div>
+            <div class="text-[10px] uppercase tracking-wider text-violet-200/65">Celkem bodů</div>
+            <div id="totalPerformancePoints" class="text-lg font-extrabold text-violet-300">0 b</div>
           </div>
-          <div class="h-7 w-px bg-slate-800"></div>
+          <div class="h-7 w-px bg-violet-500/20"></div>
           <div>
-            <div class="text-[10px] uppercase tracking-wider text-slate-400">Srovnání / Úroveň</div>
-            <div id="performanceRankBadge" class="text-xs font-bold text-amber-300">Začátečník</div>
+            <div class="text-[10px] uppercase tracking-wider text-violet-200/65">Srovnání / Úroveň</div>
+            <div id="performanceRankBadge" class="text-xs font-bold text-fuchsia-300">Začátečník</div>
           </div>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-2 bg-[#070b14]/70 border border-slate-800/80 rounded-xl px-3.5 py-2.5 text-xs">
-        <span class="text-slate-400 font-medium">Kalibrace tepu pro zátěž (volitelné):</span>
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-surface-950/75 border border-violet-500/15 rounded-xl px-3.5 py-2.5 text-xs">
+        <span class="text-violet-200/70 font-medium">Kalibrace tepu pro zátěž (volitelné):</span>
         <div class="flex flex-wrap items-center gap-3 tabular-nums">
-          <label class="flex items-center gap-1.5 text-slate-300">
+          <label class="flex items-center gap-1.5 text-violet-100">
             <span>Max TF:</span>
-            <input id="hrMaxInput" type="number" min="130" max="230" value="192" onchange="updatePhysioSettings()" class="w-16 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-center font-bold text-rose-300" />
-            <span class="text-[11px] text-slate-500">bpm</span>
+            <input id="hrMaxInput" type="number" min="130" max="230" value="192" onchange="updatePhysioSettings()" class="w-16 bg-surface-900 border border-violet-500/25 rounded-lg px-2 py-1 text-center font-bold text-rose-300" />
+            <span class="text-[11px] text-violet-200/50">bpm</span>
           </label>
-          <label class="flex items-center gap-1.5 text-slate-300">
+          <label class="flex items-center gap-1.5 text-violet-100">
             <span>Klidová TF:</span>
-            <input id="hrRestInput" type="number" min="35" max="110" value="60" onchange="updatePhysioSettings()" class="w-16 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-center font-bold text-sky-300" />
-            <span class="text-[11px] text-slate-500">bpm</span>
+            <input id="hrRestInput" type="number" min="35" max="110" value="60" onchange="updatePhysioSettings()" class="w-16 bg-surface-900 border border-violet-500/25 rounded-lg px-2 py-1 text-center font-bold text-violet-300" />
+            <span class="text-[11px] text-violet-200/50">bpm</span>
           </label>
         </div>
       </div>
 
       <div id="performanceScoreboardContainer" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs"></div>
-      <div id="peerBenchmarkContainer" class="bg-[#070b14]/80 border border-slate-800/80 rounded-2xl p-3.5 space-y-2.5 text-xs"></div>
+      <div id="peerBenchmarkContainer" class="bg-surface-950/80 border border-violet-500/15 rounded-2xl p-3.5 space-y-2.5 text-xs"></div>
     </section>
   </main>
 
-  <nav aria-label="Rychlá navigace" class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-[#090e1a]/95 backdrop-blur-xl border-t border-slate-800/80 safe-bottom-nav">
-    <div class="max-w-5xl mx-auto px-2 pt-1.5 grid grid-cols-4 gap-1">
-      <a href="index.html" class="flex flex-col items-center justify-center py-1.5 rounded-xl border text-[11px] font-bold nav-idle">
-        <span class="text-sm leading-none mb-0.5">🏃</span><span>Běh</span>
-      </a>
-      <a href="plan.html" class="flex flex-col items-center justify-center py-1.5 rounded-xl border text-[11px] font-bold nav-idle">
-        <span class="text-sm leading-none mb-0.5">🛠️</span><span>Plán</span>
-      </a>
-      <a href="vykon.html" class="flex flex-col items-center justify-center py-1.5 rounded-xl border text-[11px] font-bold nav-active">
-        <span class="text-sm leading-none mb-0.5">📈</span><span>Výkon</span>
-      </a>
-      <a href="historie.html" class="flex flex-col items-center justify-center py-1.5 rounded-xl border text-[11px] font-bold nav-idle">
-        <span class="text-sm leading-none mb-0.5">📁</span><span>Historie</span>
-      </a>
+  <nav aria-label="Rychlá navigace" class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-[#0b0917]/95 backdrop-blur-xl border-t border-violet-500/15 safe-bottom-nav">
+    <div class="max-w-5xl mx-auto px-3 grid grid-cols-4 gap-1">
+      <a href="index.html" class="min-nav-link flex items-center justify-center py-2.5 text-xs">Běh</a>
+      <a href="plan.html" class="min-nav-link flex items-center justify-center py-2.5 text-xs">Plán</a>
+      <a href="vykon.html" class="min-nav-link is-active flex items-center justify-center py-2.5 text-xs">Výkon</a>
+      <a href="historie.html" class="min-nav-link flex items-center justify-center py-2.5 text-xs">Historie</a>
     </div>
   </nav>
 
@@ -249,10 +279,10 @@
       const tempoPts = avgSpeedKmh > 8.5 ? (avgSpeedKmh - 8.5) * Math.min(45, durMin) * 1.1 : 0;
       const total = Math.max(15, Math.round(distKm * 36 + elevM * 0.85 + tempoPts + effortLoad * 0.4));
 
-      let grade = 'C', label = 'Udržovací zátěž', badgeClass = 'bg-slate-800 text-slate-200 border-slate-700';
-      if (total >= 650) { grade = 'S'; label = 'Vrcholová zátěž'; badgeClass = 'bg-amber-500/20 text-amber-300 border-amber-500/40'; }
-      else if (total >= 420) { grade = 'A'; label = 'Produktivní trénink'; badgeClass = 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'; }
-      else if (total >= 220) { grade = 'B'; label = 'Vyvážený rozvoj'; badgeClass = 'bg-sky-500/20 text-sky-300 border-sky-500/40'; }
+      let grade = 'C', label = 'Udržovací zátěž', badgeClass = 'bg-surface-900 text-violet-200 border-violet-500/25';
+      if (total >= 650) { grade = 'S'; label = 'Vrcholová zátěž'; badgeClass = 'bg-fuchsia-500/20 text-fuchsia-200 border-fuchsia-400/40'; }
+      else if (total >= 420) { grade = 'A'; label = 'Produktivní trénink'; badgeClass = 'bg-violet-500/20 text-violet-200 border-violet-400/40'; }
+      else if (total >= 220) { grade = 'B'; label = 'Vyvážený rozvoj'; badgeClass = 'bg-purple-500/20 text-purple-200 border-purple-400/40'; }
 
       return { total, grade, label, badgeClass, effortLoad, runningIndex, eqSpeedKmh };
     }
@@ -266,21 +296,21 @@
     }
 
     function getFormStatusLabel(recentEfforts, avgRunningIndex) {
-      if (!recentEfforts.length) return { text: 'Čeká na první běh', tone: 'text-slate-300' };
+      if (!recentEfforts.length) return { text: 'Čeká na první běh', tone: 'text-violet-200/70' };
       const avgLoad = recentEfforts.reduce((a, b) => a + b, 0) / recentEfforts.length;
-      if (avgLoad >= 150) return { text: 'Vysoká zátěž – hlídejte regeneraci', tone: 'text-amber-300' };
-      if (avgLoad >= 75 && avgRunningIndex >= 42) return { text: 'Optimální forma a rozvoj', tone: 'text-emerald-300' };
-      return { text: 'Stabilní základ – prostor pro intervaly', tone: 'text-sky-300' };
+      if (avgLoad >= 150) return { text: 'Vysoká zátěž – hlídejte regeneraci', tone: 'text-fuchsia-300' };
+      if (avgLoad >= 75 && avgRunningIndex >= 42) return { text: 'Optimální forma a rozvoj', tone: 'text-violet-300' };
+      return { text: 'Stabilní základ – prostor pro intervaly', tone: 'text-purple-300' };
     }
 
     function estimatePeerPercentile(eqSpeedKmh, avgDistKm) {
       const speedScore = Math.max(0, Math.min(100, ((eqSpeedKmh - 7.0) / 8.0) * 100));
       const distScore = Math.max(0, Math.min(100, (avgDistKm / 10.0) * 100));
       const percentile = Math.max(5, Math.min(99, Math.round(speedScore * 0.75 + distScore * 0.25)));
-      let summary = 'Rekreační rozběh – pod průměrem hobby běžců', tone = 'text-slate-300';
-      if (percentile >= 80) { summary = `Nadprůměr hobby běžců (cca top ${100 - percentile} %)`; tone = 'text-emerald-300'; }
-      else if (percentile >= 50) { summary = `Zhruba v horní polovině hobby běžců (${percentile}. percentil)`; tone = 'text-sky-300'; }
-      else if (percentile >= 25) { summary = `Běžný rekreační standard (${percentile}. percentil)`; tone = 'text-amber-300'; }
+      let summary = 'Rekreační rozběh – pod průměrem hobby běžců', tone = 'text-violet-200/75';
+      if (percentile >= 80) { summary = `Nadprůměr hobby běžců (cca top ${100 - percentile} %)`; tone = 'text-violet-300'; }
+      else if (percentile >= 50) { summary = `Zhruba v horní polovině hobby běžců (${percentile}. percentil)`; tone = 'text-fuchsia-300'; }
+      else if (percentile >= 25) { summary = `Běžný rekreační standard (${percentile}. percentil)`; tone = 'text-purple-300'; }
       return { percentile, summary, tone };
     }
 
@@ -310,7 +340,7 @@
         refDistKm = wRef.refDistKm; refTimeSec = wRef.refTimeSec; refEqSpeedKmh = wRef.refEqSpeedKmh;
         basisText = `Vážený průměr z ${wRef.sampleCount} běhů (Ø délka ${refDistKm.toFixed(2)} km, ekv. ${refEqSpeedKmh.toFixed(1)} km/h)`;
         const maxDist = Math.max(...validRuns.map(r => (r.distanceMeters || 0) / 1000));
-        confidenceLabel = maxDist >= 10 && validRuns.length >= 3 ? 'Vyšší (delší běhy)' : (maxDist >= 5 && validRuns.length >= 2 ? 'Střední' : 'Orientační (kratší běhy)');
+        confidenceLabel = maxDist >= 10 && validRuns.length >= 3 ? 'Vyšší (delší běhy)' : (maxDist >= 5 && validRuns.length >= 2 ? 'Střední' : 'Orientační');
       } else {
         let planDistKm = 0, planElevM = 0, planSec = 0;
         planItems.forEach(item => {
@@ -346,11 +376,11 @@
       ].map(t => {
         const basePredSec = Math.max(10, Math.round(refTimeSec * Math.pow(t.km / refDistKm, exponent)));
         return `
-          <div class="metric-tile rounded-2xl p-3.5">
-            <div class="text-[11px] text-slate-400 font-medium">${t.label}</div>
-            <div class="text-base sm:text-lg font-bold text-white mt-0.5 tabular-nums">${formatTime(basePredSec)}</div>
-            <div class="text-[11px] text-cyan-300 mt-0.5 tabular-nums">${formatPace(t.km / (basePredSec / 3600))} /km</div>
-            <div class="text-[10px] text-slate-500 mt-1 tabular-nums">Rozmezí: ${formatTime(Math.round(basePredSec * 0.96))}–${formatTime(Math.round(basePredSec * 1.04))}</div>
+          <div class="stat-tile rounded-2xl p-3.5">
+            <div class="text-[11px] text-violet-200/70 font-medium">${t.label}</div>
+            <div class="text-base sm:text-lg font-extrabold text-white mt-0.5 tabular-nums">${formatTime(basePredSec)}</div>
+            <div class="text-[11px] text-violet-300 mt-0.5 tabular-nums">${formatPace(t.km / (basePredSec / 3600))} /km</div>
+            <div class="text-[10px] text-violet-200/50 mt-1 tabular-nums">Rozmezí: ${formatTime(Math.round(basePredSec * 0.96))}–${formatTime(Math.round(basePredSec * 1.04))}</div>
           </div>
         `;
       }).join('');
@@ -369,26 +399,26 @@
       if (!workoutHistory.length) {
         totalEl.textContent = '0 b'; rankEl.textContent = 'Začátečník';
         boxEl.innerHTML = `
-          <div class="metric-tile rounded-2xl p-3.5">
-            <div class="text-[11px] text-slate-400">Stav hodnocení</div>
+          <div class="stat-tile rounded-2xl p-3.5">
+            <div class="text-[11px] text-violet-200/70">Stav hodnocení</div>
             <div class="text-base font-bold text-white mt-1">Zatím bez odběhnutého tréninku</div>
-            <p class="text-[11px] text-slate-400 mt-1">Body se přičtou ve chvíli, kdy dokončíte a uložíte běh.</p>
+            <p class="text-[11px] text-violet-200/65 mt-1">Body se přičtou ve chvíli, kdy dokončíte a uložíte běh.</p>
           </div>
-          <div class="metric-tile rounded-2xl p-3.5">
-            <div class="text-[11px] text-slate-400">Zátěž (HRR TRIMP) &amp; RAI</div>
-            <p class="text-[11px] text-slate-300 mt-1.5">Zátěž počítá z trvání a tepové rezervy (případně rychlosti a sklonu), RAI hodnotí efektivitu běhu.</p>
+          <div class="stat-tile rounded-2xl p-3.5">
+            <div class="text-[11px] text-violet-200/70">Zátěž (HRR TRIMP) &amp; RAI</div>
+            <p class="text-[11px] text-violet-100/80 mt-1.5">Zátěž počítá z trvání a tepové rezervy (případně rychlosti a sklonu), RAI hodnotí efektivitu běhu.</p>
           </div>
-          <div class="metric-tile rounded-2xl p-3.5">
-            <div class="text-[11px] text-slate-400">Třídy výkonu</div>
+          <div class="stat-tile rounded-2xl p-3.5">
+            <div class="text-[11px] text-violet-200/70">Třídy výkonu</div>
             <div class="flex flex-wrap gap-1.5 mt-2">
-              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">S ≥ 650 b</span>
-              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">A ≥ 420 b</span>
-              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-sky-500/20 text-sky-300 border border-sky-500/40">B ≥ 220 b</span>
-              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-800 text-slate-300 border border-slate-700">C &lt; 220 b</span>
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-fuchsia-500/20 text-fuchsia-200 border border-fuchsia-400/35">S ≥ 650 b</span>
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-violet-500/20 text-violet-200 border border-violet-400/35">A ≥ 420 b</span>
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-500/20 text-purple-200 border border-purple-400/35">B ≥ 220 b</span>
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-900 text-violet-200/70 border border-violet-500/20">C &lt; 220 b</span>
             </div>
           </div>
         `;
-        peerEl.innerHTML = `<div class="font-semibold text-slate-200">Srovnání s veřejnými statistikami hobby běžců</div><p class="text-[11px] text-slate-400">Po dokončení běhu porovná vaše tempo a objem s hobby běžci (5 km běžně kolem ~29,5 min).</p>`;
+        peerEl.innerHTML = `<div class="font-semibold text-white">Srovnání s veřejnými statistikami hobby běžců</div><p class="text-[11px] text-violet-200/65">Po dokončení běhu porovná vaše tempo a objem s hobby běžci (5 km běžně kolem ~29,5 min).</p>`;
         return;
       }
 
@@ -407,26 +437,26 @@
       rankEl.textContent = `${peer.percentile}. percentil • ${getRankFromPoints(sumPts)}`;
 
       boxEl.innerHTML = `
-        <div class="metric-tile rounded-2xl p-3.5">
+        <div class="stat-tile rounded-2xl p-3.5">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] text-slate-400">Poslední běh (${new Date(latestItem.w.dateIso).toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric' })})</span>
+            <span class="text-[11px] text-violet-200/70">Poslední běh (${new Date(latestItem.w.dateIso).toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric' })})</span>
             <span class="px-2 py-0.5 rounded-md text-[10px] font-bold border ${latestItem.score.badgeClass}">Třída ${latestItem.score.grade}</span>
           </div>
-          <div class="text-xl font-bold text-white mt-1 tabular-nums">${latestItem.score.total} b</div>
-          <div class="text-[11px] text-slate-400 mt-0.5">${latestItem.score.label} • Zátěž ${latestItem.score.effortLoad}</div>
+          <div class="text-xl font-extrabold text-white mt-1 tabular-nums">${latestItem.score.total} b</div>
+          <div class="text-[11px] text-violet-200/70 mt-0.5">${latestItem.score.label} • Zátěž ${latestItem.score.effortLoad}</div>
         </div>
-        <div class="metric-tile rounded-2xl p-3.5">
+        <div class="stat-tile rounded-2xl p-3.5">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] text-slate-400">Běžecký index (Ø 5 běhů)</span>
-            <span class="text-[11px] font-bold text-emerald-300 tabular-nums">RAI ${avgRunIdx}</span>
+            <span class="text-[11px] text-violet-200/70">Běžecký index (Ø 5 běhů)</span>
+            <span class="text-[11px] font-bold text-violet-300 tabular-nums">RAI ${avgRunIdx}</span>
           </div>
-          <div class="text-xl font-bold text-amber-300 mt-1 tabular-nums">Zátěž ${avgEffort}</div>
+          <div class="text-xl font-extrabold text-fuchsia-300 mt-1 tabular-nums">Zátěž ${avgEffort}</div>
           <div class="text-[11px] mt-0.5 ${formStatus.tone}">${formStatus.text}</div>
         </div>
-        <div class="metric-tile rounded-2xl p-3.5">
-          <div class="text-[11px] text-slate-400">Nejlepší běh v historii</div>
-          <div class="text-xl font-bold text-sky-400 mt-1 tabular-nums">${bestItem.score.total} b</div>
-          <div class="text-[11px] text-slate-400 mt-0.5">${((bestItem.w.distanceMeters || 0) / 1000).toFixed(2)} km • ${formatTime(bestItem.w.durationSec || 0)}</div>
+        <div class="stat-tile rounded-2xl p-3.5">
+          <div class="text-[11px] text-violet-200/70">Nejlepší běh v historii</div>
+          <div class="text-xl font-extrabold text-purple-300 mt-1 tabular-nums">${bestItem.score.total} b</div>
+          <div class="text-[11px] text-violet-200/70 mt-0.5">${((bestItem.w.distanceMeters || 0) / 1000).toFixed(2)} km • ${formatTime(bestItem.w.durationSec || 0)}</div>
         </div>
       `;
 
@@ -439,26 +469,67 @@
       peerEl.innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span class="font-semibold text-white">Srovnání s veřejnými statistikami hobby běžců</span>
-          <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-900 border border-slate-700 ${peer.tone}">${peer.summary}</span>
+          <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-surface-900 border border-violet-500/20 ${peer.tone}">${peer.summary}</span>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1 text-[11px] tabular-nums">
-          <div class="bg-slate-950/80 border border-slate-800/80 rounded-xl p-2.5">
-            <div class="text-slate-400">Vaše ekv. tempo (Ø 5 běhů)</div>
-            <div class="text-sm font-bold text-cyan-300 mt-0.5">${formatPace(avgEqSpeed)} /km (${avgEqSpeed.toFixed(1)} km/h)</div>
+          <div class="bg-surface-900/85 border border-violet-500/15 rounded-xl p-2.5">
+            <div class="text-violet-200/65">Vaše ekv. tempo (Ø 5 běhů)</div>
+            <div class="text-sm font-bold text-violet-300 mt-0.5">${formatPace(avgEqSpeed)} /km (${avgEqSpeed.toFixed(1)} km/h)</div>
           </div>
-          <div class="bg-slate-950/80 border border-slate-800/80 rounded-xl p-2.5">
-            <div class="text-slate-400">Odhad 5 km vs. hobby průměr</div>
-            <div class="text-sm font-bold text-white mt-0.5">${formatTime(Math.round(est5kMin * 60))} <span class="text-[11px] font-normal text-slate-400">vs. ${PUBLIC_BENCHMARKS.km5AvgMin}:00</span></div>
+          <div class="bg-surface-900/85 border border-violet-500/15 rounded-xl p-2.5">
+            <div class="text-violet-200/65">Odhad 5 km vs. hobby průměr</div>
+            <div class="text-sm font-bold text-white mt-0.5">${formatTime(Math.round(est5kMin * 60))} <span class="text-[11px] font-normal text-violet-200/60">vs. ${PUBLIC_BENCHMARKS.km5AvgMin}:00</span></div>
           </div>
-          <div class="bg-slate-950/80 border border-slate-800/80 rounded-xl p-2.5">
-            <div class="text-slate-400">Orientace vůči veřejným datům</div>
+          <div class="bg-surface-900/85 border border-violet-500/15 rounded-xl p-2.5">
+            <div class="text-violet-200/65">Orientace vůči veřejným datům</div>
             <div class="text-xs font-semibold mt-0.5 ${peer.tone}">${diffLabel}</div>
           </div>
         </div>
       `;
     }
 
-    window.addEventListener('DOMContentLoaded', renderPerformanceScoreboard);
+    function initScrollTransitions() {
+      const els = document.querySelectorAll('.scroll-reveal');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach(el => el.classList.add('is-visible'));
+        return;
+      }
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) { e.target.classList.add('is-visible'); obs.unobserve(e.target); }
+        });
+      }, { threshold: 0.08 });
+      els.forEach(el => obs.observe(el));
+    }
+
+    function initSwipeGestures() {
+      const container = document.getElementById('vykonSwipeContainer');
+      if (!container) return;
+      let startX = 0, startY = 0, tracking = false;
+      container.addEventListener('touchstart', (e) => {
+        if (!e.touches || e.touches.length !== 1) return;
+        const tag = (e.target.tagName || '').toLowerCase();
+        if (['input', 'textarea', 'select', 'button'].includes(tag)) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        tracking = true;
+      }, { passive: true });
+      container.addEventListener('touchend', (e) => {
+        if (!tracking || !e.changedTouches || e.changedTouches.length !== 1) return;
+        tracking = false;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) > 85 && Math.abs(dx) > Math.abs(dy) * 1.7) {
+          window.location.href = dx < 0 ? 'historie.html' : 'plan.html';
+        }
+      }, { passive: true });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderPerformanceScoreboard();
+      initScrollTransitions();
+      initSwipeGestures();
+    });
   </script>
 </body>
 </html>

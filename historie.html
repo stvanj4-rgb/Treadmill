@@ -1,108 +1,158 @@
 <!DOCTYPE html>
-<html lang="cs" class="dark">
+<html lang="cs" class="dark scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#090e1a" />
-  <title>Historie &amp; Export • Běžecký Pás FTMS</title>
+  <meta name="theme-color" content="#0b0917" />
+  <title>Historie &amp; Export • PaceDeck</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = { darkMode: 'class' };
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            surface: {
+              950: '#07060d',
+              900: '#0d0b18',
+              850: '#141026',
+              800: '#1c1633',
+            }
+          }
+        }
+      }
+    };
   </script>
   <style>
     :root { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-inset-bottom, 0px); }
     * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
     html, body {
-      overflow-x: hidden; background-color: #070b14; color: #f8fafc;
-      font-family: 'Inter', system-ui, -apple-system, 'Roboto', 'Segoe UI', sans-serif;
+      overflow-x: hidden;
+      background-color: #07060d;
+      color: #f5f3ff;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
     }
-    body { padding-bottom: calc(6.2rem + var(--safe-bottom)); }
+    body {
+      padding-bottom: calc(5.25rem + var(--safe-bottom));
+      background-image:
+        radial-gradient(860px 360px at 82% -10%, rgba(168, 85, 247, 0.16), transparent 60%),
+        radial-gradient(640px 280px at 14% 6%, rgba(217, 70, 239, 0.10), transparent 60%);
+    }
     .safe-header { padding-top: calc(0.65rem + var(--safe-top)); }
-    .safe-bottom-nav { padding-bottom: calc(0.45rem + var(--safe-bottom)); }
-    .surface-card {
-      background: linear-gradient(180deg, rgba(15, 23, 42, 0.86) 0%, rgba(10, 15, 28, 0.90) 100%);
-      border: 1px solid rgba(148, 163, 184, 0.15);
+    .safe-bottom-nav { padding-bottom: calc(0.35rem + var(--safe-bottom)); }
+    .glass-panel {
+      background: linear-gradient(180deg, rgba(20, 16, 38, 0.88) 0%, rgba(11, 9, 22, 0.94) 100%);
+      border: 1px solid rgba(167, 139, 250, 0.16);
+      box-shadow: 0 20px 48px -28px rgba(0, 0, 0, 0.85), inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
     }
-    .nav-active { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.42); color: #ecfdf5; }
-    .nav-idle { background: rgba(15, 23, 42, 0.55); border-color: rgba(148, 163, 184, 0.12); color: #94a3b8; }
-    .nav-idle:hover { border-color: rgba(148, 163, 184, 0.25); color: #e2e8f0; }
+    .min-nav-link {
+      position: relative;
+      color: #8b85a3;
+      transition: color 0.25s ease;
+    }
+    .min-nav-link:hover { color: #e9d5ff; }
+    .min-nav-link.is-active { color: #f5f3ff; font-weight: 700; }
+    .min-nav-link.is-active::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 24%;
+      right: 24%;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #a855f7, #e879f9);
+    }
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .scroll-reveal.is-visible { opacity: 1; transform: translateY(0); }
     .tabular-nums { font-variant-numeric: tabular-nums; }
     .touch-btn { min-height: 44px; }
     .step-btn { min-height: 36px; min-width: 36px; }
+    input[type="text"], textarea, select { font-size: 16px; }
+    @media (min-width: 640px) { input[type="text"], textarea, select { font-size: 13.5px; } }
   </style>
 </head>
-<body class="min-h-screen selection:bg-emerald-500/30">
+<body class="min-h-screen selection:bg-violet-500/30">
 
-  <header class="sticky top-0 z-30 bg-[#0b101d]/92 backdrop-blur-xl border-b border-slate-800/75 safe-header">
-    <div class="max-w-5xl mx-auto px-3.5 sm:px-4 pb-2.5 flex flex-col gap-2">
+  <header class="sticky top-0 z-30 bg-[#0c0917]/92 backdrop-blur-xl border-b border-violet-500/15 safe-header">
+    <div class="max-w-5xl mx-auto px-3.5 sm:px-5 pb-2.5 flex flex-col gap-2">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-9 h-9 shrink-0 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center">
-            <span class="text-base">📁</span>
+          <div class="w-9 h-9 shrink-0 rounded-xl bg-gradient-to-br from-violet-500 via-purple-600 to-fuchsia-500 flex items-center justify-center shadow-lg shadow-violet-600/25">
+            <span class="text-xs font-extrabold text-white">PD</span>
           </div>
           <div class="min-w-0">
-            <h1 class="text-sm sm:text-base font-bold text-white leading-tight truncate">Historie &amp; Export</h1>
-            <p class="text-[11px] text-slate-400 leading-tight truncate">Uložené běhy a export pro Stravu</p>
+            <h1 class="text-sm sm:text-base font-extrabold text-white leading-tight truncate">PaceDeck • Historie &amp; Export</h1>
+            <p class="text-[11px] text-violet-200/60 leading-tight truncate">Zpětné dohledání běhů, hodnocení a export</p>
           </div>
         </div>
-        <a href="index.html" class="step-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition flex items-center gap-1">
-          <span>🏃 Na běh</span>
+        <a href="index.html" class="step-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-violet-500 to-fuchsia-500 hover:from-violet-400 hover:to-fuchsia-400 text-white transition flex items-center">
+          Na běh
         </a>
       </div>
 
-      <nav aria-label="Hlavní stránky" class="hidden sm:grid grid-cols-4 gap-2 pt-0.5">
-        <a href="index.html" class="touch-btn rounded-xl border px-3 py-2 text-xs font-bold flex items-center justify-center gap-2 transition nav-idle">
-          <span>🏃</span><span>Běh</span>
-        </a>
-        <a href="plan.html" class="touch-btn rounded-xl border px-3 py-2 text-xs font-bold flex items-center justify-center gap-2 transition nav-idle">
-          <span>🛠️</span><span>Plán</span>
-        </a>
-        <a href="vykon.html" class="touch-btn rounded-xl border px-3 py-2 text-xs font-bold flex items-center justify-center gap-2 transition nav-idle">
-          <span>📈</span><span>Výkon &amp; Predikce</span>
-        </a>
-        <a href="historie.html" class="touch-btn rounded-xl border px-3 py-2 text-xs font-bold flex items-center justify-center gap-2 transition nav-active">
-          <span>📁</span><span>Historie &amp; Export</span>
-        </a>
+      <nav aria-label="Hlavní navigace" class="hidden sm:flex items-center justify-between border-t border-violet-500/15 pt-1.5 gap-6">
+        <a href="index.html" class="min-nav-link py-1.5 px-1 text-xs tracking-wide">Běh</a>
+        <a href="plan.html" class="min-nav-link py-1.5 px-1 text-xs tracking-wide">Plán</a>
+        <a href="vykon.html" class="min-nav-link py-1.5 px-1 text-xs tracking-wide">Výkon &amp; Predikce</a>
+        <a href="historie.html" class="min-nav-link is-active py-1.5 px-1 text-xs tracking-wide">Historie &amp; Export</a>
       </nav>
     </div>
   </header>
 
-  <main class="max-w-5xl mx-auto px-3.5 sm:px-4 pt-4 space-y-4">
-    <section class="surface-card rounded-2xl p-4 sm:p-5">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+  <main id="historieSwipeContainer" class="max-w-5xl mx-auto px-3.5 sm:px-5 pt-4 space-y-4">
+    <section class="glass-panel rounded-3xl p-4 sm:p-6 space-y-4 scroll-reveal">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-violet-500/15">
         <div>
-          <h2 class="text-base font-bold text-white">Historie běhů a export pro Stravu</h2>
-          <p class="text-xs text-slate-400">Stáhněte soubor .FIT (doporučeno) nebo .TCX a nahrajte na strava.com/upload/select</p>
+          <h2 class="text-base sm:text-lg font-extrabold text-white">Historie běhů a zpětný export</h2>
+          <p class="text-xs text-violet-200/70">Vyhledejte starší běh, upravte hodnocení 1–10 i slovní shrnutí a kdykoli stáhněte .FIT nebo .TCX</p>
         </div>
         <div class="flex items-center gap-2">
-          <button onclick="exportAllBackupJSON()" class="step-btn px-2.5 py-1 rounded-lg text-xs text-sky-400 hover:text-sky-300 bg-slate-950/60 border border-slate-800 transition">Záloha (.JSON)</button>
-          <button onclick="clearHistory()" class="step-btn px-2.5 py-1 rounded-lg text-xs text-slate-400 hover:text-rose-400 bg-slate-950/60 border border-slate-800 transition">Smazat</button>
+          <button onclick="exportAllBackupJSON()" class="step-btn px-3 py-1.5 rounded-xl text-xs font-semibold text-violet-200 hover:text-white bg-surface-950/80 border border-violet-500/20 transition">Záloha (.JSON)</button>
+          <button onclick="clearHistory()" class="step-btn px-3 py-1.5 rounded-xl text-xs font-semibold text-violet-300/70 hover:text-rose-300 bg-surface-950/80 border border-violet-500/20 transition">Smazat vše</button>
         </div>
       </div>
-      <div id="historyContainer" class="space-y-2.5"></div>
+
+      <!-- Zpětné dohledání a filtrování -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+        <input id="historySearchInput" type="text" oninput="renderHistory()" placeholder="Hledat podle názvu, shrnutí nebo poznámky…"
+          class="touch-btn sm:col-span-2 bg-surface-950 border border-violet-500/20 focus:border-violet-400 rounded-xl px-3.5 py-2 text-white placeholder-violet-200/35 focus:outline-none" />
+        <select id="historyMinRatingSelect" onchange="renderHistory()"
+          class="touch-btn bg-surface-950 border border-violet-500/20 focus:border-violet-400 rounded-xl px-3 py-2 text-violet-100 focus:outline-none">
+          <option value="0">Hodnocení: všechna (1–10)</option>
+          <option value="8">Pouze 8/10 a lepší</option>
+          <option value="6">Pouze 6/10 a lepší</option>
+          <option value="5">Pouze 5/10 a horší</option>
+        </select>
+      </div>
+
+      <div id="historyStatusMsg" class="hidden text-xs text-fuchsia-300"></div>
+      <div id="historyContainer" class="space-y-3"></div>
     </section>
   </main>
 
-  <nav aria-label="Rychlá navigace" class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-[#090e1a]/95 backdrop-blur-xl border-t border-slate-800/80 safe-bottom-nav">
-    <div class="max-w-5xl mx-auto px-2 pt-1.5 grid grid-cols-4 gap-1">
-      <a href="index.html" class="flex flex-col items-center justify-center py-1.5 rounded-xl border text-[11px] font-bold nav-idle">
-        <span class="text-sm leading-none mb-0.5">🏃</span><span>Běh</span>
-      </a>
-      <a href="plan.html" class="flex flex-col items-center justify-center py-1.5 rounded-xl border text-[11px] font-bold nav-idle">
-        <span class="text-sm leading-none mb-0.5">🛠️</span><span>Plán</span>
-      </a>
-      <a href="vykon.html" class="flex flex-col items-center justify-center py-1.5 rounded-xl border text-[11px] font-bold nav-idle">
-        <span class="text-sm leading-none mb-0.5">📈</span><span>Výkon</span>
-      </a>
-      <a href="historie.html" class="flex flex-col items-center justify-center py-1.5 rounded-xl border text-[11px] font-bold nav-active">
-        <span class="text-sm leading-none mb-0.5">📁</span><span>Historie</span>
-      </a>
+  <nav aria-label="Rychlá navigace" class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-[#0b0917]/95 backdrop-blur-xl border-t border-violet-500/15 safe-bottom-nav">
+    <div class="max-w-5xl mx-auto px-3 grid grid-cols-4 gap-1">
+      <a href="index.html" class="min-nav-link flex items-center justify-center py-2.5 text-xs">Běh</a>
+      <a href="plan.html" class="min-nav-link flex items-center justify-center py-2.5 text-xs">Plán</a>
+      <a href="vykon.html" class="min-nav-link flex items-center justify-center py-2.5 text-xs">Výkon</a>
+      <a href="historie.html" class="min-nav-link is-active flex items-center justify-center py-2.5 text-xs">Historie</a>
     </div>
   </nav>
 
   <script>
     const STORAGE_PLAN_KEY = 'ftms_treadmill_plan_v13';
     const STORAGE_HISTORY_KEY = 'ftms_treadmill_history_v13';
+    let expandedDetailIds = new Set();
 
     function loadPlan() {
       try {
@@ -115,7 +165,7 @@
     function loadHistory() {
       try {
         const raw = localStorage.getItem(STORAGE_HISTORY_KEY) || localStorage.getItem('ftms_treadmill_history_v3');
-        if (raw) return JSON.parse(raw);
+        if (raw) { const arr = JSON.parse(raw); if (Array.isArray(arr)) return arr; }
       } catch (e) {}
       return [];
     }
@@ -127,10 +177,62 @@
       renderHistory();
     }
 
+    function showHistoryNotice(msg) {
+      const el = document.getElementById('historyStatusMsg');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__histNoticeTimer);
+      window.__histNoticeTimer = setTimeout(() => el.classList.add('hidden'), 3000);
+    }
+
     function formatTime(sec) {
       const s = Math.max(0, Math.round(sec));
       const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), rem = s % 60;
       return h > 0 ? `${h}:${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}` : `${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+    }
+
+    function formatPace(speedKmh) {
+      if (!speedKmh || speedKmh <= 0.2) return '--:--';
+      const minPerKm = 60 / speedKmh, mins = Math.floor(minPerKm), secs = Math.round((minPerKm - mins) * 60);
+      return secs === 60 ? `${mins + 1}:00` : `${mins}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function toggleRunDetail(runId) {
+      if (expandedDetailIds.has(runId)) expandedDetailIds.delete(runId);
+      else expandedDetailIds.add(runId);
+      renderHistory();
+    }
+
+    function saveRetrospectiveReview(runId) {
+      const idx = workoutHistory.findIndex(w => w.id === runId);
+      if (idx === -1) return;
+
+      const ratingEl = document.getElementById(`rating_${runId}`);
+      const typeEl = document.getElementById(`type_${runId}`);
+      const goodEl = document.getElementById(`good_${runId}`);
+      const badEl = document.getElementById(`bad_${runId}`);
+
+      const parsedRating = Math.max(1, Math.min(10, parseInt(ratingEl?.value, 10) || 7));
+      workoutHistory[idx].rating = parsedRating;
+      workoutHistory[idx].summaryType = (typeEl?.value || '').trim();
+      workoutHistory[idx].summaryGood = (goodEl?.value || '').trim();
+      workoutHistory[idx].summaryBad = (badEl?.value || '').trim();
+      saveHistory();
+      showHistoryNotice(`Uloženo hodnocení (${parsedRating}/10) a shrnutí běhu.`);
+    }
+
+    function deleteSingleRun(runId) {
+      const idx = workoutHistory.findIndex(w => w.id === runId);
+      if (idx === -1) return;
+      workoutHistory.splice(idx, 1);
+      expandedDetailIds.delete(runId);
+      saveHistory();
+      showHistoryNotice('Záznam běhu byl odstraněn.');
     }
 
     function triggerDownload(blob, filename) {
@@ -144,59 +246,158 @@
     function exportAllBackupJSON() {
       triggerDownload(
         new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), plan: loadPlan(), history: workoutHistory }, null, 2)], { type: 'application/json' }),
-        `bezecky_pas_zaloha_${new Date().toISOString().slice(0, 10)}.json`
+        `pacedeck_zaloha_${new Date().toISOString().slice(0, 10)}.json`
       );
     }
 
     function clearHistory() {
       if (!workoutHistory.length) return;
-      if (!confirm('Opravdu chcete smazat historii uložených běhů?')) return;
       workoutHistory = [];
+      expandedDetailIds.clear();
       saveHistory();
+      showHistoryNotice('Historie běhů byla vymazána.');
     }
 
     function renderHistory() {
       const container = document.getElementById('historyContainer');
-      if (!workoutHistory.length) {
-        container.innerHTML = '<div class="text-xs text-slate-500 bg-slate-950/60 border border-slate-800/80 rounded-xl p-4 text-center">Zatím nemáte žádné dokončené tréninky. Spusťte trénink na stránce Běh (klidně v Demo režimu).</div>';
+      const query = (document.getElementById('historySearchInput')?.value || '').trim().toLowerCase();
+      const minRating = parseInt(document.getElementById('historyMinRatingSelect')?.value || '0', 10);
+
+      const filtered = workoutHistory.filter(w => {
+        const rating = Number(w.rating || 7);
+        if (minRating === 8 && rating < 8) return false;
+        if (minRating === 6 && rating < 6) return false;
+        if (minRating === 5 && rating > 5) return false;
+        if (!query) return true;
+        const dtStr = new Date(w.dateIso).toLocaleString('cs-CZ').toLowerCase();
+        const haystack = [
+          w.workoutName || '',
+          w.summaryType || '',
+          w.summaryGood || '',
+          w.summaryBad || '',
+          dtStr,
+          `${rating}/10`
+        ].join(' ').toLowerCase();
+        return haystack.includes(query);
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="text-xs text-violet-200/60 bg-surface-950/70 border border-violet-500/15 rounded-2xl p-4 text-center">
+          ${workoutHistory.length ? 'Žádný uložený běh neodpovídá zvolenému filtru.' : 'Zatím nemáte žádné dokončené tréninky. Spusťte běh na stránce Běh (klidně v Demo režimu).'}
+        </div>`;
         return;
       }
-      container.innerHTML = workoutHistory.map((w, idx) => {
+
+      container.innerHTML = filtered.map((w) => {
+        const runId = w.id;
         const dt = new Date(w.dateIso);
         const dateStr = dt.toLocaleString('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-        const distKm = (w.distanceMeters / 1000).toFixed(2);
-        const avgSpeed = w.durationSec > 0 ? ((w.distanceMeters / 1000) / (w.durationSec / 3600)).toFixed(1) : '0.0';
+        const distKm = ((w.distanceMeters || 0) / 1000).toFixed(2);
+        const avgSpeedNum = w.durationSec > 0 ? ((w.distanceMeters / 1000) / (w.durationSec / 3600)) : 0;
+        const avgSpeed = avgSpeedNum.toFixed(1);
         const hrText = w.avgHR ? ` • Ø ${w.avgHR} bpm` : '';
+        const rating = Number(w.rating || 7);
+        const isOpen = expandedDetailIds.has(runId);
+        const adjCount = Array.isArray(w.adjustments) ? w.adjustments.length : 0;
+
         return `
-          <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <div class="text-xs font-bold text-white">${dateStr}</div>
-              <div class="text-xs text-slate-400 mt-0.5 tabular-nums">
-                Čas: <strong class="text-slate-200">${formatTime(w.durationSec)}</strong> •
-                Vzdálenost: <strong class="text-sky-400">${distKm} km</strong> •
-                Ø Rychlost: <strong class="text-emerald-400">${avgSpeed} km/h</strong> •
-                Převýšení: <strong class="text-purple-400">+${w.elevationMeters} m</strong>${hrText}
+          <div class="bg-surface-950/85 border border-violet-500/15 rounded-2xl p-3.5 sm:p-4 space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="space-y-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-xs font-extrabold text-white">${escapeHtml(w.workoutName || 'Trénink na pásu')}</span>
+                  <span class="text-[11px] text-violet-200/60">${dateStr}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-violet-500/20 text-violet-200 border border-violet-400/30 tabular-nums">
+                    Hodnocení ${rating}/10
+                  </span>
+                  ${adjCount > 0 ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-fuchsia-500/15 text-fuchsia-200 border border-fuchsia-400/25 tabular-nums">${adjCount} úprav za běhu</span>` : ''}
+                </div>
+                <div class="text-xs text-violet-200/75 tabular-nums">
+                  Čas: <strong class="text-white">${formatTime(w.durationSec)}</strong> •
+                  Vzdálenost: <strong class="text-violet-300">${distKm} km</strong> •
+                  Tempo: <strong class="text-fuchsia-300">${formatPace(avgSpeedNum)} /km</strong> (${avgSpeed} km/h) •
+                  Převýšení: <strong class="text-purple-300">+${w.elevationMeters || 0} m</strong>${hrText}
+                </div>
+                ${(w.summaryType || w.summaryGood || w.summaryBad) ? `
+                  <div class="text-[11px] text-violet-200/70 pt-0.5 line-clamp-2">
+                    ${w.summaryType ? `<span class="text-violet-200 font-medium">Typ:</span> ${escapeHtml(w.summaryType)} ` : ''}
+                    ${w.summaryGood ? `<span class="text-emerald-300 font-medium">• Dobré:</span> ${escapeHtml(w.summaryGood)} ` : ''}
+                    ${w.summaryBad ? `<span class="text-rose-300 font-medium">• Špatné:</span> ${escapeHtml(w.summaryBad)}` : ''}
+                  </div>
+                ` : ''}
+              </div>
+
+              <div class="grid grid-cols-3 sm:flex items-center gap-1.5 shrink-0">
+                <button onclick="toggleRunDetail('${runId}')" class="touch-btn px-3 py-2 sm:py-1.5 rounded-xl text-xs font-semibold bg-surface-850 hover:bg-surface-800 text-violet-200 border border-violet-500/25 transition">
+                  ${isOpen ? 'Skrýt' : 'Detail'}
+                </button>
+                <button onclick="downloadWorkoutFITById('${runId}')" class="touch-btn px-3 py-2 sm:py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-violet-500 to-fuchsia-500 hover:from-violet-400 hover:to-fuchsia-400 text-white transition">
+                  .FIT
+                </button>
+                <button onclick="downloadWorkoutTCXById('${runId}')" class="touch-btn px-3 py-2 sm:py-1.5 rounded-xl text-xs font-semibold bg-surface-850 hover:bg-surface-800 text-violet-200 border border-violet-500/20 transition">
+                  .TCX
+                </button>
               </div>
             </div>
-            <div class="grid grid-cols-2 sm:flex items-center gap-2">
-              <button onclick="downloadWorkoutFIT(${idx})" class="touch-btn px-3 py-2 sm:py-1.5 rounded-xl sm:rounded-lg text-xs font-bold bg-emerald-500 hover:bg-emerald-400 text-slate-950 transition">Stáhnout .FIT</button>
-              <button onclick="downloadWorkoutTCX(${idx})" class="touch-btn px-3 py-2 sm:py-1.5 rounded-xl sm:rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">Stáhnout .TCX</button>
-            </div>
+
+            ${isOpen ? `
+              <div class="pt-3 border-t border-violet-500/15 space-y-3 text-xs">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-2.5">
+                  <div>
+                    <label class="block text-[11px] font-semibold text-violet-200/80 mb-1">Hodnocení (1–10)</label>
+                    <select id="rating_${runId}" class="touch-btn w-full bg-surface-900 border border-violet-500/25 rounded-xl px-2.5 py-1.5 font-bold text-white tabular-nums">
+                      ${Array.from({ length: 10 }, (_, n) => n + 1).map(v => `<option value="${v}" ${v === rating ? 'selected' : ''}>${v} / 10</option>`).join('')}
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-violet-200 mb-1">Co to bylo za trénink</label>
+                    <input id="type_${runId}" type="text" value="${escapeHtml(w.summaryType || '')}" placeholder="Např. Intervaly / kopce / tempo"
+                      class="touch-btn w-full bg-surface-900 border border-violet-500/20 rounded-xl px-2.5 py-1.5 text-white" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-emerald-300 mb-1">V čem byl dobrý</label>
+                    <input id="good_${runId}" type="text" value="${escapeHtml(w.summaryGood || '')}" placeholder="Silné stránky běhu"
+                      class="touch-btn w-full bg-surface-900 border border-violet-500/20 rounded-xl px-2.5 py-1.5 text-white" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-semibold text-rose-300 mb-1">V čem byl špatný</label>
+                    <input id="bad_${runId}" type="text" value="${escapeHtml(w.summaryBad || '')}" placeholder="Co šlo hůř / zlepšit"
+                      class="touch-btn w-full bg-surface-900 border border-violet-500/20 rounded-xl px-2.5 py-1.5 text-white" />
+                  </div>
+                </div>
+
+                ${adjCount > 0 ? `
+                  <div class="bg-surface-900/80 border border-violet-500/15 rounded-xl p-2.5 text-[11px] text-violet-200/80">
+                    <div class="font-semibold text-fuchsia-300 mb-1">Záznam změn rychlosti a sklonu během běhu:</div>
+                    ${w.adjustments.map(a => `<span class="inline-block mr-2 mb-1 tabular-nums">[${formatTime(a.elapsedSec)} • ${escapeHtml(a.stepName)}] ${a.kind === 'speed' ? 'Rychlost' : 'Sklon'} ${a.fromVal} → <strong>${a.toVal}</strong></span>`).join('')}
+                  </div>
+                ` : ''}
+
+                <div class="flex items-center justify-between gap-2">
+                  <button onclick="deleteSingleRun('${runId}')" class="step-btn px-3 py-1.5 rounded-xl text-xs font-semibold text-rose-300 hover:bg-rose-500/15 border border-rose-500/25 transition">
+                    Smazat tento běh
+                  </button>
+                  <button onclick="saveRetrospectiveReview('${runId}')" class="touch-btn px-4 py-2 rounded-xl text-xs font-bold bg-violet-500 hover:bg-violet-400 text-white transition">
+                    Uložit hodnocení a shrnutí
+                  </button>
+                </div>
+              </div>
+            ` : ''}
           </div>
         `;
       }).join('');
     }
 
-    function downloadWorkoutTCX(index) {
-      const w = workoutHistory[index];
+    function downloadWorkoutTCXById(runId) {
+      const w = workoutHistory.find(item => item.id === runId);
       if (!w) return;
       const trackpoints = (w.records || []).map(r => `
         <Trackpoint>
           <Time>${r.t}</Time>
-          <AltitudeMeters>${(200 + r.e).toFixed(1)}</AltitudeMeters>
-          <DistanceMeters>${r.d.toFixed(2)}</DistanceMeters>
+          <AltitudeMeters>${(200 + Number(r.e || 0)).toFixed(1)}</AltitudeMeters>
+          <DistanceMeters>${Number(r.d || 0).toFixed(2)}</DistanceMeters>
           ${r.hr ? `<HeartRateBpm><Value>${r.hr}</Value></HeartRateBpm>` : ''}
-          <Extensions><TPX xmlns="http://www.garmin.com/xmlschemas/ActivityExtension/v2"><Speed>${(r.s / 3.6).toFixed(3)}</Speed></TPX></Extensions>
+          <Extensions><TPX xmlns="http://www.garmin.com/xmlschemas/ActivityExtension/v2"><Speed>${(Number(r.s || 0) / 3.6).toFixed(3)}</Speed></TPX></Extensions>
         </Trackpoint>`).join('');
       const tcx = `<?xml version="1.0" encoding="UTF-8"?>
 <TrainingCenterDatabase xmlns="http://www.garmin.com/xmlschemas/TrainingCenterDatabase/v2">
@@ -210,7 +411,7 @@
     </Lap>
   </Activity></Activities>
 </TrainingCenterDatabase>`;
-      triggerDownload(new Blob([tcx], { type: 'application/vnd.garmin.tcx+xml' }), `treadmill_${w.dateIso.slice(0, 10)}.tcx`);
+      triggerDownload(new Blob([tcx], { type: 'application/vnd.garmin.tcx+xml' }), `pacedeck_${w.dateIso.slice(0, 10)}.tcx`);
     }
 
     function fitCRC(uint8Arr) {
@@ -229,8 +430,8 @@
       return crc;
     }
 
-    function downloadWorkoutFIT(index) {
-      const w = workoutHistory[index];
+    function downloadWorkoutFITById(runId) {
+      const w = workoutHistory.find(item => item.id === runId);
       if (!w) return;
       const fitEpochMs = Date.UTC(1989, 11, 31, 0, 0, 0);
       const toFitTs = (iso) => Math.max(0, Math.round((new Date(iso).getTime() - fitEpochMs) / 1000));
@@ -315,10 +516,51 @@
       fullFile[header.length + dataBytes.length] = fileCrc & 0xff;
       fullFile[header.length + dataBytes.length + 1] = (fileCrc >> 8) & 0xff;
 
-      triggerDownload(new Blob([fullFile], { type: 'application/octet-stream' }), `treadmill_${w.dateIso.slice(0, 10)}.fit`);
+      triggerDownload(new Blob([fullFile], { type: 'application/octet-stream' }), `pacedeck_${w.dateIso.slice(0, 10)}.fit`);
     }
 
-    window.addEventListener('DOMContentLoaded', renderHistory);
+    function initScrollTransitions() {
+      const els = document.querySelectorAll('.scroll-reveal');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach(el => el.classList.add('is-visible'));
+        return;
+      }
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) { e.target.classList.add('is-visible'); obs.unobserve(e.target); }
+        });
+      }, { threshold: 0.08 });
+      els.forEach(el => obs.observe(el));
+    }
+
+    function initSwipeGestures() {
+      const container = document.getElementById('historieSwipeContainer');
+      if (!container) return;
+      let startX = 0, startY = 0, tracking = false;
+      container.addEventListener('touchstart', (e) => {
+        if (!e.touches || e.touches.length !== 1) return;
+        const tag = (e.target.tagName || '').toLowerCase();
+        if (['input', 'textarea', 'select', 'button'].includes(tag)) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        tracking = true;
+      }, { passive: true });
+      container.addEventListener('touchend', (e) => {
+        if (!tracking || !e.changedTouches || e.changedTouches.length !== 1) return;
+        tracking = false;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) > 85 && Math.abs(dx) > Math.abs(dy) * 1.7) {
+          window.location.href = dx < 0 ? 'index.html' : 'vykon.html';
+        }
+      }, { passive: true });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderHistory();
+      initScrollTransitions();
+      initSwipeGestures();
+    });
   </script>
 </body>
 </html>
