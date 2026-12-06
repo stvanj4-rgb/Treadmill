@@ -2,7 +2,7 @@ const CACHE_NAME = 'stridepulse-pwa-v1';
 const ASSETS = [
   './',
   './index.html',
-  './manifest.webmanifest',
+  './manifest.json',
   './icon.svg',
 ];
 
