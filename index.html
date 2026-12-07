@@ -7,7 +7,6 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <!-- Do <head> (nahrazuje původní <link rel="manifest" href="./manifest.json" /> a <link rel="icon" ... />) -->
 <link rel="manifest" href="./manifest.json" />
 <link rel="icon" type="image/svg+xml" href="./icon.svg" />
 <link rel="apple-touch-icon" href="./icon.svg" />
@@ -3739,47 +3738,64 @@
 
       applyProgressiveColorScheme(progressRatio);
 
-      document.getElementById('liveSpeed').textContent = runState.actualSpeed.toFixed(1);
-      document.getElementById('livePace').textContent = formatPace(runState.actualSpeed);
-      document.getElementById('liveIncline').textContent = runState.actualIncline.toFixed(1);
-      document.getElementById('targetSpeedLabel').textContent = runState.targetSpeed.toFixed(1);
-      document.getElementById('targetInclineLabel').textContent = runState.targetIncline.toFixed(1);
+      const liveSpeedEl = document.getElementById('liveSpeed');
+      if (liveSpeedEl) liveSpeedEl.textContent = runState.actualSpeed.toFixed(1);
+
+      const liveInclineEl = document.getElementById('liveIncline');
+      if (liveInclineEl) liveInclineEl.textContent = runState.actualIncline.toFixed(1);
 
       const spdDiff = runState.actualSpeed - runState.targetSpeed;
       const spdDiffEl = document.getElementById('speedTargetDiffLine');
       if (spdDiffEl) {
         const deltaStr = Math.abs(spdDiff) < 0.05 ? 'shoda' : `${spdDiff > 0 ? '+' : ''}${spdDiff.toFixed(1)} km/h`;
-        spdDiffEl.innerHTML = `Cíl: <span class="text-white font-semibold">${runState.targetSpeed.toFixed(1)}</span> km/h (<span class="${Math.abs(spdDiff) < 0.05 ? 'text-emerald-300' : 'text-amber-300'} font-semibold">${deltaStr}</span>) • <span id="livePace" class="text-fuchsia-200 font-semibold">${formatPace(runState.actualSpeed)}</span> /km`;
+        spdDiffEl.innerHTML = `Cíl: <span id="targetSpeedLabel" class="text-white font-semibold">${runState.targetSpeed.toFixed(1)}</span> km/h (<span class="${Math.abs(spdDiff) < 0.05 ? 'text-emerald-300' : 'text-amber-300'} font-semibold">${deltaStr}</span>) • <span id="livePace" class="text-fuchsia-200 font-semibold">${formatPace(runState.actualSpeed)}</span> /km`;
       }
 
       const incDiff = runState.actualIncline - runState.targetIncline;
       const incDiffEl = document.getElementById('inclineTargetDiffLine');
       if (incDiffEl) {
         const incStr = Math.abs(incDiff) < 0.05 ? 'shoda' : `${incDiff > 0 ? '+' : ''}${incDiff.toFixed(1)} %`;
-        incDiffEl.innerHTML = `Cíl: <span class="text-white font-semibold">${runState.targetIncline.toFixed(1)}</span> % (<span class="${Math.abs(incDiff) < 0.05 ? 'text-emerald-300' : 'text-amber-300'} font-semibold">${incStr}</span>)`;
+        incDiffEl.innerHTML = `Cíl: <span id="targetInclineLabel" class="text-white font-semibold">${runState.targetIncline.toFixed(1)}</span> % (<span class="${Math.abs(incDiff) < 0.05 ? 'text-emerald-300' : 'text-amber-300'} font-semibold">${incStr}</span>)`;
       }
 
-      document.getElementById('liveElapsed').textContent = formatTime(runState.totalElapsedSec);
-      document.getElementById('liveRemainingSub').textContent = formatTime(remainingTotalSec);
-      document.getElementById('workoutRemainingTime').textContent = `-${formatTime(remainingTotalSec)}`;
-      document.getElementById('liveDistance').textContent = (runState.distanceMeters / 1000).toFixed(2);
-      document.getElementById('liveElevation').textContent = Math.round(runState.elevationGainMeters);
+      const liveElapsedEl = document.getElementById('liveElapsed');
+      if (liveElapsedEl) liveElapsedEl.textContent = formatTime(runState.totalElapsedSec);
 
-      if (runState.currentHR) document.getElementById('liveHR').textContent = runState.currentHR;
+      const liveRemSubEl = document.getElementById('liveRemainingSub');
+      if (liveRemSubEl) liveRemSubEl.textContent = formatTime(remainingTotalSec);
+
+      const workoutRemEl = document.getElementById('workoutRemainingTime');
+      if (workoutRemEl) workoutRemEl.textContent = `-${formatTime(remainingTotalSec)}`;
+
+      const liveDistEl = document.getElementById('liveDistance');
+      if (liveDistEl) liveDistEl.textContent = (runState.distanceMeters / 1000).toFixed(2);
+
+      const liveElevEl = document.getElementById('liveElevation');
+      if (liveElevEl) liveElevEl.textContent = Math.round(runState.elevationGainMeters);
+
+      const liveHrEl = document.getElementById('liveHR');
+      if (runState.currentHR && liveHrEl) liveHrEl.textContent = runState.currentHR;
+
       const validHRs = runState.records.map(r => r.heartRate).filter(h => typeof h === 'number' && h > 0);
       if (validHRs.length > 0) {
-        document.getElementById('avgHR').textContent = Math.round(validHRs.reduce((a, b) => a + b, 0) / validHRs.length);
-        document.getElementById('maxHR').textContent = Math.max(...validHRs);
+        const avgHrEl = document.getElementById('avgHR');
+        const maxHrEl = document.getElementById('maxHR');
+        if (avgHrEl) avgHrEl.textContent = Math.round(validHRs.reduce((a, b) => a + b, 0) / validHRs.length);
+        if (maxHrEl) maxHrEl.textContent = Math.max(...validHRs);
       }
 
       if (step) {
-        document.getElementById('stepRemaining').textContent = formatTime(Math.max(0, step.duration - runState.stepElapsedSec));
-        document.getElementById('stepProgressBar').style.width = `${Math.min(100, (runState.stepElapsedSec / step.duration) * 100)}%`;
+        const stepRemEl = document.getElementById('stepRemaining');
+        const stepBarEl = document.getElementById('stepProgressBar');
+        if (stepRemEl) stepRemEl.textContent = formatTime(Math.max(0, step.duration - runState.stepElapsedSec));
+        if (stepBarEl) stepBarEl.style.width = `${Math.min(100, (runState.stepElapsedSec / step.duration) * 100)}%`;
       }
 
       const totPct = Math.round(progressRatio * 100);
-      document.getElementById('totalProgressPct').textContent = `${totPct} %`;
-      document.getElementById('totalProgressBar').style.width = `${totPct}%`;
+      const totPctEl = document.getElementById('totalProgressPct');
+      const totBarEl = document.getElementById('totalProgressBar');
+      if (totPctEl) totPctEl.textContent = `${totPct} %`;
+      if (totBarEl) totBarEl.style.width = `${totPct}%`;
     }
 
     function updateRunButtonsUI() {
@@ -4666,16 +4682,13 @@
       initSwipeGestures();
       checkInterruptedRunBackup();
     })();
-    <!-- Těsně před zavírací </script> na konci index.html -->
-<script>
-  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js', { scope: './' }).catch((err) => {
-        console.warn('Registrace Service Workeru selhala:', err);
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch((err) => {
+          console.warn('Registrace Service Workeru selhala:', err);
+        });
       });
-    });
-  }
-</script>
+    }
   </script>
 </body>
 </html>
