@@ -45,7 +45,7 @@
       --pd-accent-border: hsla(var(--pd-hue), 88%, 65%, 0.36);
       --pd-glow: hsla(var(--pd-hue), 90%, 60%, 0.16);
 
-      /* Výchozí styl: Treadly Violet (hlavní zachovaný styl) */
+      /* Výchozí styl: Treadly Violet */
       --tl-bg-base: #07060d;
       --tl-text-primary: #f5f3ff;
       --tl-header-bg: rgba(12, 9, 23, 0.92);
@@ -343,6 +343,11 @@
           <button id="btnInstallPwa" onclick="installPwaApp()" class="hidden step-btn px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-violet-500/25 hover:bg-violet-500/35 border border-violet-400/40 text-violet-100 transition">
             Instalovat
           </button>
+          <button id="btnCycleStyleQuick" type="button" onclick="cycleAppVisualStyle()" title="Přepnout styl vzhledu" class="step-btn flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-surface-850 hover:bg-surface-800 border border-violet-500/20 text-violet-200 transition">
+            <span class="w-2 h-2 rounded-full bg-fuchsia-400"></span>
+            <span id="quickStyleLabel" class="hidden md:inline">Treadly Violet</span>
+            <span class="md:hidden">Styl</span>
+          </button>
           <button id="btnAlertToggle" onclick="toggleAlerts()" class="step-btn flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-medium bg-surface-850 hover:bg-surface-800 border border-violet-500/20 text-violet-200 transition">
             <span id="alertDot" class="w-2 h-2 rounded-full bg-violet-400"></span>
             <span id="alertText">Signály</span>
@@ -381,7 +386,7 @@
   </header>
 
   <main id="swipeMainContainer" class="max-w-5xl mx-auto px-3.5 sm:px-5 pt-4 space-y-4">
-    <!-- Banner pro obnovení rozběhnutého tréninku (Upgrade 1.3) -->
+    <!-- Banner pro obnovení rozběhnutého tréninku -->
     <div id="crashRecoveryBanner" class="hidden bg-violet-950/75 border border-fuchsia-400/45 rounded-2xl p-3.5 sm:p-4 text-xs text-violet-100 flex flex-wrap items-center justify-between gap-3">
       <div class="space-y-0.5 min-w-0">
         <div class="font-extrabold text-fuchsia-300 uppercase tracking-wider text-[10px]">Nalezena záloha rozběhnutého tréninku</div>
@@ -714,7 +719,7 @@
         </div>
       </section>
 
-      <!-- Profil tréninku -->
+      <!-- Profil tréninku v sekci Běh (#workoutChart) -->
       <section class="glass-panel rounded-3xl p-4 sm:p-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3.5">
           <div>
@@ -738,7 +743,7 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- TAB 2: PLÁN (včetně 2.2, 2.3 a 2.4 interaktivního grafu)              -->
+    <!-- TAB 2: PLÁN (včetně interaktivního grafu #planInteractiveChart)      -->
     <!-- ===================================================================== -->
     <div id="tab-plan" class="view-panel hidden space-y-4">
       <section class="glass-panel rounded-3xl p-4 sm:p-6 space-y-5">
@@ -769,19 +774,19 @@
           </div>
         </div>
 
-        <!-- Upgrade 2.4: Interaktivní graf přímo při vytváření a úpravě tréninku -->
+        <!-- Interaktivní graf přímo v editoru plánu (#planInteractiveChart) -->
         <div class="bg-surface-950/85 border border-fuchsia-400/25 rounded-2xl p-3.5 sm:p-4 space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <span class="text-[11px] font-bold uppercase tracking-widest text-fuchsia-300">Interaktivní graf skladby</span>
-              <div class="text-xs text-violet-200/75">Kliknutím na libovolný úsek v grafu se automaticky rozbalí a otevře k přepsání údajů.</div>
+              <span class="text-[11px] font-bold uppercase tracking-widest text-fuchsia-300">Interaktivní graf v editoru plánu</span>
+              <div class="text-xs text-violet-200/75">Kliknutím na sloupec/úsek se rozbalí příslušné kolo/úsek, odscrolluje na něj a zvýrazní ho pro přímou úpravu.</div>
             </div>
-            <span id="editorChartActiveHint" class="text-[11px] font-semibold text-violet-300 tabular-nums">Vyberte úsek v grafu</span>
+            <span id="editorChartActiveHint" class="text-[11px] font-semibold text-violet-300 tabular-nums">Klikněte na úsek v grafu</span>
           </div>
           <div id="planInteractiveChart" class="relative h-40 bg-surface-900/90 border border-violet-500/20 rounded-2xl p-3 pt-6 flex items-end gap-1.5 overflow-x-auto"></div>
         </div>
 
-        <!-- Upgrade 2.3: Tvorba z textového popisu a import ze souboru / JSON / TCX / FIT -->
+        <!-- Tvorba z textového popisu a import ze souboru / JSON / TCX / FIT -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
           <div class="bg-surface-950/85 border border-violet-500/20 rounded-2xl p-3.5 sm:p-4 space-y-2.5">
             <div class="flex items-center justify-between gap-2">
@@ -895,7 +900,7 @@
         <div id="weeklyOverviewContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs tabular-nums"></div>
       </section>
 
-      <!-- Upgrade 4.1: Přepínání vizuálních stylů aplikace (3 styly, hlavní zachován) -->
+      <!-- Přepínání vizuálních stylů aplikace -->
       <section class="glass-panel rounded-3xl p-4 sm:p-6 space-y-3.5">
         <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-violet-500/15">
           <div>
@@ -1061,7 +1066,7 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- TAB 4: HISTORIE & EXPORT (včetně 3.1 grafu průběhu a 3.2 porovnání)  -->
+    <!-- TAB 4: HISTORIE & EXPORT                                              -->
     <!-- ===================================================================== -->
     <div id="tab-history" class="view-panel hidden space-y-4">
       <section class="glass-panel rounded-3xl p-4 sm:p-6 space-y-4">
@@ -1194,6 +1199,13 @@
       plan: 'Plán',
       performance: 'Výkon & Profil',
       history: 'Historie'
+    };
+
+    const STYLE_ORDER = ['treadly_violet', 'obsidian_cyber', 'solar_slate'];
+    const STYLE_SHORT_NAMES = {
+      treadly_violet: 'Treadly Violet',
+      obsidian_cyber: 'Obsidian Cyan',
+      solar_slate: 'Daylight Slate'
     };
 
     let currentTab = 'run';
@@ -1342,11 +1354,11 @@
       timerInterval: null
     };
 
-    /* Upgrade 4.1: Vizuální styly (hlavní treadly_violet zachován) */
+    /* Vizuální styly */
     function getSavedVisualStyle() {
       try {
         const s = localStorage.getItem(STORAGE_STYLE_KEY);
-        if (['treadly_violet', 'obsidian_cyber', 'solar_slate'].includes(s)) return s;
+        if (STYLE_ORDER.includes(s)) return s;
       } catch (e) {}
       return 'treadly_violet';
     }
@@ -1354,8 +1366,10 @@
     let currentVisualStyle = getSavedVisualStyle();
 
     function applyVisualStyleDom(styleId) {
-      const valid = ['treadly_violet', 'obsidian_cyber', 'solar_slate'].includes(styleId) ? styleId : 'treadly_violet';
+      const valid = STYLE_ORDER.includes(styleId) ? styleId : 'treadly_violet';
       document.documentElement.setAttribute('data-style', valid);
+      const qLabel = document.getElementById('quickStyleLabel');
+      if (qLabel) qLabel.textContent = STYLE_SHORT_NAMES[valid] || 'Styl';
       document.querySelectorAll('.style-choice-btn').forEach(btn => {
         const active = btn.getAttribute('data-style-choice') === valid;
         btn.classList.toggle('border-fuchsia-400', active);
@@ -1366,7 +1380,7 @@
     }
 
     function setAppVisualStyle(styleId) {
-      currentVisualStyle = ['treadly_violet', 'obsidian_cyber', 'solar_slate'].includes(styleId) ? styleId : 'treadly_violet';
+      currentVisualStyle = STYLE_ORDER.includes(styleId) ? styleId : 'treadly_violet';
       try { localStorage.setItem(STORAGE_STYLE_KEY, currentVisualStyle); } catch (e) {}
       applyVisualStyleDom(currentVisualStyle);
       const badge = document.getElementById('styleSavedBadge');
@@ -1377,7 +1391,13 @@
       }
     }
 
-    /* Upgrade 1.3: Automatické zálohování rozběhnutého tréninku */
+    function cycleAppVisualStyle() {
+      const idx = STYLE_ORDER.indexOf(currentVisualStyle);
+      const next = STYLE_ORDER[(idx + 1) % STYLE_ORDER.length];
+      setAppVisualStyle(next);
+    }
+
+    /* Automatické zálohování rozběhnutého tréninku */
     function saveLiveRunBackup() {
       if (runState.status === 'idle') return;
       try {
@@ -1955,7 +1975,7 @@
       return { sec, distKm, elevM };
     }
 
-    /* Upgrade 2.2: Kopírování a přesun úseků dovnitř / ven z opakovaného kola */
+    /* Kopírování a přesun úseků dovnitř / ven z opakovaného kola */
     function moveStepIntoLoop(stepIdx, targetLoopIdx, copyOnly = false) {
       const stepItem = planItems[stepIdx];
       const loopItem = planItems[targetLoopIdx];
@@ -2002,7 +2022,7 @@
       showSaveFeedback(copyOnly ? 'Úsek zkopírován ven z kola.' : 'Úsek přesunut ven z kola.');
     }
 
-    /* Upgrade 2.3: Tvorba tréninku z textu & import ze souboru / JSON / TCX / FIT */
+    /* Tvorba tréninku z textu & import ze souboru / JSON / TCX / FIT */
     function fillSampleTextWorkout() {
       const ta = document.getElementById('textWorkoutInput');
       if (ta) {
@@ -2248,7 +2268,7 @@
         const localNum = recHdr & 0x0f;
         if (isDef) {
           if (pos + 4 > endPos) break;
-          pos++; // reserved
+          pos++;
           const arch = view.getUint8(pos++);
           const little = arch === 0;
           const globalMesg = little ? view.getUint16(pos, true) : view.getUint16(pos, false);
@@ -2350,7 +2370,7 @@
       }
     }
 
-    /* Upgrade 2.4: Interaktivní graf přímo v editoru plánu */
+    /* Interaktivní graf přímo v editoru plánu (#planInteractiveChart) */
     function focusEditorTarget(targetDomId, parentLoopId = null) {
       if (parentLoopId) collapsedIds.delete(parentLoopId);
       if (targetDomId) {
@@ -3850,7 +3870,7 @@
       refreshIdleSummaryAndChart();
     }
 
-    /* Upgrade 3.2: Porovnání stejného workoutu napříč časy */
+    /* Porovnání stejného workoutu napříč časy */
     function buildWorkoutComparisonHtml(entry) {
       const targetName = (entry.workoutName || '').trim().toLowerCase();
       if (!targetName) return '';
@@ -3927,41 +3947,37 @@
           <div class="text-lg font-extrabold text-white mt-0.5">${formatTime(entry.durationSec)}</div>
         </div>
         <div class="stat-tile rounded-2xl p-3">
-          <div class="text-[11px] text-violet-200/70">Vzdálenost</div>
-          <div class="text-lg font-extrabold text-violet-300 mt-0.5">${distKm} km</div>
+          <div class="text-[11px] text-violet-200/70">Vzdálenost &amp; převýšení</div>
+          <div class="text-lg font-extrabold text-fuchsia-300 mt-0.5">${distKm} km • +${entry.elevationMeters || 0} m</div>
         </div>
         <div class="stat-tile rounded-2xl p-3">
-          <div class="text-[11px] text-violet-200/70">Ø Tempo / Rychlost</div>
-          <div class="text-lg font-extrabold text-fuchsia-300 mt-0.5">${avgPace} /km <span class="text-xs font-semibold text-violet-200/70">(${avgSpeed} km/h)</span></div>
+          <div class="text-[11px] text-violet-200/70">Ø Rychlost / Tempo</div>
+          <div class="text-lg font-extrabold text-violet-300 mt-0.5">${avgSpeed} km/h <span class="text-xs font-semibold text-fuchsia-200">(${avgPace}/km)</span></div>
         </div>
         <div class="stat-tile rounded-2xl p-3">
-          <div class="text-[11px] text-violet-200/70">Nastoupáno / Tep</div>
-          <div class="text-lg font-extrabold text-purple-300 mt-0.5">+${entry.elevationMeters || 0} m <span class="text-xs font-semibold text-rose-300">${entry.avgHR ? `• Ø ${entry.avgHR} bpm` : ''}</span></div>
+          <div class="text-[11px] text-violet-200/70">Tepová frekvence</div>
+          <div class="text-lg font-extrabold text-rose-400 mt-0.5">${entry.avgHR ? `${entry.avgHR} bpm` : '--'} <span class="text-xs font-semibold text-violet-200/70">(max ${entry.maxHR || '--'})</span></div>
         </div>
       `;
 
       const compBox = document.getElementById('postRunWorkoutComparisonBox');
       const compHtml = buildWorkoutComparisonHtml(entry);
       if (compBox) {
-        if (compHtml) {
-          compBox.innerHTML = compHtml;
-          compBox.classList.remove('hidden');
-        } else {
-          compBox.classList.add('hidden');
-        }
+        if (compHtml) { compBox.innerHTML = compHtml; compBox.classList.remove('hidden'); }
+        else { compBox.classList.add('hidden'); compBox.innerHTML = ''; }
       }
 
       const adjList = Array.isArray(entry.adjustments) ? entry.adjustments : [];
       const adjBox = document.getElementById('postRunAdjustmentsBox');
-      if (adjList.length === 0) {
-        adjBox.innerHTML = `<div class="font-semibold text-violet-200">Úpravy rychlosti a sklonu během běhu</div><div>Žádné dodatečné ruční změny mimo plán – trénink proběhl podle nastavených úseků.</div>`;
+      if (!adjList.length) {
+        adjBox.innerHTML = `<div class="font-bold text-violet-200">Změny rychlosti a sklonu během běhu</div><div class="text-violet-200/65">Během tohoto tréninku nebyly zaznamenány žádné manuální změny cílové rychlosti ani sklonu.</div>`;
       } else {
-        const itemsHtml = adjList.map(a =>
-          `<span class="inline-block px-2 py-0.5 rounded-lg bg-surface-900 border border-violet-500/20 text-[11px] text-violet-100 mr-1.5 mb-1 tabular-nums">
-            ${formatTime(a.elapsedSec)} (${escapeHtml(a.stepName)}): ${a.kind === 'speed' ? 'Rychlost' : 'Sklon'} ${a.fromVal} → <strong>${a.toVal}</strong>${a.kind === 'speed' ? ' km/h' : ' %'}
-          </span>`
-        ).join('');
-        adjBox.innerHTML = `<div class="font-semibold text-fuchsia-300 mb-1">Zapsané úpravy během běhu (${adjList.length}) – zahrnuto v datech a exportu</div><div>${itemsHtml}</div>`;
+        adjBox.innerHTML = `
+          <div class="font-bold text-fuchsia-300">Zaznamenané změny rychlosti a sklonu (${adjList.length})</div>
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            ${adjList.map(a => `<span class="px-2.5 py-1 rounded-lg bg-surface-900 border border-violet-500/20 text-[11px] text-violet-100 tabular-nums">${formatTime(a.elapsedSec)} • ${escapeHtml(a.stepName)}: ${a.kind === 'speed' ? 'Rychlost' : 'Sklon'} ${a.fromVal.toFixed(1)} → <strong>${a.toVal.toFixed(1)}</strong> ${a.kind === 'speed' ? 'km/h' : '%'}</span>`).join('')}
+          </div>
+        `;
       }
 
       selectedPostRunRating = entry.rating || 7;
@@ -3978,19 +3994,16 @@
     function renderPostRunRatingButtons() {
       const box = document.getElementById('postRunRatingButtons');
       if (!box) return;
-      box.innerHTML = Array.from({ length: 10 }, (_, idx) => idx + 1).map(num => {
-        const active = num === selectedPostRunRating;
-        return `<button type="button" onclick="setPostRunRating(${num})"
-          class="step-btn w-8 h-8 rounded-xl text-xs font-extrabold tabular-nums transition ${
-            active
-              ? 'bg-gradient-to-br from-violet-500 to-fuchsia-500 text-white shadow-md shadow-violet-600/30'
-              : 'bg-surface-900 hover:bg-surface-800 text-violet-200/80 border border-violet-500/20'
-          }">${num}</button>`;
+      box.innerHTML = Array.from({ length: 10 }, (_, i) => i + 1).map(n => {
+        const active = n === selectedPostRunRating;
+        return `<button type="button" onclick="selectPostRunRating(${n})" class="step-btn rounded-xl text-xs font-extrabold transition ${
+          active ? 'bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white ring-2 ring-fuchsia-300/60' : 'bg-surface-900 hover:bg-surface-850 text-violet-200 border border-violet-500/20'
+        }">${n}</button>`;
       }).join('');
     }
 
-    function setPostRunRating(val) {
-      selectedPostRunRating = val;
+    function selectPostRunRating(n) {
+      selectedPostRunRating = n;
       renderPostRunRatingButtons();
     }
 
@@ -3998,266 +4011,157 @@
       if (!lastCompletedWorkoutId) return;
       const idx = workoutHistory.findIndex(w => w.id === lastCompletedWorkoutId);
       if (idx === -1) return;
-
-      workoutHistory[idx].rating = selectedPostRunRating;
-      workoutHistory[idx].feelingTags = Array.from(selectedPostRunTags);
-      workoutHistory[idx].summaryType = (document.getElementById('postRunTypeSummary')?.value || '').trim();
-      workoutHistory[idx].summaryGood = (document.getElementById('postRunGoodSummary')?.value || '').trim();
-      workoutHistory[idx].summaryBad = (document.getElementById('postRunBadSummary')?.value || '').trim();
+      workoutHistory[idx] = {
+        ...workoutHistory[idx],
+        rating: selectedPostRunRating,
+        feelingTags: Array.from(selectedPostRunTags),
+        summaryType: (document.getElementById('postRunTypeSummary')?.value || '').trim(),
+        summaryGood: (document.getElementById('postRunGoodSummary')?.value || '').trim(),
+        summaryBad: (document.getElementById('postRunBadSummary')?.value || '').trim()
+      };
       saveHistory();
-
-      const savedBadge = document.getElementById('postRunFeedbackSaved');
-      if (savedBadge) {
-        savedBadge.classList.remove('hidden');
-        setTimeout(() => savedBadge.classList.add('hidden'), 3000);
-      }
+      document.getElementById('postRunFeedbackSaved').classList.remove('hidden');
     }
 
     function dismissPostRunSummary() {
-      document.getElementById('postRunSummarySection').classList.add('hidden');
+      document.getElementById('postRunSummarySection')?.classList.add('hidden');
+      lastCompletedWorkoutId = null;
     }
 
-    /* Výkon, predikce a srovnání */
-    function getEquivalentFlatSpeedKmh(w) {
-      const durSec = Math.max(1, Number(w.durationSec || 0));
-      const distKm = Math.max(0, Number(w.distanceMeters || 0) / 1000);
-      const elevM = Math.max(0, Number(w.elevationMeters || 0));
-      return (distKm + (elevM / 100) * 0.65) / (durSec / 3600);
+    function exportPostRunFIT() {
+      if (!lastCompletedWorkoutId) return;
+      const entry = workoutHistory.find(w => w.id === lastCompletedWorkoutId);
+      if (entry) exportHistoryFIT(entry.id);
     }
 
-    function computeWorkoutScore(w) {
-      const durMin = Math.max(0, Number(w.durationSec || 0) / 60);
-      const distKm = Math.max(0, Number(w.distanceMeters || 0) / 1000);
-      const elevM = Math.max(0, Number(w.elevationMeters || 0));
-      const avgSpeedKmh = durMin > 0 ? (distKm / (durMin / 60)) : 0;
-      const eqSpeedKmh = getEquivalentFlatSpeedKmh(w);
-      const hrrSpan = Math.max(40, userProfile.hrMax - userProfile.hrRest);
-      const intensityFactor = (typeof w.avgHR === 'number' && w.avgHR > 35 && w.avgHR < 235)
-        ? 0.55 + Math.max(0.15, Math.min(1.15, (w.avgHR - userProfile.hrRest) / hrrSpan)) * 1.15
-        : Math.max(0.5, Math.min(1.35, eqSpeedKmh / 10.5));
-      const effortLoad = Math.round(durMin * intensityFactor * 3.8);
-      const enduranceFactor = 1 + Math.min(0.12, Math.max(0, (distKm - 3) * 0.012));
-      const hrEfficiency = (typeof w.avgHR === 'number' && w.avgHR > 70 && w.avgHR < 215 && eqSpeedKmh > 3)
-        ? Math.max(0.85, Math.min(1.22, (eqSpeedKmh * 13.5) / w.avgHR)) : 1.0;
-      const runningIndex = Math.max(15, Math.min(85, Math.round((eqSpeedKmh * 3.65) * enduranceFactor * hrEfficiency)));
-      const totalPoints = Math.max(5, Math.round(effortLoad * 0.65 + runningIndex * 1.2 + distKm * 6 + (elevM / 100) * 3.5));
-      return { effortLoad, runningIndex, totalPoints, avgSpeedKmh, eqSpeedKmh };
-    }
-
-    function getRankFromIndex(avgIndex) {
-      if (!avgIndex || avgIndex <= 0) return 'Začátečník';
-      if (avgIndex < 34) return 'Rekreační běžec';
-      if (avgIndex < 44) return 'Pravidelný běžec';
-      if (avgIndex < 54) return 'Pokročilý běžec';
-      if (avgIndex < 64) return 'Výkonnostní běžec';
-      return 'Elitní běžec';
-    }
-
-    function computeRacePredictions() {
-      const validRuns = (workoutHistory || []).filter(w => Number(w.durationSec || 0) >= 60 && Number(w.distanceMeters || 0) >= 200);
-      const distances = [
-        { key: '1k', label: '1 km', km: 1, exp: 1.04 },
-        { key: '3k', label: '3 km', km: 3, exp: 1.06 },
-        { key: '5k', label: '5 km', km: 5, exp: 1.07 },
-        { key: '10k', label: '10 km', km: 10, exp: 1.085 }
-      ];
-      if (!validRuns.length) {
-        return {
-          hasData: false, refPaceStr: '--:-- /km', confidenceLabel: 'Orientační (bez záznamů)',
-          basisText: 'Dokončete alespoň jeden běh nad 1 minutu a 200 m. Model přepočítává ekvivalentní rychlost (včetně sklonu pásu) na vybrané tratě.',
-          noteText: 'Orientační odhad bez historie běhů. Po absolvování několika běhů se zpřesní podle tempa, převýšení a tepové frekvence.',
-          items: distances.map(d => ({ ...d, timeSec: null, paceStr: '--:-- /km', vsAvgText: '' }))
-        };
-      }
-      const scoredRuns = validRuns.slice(0, 12).map((w, idx) => {
-        const recencyWeight = Math.pow(0.88, idx);
-        const volumeWeight = Math.min(1.8, Math.max(0.5, (w.distanceMeters || 0) / 2500));
-        const sc = computeWorkoutScore(w);
-        const hrAdj = (typeof w.avgHR === 'number' && w.avgHR > 75 && w.avgHR < 215)
-          ? Math.max(0.92, Math.min(1.08, 1 + ((w.avgHR - (userProfile.hrRest + (userProfile.hrMax - userProfile.hrRest) * 0.72)) / 220))) : 1.0;
-        const est5kSpeedKmh = Math.max(4.5, Math.min(22.0, sc.eqSpeedKmh * 0.94 * hrAdj));
-        const refDistKm = Math.max(0.5, (w.distanceMeters || 0) / 1000);
-        const tRefSec = (refDistKm / Math.max(3.0, sc.eqSpeedKmh)) * 3600;
-        const speedAt5kFromRunKmh = (5 / (tRefSec * Math.pow(5 / refDistKm, 1.065))) * 3600;
-        const blended5kSpeed = est5kSpeedKmh * 0.45 + speedAt5kFromRunKmh * 0.55;
-        return { weight: recencyWeight * volumeWeight, speed5k: Math.max(4.5, Math.min(22.0, blended5kSpeed)), distKm: refDistKm };
-      });
-      const totalW = scoredRuns.reduce((a, b) => a + b.weight, 0);
-      const base5kSpeedKmh = scoredRuns.reduce((a, b) => a + b.speed5k * b.weight, 0) / Math.max(0.0001, totalW);
-      const maxLoggedKm = Math.max(...scoredRuns.map(r => r.distKm));
-      const confidenceLabel = validRuns.length >= 5 && maxLoggedKm >= 3 ? 'Vysoká' : validRuns.length >= 2 ? 'Střední' : 'Orientační';
-      const items = distances.map(d => {
-        const predSpeedKmh = Math.max(4.0, base5kSpeedKmh * Math.pow(5 / d.km, d.exp - 1.07));
-        const timeSec = Math.round((d.km / predSpeedKmh) * 3600);
-        let vsAvgText = '';
-        if (d.key === '5k') {
-          const diffMin = (timeSec / 60) - PUBLIC_BENCHMARKS.km5AvgMin;
-          vsAvgText = Math.abs(diffMin) < 0.3 ? 'Na úrovni běžného průměru (29:30)' : diffMin < 0
-            ? `O ${Math.abs(diffMin).toFixed(1)} min rychlejší než běžný průměr` : `O ${diffMin.toFixed(1)} min pomalejší než běžný průměr`;
-        }
-        return { ...d, timeSec, paceStr: `${formatPace(predSpeedKmh)} /km`, vsAvgText };
-      });
-      return {
-        hasData: true, refPaceStr: `${formatPace(base5kSpeedKmh)} /km`, confidenceLabel,
-        basisText: `Vypočteno z ${scoredRuns.length} běhů (ekv. rychlost se sklonem a TF, váha novějších a delších běhů).`,
-        noteText: 'Predikce je modelovým odhadem z běžeckého pásu bez vlivu větru, terénu a aktuální únavy.',
-        items
-      };
+    function exportPostRunTCX() {
+      if (!lastCompletedWorkoutId) return;
+      const entry = workoutHistory.find(w => w.id === lastCompletedWorkoutId);
+      if (entry) exportHistoryTCX(entry.id);
     }
 
     function renderPerformanceScoreboard() {
-      const pred = computeRacePredictions();
-      document.getElementById('predictionRefPace').textContent = pred.refPaceStr;
-      document.getElementById('predictionConfidenceVal').textContent = pred.confidenceLabel;
-      document.getElementById('racePredictionBasis').textContent = pred.basisText;
-      document.getElementById('racePredictionNote').textContent = pred.noteText;
-      document.getElementById('racePredictionsContainer').innerHTML = pred.items.map(item => `
-        <div class="stat-tile rounded-2xl p-3.5 flex flex-col justify-between gap-1.5">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold text-white">${item.label}</span>
-            <span class="text-[11px] font-semibold text-violet-300 tabular-nums">${item.paceStr}</span>
-          </div>
-          <div class="text-xl font-extrabold text-fuchsia-300 tabular-nums">${item.timeSec ? formatTime(item.timeSec) : '--:--'}</div>
-          <div class="text-[10px] text-violet-200/65 leading-snug">${item.vsAvgText || `Odhad tempa na trať ${item.label}`}</div>
-        </div>
-      `).join('');
+      const totalPtsEl = document.getElementById('totalPerformancePoints');
+      const rankBadgeEl = document.getElementById('performanceRankBadge');
+      const gridEl = document.getElementById('performanceScoreboardContainer');
+      const peerBox = document.getElementById('peerBenchmarkContainer');
+      if (!gridEl) return;
 
-      const runs = workoutHistory || [];
-      if (!runs.length) {
-        document.getElementById('totalPerformancePoints').textContent = '0 b';
-        document.getElementById('performanceRankBadge').textContent = 'Začátečník';
-        document.getElementById('performanceScoreboardContainer').innerHTML = `
-          <div class="stat-tile rounded-2xl p-3.5"><div class="text-[11px] text-violet-200/70">Zátěž tréninku</div><div class="text-xl font-extrabold text-white mt-1 tabular-nums">0</div><div class="text-[11px] text-violet-200/60 mt-0.5">Čas, sklon a tepová frekvence</div></div>
-          <div class="stat-tile rounded-2xl p-3.5"><div class="text-[11px] text-violet-200/70">Běžecký index</div><div class="text-xl font-extrabold text-violet-300 mt-1 tabular-nums">--</div><div class="text-[11px] text-violet-200/60 mt-0.5">Ekvivalentní tempo vs. TF</div></div>
-          <div class="stat-tile rounded-2xl p-3.5"><div class="text-[11px] text-violet-200/70">Poslední běh</div><div class="text-xl font-extrabold text-fuchsia-300 mt-1 tabular-nums">0 b</div><div class="text-[11px] text-violet-200/60 mt-0.5">Zatím bez záznamů</div></div>`;
-        document.getElementById('peerBenchmarkContainer').innerHTML = `<div class="text-violet-200/75">Po prvním dokončeném běhu se zobrazí srovnání s veřejným průměrem na 5 km (<strong>29:30</strong>) i s vašimi předchozími běhy.</div>`;
-        return;
+      const runs = Array.isArray(workoutHistory) ? workoutHistory : [];
+      const totalDistKm = runs.reduce((acc, w) => acc + ((w.distanceMeters || 0) / 1000), 0);
+      const totalElevM = runs.reduce((acc, w) => acc + (w.elevationMeters || 0), 0);
+      const totalTimeMin = runs.reduce((acc, w) => acc + ((w.durationSec || 0) / 60), 0);
+      const ratedRuns = runs.filter(w => typeof w.rating === 'number' && w.rating > 0);
+      const avgRating = ratedRuns.length ? (ratedRuns.reduce((s, w) => s + w.rating, 0) / ratedRuns.length) : 0;
+
+      const avgSpeedAll = totalTimeMin > 0 ? (totalDistKm / (totalTimeMin / 60)) : 0;
+      const avgPaceMinPerKm = avgSpeedAll > 0.3 ? (60 / avgSpeedAll) : null;
+
+      let refPaceMinPerKm = avgPaceMinPerKm;
+      let basisText = 'Výpočet vychází z vašich zaznamenaných běhů (vzdálenost, čas a případný sklon pásu).';
+      let confidenceLabel = 'Orientační';
+
+      if (!refPaceMinPerKm && Array.isArray(planItems) && planItems.length > 0) {
+        const planStats = computeStepsStats(expandItems(planItems));
+        if (planStats.totalDistKm > 0.2 && planStats.totalSec > 0) {
+          const planSpeed = planStats.totalDistKm / (planStats.totalSec / 3600);
+          refPaceMinPerKm = 60 / planSpeed;
+          basisText = 'Zatím nemáte dokončený běh v historii – odhad vychází z tempa aktuálního tréninkového plánu.';
+          confidenceLabel = 'Hrubý odhad z plánu';
+        }
       }
 
-      const scoredAll = runs.map(w => ({ w, sc: computeWorkoutScore(w) }));
-      const totalPoints = scoredAll.reduce((s, x) => s + x.sc.totalPoints, 0);
-      const lastSc = scoredAll[0].sc;
-      const avgIndex = Math.round(scoredAll.slice(0, 8).reduce((s, x) => s + x.sc.runningIndex, 0) / Math.min(8, scoredAll.length));
-      const rankLabel = getRankFromIndex(avgIndex);
+      if (refPaceMinPerKm) {
+        const slopeAdj = totalDistKm > 0 ? Math.min(0.45, (totalElevM / (totalDistKm * 1000)) * 0.12) : 0;
+        const effPace = Math.max(2.6, refPaceMinPerKm - slopeAdj);
+        document.getElementById('predictionRefPace').textContent = `${formatPace(60 / effPace)} /km`;
+        confidenceLabel = runs.length >= 3 && totalDistKm >= 10 ? 'Střední' : (runs.length >= 1 ? 'Předběžná' : 'Hrubý odhad z plánu');
+        document.getElementById('predictionConfidenceVal').textContent = confidenceLabel;
+        document.getElementById('racePredictionBasis').textContent = basisText;
 
-      document.getElementById('totalPerformancePoints').textContent = `${totalPoints} b`;
-      document.getElementById('performanceRankBadge').textContent = rankLabel;
-      document.getElementById('performanceScoreboardContainer').innerHTML = `
-        <div class="stat-tile rounded-2xl p-3.5"><div class="text-[11px] text-violet-200/70">Zátěž posledního běhu</div><div class="text-xl font-extrabold text-white mt-1 tabular-nums">${lastSc.effortLoad}</div><div class="text-[11px] text-violet-200/60 mt-0.5">Délka, převýšení a intenzita</div></div>
-        <div class="stat-tile rounded-2xl p-3.5"><div class="text-[11px] text-violet-200/70">Běžecký index (Ø)</div><div class="text-xl font-extrabold text-violet-300 mt-1 tabular-nums">${avgIndex} <span class="text-xs font-semibold text-violet-200/60">(posl. ${lastSc.runningIndex})</span></div><div class="text-[11px] text-violet-200/60 mt-0.5">Úroveň: ${rankLabel}</div></div>
-        <div class="stat-tile rounded-2xl p-3.5"><div class="text-[11px] text-violet-200/70">Body za poslední běh</div><div class="text-xl font-extrabold text-fuchsia-300 mt-1 tabular-nums">+${lastSc.totalPoints} b</div><div class="text-[11px] text-violet-200/60 mt-0.5">Celkem ${runs.length} ${runs.length === 1 ? 'běh' : runs.length < 5 ? 'běhy' : 'běhů'}</div></div>`;
+        const distances = [
+          { label: '5 km', km: 5, exp: 1.06 },
+          { label: '10 km', km: 10, exp: 1.08 },
+          { label: 'Půlmaraton', km: 21.0975, exp: 1.11 },
+          { label: 'Maraton', km: 42.195, exp: 1.14 }
+        ];
 
-      const pred5k = pred.items.find(x => x.key === '5k');
-      const pred5kMin = pred5k && pred5k.timeSec ? pred5k.timeSec / 60 : null;
-      const diffVsPublicMin = pred5kMin ? (pred5kMin - PUBLIC_BENCHMARKS.km5AvgMin) : null;
-      let selfCompHtml = 'Dokončete alespoň 2 běhy pro porovnání aktuálního výkonu s vaším předchozím průměrem.';
-      if (scoredAll.length >= 2) {
-        const prevSlice = scoredAll.slice(1, 6);
-        const prevAvgPts = prevSlice.reduce((s, x) => s + x.sc.totalPoints, 0) / prevSlice.length;
-        const ptsDelta = lastSc.totalPoints - prevAvgPts;
-        selfCompHtml = `Váš poslední běh získal <strong>${lastSc.totalPoints} b</strong> oproti průměru předchozích běhů <strong>${Math.round(prevAvgPts)} b</strong> (<strong class="${ptsDelta >= 0 ? 'text-emerald-300' : 'text-amber-300'}">${ptsDelta >= 0 ? '+' : ''}${Math.round(ptsDelta)} b</strong>).`;
-      }
-      document.getElementById('peerBenchmarkContainer').innerHTML = `
-        <div class="font-bold text-white">Srovnání s ostatními běžci a vlastním vývojem</div>
-        <div class="text-violet-200/80 leading-relaxed">${diffVsPublicMin !== null
-          ? `Odhadovaný čas na <strong>5 km</strong> (<strong>${formatTime(pred5k.timeSec)}</strong>) je ${Math.abs(diffVsPublicMin) < 0.35 ? 'zhruba na úrovni veřejného rekreačního průměru (~29:30)' : diffVsPublicMin < 0 ? `<strong class="text-emerald-300">o ${Math.abs(diffVsPublicMin).toFixed(1)} min rychlejší</strong> než veřejný průměr (~29:30)` : `<strong class="text-amber-300">o ${diffVsPublicMin.toFixed(1)} min pomalejší</strong> než veřejný průměr (~29:30)`}.`
-          : 'Odhad na 5 km se zobrazí po zaznamenání běhu.'}</div>
-        <div class="text-violet-200/75 leading-relaxed">${selfCompHtml}</div>`;
-    }
-
-    /* Upgrade 3.1: Graf průběhu rychlosti, tepu a sklonu v detailu historie */
-    function renderHistoryRunTelemetryChart(w) {
-      const recs = Array.isArray(w.records) ? w.records : [];
-      if (recs.length < 2) {
-        return `<div class="text-[11px] text-violet-200/60 bg-surface-900/75 border border-violet-500/15 rounded-xl p-2.5">Detailní sekundový graf průběhu není u tohoto záznamu k dispozici.</div>`;
-      }
-
-      const targetBuckets = Math.min(48, recs.length);
-      const bucketSize = Math.max(1, Math.floor(recs.length / targetBuckets));
-      const buckets = [];
-      for (let i = 0; i < recs.length; i += bucketSize) {
-        const chunk = recs.slice(i, i + bucketSize);
-        if (!chunk.length) continue;
-        const avgSpd = chunk.reduce((s, r) => s + Number(r.s || 0), 0) / chunk.length;
-        const avgInc = chunk.reduce((s, r) => s + Number(r.i || 0), 0) / chunk.length;
-        const hrs = chunk.map(r => r.hr).filter(h => typeof h === 'number' && h > 0);
-        const avgHr = hrs.length ? Math.round(hrs.reduce((a, b) => a + b, 0) / hrs.length) : null;
-        buckets.push({ avgSpd, avgInc, avgHr });
-      }
-
-      const maxSpd = Math.max(12, ...buckets.map(b => b.avgSpd));
-      const maxHr = Math.max(160, userProfile.hrMax || 190, ...buckets.map(b => b.avgHr || 0));
-
-      const barsHtml = buckets.map((b, idx) => {
-        const hPct = Math.max(12, Math.min(100, (b.avgSpd / maxSpd) * 100));
-        const hrDotPct = b.avgHr ? Math.max(8, Math.min(96, (b.avgHr / maxHr) * 100)) : null;
-        return `
-          <div title="#${idx + 1}: ${b.avgSpd.toFixed(1)} km/h • sklon ${b.avgInc.toFixed(1)}%${b.avgHr ? ` • ${b.avgHr} bpm` : ''}"
-            class="relative flex-1 min-w-[6px] h-full flex items-end group">
-            <div style="height: ${hPct}%" class="w-full rounded-t-sm bg-gradient-to-t from-violet-600/80 to-fuchsia-400/85"></div>
-            ${hrDotPct !== null ? `<span style="bottom: ${hrDotPct}%" class="w-1.5 h-1.5 rounded-full bg-rose-400 border border-surface-950 absolute left-1/2 -translate-x-1/2"></span>` : ''}
-          </div>
-        `;
-      }).join('');
-
-      return `
-        <div class="bg-surface-900/90 border border-violet-500/20 rounded-xl p-3 space-y-2">
-          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
-            <span class="font-bold text-white">Průběh rychlosti a tepové frekvence</span>
-            <div class="flex items-center gap-3 text-[10px] text-violet-200/75">
-              <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-sm bg-fuchsia-400"></span>Rychlost (max ${maxSpd.toFixed(1)} km/h)</span>
-              <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-400"></span>Tep (max ${maxHr} bpm)</span>
+        document.getElementById('racePredictionsContainer').innerHTML = distances.map(d => {
+          const baseMin = d.km * effPace;
+          const predSec = Math.round(baseMin * Math.pow(d.km / 5, d.exp - 1) * 60);
+          const paceAtDist = predSec / 60 / d.km;
+          return `
+            <div class="stat-tile rounded-2xl p-3.5">
+              <div class="text-[11px] font-bold text-violet-300 uppercase tracking-wider">${d.label}</div>
+              <div class="text-xl font-extrabold text-white mt-1 tabular-nums">${formatTime(predSec)}</div>
+              <div class="text-[11px] text-fuchsia-200/80 mt-0.5 tabular-nums">Tempo: ${formatPace(60 / paceAtDist)} /km</div>
             </div>
-          </div>
-          <div class="h-24 bg-surface-950/90 border border-violet-500/15 rounded-lg px-2 pt-2 pb-1 flex items-end gap-0.5 overflow-hidden">
-            ${barsHtml}
-          </div>
+          `;
+        }).join('');
+
+        const km5PredMin = (5 * effPace) / 1;
+        const deltaVsPublic = km5PredMin - PUBLIC_BENCHMARKS.km5AvgMin;
+        const compText = deltaVsPublic <= 0
+          ? `Odhad na 5 km (${km5PredMin.toFixed(1)} min) je zhruba o ${Math.abs(deltaVsPublic).toFixed(1)} min rychlejší než orientační rekreační průměr (${PUBLIC_BENCHMARKS.km5AvgMin} min).`
+          : `Odhad na 5 km (${km5PredMin.toFixed(1)} min) je zhruba o ${deltaVsPublic.toFixed(1)} min pomalejší než orientační rekreační průměr (${PUBLIC_BENCHMARKS.km5AvgMin} min).`;
+        document.getElementById('racePredictionNote').textContent =
+          `${compText} Predikce z běžeckého pásu je orientační (chybí vliv větru, povrchu a zatáček venku).`;
+      } else {
+        document.getElementById('predictionRefPace').textContent = '--:-- /km';
+        document.getElementById('predictionConfidenceVal').textContent = 'Čeká na data';
+        document.getElementById('racePredictionBasis').textContent = 'Dokončete první běh nebo nastavte rychlost v plánu pro výpočet predikce.';
+        document.getElementById('racePredictionsContainer').innerHTML = `<div class="col-span-full text-xs text-violet-200/65 bg-surface-950/75 border border-violet-500/15 rounded-2xl p-3.5">Zatím není k dispozici dostatek údajů o tempu pro predikci časů.</div>`;
+        document.getElementById('racePredictionNote').textContent = '';
+      }
+
+      const distancePts = Math.round(totalDistKm * 25);
+      const elevationPts = Math.round(totalElevM * 0.4);
+      const effortPts = Math.round(totalTimeMin * 1.2 + ratedRuns.length * avgRating * 8);
+      const totalPts = distancePts + elevationPts + effortPts;
+
+      let rankName = 'Začátečník';
+      if (totalPts >= 2500) rankName = 'Vytrvalec Pro';
+      else if (totalPts >= 1200) rankName = 'Pokročilý běžec';
+      else if (totalPts >= 400) rankName = 'Aktivní běžec';
+
+      if (totalPtsEl) totalPtsEl.textContent = `${totalPts} b`;
+      if (rankBadgeEl) rankBadgeEl.textContent = rankName;
+
+      gridEl.innerHTML = `
+        <div class="stat-tile rounded-2xl p-3.5">
+          <div class="text-[11px] text-violet-200/70">Body za vzdálenost</div>
+          <div class="text-xl font-extrabold text-violet-300 mt-1 tabular-nums">${distancePts} b</div>
+          <div class="text-[11px] text-violet-200/60 mt-0.5 tabular-nums">${totalDistKm.toFixed(2)} km × 25 b/km</div>
+        </div>
+        <div class="stat-tile rounded-2xl p-3.5">
+          <div class="text-[11px] text-violet-200/70">Body za převýšení</div>
+          <div class="text-xl font-extrabold text-fuchsia-300 mt-1 tabular-nums">${elevationPts} b</div>
+          <div class="text-[11px] text-violet-200/60 mt-0.5 tabular-nums">+${Math.round(totalElevM)} m × 0.4 b/m</div>
+        </div>
+        <div class="stat-tile rounded-2xl p-3.5">
+          <div class="text-[11px] text-violet-200/70">Body za čas a kvalitu</div>
+          <div class="text-xl font-extrabold text-purple-300 mt-1 tabular-nums">${effortPts} b</div>
+          <div class="text-[11px] text-violet-200/60 mt-0.5 tabular-nums">${Math.round(totalTimeMin)} min • Ø ${ratedRuns.length ? avgRating.toFixed(1) : '--'}/10</div>
         </div>
       `;
-    }
 
-    /* Historie běhů, detail, editace a zpětný export .FIT / .TCX / .JSON */
-    function toggleHistoryDetail(id) {
-      if (expandedDetailIds.has(id)) expandedDetailIds.delete(id);
-      else expandedDetailIds.add(id);
-      renderHistory();
-    }
-
-    function updateHistoryRating(id, val) {
-      const w = workoutHistory.find(x => x.id === id);
-      if (!w) return;
-      w.rating = Math.max(1, Math.min(10, parseInt(val, 10) || 7));
-      saveHistory();
-    }
-
-    function toggleHistoryFeelingTag(id, tag) {
-      const w = workoutHistory.find(x => x.id === id);
-      if (!w) return;
-      const cur = new Set(Array.isArray(w.feelingTags) ? w.feelingTags : []);
-      if (cur.has(tag)) cur.delete(tag);
-      else cur.add(tag);
-      w.feelingTags = Array.from(cur);
-      saveHistory();
-    }
-
-    function updateHistoryField(id, field, value) {
-      const w = workoutHistory.find(x => x.id === id);
-      if (!w) return;
-      w[field] = value;
-      try { localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(workoutHistory)); } catch (e) {}
-    }
-
-    function deleteHistoryItem(id) {
-      workoutHistory = workoutHistory.filter(x => x.id !== id);
-      expandedDetailIds.delete(id);
-      if (lastCompletedWorkoutId === id) {
-        lastCompletedWorkoutId = null;
-        document.getElementById('postRunSummarySection').classList.add('hidden');
+      if (peerBox) {
+        const hrr = Math.max(60, userProfile.hrMax - userProfile.hrRest);
+        const z2Low = Math.round(userProfile.hrRest + hrr * 0.6);
+        const z2High = Math.round(userProfile.hrRest + hrr * 0.7);
+        const z4Low = Math.round(userProfile.hrRest + hrr * 0.8);
+        const z4High = Math.round(userProfile.hrRest + hrr * 0.9);
+        peerBox.innerHTML = `
+          <div class="font-bold text-white">Srovnání s běžci &amp; fyziologické zóny (TF max ${userProfile.hrMax} bpm, klid ${userProfile.hrRest} bpm)</div>
+          <p class="text-violet-200/75 leading-relaxed">
+            Vaše zóna vytrvalosti (Z2) podle Karvonenova vzorce odpovídá přibližně <strong>${z2Low}–${z2High} bpm</strong> a prahová/tempová zóna <strong>${z4Low}–${z4High} bpm</strong>. Orientační rekreační průměr na 5 km je <strong>${PUBLIC_BENCHMARKS.km5AvgMin} min</strong> (5:54 /km); pokročilí hobby běžci se pohybují pod 22–24 min.
+          </p>
+        `;
       }
-      saveHistory();
     }
 
     function requestClearHistory() {
+      if (!workoutHistory.length) return;
       pendingClearHistory = true;
       document.getElementById('confirmClearAllBar')?.classList.remove('hidden');
     }
@@ -4272,9 +4176,79 @@
       document.getElementById('confirmClearAllBar')?.classList.add('hidden');
       workoutHistory = [];
       expandedDetailIds.clear();
-      lastCompletedWorkoutId = null;
-      document.getElementById('postRunSummarySection').classList.add('hidden');
       saveHistory();
+      const statusEl = document.getElementById('historyStatusMsg');
+      if (statusEl) {
+        statusEl.textContent = 'Historie běhů byla smazána.';
+        statusEl.classList.remove('hidden');
+      }
+    }
+
+    function deleteHistoryItem(id) {
+      workoutHistory = workoutHistory.filter(w => w.id !== id);
+      expandedDetailIds.delete(id);
+      saveHistory();
+    }
+
+    function toggleHistoryDetail(id) {
+      if (expandedDetailIds.has(id)) expandedDetailIds.delete(id);
+      else expandedDetailIds.add(id);
+      renderHistory();
+    }
+
+    function updateHistoryRatingQuick(id, ratingVal) {
+      const idx = workoutHistory.findIndex(w => w.id === id);
+      if (idx === -1) return;
+      workoutHistory[idx].rating = parseInt(ratingVal, 10) || 7;
+      saveHistory();
+    }
+
+    function updateHistoryNotesQuick(id) {
+      const idx = workoutHistory.findIndex(w => w.id === id);
+      if (idx === -1) return;
+      const typeEl = document.getElementById(`hist-type-${id}`);
+      const goodEl = document.getElementById(`hist-good-${id}`);
+      const badEl = document.getElementById(`hist-bad-${id}`);
+      workoutHistory[idx] = {
+        ...workoutHistory[idx],
+        summaryType: typeEl ? typeEl.value.trim() : workoutHistory[idx].summaryType,
+        summaryGood: goodEl ? goodEl.value.trim() : workoutHistory[idx].summaryGood,
+        summaryBad: badEl ? badEl.value.trim() : workoutHistory[idx].summaryBad
+      };
+      saveHistory();
+      const savedTag = document.getElementById(`hist-saved-${id}`);
+      if (savedTag) {
+        savedTag.classList.remove('hidden');
+        setTimeout(() => savedTag.classList.add('hidden'), 1800);
+      }
+    }
+
+    function renderDetailSparkline(entry) {
+      const recs = Array.isArray(entry.records) ? entry.records : [];
+      if (recs.length < 2) {
+        return `<div class="text-[11px] text-violet-200/60 bg-surface-950/75 border border-violet-500/15 rounded-xl p-3">Pro tento záznam nejsou k dispozici podrobné vteřinové vzorky průběhu.</div>`;
+      }
+      const sampled = [];
+      const step = Math.max(1, Math.floor(recs.length / 48));
+      for (let i = 0; i < recs.length; i += step) sampled.push(recs[i]);
+      const maxSpd = Math.max(12, ...sampled.map(r => Number(r.s || 0)));
+
+      return `
+        <div class="bg-surface-950/85 border border-violet-500/15 rounded-xl p-3 space-y-1.5">
+          <div class="flex items-center justify-between text-[11px] text-violet-200/70">
+            <span>Průběh rychlosti (${sampled.length} vzorků)</span>
+            <span>Max: ${Math.max(...sampled.map(r => Number(r.s || 0))).toFixed(1)} km/h</span>
+          </div>
+          <div class="h-20 flex items-end gap-1 pt-2">
+            ${sampled.map(r => {
+              const spd = Number(r.s || 0);
+              const pct = Math.max(10, Math.min(100, (spd / maxSpd) * 100));
+              const hrTitle = r.hr ? ` • ${r.hr} bpm` : '';
+              return `<div title="${spd.toFixed(1)} km/h • ${Number(r.i || 0).toFixed(1)}%${hrTitle}" style="height:${pct}%" class="flex-1 min-w-[3px] rounded-t bg-gradient-to-t from-violet-600 to-fuchsia-400"></div>`;
+            }).join('')}
+          </div>
+        </div>
+      `;
     }
 
     function renderHistory() {
@@ -4282,375 +4256,254 @@
       if (!container) return;
 
       const query = (document.getElementById('historySearchInput')?.value || '').trim().toLowerCase();
-      const minRating = parseInt(document.getElementById('historyMinRatingSelect')?.value || '0', 10) || 0;
+      const minRating = parseInt(document.getElementById('historyMinRatingSelect')?.value || '0', 10);
 
       const filtered = (workoutHistory || []).filter(w => {
         const r = Number(w.rating || 7);
         if (minRating === 8 && r < 8) return false;
         if (minRating === 6 && r < 6) return false;
         if (minRating === 5 && r > 5) return false;
-        if (!query) return true;
-        const hay = [
-          w.workoutName || '',
-          w.summaryType || '',
-          w.summaryGood || '',
-          w.summaryBad || '',
-          ...(Array.isArray(w.feelingTags) ? w.feelingTags : [])
-        ].join(' ').toLowerCase();
-        return hay.includes(query);
+        if (query) {
+          const hay = [
+            w.workoutName || '',
+            ...(Array.isArray(w.feelingTags) ? w.feelingTags : []),
+            w.summaryType || '',
+            w.summaryGood || '',
+            w.summaryBad || ''
+          ].join(' ').toLowerCase();
+          if (!hay.includes(query)) return false;
+        }
+        return true;
       });
 
       if (!filtered.length) {
-        container.innerHTML = `<div class="text-xs text-violet-200/60 py-6 text-center bg-surface-950/60 rounded-2xl border border-violet-500/15">${
-          workoutHistory.length ? 'Žádný záznam neodpovídá zvolenému filtru.' : 'Zatím žádné dokončené běhy.'
-        }</div>`;
+        container.innerHTML = `<div class="text-xs text-violet-200/65 bg-surface-950/75 border border-violet-500/15 rounded-2xl p-4">Žádné záznamy neodpovídají zvolenému filtru.</div>`;
         return;
       }
 
-      container.innerHTML = '';
-      filtered.forEach((w) => {
+      container.innerHTML = filtered.map(w => {
         const dt = new Date(w.dateIso);
         const dateStr = dt.toLocaleString('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' });
         const distKm = ((w.distanceMeters || 0) / 1000).toFixed(2);
-        const avgSpeed = w.durationSec > 0 ? ((w.distanceMeters / 1000) / (w.durationSec / 3600)).toFixed(1) : '0.0';
-        const avgPace = formatPace(parseFloat(avgSpeed));
-        const sc = computeWorkoutScore(w);
+        const avgSpd = w.durationSec > 0 ? ((w.distanceMeters / 1000) / (w.durationSec / 3600)).toFixed(1) : '0.0';
         const isExpanded = expandedDetailIds.has(w.id);
-        const adjCount = Array.isArray(w.adjustments) ? w.adjustments.length : 0;
         const tags = Array.isArray(w.feelingTags) ? w.feelingTags : [];
-        const compHtml = buildWorkoutComparisonHtml(w);
+        const adj = Array.isArray(w.adjustments) ? w.adjustments : [];
+        const compHtml = isExpanded ? buildWorkoutComparisonHtml(w) : '';
 
-        const card = document.createElement('div');
-        card.className = 'bg-surface-950/85 border border-violet-500/15 rounded-2xl p-3.5 sm:p-4 space-y-3';
+        return `
+          <div class="bg-surface-950/85 border border-violet-500/20 rounded-2xl p-4 space-y-3 text-xs">
+            <div class="flex flex-wrap items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-extrabold text-sm text-white">${escapeHtml(w.workoutName || 'Trénink')}</span>
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-violet-500/20 text-violet-200 border border-violet-400/35 tabular-nums">${Number(w.rating || 7)}/10</span>
+                  ${tags.map(t => `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-fuchsia-500/15 text-fuchsia-200 border border-fuchsia-400/25">${escapeHtml(t)}</span>`).join('')}
+                </div>
+                <div class="text-[11px] text-violet-200/65 mt-0.5 tabular-nums">
+                  ${dateStr} • Čas: <strong class="text-white">${formatTime(w.durationSec)}</strong> • Vzdálenost: <strong class="text-fuchsia-300">${distKm} km</strong> • Převýšení: <strong class="text-purple-300">+${w.elevationMeters || 0} m</strong> • Ø ${avgSpd} km/h • TF Ø ${w.avgHR || '--'} bpm
+                </div>
+              </div>
 
-        card.innerHTML = `
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-            <div class="min-w-0">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="font-bold text-sm text-white truncate">${escapeHtml(w.workoutName || 'Trénink')}</span>
-                <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-violet-500/20 text-violet-200 border border-violet-400/35 tabular-nums">${w.rating || 7}/10</span>
-                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-fuchsia-500/15 text-fuchsia-300 border border-fuchsia-400/30 tabular-nums">+${sc.totalPoints} b</span>
-                ${adjCount > 0 ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/15 text-amber-200 border border-amber-400/30 tabular-nums">${adjCount} úprav</span>` : ''}
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button onclick="toggleHistoryDetail('${w.id}')" class="step-btn px-2.5 py-1 rounded-xl bg-surface-850 hover:bg-surface-800 text-violet-200 border border-violet-500/20 font-semibold text-[11px]">
+                  ${isExpanded ? 'Skrýt detail' : 'Detail'}
+                </button>
+                <button onclick="exportHistoryFIT('${w.id}')" class="step-btn px-2.5 py-1 rounded-xl bg-violet-500/20 hover:bg-violet-500/30 text-violet-100 border border-violet-400/35 font-bold text-[11px]">.FIT</button>
+                <button onclick="exportHistoryTCX('${w.id}')" class="step-btn px-2.5 py-1 rounded-xl bg-surface-850 hover:bg-surface-800 text-violet-200 border border-violet-500/20 font-semibold text-[11px]">.TCX</button>
+                <button onclick="deleteHistoryItem('${w.id}')" class="step-btn rounded-xl bg-surface-900 hover:bg-rose-500/20 text-rose-400 text-xs">✕</button>
               </div>
-              <div class="text-xs text-violet-200/70 mt-1 tabular-nums">
-                ${dateStr} • <strong class="text-white">${distKm} km</strong> • ${formatTime(w.durationSec)} • Ø ${avgPace} /km (${avgSpeed} km/h)${w.elevationMeters ? ` • +${w.elevationMeters} m` : ''}${w.avgHR ? ` • Ø ${w.avgHR} bpm` : ''}
-              </div>
-              ${tags.length ? `<div class="flex flex-wrap gap-1 mt-1.5">${tags.map(t => `<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-surface-900 border border-violet-500/20 text-fuchsia-200">${escapeHtml(t)}</span>`).join('')}</div>` : ''}
             </div>
 
-            <div class="flex flex-wrap items-center gap-1.5 shrink-0">
-              <button onclick="toggleHistoryDetail('${w.id}')" class="step-btn px-3 py-1.5 rounded-xl bg-surface-850 hover:bg-surface-800 text-xs font-bold text-violet-100 border border-violet-500/20">
-                ${isExpanded ? 'Skrýt detail' : 'Detail'}
-              </button>
-              <button onclick="exportHistoryFIT('${w.id}')" class="step-btn px-2.5 py-1.5 rounded-xl bg-violet-500/20 hover:bg-violet-500/35 text-xs font-bold text-violet-200 border border-violet-400/35">.FIT</button>
-              <button onclick="exportHistoryTCX('${w.id}')" class="step-btn px-2.5 py-1.5 rounded-xl bg-surface-850 hover:bg-surface-800 text-xs font-semibold text-violet-200 border border-violet-500/20">.TCX</button>
-              <button onclick="deleteHistoryItem('${w.id}')" class="step-btn px-2.5 py-1.5 rounded-xl bg-surface-850 hover:bg-rose-500/20 text-xs text-rose-400">✕</button>
-            </div>
+            ${(w.summaryType || w.summaryGood || w.summaryBad) ? `
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-2 text-[11px] bg-surface-900/75 border border-violet-500/15 rounded-xl p-2.5">
+                ${w.summaryType ? `<div><span class="font-bold text-violet-300">Typ:</span> ${escapeHtml(w.summaryType)}</div>` : ''}
+                ${w.summaryGood ? `<div><span class="font-bold text-emerald-300">Pozitivní:</span> ${escapeHtml(w.summaryGood)}</div>` : ''}
+                ${w.summaryBad ? `<div><span class="font-bold text-rose-300">Ke zlepšení:</span> ${escapeHtml(w.summaryBad)}</div>` : ''}
+              </div>
+            ` : ''}
+
+            ${isExpanded ? `
+              <div class="pt-2 border-t border-violet-500/15 space-y-3">
+                ${compHtml ? `<div class="bg-surface-900/85 border border-fuchsia-400/25 rounded-xl p-3 space-y-2">${compHtml}</div>` : ''}
+                ${renderDetailSparkline(w)}
+                <div class="text-[11px] text-violet-200/75">
+                  <strong>Změny během běhu (${adj.length}):</strong> ${adj.length ? adj.map(a => `${formatTime(a.elapsedSec)} ${a.kind === 'speed' ? 'rychlost' : 'sklon'} ${a.fromVal}→${a.toVal}`).join(', ') : 'žádné'}
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-2 text-[11px]">
+                  <input id="hist-type-${w.id}" type="text" value="${escapeHtml(w.summaryType || '')}" placeholder="Co to bylo za trénink…" class="bg-surface-900 border border-violet-500/20 rounded-xl px-2.5 py-1.5 text-white" />
+                  <input id="hist-good-${w.id}" type="text" value="${escapeHtml(w.summaryGood || '')}" placeholder="V čem byl dobrý…" class="bg-surface-900 border border-violet-500/20 rounded-xl px-2.5 py-1.5 text-white" />
+                  <input id="hist-bad-${w.id}" type="text" value="${escapeHtml(w.summaryBad || '')}" placeholder="V čem byl špatný / co zlepšit…" class="bg-surface-900 border border-violet-500/20 rounded-xl px-2.5 py-1.5 text-white" />
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <label class="flex items-center gap-2 text-[11px] text-violet-200">
+                    <span>Hodnocení:</span>
+                    <select onchange="updateHistoryRatingQuick('${w.id}', this.value)" class="bg-surface-900 border border-violet-500/25 rounded-lg px-2 py-1 text-white font-bold">
+                      ${Array.from({ length: 10 }, (_, k) => k + 1).map(n => `<option value="${n}" ${Number(w.rating || 7) === n ? 'selected' : ''}>${n} / 10</option>`).join('')}
+                    </select>
+                  </label>
+                  <div class="flex items-center gap-2">
+                    <span id="hist-saved-${w.id}" class="hidden text-[11px] text-emerald-300 font-semibold">Uloženo</span>
+                    <button onclick="updateHistoryNotesQuick('${w.id}')" class="step-btn px-3 py-1 rounded-xl bg-violet-500 hover:bg-violet-400 text-white font-bold text-[11px]">Uložit poznámky</button>
+                  </div>
+                </div>
+              </div>
+            ` : ''}
           </div>
-
-          ${isExpanded ? `
-            <div class="pt-3 border-t border-violet-500/15 space-y-3 text-xs">
-              ${renderHistoryRunTelemetryChart(w)}
-              ${compHtml ? `<div class="bg-surface-900/90 border border-violet-500/20 rounded-xl p-3 space-y-2">${compHtml}</div>` : ''}
-
-              <div class="flex flex-wrap items-center justify-between gap-2 bg-surface-900/80 rounded-xl p-2.5 border border-violet-500/15">
-                <span class="font-semibold text-violet-200">Hodnocení běhu (1–10):</span>
-                <div class="flex flex-wrap gap-1">
-                  ${Array.from({ length: 10 }, (_, k) => k + 1).map(n => `
-                    <button type="button" onclick="updateHistoryRating('${w.id}', ${n})"
-                      class="w-7 h-7 rounded-lg text-[11px] font-bold tabular-nums ${
-                        (w.rating || 7) === n ? 'bg-gradient-to-br from-violet-500 to-fuchsia-500 text-white' : 'bg-surface-950 text-violet-200/75 border border-violet-500/20'
-                      }">${n}</button>
-                  `).join('')}
-                </div>
-              </div>
-
-              <div class="space-y-1">
-                <div class="text-[11px] font-semibold text-violet-200/80">Štítky pocitů a únavy:</div>
-                <div class="flex flex-wrap gap-1.5">
-                  ${FEELING_TAGS.map(tag => {
-                    const active = tags.includes(tag);
-                    return `<button type="button" onclick="toggleHistoryFeelingTag('${w.id}', '${escapeHtml(tag)}')"
-                      class="px-2.5 py-1 rounded-lg text-[11px] font-semibold ${
-                        active ? 'bg-fuchsia-500/25 text-fuchsia-100 border border-fuchsia-400/45' : 'bg-surface-900 text-violet-200/70 border border-violet-500/15'
-                      }">${escapeHtml(tag)}</button>`;
-                  }).join('')}
-                </div>
-              </div>
-
-              <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
-                <div>
-                  <label class="block text-[11px] font-semibold text-violet-200 mb-1">Co to bylo za trénink</label>
-                  <textarea rows="2" onchange="updateHistoryField('${w.id}', 'summaryType', this.value)"
-                    class="w-full bg-surface-900 border border-violet-500/20 rounded-xl p-2 text-white focus:outline-none">${escapeHtml(w.summaryType || '')}</textarea>
-                </div>
-                <div>
-                  <label class="block text-[11px] font-semibold text-emerald-300 mb-1">V čem byl dobrý</label>
-                  <textarea rows="2" onchange="updateHistoryField('${w.id}', 'summaryGood', this.value)"
-                    class="w-full bg-surface-900 border border-violet-500/20 rounded-xl p-2 text-white focus:outline-none">${escapeHtml(w.summaryGood || '')}</textarea>
-                </div>
-                <div>
-                  <label class="block text-[11px] font-semibold text-rose-300 mb-1">V čem byl špatný / co zlepšit</label>
-                  <textarea rows="2" onchange="updateHistoryField('${w.id}', 'summaryBad', this.value)"
-                    class="w-full bg-surface-900 border border-violet-500/20 rounded-xl p-2 text-white focus:outline-none">${escapeHtml(w.summaryBad || '')}</textarea>
-                </div>
-              </div>
-
-              ${Array.isArray(w.adjustments) && w.adjustments.length ? `
-                <div class="bg-surface-900/75 border border-violet-500/15 rounded-xl p-2.5 space-y-1">
-                  <div class="font-semibold text-fuchsia-300 text-[11px]">Úpravy rychlosti a sklonu během běhu (${w.adjustments.length}):</div>
-                  <div class="flex flex-wrap gap-1.5">
-                    ${w.adjustments.map(a => `<span class="px-2 py-0.5 rounded bg-surface-950 border border-violet-500/15 text-[11px] text-violet-100 tabular-nums">${formatTime(a.elapsedSec)} (${escapeHtml(a.stepName)}): ${a.kind === 'speed' ? 'Rychlost' : 'Sklon'} ${a.fromVal} → <strong>${a.toVal}</strong>${a.kind === 'speed' ? ' km/h' : ' %'}</span>`).join('')}
-                  </div>
-                </div>` : ''}
-
-              ${Array.isArray(w.laps) && w.laps.length ? `
-                <div class="bg-surface-900/75 border border-violet-500/15 rounded-xl p-2.5 space-y-1.5">
-                  <div class="font-semibold text-violet-200 text-[11px]">Úseky / kola (${w.laps.length}):</div>
-                  <div class="max-h-40 overflow-y-auto divide-y divide-violet-500/10 text-[11px] tabular-nums">
-                    ${w.laps.map(lp => `<div class="py-1 flex items-center justify-between gap-2">
-                      <span class="truncate text-white">${lp.lapIndex}. ${escapeHtml(lp.stepName)}</span>
-                      <span class="shrink-0 text-violet-200/75">${formatTime(lp.durationSec)} • ${((lp.distanceMeters || 0) / 1000).toFixed(2)} km${lp.avgHR ? ` • Ø ${lp.avgHR} bpm` : ''}</span>
-                    </div>`).join('')}
-                  </div>
-                </div>` : ''}
-            </div>
-          ` : ''}
         `;
-        container.appendChild(card);
-      });
+      }).join('');
     }
 
     function exportAllBackupJSON() {
       const payload = {
-        exportedAt: new Date().toISOString(),
         app: 'Treadly',
-        style: currentVisualStyle,
-        profile: userProfile,
+        exportedAt: new Date().toISOString(),
         activePlanName,
         plan: planItems,
         savedWorkouts,
+        userProfile,
+        style: currentVisualStyle,
         history: workoutHistory
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `treadly-zaloha-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `treadly_zaloha_${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
       a.click();
+      document.body.removeChild(a);
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
-    /* Generování a export .FIT a .TCX ze záznamu historie */
+    /* Export do .FIT */
     const FIT_EPOCH_MS = Date.UTC(1989, 11, 31, 0, 0, 0);
     function toFitTimestamp(dateObj) { return Math.max(0, Math.floor((dateObj.getTime() - FIT_EPOCH_MS) / 1000)); }
     function crc16Fit(bytes) {
-      const table = [0x0000, 0xCC01, 0xD801, 0x1400, 0xF001, 0x3C00, 0x2800, 0xE401, 0xA001, 0x6C00, 0x7800, 0xB401, 0x5000, 0x9C01, 0x8801, 0x4400];
+      const table = [0x0000,0xCC01,0xD801,0x1400,0xF001,0x3C00,0x2800,0xE401,0xA001,0x6C00,0x7800,0xB401,0x5000,0x9C01,0x8801,0x4400];
       let crc = 0;
       for (let i = 0; i < bytes.length; i++) {
-        const byte = bytes[i];
-        let tmp = table[crc & 0xF];
-        crc = (crc >> 4) & 0x0FFF;
-        crc = crc ^ tmp ^ table[byte & 0xF];
-        tmp = table[crc & 0xF];
-        crc = (crc >> 4) & 0x0FFF;
-        crc = crc ^ tmp ^ table[(byte >> 4) & 0xF];
+        const b = bytes[i];
+        crc = table[(b ^ crc) & 0x0F] ^ (crc >> 4);
+        crc = table[((b >> 4) ^ crc) & 0x0F] ^ (crc >> 4);
       }
       return crc;
     }
-
-    class FitBuilder {
-      constructor() { this.chunks = []; }
-      pushByte(b) { this.chunks.push(b & 0xff); }
-      pushBytes(arr) { for (const b of arr) this.pushByte(b); }
-      pushUint16(v) { this.pushByte(v & 0xff); this.pushByte((v >> 8) & 0xff); }
-      pushUint32(v) { this.pushByte(v & 0xff); this.pushByte((v >> 8) & 0xff); this.pushByte((v >> 16) & 0xff); this.pushByte((v >> 24) & 0xff); }
-      writeDefinition(localNum, globalMesgNum, fields) {
-        this.pushByte(0x40 | (localNum & 0x0f));
-        this.pushByte(0x00); this.pushByte(0x00);
-        this.pushUint16(globalMesgNum);
-        this.pushByte(fields.length);
-        for (const f of fields) { this.pushByte(f.num); this.pushByte(f.size); this.pushByte(f.baseType); }
-      }
-      writeRecordHeader(localNum) { this.pushByte(localNum & 0x0f); }
-      toUint8Array() {
-        const dataBytes = new Uint8Array(this.chunks);
-        const header = new Uint8Array(14);
-        header[0] = 14; header[1] = 0x20; header[2] = 0x84; header[3] = 0x08;
-        header[4] = dataBytes.length & 0xff; header[5] = (dataBytes.length >> 8) & 0xff;
-        header[6] = (dataBytes.length >> 16) & 0xff; header[7] = (dataBytes.length >> 24) & 0xff;
-        header[8] = 46; header[9] = 70; header[10] = 73; header[11] = 84;
-        const hCrc = crc16Fit(header.subarray(0, 12));
-        header[12] = hCrc & 0xff; header[13] = (hCrc >> 8) & 0xff;
-        const full = new Uint8Array(14 + dataBytes.length + 2);
-        full.set(header, 0); full.set(dataBytes, 14);
-        const combinedForCrc = new Uint8Array(14 + dataBytes.length);
-        combinedForCrc.set(header, 0); combinedForCrc.set(dataBytes, 14);
-        const fCrc = crc16Fit(combinedForCrc);
-        full[full.length - 2] = fCrc & 0xff; full[full.length - 1] = (fCrc >> 8) & 0xff;
-        return full;
-      }
+    function buildFitDefinition(localNum, globalMesgNum, fieldDefs) {
+      const out = [0x40 | (localNum & 0x0F), 0x00, 0x00, globalMesgNum & 0xFF, (globalMesgNum >> 8) & 0xFF, fieldDefs.length];
+      fieldDefs.forEach(f => out.push(f.num, f.size, f.baseType));
+      return out;
     }
+    function pushUint16LE(arr, v) { const n = Math.max(0, Math.min(0xFFFE, Math.round(v))); arr.push(n & 0xFF, (n >> 8) & 0xFF); }
+    function pushUint32LE(arr, v) { const n = Math.max(0, Math.min(0xFFFFFFFE, Math.round(v))); arr.push(n & 0xFF, (n >> 8) & 0xFF, (n >> 16) & 0xFF, (n >> 24) & 0xFF); }
 
-    function buildFitFromRunRecord(w) {
-      const startDate = new Date(w.dateIso);
+    function buildFitFileBytes(entry) {
+      const startDate = new Date(entry.dateIso);
       const startTs = toFitTimestamp(startDate);
-      const totalElapsedSec = Math.max(1, Number(w.durationSec || 1));
+      const totalElapsedSec = Math.max(1, entry.durationSec || 1);
+      const totalDistM = Math.max(0, entry.distanceMeters || 0);
+      const totalElevM = Math.max(0, entry.elevationMeters || 0);
       const endTs = startTs + totalElapsedSec;
-      const distM = Math.max(0, Number(w.distanceMeters || 0));
-      const elevM = Math.max(0, Number(w.elevationMeters || 0));
-      const avgSpeedMs = distM / totalElapsedSec;
+      const avgSpeedMs = totalDistM / totalElapsedSec;
+      const recs = Array.isArray(entry.records) ? entry.records : [];
+      const maxSpeedMs = recs.reduce((m, r) => Math.max(m, (Number(r.s) || 0) / 3.6), avgSpeedMs);
+      const avgHR = entry.avgHR || 0xFF, maxHR = entry.maxHR || 0xFF;
 
-      const rawRecs = Array.isArray(w.records) && w.records.length > 0 ? w.records : [{
-        t: startDate.toISOString(),
-        s: avgSpeedMs * 3.6,
-        i: 0,
-        d: distM,
-        e: elevM,
-        hr: w.avgHR || null
+      const dataBytes = [];
+      dataBytes.push(...buildFitDefinition(0, 0, [{ num: 0, size: 1, baseType: 0x00 }, { num: 1, size: 1, baseType: 0x00 }, { num: 2, size: 2, baseType: 0x84 }, { num: 4, size: 4, baseType: 0x86 }]));
+      dataBytes.push(0x00, 4, 1); pushUint16LE(dataBytes, 1); pushUint32LE(dataBytes, startTs);
+
+      dataBytes.push(...buildFitDefinition(1, 18, [{ num: 253, size: 4, baseType: 0x86 }, { num: 0, size: 1, baseType: 0x00 }, { num: 1, size: 1, baseType: 0x00 }, { num: 2, size: 2, baseType: 0x84 }, { num: 3, size: 4, baseType: 0x86 }, { num: 4, size: 4, baseType: 0x86 }, { num: 5, size: 1, baseType: 0x02 }, { num: 7, size: 2, baseType: 0x84 }, { num: 8, size: 1, baseType: 0x02 }, { num: 9, size: 2, baseType: 0x84 }, { num: 10, size: 2, baseType: 0x84 }, { num: 11, size: 2, baseType: 0x84 }, { num: 12, size: 2, baseType: 0x84 }, { num: 13, size: 2, baseType: 0x84 }, { num: 24, size: 1, baseType: 0x00 }, { num: 25, size: 2, baseType: 0x84 }]));
+      dataBytes.push(0x01); pushUint32LE(dataBytes, endTs); dataBytes.push(5, 0); pushUint16LE(dataBytes, 0); pushUint32LE(dataBytes, totalElapsedSec * 1000); pushUint32LE(dataBytes, totalElapsedSec * 1000); dataBytes.push(1); pushUint16LE(dataBytes, totalDistM * 100); dataBytes.push(avgHR, maxHR, avgSpeedMs * 1000, maxSpeedMs * 1000, 0xFFFF, 0xFFFF, 0xFFFF); dataBytes.push(1); pushUint16LE(dataBytes, 1);
+
+      const laps = (Array.isArray(entry.laps) && entry.laps.length > 0) ? entry.laps : [{
+        startTimeIso: startDate.toISOString(), endTimeIso: new Date(endTs * 1000).toISOString(),
+        durationSec: totalElapsedSec, distanceMeters: totalDistM, elevationMeters: totalElevM,
+        avgSpeedMs, maxSpeedMs, avgHR: entry.avgHR || null, maxHR: entry.maxHR || null
       }];
-
-      const validHrs = rawRecs.map(r => r.hr).filter(h => typeof h === 'number' && h > 0);
-      const avgHr = validHrs.length ? Math.round(validHrs.reduce((a, b) => a + b, 0) / validHrs.length) : (w.avgHR || 0xff);
-      const maxHr = validHrs.length ? Math.max(...validHrs) : (w.maxHR || 0xff);
-      const maxSpeedMs = rawRecs.reduce((m, r) => Math.max(m, (r.s || 0) / 3.6), avgSpeedMs);
-
-      const b = new FitBuilder();
-      b.writeDefinition(0, 0, [{ num: 0, size: 1, baseType: 0x00 }, { num: 1, size: 1, baseType: 0x00 }, { num: 2, size: 2, baseType: 0x84 }, { num: 3, size: 4, baseType: 0x86 }, { num: 4, size: 4, baseType: 0x86 }]);
-      b.writeRecordHeader(0); b.pushByte(4); b.pushByte(1); b.pushUint16(1); b.pushUint32(startTs); b.pushUint32(1);
-
-      b.writeDefinition(1, 20, [{ num: 253, size: 4, baseType: 0x86 }, { num: 5, size: 4, baseType: 0x86 }, { num: 6, size: 2, baseType: 0x84 }, { num: 3, size: 1, baseType: 0x02 }]);
-      rawRecs.forEach((r, idx) => {
-        const rDate = r.t ? new Date(r.t) : new Date(startDate.getTime() + idx * 1000);
-        const rTs = Math.max(startTs, toFitTimestamp(rDate));
-        const rDistMm = Math.max(0, Math.round((r.d ?? ((distM / rawRecs.length) * (idx + 1))) * 100));
-        const rSpeedMmS = Math.max(0, Math.round(((r.s ?? (avgSpeedMs * 3.6)) / 3.6) * 1000));
-        const rHrByte = (typeof r.hr === 'number' && r.hr > 0 && r.hr < 255) ? r.hr : 0xff;
-        b.writeRecordHeader(1); b.pushUint32(rTs); b.pushUint32(rDistMm); b.pushUint16(rSpeedMmS); b.pushByte(rHrByte);
+      dataBytes.push(...buildFitDefinition(2, 19, [{ num: 253, size: 4, baseType: 0x86 }, { num: 0, size: 1, baseType: 0x00 }, { num: 1, size: 1, baseType: 0x00 }, { num: 2, size: 4, baseType: 0x86 }, { num: 7, size: 4, baseType: 0x86 }, { num: 8, size: 4, baseType: 0x86 }, { num: 9, size: 4, baseType: 0x86 }, { num: 13, size: 2, baseType: 0x84 }, { num: 14, size: 2, baseType: 0x84 }, { num: 15, size: 1, baseType: 0x02 }, { num: 16, size: 1, baseType: 0x02 }, { num: 22, size: 2, baseType: 0x84 }, { num: 23, size: 2, baseType: 0x84 }, { num: 24, size: 2, baseType: 0x84 }, { num: 25, size: 2, baseType: 0x84 }, { num: 26, size: 1, baseType: 0x00 }]);
+      laps.forEach((lap) => {
+        const lEndTs = toFitTimestamp(new Date(lap.endTimeIso || endTs * 1000)), lStartTs = toFitTimestamp(new Date(lap.startTimeIso || startDate.toISOString()));
+        const lDurMs = Math.max(1000, (lap.durationSec || 1) * 1000), lDistCm = Math.max(0, (lap.distanceMeters || 0) * 100);
+        dataBytes.push(0x02); pushUint32LE(dataBytes, lEndTs); dataBytes.push(1, 0); pushUint32LE(dataBytes, lStartTs); pushUint32LE(dataBytes, lDurMs); pushUint32LE(dataBytes, lDurMs); pushUint32LE(dataBytes, lDistCm);
+        pushUint16LE(dataBytes, (lap.avgSpeedMs || avgSpeedMs) * 1000); pushUint16LE(dataBytes, (lap.maxSpeedMs || maxSpeedMs) * 1000);
+        dataBytes.push(lap.avgHR || 0xFF, lap.maxHR || 0xFF);
+        pushUint16LE(dataBytes, lap.elevationMeters || 0); pushUint16LE(dataBytes, 0); pushUint16LE(dataBytes, 0xFFFF); pushUint16LE(dataBytes, 0xFFFF); dataBytes.push(0);
       });
 
-      const laps = Array.isArray(w.laps) && w.laps.length > 0 ? w.laps : [{
-        startTimeIso: startDate.toISOString(),
-        durationSec: totalElapsedSec,
-        distanceMeters: distM,
-        elevationMeters: elevM,
-        avgSpeedMs,
-        maxSpeedMs,
-        avgHR: w.avgHR || null,
-        maxHR: w.maxHR || null
-      }];
+      if (recs.length > 0) {
+        dataBytes.push(...buildFitDefinition(3, 20, [{ num: 253, size: 4, baseType: 0x86 }, { num: 5, size: 4, baseType: 0x86 }, { num: 6, size: 2, baseType: 0x84 }, { num: 3, size: 1, baseType: 0x02 }]));
+        recs.forEach((r) => {
+          dataBytes.push(0x03);
+          pushUint32LE(dataBytes, toFitTimestamp(new Date(r.t)));
+          pushUint32LE(dataBytes, (Number(r.d) || 0) * 100);
+          pushUint16LE(dataBytes, ((Number(r.s) || 0) / 3.6) * 1000);
+          dataBytes.push((typeof r.hr === 'number' && r.hr > 0) ? r.hr : 0xFF);
+        });
+      }
 
-      b.writeDefinition(2, 19, [{ num: 253, size: 4, baseType: 0x86 }, { num: 2, size: 4, baseType: 0x86 }, { num: 7, size: 4, baseType: 0x86 }, { num: 8, size: 4, baseType: 0x86 }, { num: 9, size: 4, baseType: 0x86 }, { num: 13, size: 2, baseType: 0x84 }, { num: 14, size: 2, baseType: 0x84 }, { num: 15, size: 1, baseType: 0x02 }, { num: 16, size: 1, baseType: 0x02 }, { num: 25, size: 2, baseType: 0x84 }, { num: 26, size: 2, baseType: 0x84 }, { num: 24, size: 1, baseType: 0x00 }, { num: 0, size: 1, baseType: 0x00 }]);
-      laps.forEach(lp => {
-        const lpStart = toFitTimestamp(new Date(lp.startTimeIso || startDate.toISOString()));
-        const lpDur = Math.max(1, Number(lp.durationSec || 1));
-        b.writeRecordHeader(2);
-        b.pushUint32(lpStart + lpDur); b.pushUint32(lpStart);
-        b.pushUint32(Math.max(0, Math.round((lp.distanceMeters || 0) * 100)));
-        b.pushUint32(lpDur * 1000); b.pushUint32(lpDur * 1000);
-        b.pushUint16(Math.max(0, Math.round((lp.avgSpeedMs || avgSpeedMs) * 1000)));
-        b.pushUint16(Math.max(0, Math.round((lp.maxSpeedMs || maxSpeedMs) * 1000)));
-        b.pushByte(lp.avgHR ? lp.avgHR : 0xff); b.pushByte(lp.maxHR ? lp.maxHR : 0xff);
-        b.pushUint16(0xffff); b.pushUint16(Math.max(0, Math.round(lp.elevationMeters || 0)));
-        b.pushByte(1); b.pushByte(0);
-      });
+      const header = new Uint8Array(14);
+      header[0] = 14; header[1] = 0x20; pushUint16LE([], 2100); header[2] = 0x34; header[3] = 0x08;
+      const dataSize = dataBytes.length;
+      header[4] = dataSize & 0xFF; header[5] = (dataSize >> 8) & 0xFF; header[6] = (dataSize >> 16) & 0xFF; header[7] = (dataSize >> 24) & 0xFF;
+      header[8] = 0x2E; header[9] = 0x46; header[10] = 0x49; header[11] = 0x54;
+      const hdrCrc = crc16Fit(header.subarray(0, 12));
+      header[12] = hdrCrc & 0xFF; header[13] = (hdrCrc >> 8) & 0xFF;
 
-      b.writeDefinition(3, 18, [{ num: 253, size: 4, baseType: 0x86 }, { num: 2, size: 4, baseType: 0x86 }, { num: 7, size: 4, baseType: 0x86 }, { num: 8, size: 4, baseType: 0x86 }, { num: 9, size: 4, baseType: 0x86 }, { num: 14, size: 2, baseType: 0x84 }, { num: 15, size: 2, baseType: 0x84 }, { num: 16, size: 1, baseType: 0x02 }, { num: 17, size: 1, baseType: 0x02 }, { num: 22, size: 2, baseType: 0x84 }, { num: 23, size: 2, baseType: 0x84 }, { num: 5, size: 1, baseType: 0x00 }, { num: 6, size: 1, baseType: 0x00 }]);
-      b.writeRecordHeader(3);
-      b.pushUint32(endTs); b.pushUint32(startTs);
-      b.pushUint32(Math.max(0, Math.round(distM * 100)));
-      b.pushUint32(totalElapsedSec * 1000); b.pushUint32(totalElapsedSec * 1000);
-      b.pushUint16(Math.max(0, Math.round(avgSpeedMs * 1000)));
-      b.pushUint16(Math.max(0, Math.round(maxSpeedMs * 1000)));
-      b.pushByte(avgHr); b.pushByte(maxHr);
-      b.pushUint16(0xffff); b.pushUint16(Math.max(0, Math.round(elevM)));
-      b.pushByte(4); b.pushByte(1);
-
-      b.writeDefinition(4, 34, [{ num: 253, size: 4, baseType: 0x86 }, { num: 3, size: 4, baseType: 0x86 }, { num: 4, size: 2, baseType: 0x84 }, { num: 5, size: 2, baseType: 0x84 }]);
-      b.writeRecordHeader(4); b.pushUint32(endTs); b.pushUint32(startTs); b.pushUint16(0); b.pushUint16(laps.length);
-
-      return b.toUint8Array();
-    }
-
-    function buildTcxFromRunRecord(w) {
-      const startIso = new Date(w.dateIso).toISOString();
-      const totalSec = Math.max(1, Number(w.durationSec || 1));
-      const totalDistM = Math.max(0, Number(w.distanceMeters || 0));
-      const recs = Array.isArray(w.records) && w.records.length > 0 ? w.records : [{
-        t: startIso, d: totalDistM, s: ((totalDistM / totalSec) * 3.6), hr: w.avgHR || null
-      }];
-      const trackpointsXml = recs.map((r, idx) => {
-        const ptTime = r.t ? new Date(r.t).toISOString() : new Date(new Date(startIso).getTime() + idx * 1000).toISOString();
-        const ptDist = Math.max(0, Number(r.d ?? ((totalDistM / recs.length) * (idx + 1)))).toFixed(2);
-        const speedMs = Math.max(0, Number(r.s || 0) / 3.6).toFixed(2);
-        const hrXml = (typeof r.hr === 'number' && r.hr > 0) ? `\n            <HeartRateBpm><Value>${Math.round(r.hr)}</Value></HeartRateBpm>` : '';
-        return `          <Trackpoint>\n            <Time>${ptTime}</Time>\n            <DistanceMeters>${ptDist}</DistanceMeters>${hrXml}\n            <Extensions><TPX xmlns="http://www.garmin.com/xmlschemas/ActivityExtension/v2"><Speed>${speedMs}</Speed></TPX></Extensions>\n          </Trackpoint>`;
-      }).join('\n');
-      return `<?xml version="1.0" encoding="UTF-8"?>\n<TrainingCenterDatabase xmlns="http://www.garmin.com/xmlschemas/TrainingCenterDatabase/v2">\n  <Activities>\n    <Activity Sport="Running">\n      <Id>${startIso}</Id>\n      <Lap StartTime="${startIso}">\n        <TotalTimeSeconds>${totalSec}</TotalTimeSeconds>\n        <DistanceMeters>${totalDistM.toFixed(2)}</DistanceMeters>\n        <Calories>0</Calories>\n        <Intensity>Active</Intensity>\n        <TriggerMethod>Manual</TriggerMethod>\n        <Track>\n${trackpointsXml}\n        </Track>\n      </Lap>\n    </Activity>\n  </Activities>\n</TrainingCenterDatabase>`;
-    }
-
-    function triggerDownload(blob, filename) {
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url; a.download = filename; a.click();
-      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      const bodyAndHeader = new Uint8Array(14 + dataSize);
+      bodyAndHeader.set(header, 0); bodyAndHeader.set(dataBytes, 14);
+      const fileCrc = crc16Fit(bodyAndHeader);
+      const out = new Uint8Array(14 + dataSize + 2);
+      out.set(bodyAndHeader, 0); out[out.length - 2] = fileCrc & 0xFF; out[out.length - 1] = (fileCrc >> 8) & 0xFF;
+      return out;
     }
 
     function exportHistoryFIT(id) {
-      const w = workoutHistory.find(x => x.id === id);
-      if (!w) return;
-      const fitBytes = buildFitFromRunRecord(w);
-      triggerDownload(new Blob([fitBytes], { type: 'application/octet-stream' }), `treadly-${new Date(w.dateIso).toISOString().slice(0, 10)}.fit`);
+      const entry = workoutHistory.find(w => w.id === id);
+      if (!entry) return;
+      const bytes = buildFitFileBytes(entry);
+      const blob = new Blob([bytes], { type: 'application/octet-stream' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `treadly_${new Date(entry.dateIso).toISOString().slice(0, 10)}.fit`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
     function exportHistoryTCX(id) {
-      const w = workoutHistory.find(x => x.id === id);
-      if (!w) return;
-      const tcxXml = buildTcxFromRunRecord(w);
-      triggerDownload(new Blob([tcxXml], { type: 'application/vnd.garmin.tcx+xml' }), `treadly-${new Date(w.dateIso).toISOString().slice(0, 10)}.tcx`);
+      const entry = workoutHistory.find(w => w.id === id);
+      if (!entry) return;
+      const startIso = new Date(entry.dateIso).toISOString();
+      const tracks = (entry.records || []).map(r => `
+            <Trackpoint>
+              <Time>${escapeHtml(r.t)}</Time>
+              <DistanceMeters>${Number(r.d || 0).toFixed(2)}</DistanceMeters>
+              <AltitudeMeters>${Number(r.e || 0).toFixed(2)}</AltitudeMeters>
+              ${r.hr ? `<HeartRateBpm><Value>${Number(r.hr)}</Value></HeartRateBpm>` : ''}
+              <Extensions><TPX xmlns="http://www.garmin.com/xmlschemas/ActivityExtension/v2"><Speed>${((Number(r.s) || 0) / 3.6).toFixed(2)}</Speed></TPX></Extensions>
+            </Trackpoint>`).join('');
+      const tcx = `<?xml version="1.0" encoding="UTF-8"?>
+<TrainingCenterDatabase xmlns="http://www.garmin.com/xmlschemas/TrainingCenterDatabase/v2">
+  <Activities><Activity Sport="Running"><Id>${escapeHtml(startIso)}</Id><Lap StartTime="${escapeHtml(startIso)}"><TotalTimeSeconds>${entry.durationSec}</TotalTimeSeconds><DistanceMeters>${entry.distanceMeters}</DistanceMeters><MaximumSpeed>${((entry.records || []).reduce((m, r) => Math.max(m, (Number(r.s) || 0) / 3.6), 0)).toFixed(2)}</MaximumSpeed><Calories>0</Calories><Intensity>Active</Intensity><TriggerMethod>Manual</TriggerMethod>${entry.avgHR ? `<AverageHeartRateBpm><Value>${entry.avgHR}</Value></AverageHeartRateBpm>` : ''}${entry.maxHR ? `<MaximumHeartRateBpm><Value>${entry.maxHR}</Value></MaximumHeartRateBpm>` : ''}<Track>${tracks}</Track></Lap></Activity></Activities>
+</TrainingCenterDatabase>`;
+      const blob = new Blob([tcx], { type: 'application/vnd.garmin.tcx+xml' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `treadly_${new Date(entry.dateIso).toISOString().slice(0, 10)}.tcx`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
-    function exportPostRunFIT() {
-      if (!lastCompletedWorkoutId) return;
-      exportHistoryFIT(lastCompletedWorkoutId);
-    }
-
-    function exportPostRunTCX() {
-      if (!lastCompletedWorkoutId) return;
-      exportHistoryTCX(lastCompletedWorkoutId);
-    }
-
-    document.addEventListener('visibilitychange', async () => {
-      if (document.visibilityState === 'visible') {
-        if (runState.status === 'running') {
-          if (wakeLockDesired) await requestWakeLock();
-          if (runState.lastTickWallMs) {
-            const missedSec = Math.floor((Date.now() - runState.lastTickWallMs) / 1000);
-            if (missedSec > 1 && missedSec < 7200) {
-              for (let i = 0; i < missedSec - 1; i++) {
-                if (runState.status !== 'running') break;
-                tickSecond();
-              }
-            }
-          }
-          runState.lastTickWallMs = Date.now();
-          updateTelemetryDisplay();
-        }
-      } else if (runState.status !== 'idle') {
-        saveLiveRunBackup();
-      }
-    });
-
-    window.addEventListener('beforeunload', () => {
-      if (runState.status !== 'idle') saveLiveRunBackup();
-    });
-
-    (function initApp() {
+    (function init() {
       const now = new Date();
-      const dateEl = document.getElementById('headerDate');
-      if (dateEl) {
-        dateEl.textContent = now.toLocaleDateString('cs-CZ', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-      }
+      document.getElementById('headerDate').textContent =
+        now.toLocaleDateString('cs-CZ', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
       applyVisualStyleDom(currentVisualStyle);
       syncProfileInputs();
       renderSavedWorkouts();
@@ -4662,8 +4515,20 @@
       renderRecommendations();
       renderPerformanceScoreboard();
       renderHistory();
-      initSwipeGestures();
       checkInterruptedRunBackup();
+      initSwipeGestures();
+
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+      }
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+          if (runState.status === 'running' && wakeLockDesired) requestWakeLock();
+          if (runState.status !== 'idle') saveLiveRunBackup();
+        } else if (runState.status !== 'idle') {
+          saveLiveRunBackup();
+        }
+      });
     })();
   </script>
 </body>
