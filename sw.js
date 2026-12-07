@@ -1,4 +1,4 @@
-const CACHE_NAME = 'stridepulse-pwa-v2';
+const CACHE_NAME = 'treadly-pwa-v2';
 const ASSETS = [
   './',
   './index.html',
