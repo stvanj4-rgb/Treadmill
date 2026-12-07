@@ -2,7 +2,7 @@ const CACHE_NAME = 'treadly-pwa-v2';
 const ASSETS = [
   './',
   './index.html',
-  './manifest.webmanifest',
+  './manifest.json',
   './icon.svg',
   
 ];
