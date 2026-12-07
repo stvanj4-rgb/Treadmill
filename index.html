@@ -2084,8 +2084,21 @@
       let match;
 
       const pushFlatSegments = (chunk, prefixName = '') => {
-        const parts = chunk.split(/[,;+\n]+/).map(p => p.trim()).filter(Boolean);
+        const parts = chunk.split(/[,;\n]+/).map(p => p.trim()).filter(Boolean);
         parts.forEach((p, idx) => {
+          const bareLoopMatch = p.match(/^(\d+)\s*[x×*]\s+(.+)$/i);
+          if (bareLoopMatch && !prefixName) {
+            const rep = Math.max(1, Math.min(50, parseInt(bareLoopMatch[1], 10) || 1));
+            const subParts = bareLoopMatch[2].split(/\s*\+\s*/).map(sp => sp.trim()).filter(Boolean);
+            const subSteps = subParts.map((sp, sIdx) => {
+              const st = parseSingleStepSegment(sp, `Úsek kola ${sIdx + 1}`);
+              return { id: st.id, name: st.name, duration: st.duration, speed: st.speed, incline: st.incline };
+            });
+            if (subSteps.length > 0) {
+              items.push({ id: uid(), type: 'loop', repeatCount: rep, steps: subSteps });
+              return;
+            }
+          }
           const st = parseSingleStepSegment(p, prefixName ? `${prefixName} ${idx + 1}` : `Úsek ${items.length + 1}`);
           items.push(st);
         });
@@ -2346,15 +2359,20 @@
       }
       highlightedEditorTargetId = targetDomId;
       renderPlanEditor();
+      renderInteractivePlanChart();
 
-      requestAnimationFrame(() => {
+      setTimeout(() => {
         const el = document.getElementById(targetDomId);
         if (el) {
           el.scrollIntoView({ behavior: 'smooth', block: 'center' });
           el.classList.add('editor-highlight-target');
-          setTimeout(() => el.classList.remove('editor-highlight-target'), 1600);
+          const firstInput = el.querySelector('input[type="number"], input[type="text"]');
+          if (firstInput && window.innerWidth >= 768) {
+            try { firstInput.focus({ preventScroll: true }); } catch (e) {}
+          }
+          setTimeout(() => el.classList.remove('editor-highlight-target'), 1800);
         }
-      });
+      }, 40);
     }
 
     function renderInteractivePlanChart() {
@@ -3689,7 +3707,7 @@
         heartRate: runState.currentHR
       });
 
-      if (runState.totalElapsedSec % 5 === 0) {
+      if (runState.totalElapsedSec % 2 === 0) {
         saveLiveRunBackup();
       }
 
