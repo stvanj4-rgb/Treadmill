@@ -7,10 +7,10 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
- <link rel="manifest" href="./manifest.json" />
+  <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/svg+xml" href="./icon.svg" />
   <link rel="apple-touch-icon" href="./icon.svg" />
-  <title>StridePulse • Běžecký pás FTMS</title>
+  <title>Treadly • Běžecký pás FTMS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -25,10 +25,10 @@
           },
           colors: {
             surface: {
-              950: '#07060d',
-              900: '#0d0b18',
-              850: '#141026',
-              800: '#1c1633',
+              950: 'var(--tl-surf-950)',
+              900: 'var(--tl-surf-900)',
+              850: 'var(--tl-surf-850)',
+              800: 'var(--tl-surf-800)',
             }
           }
         }
@@ -44,7 +44,117 @@
       --pd-accent-soft: hsla(var(--pd-hue), 88%, 62%, 0.16);
       --pd-accent-border: hsla(var(--pd-hue), 88%, 65%, 0.36);
       --pd-glow: hsla(var(--pd-hue), 90%, 60%, 0.16);
+
+      /* Výchozí styl: Treadly Violet (hlavní zachovaný styl) */
+      --tl-bg-base: #07060d;
+      --tl-text-primary: #f5f3ff;
+      --tl-header-bg: rgba(12, 9, 23, 0.92);
+      --tl-nav-bg: rgba(11, 9, 23, 0.95);
+      --tl-surf-950: #07060d;
+      --tl-surf-900: #0d0b18;
+      --tl-surf-850: #141026;
+      --tl-surf-800: #1c1633;
+      --tl-panel-top: rgba(20, 16, 38, 0.88);
+      --tl-panel-bot: rgba(11, 9, 22, 0.94);
+      --tl-panel-border: rgba(167, 139, 250, 0.16);
+      --tl-tile-top: rgba(16, 13, 31, 0.9);
+      --tl-tile-bot: rgba(9, 7, 18, 0.95);
+      --tl-tile-border: rgba(167, 139, 250, 0.14);
+      --tl-sec-glow: rgba(139, 92, 246, 0.11);
+      --tl-hero-glow2: rgba(192, 132, 252, 0.12);
+      --tl-hero-top: rgba(24, 18, 48, 0.92);
+      --tl-hero-bot: rgba(11, 9, 22, 0.96);
+      --tl-nav-muted: #9f8fd1;
+      --tl-icon-muted: #8b5cf6;
+      --tl-icon-active: #d8b4fe;
+      --tl-line-start: #a855f7;
+      --tl-line-end: #e879f9;
     }
+
+    html[data-style="obsidian_cyber"] {
+      --tl-bg-base: #04080c;
+      --tl-text-primary: #ecfeff;
+      --tl-header-bg: rgba(5, 12, 18, 0.93);
+      --tl-nav-bg: rgba(5, 11, 17, 0.96);
+      --tl-surf-950: #04080c;
+      --tl-surf-900: #08121a;
+      --tl-surf-850: #0d1c28;
+      --tl-surf-800: #132737;
+      --tl-panel-top: rgba(12, 26, 38, 0.9);
+      --tl-panel-bot: rgba(6, 13, 20, 0.95);
+      --tl-panel-border: rgba(34, 211, 238, 0.22);
+      --tl-tile-top: rgba(9, 20, 30, 0.92);
+      --tl-tile-bot: rgba(5, 11, 17, 0.96);
+      --tl-tile-border: rgba(34, 211, 238, 0.16);
+      --tl-sec-glow: rgba(6, 182, 212, 0.12);
+      --tl-hero-glow2: rgba(52, 211, 153, 0.11);
+      --tl-hero-top: rgba(10, 32, 44, 0.94);
+      --tl-hero-bot: rgba(5, 12, 18, 0.97);
+      --tl-nav-muted: #7dd3fc;
+      --tl-icon-muted: #06b6d4;
+      --tl-icon-active: #67e8f9;
+      --tl-line-start: #06b6d4;
+      --tl-line-end: #34d399;
+    }
+
+    html[data-style="solar_slate"] {
+      --tl-bg-base: #f4f5f9;
+      --tl-text-primary: #0f172a;
+      --tl-header-bg: rgba(255, 255, 255, 0.94);
+      --tl-nav-bg: rgba(255, 255, 255, 0.97);
+      --tl-surf-950: #eef1f6;
+      --tl-surf-900: #f8fafc;
+      --tl-surf-850: #e2e8f0;
+      --tl-surf-800: #cbd5e1;
+      --tl-panel-top: rgba(255, 255, 255, 0.96);
+      --tl-panel-bot: rgba(248, 250, 252, 0.98);
+      --tl-panel-border: rgba(99, 102, 241, 0.22);
+      --tl-tile-top: rgba(248, 250, 252, 0.98);
+      --tl-tile-bot: rgba(241, 245, 249, 0.98);
+      --tl-tile-border: rgba(15, 23, 42, 0.12);
+      --tl-sec-glow: rgba(79, 70, 229, 0.08);
+      --tl-hero-glow2: rgba(217, 119, 6, 0.08);
+      --tl-hero-top: rgba(255, 255, 255, 0.98);
+      --tl-hero-bot: rgba(241, 245, 249, 0.98);
+      --tl-nav-muted: #475569;
+      --tl-icon-muted: #4f46e5;
+      --tl-icon-active: #3730a3;
+      --tl-line-start: #4f46e5;
+      --tl-line-end: #d97706;
+    }
+
+    html[data-style="solar_slate"] .text-white { color: #0f172a !important; }
+    html[data-style="solar_slate"] .text-violet-100,
+    html[data-style="solar_slate"] .text-violet-200 { color: #1e293b !important; }
+    html[data-style="solar_slate"] .text-violet-200\/80,
+    html[data-style="solar_slate"] .text-violet-200\/75,
+    html[data-style="solar_slate"] .text-violet-200\/70,
+    html[data-style="solar_slate"] .text-violet-200\/65,
+    html[data-style="solar_slate"] .text-violet-200\/60 { color: #475569 !important; }
+    html[data-style="solar_slate"] .text-violet-300 { color: #4338ca !important; }
+    html[data-style="solar_slate"] .text-fuchsia-200,
+    html[data-style="solar_slate"] .text-fuchsia-300 { color: #9d174d !important; }
+    html[data-style="solar_slate"] .text-purple-300 { color: #5b21b6 !important; }
+    html[data-style="solar_slate"] .text-amber-200,
+    html[data-style="solar_slate"] .text-amber-300 { color: #b45309 !important; }
+    html[data-style="solar_slate"] .text-emerald-300 { color: #047857 !important; }
+    html[data-style="solar_slate"] .text-rose-300,
+    html[data-style="solar_slate"] .text-rose-400 { color: #be123c !important; }
+    html[data-style="solar_slate"] .border-violet-500\/15,
+    html[data-style="solar_slate"] .border-violet-500\/20,
+    html[data-style="solar_slate"] .border-violet-500\/25 { border-color: rgba(15, 23, 42, 0.14) !important; }
+    html[data-style="solar_slate"] .bg-surface-950,
+    html[data-style="solar_slate"] .bg-surface-950\/70,
+    html[data-style="solar_slate"] .bg-surface-950\/75,
+    html[data-style="solar_slate"] .bg-surface-950\/80,
+    html[data-style="solar_slate"] .bg-surface-950\/85,
+    html[data-style="solar_slate"] .bg-surface-950\/90 { background-color: #f1f5f9 !important; }
+    html[data-style="solar_slate"] .bg-surface-900,
+    html[data-style="solar_slate"] .bg-surface-900\/70,
+    html[data-style="solar_slate"] .bg-surface-900\/80,
+    html[data-style="solar_slate"] .bg-surface-900\/85,
+    html[data-style="solar_slate"] .bg-surface-900\/90 { background-color: #ffffff !important; }
+    html[data-style="solar_slate"] .bg-surface-850 { background-color: #e2e8f0 !important; }
 
     * {
       -webkit-tap-highlight-color: transparent;
@@ -53,56 +163,57 @@
 
     html, body {
       overflow-x: hidden;
-      background-color: #07060d;
-      color: #f5f3ff;
+      background-color: var(--tl-bg-base);
+      color: var(--tl-text-primary);
       font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
       -webkit-font-smoothing: antialiased;
+      transition: background-color 0.35s ease, color 0.35s ease;
     }
 
     body {
       padding-bottom: calc(5.25rem + var(--safe-bottom));
       background-image:
         radial-gradient(900px 380px at 80% -8%, var(--pd-glow), transparent 62%),
-        radial-gradient(680px 320px at 12% 4%, rgba(139, 92, 246, 0.11), transparent 60%);
-      transition: background-image 0.6s ease;
+        radial-gradient(680px 320px at 12% 4%, var(--tl-sec-glow), transparent 60%);
     }
 
     .safe-header {
       padding-top: calc(0.65rem + var(--safe-top));
+      background-color: var(--tl-header-bg);
     }
 
     .safe-bottom-nav {
       padding-bottom: calc(0.35rem + var(--safe-bottom));
+      background-color: var(--tl-nav-bg);
     }
 
     .glass-panel {
-      background: linear-gradient(180deg, rgba(20, 16, 38, 0.88) 0%, rgba(11, 9, 22, 0.94) 100%);
-      border: 1px solid rgba(167, 139, 250, 0.16);
-      box-shadow: 0 20px 48px -28px rgba(0, 0, 0, 0.85), inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
+      background: linear-gradient(180deg, var(--tl-panel-top) 0%, var(--tl-panel-bot) 100%);
+      border: 1px solid var(--tl-panel-border);
+      box-shadow: 0 20px 48px -28px rgba(0, 0, 0, 0.55), inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
       transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease, border-color 0.45s ease, box-shadow 0.45s ease;
     }
 
     .progressive-hero {
       background:
         radial-gradient(820px 260px at 85% -15%, var(--pd-glow), transparent 62%),
-        radial-gradient(640px 240px at 15% 10%, rgba(192, 132, 252, 0.12), transparent 60%),
-        linear-gradient(180deg, rgba(24, 18, 48, 0.92) 0%, rgba(11, 9, 22, 0.96) 100%);
+        radial-gradient(640px 240px at 15% 10%, var(--tl-hero-glow2), transparent 60%),
+        linear-gradient(180deg, var(--tl-hero-top) 0%, var(--tl-hero-bot) 100%);
       border: 1px solid var(--pd-accent-border);
-      box-shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(167, 139, 250, 0.08);
+      box-shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.65), 0 0 0 1px var(--tl-panel-border);
       transition: background 0.65s ease, border-color 0.5s ease, box-shadow 0.5s ease;
     }
 
     .stat-tile {
-      background: linear-gradient(180deg, rgba(16, 13, 31, 0.9) 0%, rgba(9, 7, 18, 0.95) 100%);
-      border: 1px solid rgba(167, 139, 250, 0.14);
+      background: linear-gradient(180deg, var(--tl-tile-top) 0%, var(--tl-tile-bot) 100%);
+      border: 1px solid var(--tl-tile-border);
       transition: border-color 0.3s ease, transform 0.25s ease;
     }
 
     .stat-tile:hover {
-      border-color: rgba(192, 132, 252, 0.32);
+      border-color: var(--pd-accent-border);
     }
 
-    /* Minimalistický fialový přechod při swipování a přepínání tabů */
     .view-panel {
       animation: viewEnter 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -125,9 +236,9 @@
       pointer-events: none;
       opacity: 0;
       transition: opacity 0.16s ease, transform 0.16s ease;
-      background: rgba(24, 16, 52, 0.92);
-      border: 1px solid rgba(192, 132, 252, 0.45);
-      color: #e9d5ff;
+      background: var(--tl-surf-850);
+      border: 1px solid var(--pd-accent-border);
+      color: var(--tl-text-primary);
       padding: 0.45rem 0.7rem;
       border-radius: 999px;
       font-size: 0.72rem;
@@ -138,24 +249,23 @@
     .swipe-rail.right { right: 0.75rem; }
     .swipe-rail.is-visible { opacity: 1; }
 
-    /* Spodní lišta jen s minimalistickými fialovými ikonami */
     .violet-icon-nav-btn {
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
       min-height: 46px;
-      color: #8b5cf6;
-      opacity: 0.58;
+      color: var(--tl-icon-muted);
+      opacity: 0.65;
       transition: opacity 0.2s ease, color 0.2s ease, transform 0.2s ease;
     }
     .violet-icon-nav-btn:hover {
-      opacity: 0.88;
-      color: #c084fc;
+      opacity: 0.92;
+      color: var(--tl-icon-active);
     }
     .violet-icon-nav-btn.is-active {
       opacity: 1;
-      color: #d8b4fe;
+      color: var(--tl-icon-active);
       transform: translateY(-1px);
     }
     .violet-icon-nav-btn.is-active::after {
@@ -165,16 +275,16 @@
       width: 18px;
       height: 2.5px;
       border-radius: 999px;
-      background: linear-gradient(90deg, #a855f7, #e879f9);
+      background: linear-gradient(90deg, var(--tl-line-start), var(--tl-line-end));
     }
 
     .desktop-nav-btn {
       position: relative;
-      color: #9f8fd1;
+      color: var(--tl-nav-muted);
       transition: color 0.2s ease;
     }
-    .desktop-nav-btn:hover { color: #f3e8ff; }
-    .desktop-nav-btn.is-active { color: #ffffff; font-weight: 700; }
+    .desktop-nav-btn:hover { color: var(--tl-text-primary); }
+    .desktop-nav-btn.is-active { color: var(--tl-text-primary); font-weight: 700; }
     .desktop-nav-btn.is-active::after {
       content: '';
       position: absolute;
@@ -183,7 +293,16 @@
       right: 15%;
       height: 2px;
       border-radius: 999px;
-      background: linear-gradient(90deg, #a855f7, #e879f9);
+      background: linear-gradient(90deg, var(--tl-line-start), var(--tl-line-end));
+    }
+
+    .editor-highlight-target {
+      animation: editorPulse 1.5s ease;
+      box-shadow: 0 0 0 2px rgba(232, 121, 249, 0.85), 0 0 28px rgba(168, 85, 247, 0.35) !important;
+    }
+    @keyframes editorPulse {
+      0% { transform: scale(1.015); }
+      100% { transform: scale(1); }
     }
 
     .tabular-nums { font-variant-numeric: tabular-nums; }
@@ -197,12 +316,11 @@
 </head>
 <body class="min-h-screen selection:bg-violet-500/30">
 
-  <!-- Minimalistický indikátor přechodu při swipování -->
   <div id="swipeIndicatorLeft" class="swipe-rail left" aria-hidden="true">← <span id="swipeLabelLeft"></span></div>
   <div id="swipeIndicatorRight" class="swipe-rail right" aria-hidden="true"><span id="swipeLabelRight"></span> →</div>
 
   <!-- Horní hlavička -->
-  <header class="sticky top-0 z-30 bg-[#0c0917]/92 backdrop-blur-xl border-b border-violet-500/15 safe-header">
+  <header class="sticky top-0 z-30 backdrop-blur-xl border-b border-violet-500/15 safe-header">
     <div class="max-w-5xl mx-auto px-3.5 sm:px-5 pb-2.5 flex flex-col gap-2">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
@@ -214,7 +332,7 @@
           </div>
           <div class="min-w-0">
             <div class="flex items-center gap-2">
-              <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-white leading-tight truncate">StridePulse</h1>
+              <h1 class="text-sm sm:text-base font-extrabold tracking-tight text-white leading-tight truncate">Treadly</h1>
               <span class="hidden sm:inline-block text-[10px] font-semibold uppercase tracking-widest px-2 py-0.5 rounded-full bg-violet-500/15 text-violet-300 border border-violet-400/25">FTMS PWA</span>
             </div>
             <p id="headerDate" class="text-[11px] text-violet-200/60 leading-tight truncate"></p>
@@ -252,7 +370,7 @@
         </button>
       </div>
 
-      <!-- Desktop přepínač sekcí v rámci jedné aplikace (udrží aktivní BT a běžící trénink) -->
+      <!-- Desktop přepínač sekcí -->
       <nav aria-label="Hlavní navigace" class="hidden sm:flex items-center justify-between border-t border-violet-500/15 pt-1.5 gap-4">
         <button data-tab="run" onclick="switchTab('run')" class="desktop-nav-btn is-active py-1.5 px-2 text-xs tracking-wide">Běh</button>
         <button data-tab="plan" onclick="switchTab('plan')" class="desktop-nav-btn py-1.5 px-2 text-xs tracking-wide">Plán</button>
@@ -263,6 +381,22 @@
   </header>
 
   <main id="swipeMainContainer" class="max-w-5xl mx-auto px-3.5 sm:px-5 pt-4 space-y-4">
+    <!-- Banner pro obnovení rozběhnutého tréninku (Upgrade 1.3) -->
+    <div id="crashRecoveryBanner" class="hidden bg-violet-950/75 border border-fuchsia-400/45 rounded-2xl p-3.5 sm:p-4 text-xs text-violet-100 flex flex-wrap items-center justify-between gap-3">
+      <div class="space-y-0.5 min-w-0">
+        <div class="font-extrabold text-fuchsia-300 uppercase tracking-wider text-[10px]">Nalezena záloha rozběhnutého tréninku</div>
+        <div id="crashRecoveryText" class="text-xs text-white font-semibold"></div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button onclick="restoreInterruptedRun()" class="touch-btn px-3.5 py-2 rounded-xl bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white font-bold text-xs">
+          Obnovit běh
+        </button>
+        <button onclick="discardInterruptedRun()" class="step-btn px-3 py-2 rounded-xl bg-surface-900 hover:bg-surface-850 text-violet-200 border border-violet-500/25 font-semibold text-xs">
+          Zahodit
+        </button>
+      </div>
+    </div>
+
     <!-- Varování / výpadek Bluetooth během tréninku -->
     <div id="btWarningBanner" class="hidden bg-amber-500/10 border border-amber-400/35 rounded-2xl p-3.5 text-xs text-amber-200 flex flex-wrap items-center justify-between gap-2">
       <div id="btWarningText" class="flex-1"></div>
@@ -280,7 +414,6 @@
     <!-- TAB 1: BĚH                                                            -->
     <!-- ===================================================================== -->
     <div id="tab-run" class="view-panel space-y-4">
-      <!-- Klidový spouštěč -->
       <section id="idleLauncherSection" class="glass-panel rounded-3xl p-5 sm:p-7">
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
           <div class="space-y-2.5 max-w-2xl">
@@ -311,7 +444,6 @@
               </span>
             </div>
 
-            <!-- Doporučené tréninky podle uživatelského profilu -->
             <div id="recommendedWorkoutsStrip" class="pt-2 space-y-1.5">
               <div class="flex items-center justify-between text-[11px]">
                 <span class="font-bold uppercase tracking-wider text-violet-300">Doporučeno podle profilu</span>
@@ -345,6 +477,7 @@
             <div class="flex flex-wrap items-center gap-2">
               <span id="workoutBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-violet-500/20 text-violet-200 border border-violet-400/40">Běží trénink</span>
               <span id="phaseStageLabel" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-surface-950/80 border border-violet-400/25 text-fuchsia-200 tabular-nums">Fáze: Úvod (0 %)</span>
+              <span id="autosaveBadge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-surface-950/75 border border-violet-500/20 text-violet-300/80 tabular-nums">Záloha aktivní</span>
             </div>
             <h2 id="currentStepTitle" class="text-lg sm:text-2xl font-extrabold text-white mt-1.5 leading-snug">Příprava úseku</h2>
             <p id="nextStepPreview" class="text-xs text-violet-200/70 mt-0.5 tabular-nums"></p>
@@ -360,7 +493,6 @@
           </div>
         </div>
 
-        <!-- Průběh úseku a celého tréninku -->
         <div class="space-y-2">
           <div class="flex justify-between text-xs text-violet-200/80 tabular-nums">
             <span>Zbývá v úseku: <strong id="stepRemaining" class="text-white">00:00</strong></span>
@@ -374,7 +506,7 @@
           </div>
         </div>
 
-        <!-- 6 živých metrik s indikátorem skutečné vs. cílové hodnoty -->
+        <!-- 6 živých metrik -->
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
           <div class="stat-tile rounded-2xl p-3.5">
             <div class="text-[11px] text-violet-200/70 font-medium">Rychlost (reálná)</div>
@@ -434,7 +566,6 @@
           </div>
         </div>
 
-        <!-- Řídicí tlačítka běhu + ochrana proti nechtěnému ukončení -->
         <div class="space-y-2">
           <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5">
             <button id="btnStartPause" onclick="toggleRun()" class="touch-btn col-span-2 sm:col-span-1 sm:min-w-[150px] px-5 py-3 rounded-xl font-bold text-sm bg-gradient-to-r from-violet-500 to-fuchsia-500 hover:from-violet-400 hover:to-fuchsia-400 text-white shadow-lg shadow-violet-600/25 transition">
@@ -508,7 +639,7 @@
         </div>
       </section>
 
-      <!-- Souhrnná zpráva po doběhnutí + rychlé štítky únavy a pocitů -->
+      <!-- Souhrnná zpráva po doběhnutí -->
       <section id="postRunSummarySection" class="hidden glass-panel rounded-3xl p-4 sm:p-6 space-y-5 border border-fuchsia-400/30">
         <div class="flex flex-wrap items-start justify-between gap-3 pb-3.5 border-b border-violet-500/15">
           <div>
@@ -534,6 +665,7 @@
         </div>
 
         <div id="postRunStatsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs tabular-nums"></div>
+        <div id="postRunWorkoutComparisonBox" class="hidden bg-surface-950/80 border border-violet-500/20 rounded-2xl p-3.5 text-xs text-violet-200/85 space-y-2"></div>
         <div id="postRunAdjustmentsBox" class="bg-surface-950/80 border border-violet-500/15 rounded-2xl p-3.5 text-xs text-violet-200/80 space-y-1"></div>
 
         <div class="bg-surface-950/85 border border-violet-500/20 rounded-2xl p-4 space-y-4">
@@ -545,7 +677,6 @@
             <div id="postRunRatingButtons" class="flex flex-wrap items-center gap-1.5"></div>
           </div>
 
-          <!-- Rychlé štítky únavy, pocitů a podmínek -->
           <div class="space-y-1.5">
             <div class="text-[11px] font-semibold text-violet-200/80">Rychlé štítky únavy a pocitů (kliknutím přidáte/odeberete):</div>
             <div id="postRunFeelingTags" class="flex flex-wrap gap-1.5"></div>
@@ -607,7 +738,7 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- TAB 2: PLÁN                                                           -->
+    <!-- TAB 2: PLÁN (včetně 2.2, 2.3 a 2.4 interaktivního grafu)              -->
     <!-- ===================================================================== -->
     <div id="tab-plan" class="view-panel hidden space-y-4">
       <section class="glass-panel rounded-3xl p-4 sm:p-6 space-y-5">
@@ -635,6 +766,61 @@
             <button onclick="toggleAllCollapse()" class="touch-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-surface-850 hover:bg-surface-800 border border-violet-500/20 text-violet-200 transition">
               <span id="btnToggleAllText">Sbalit vše</span>
             </button>
+          </div>
+        </div>
+
+        <!-- Upgrade 2.4: Interaktivní graf přímo při vytváření a úpravě tréninku -->
+        <div class="bg-surface-950/85 border border-fuchsia-400/25 rounded-2xl p-3.5 sm:p-4 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-widest text-fuchsia-300">Interaktivní graf skladby</span>
+              <div class="text-xs text-violet-200/75">Kliknutím na libovolný úsek v grafu se automaticky rozbalí a otevře k přepsání údajů.</div>
+            </div>
+            <span id="editorChartActiveHint" class="text-[11px] font-semibold text-violet-300 tabular-nums">Vyberte úsek v grafu</span>
+          </div>
+          <div id="planInteractiveChart" class="relative h-40 bg-surface-900/90 border border-violet-500/20 rounded-2xl p-3 pt-6 flex items-end gap-1.5 overflow-x-auto"></div>
+        </div>
+
+        <!-- Upgrade 2.3: Tvorba z textového popisu a import ze souboru / JSON / TCX / FIT -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
+          <div class="bg-surface-950/85 border border-violet-500/20 rounded-2xl p-3.5 sm:p-4 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-widest text-violet-300">Vytvořit trénink z textu</span>
+              <button type="button" onclick="fillSampleTextWorkout()" class="text-[11px] font-semibold text-fuchsia-300 hover:text-fuchsia-200">Vložit příklad</button>
+            </div>
+            <textarea id="textWorkoutInput" rows="3" placeholder="Např.: Rozklus 8 min 9 km/h, 6x (2 min 14 km/h 1% + 90s 8.5 km/h), Výklus 5 min 8 km/h"
+              class="w-full bg-surface-900 border border-violet-500/20 focus:border-violet-400 rounded-xl p-2.5 text-xs text-white placeholder-violet-200/35 focus:outline-none"></textarea>
+            <div class="flex items-center justify-between gap-2">
+              <span id="textParseStatus" class="text-[11px] text-violet-200/65">Rozpozná časy (min/s), rychlosti (km/h nebo tempo min:sek/km), sklony (%) i kola (6x (...)).</span>
+              <button onclick="generatePlanFromTextInput()" class="touch-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-violet-500 hover:bg-violet-400 text-white shrink-0 transition">
+                Sestavit plán
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-surface-950/85 border border-violet-500/20 rounded-2xl p-3.5 sm:p-4 space-y-2.5 flex flex-col justify-between">
+            <div class="space-y-1.5">
+              <span class="text-[11px] font-bold uppercase tracking-widest text-fuchsia-300">Import z externího zdroje</span>
+              <p class="text-xs text-violet-200/75 leading-relaxed">
+                Načtěte workout nebo zálohu ze souboru (<code class="text-violet-200">.json</code>, <code class="text-violet-200">.tcx</code>, <code class="text-violet-200">.fit</code>) nebo vložte JSON strukturu workoutu.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 pt-1">
+              <label class="touch-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-fuchsia-500/20 hover:bg-fuchsia-500/30 border border-fuchsia-400/40 text-fuchsia-100 cursor-pointer transition inline-flex items-center gap-1.5">
+                <span>Vybrat soubor (.JSON / .TCX / .FIT)</span>
+                <input id="workoutImportFileInput" type="file" accept=".json,.tcx,.fit,application/json,application/xml,text/xml" onchange="handleWorkoutFileImport(event)" class="hidden" />
+              </label>
+              <button onclick="openJsonPasteBox()" class="touch-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-surface-850 hover:bg-surface-800 text-violet-200 border border-violet-500/20 transition">
+                Vložit JSON text
+              </button>
+            </div>
+            <div id="jsonPastePanel" class="hidden pt-2 space-y-2">
+              <textarea id="rawJsonWorkoutInput" rows="3" placeholder='{"name":"Můj workout","items":[{"type":"step","name":"Rozklus","duration":300,"speed":9.5,"incline":0}]}'
+                class="w-full bg-surface-900 border border-violet-500/25 rounded-xl p-2 text-xs text-white focus:outline-none"></textarea>
+              <div class="flex justify-end gap-2">
+                <button onclick="importWorkoutFromJsonText()" class="step-btn px-3 py-1.5 rounded-xl bg-fuchsia-500 hover:bg-fuchsia-400 text-white font-bold text-xs">Načíst JSON</button>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -694,7 +880,7 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- TAB 3: VÝKON, TÝDENNÍ PŘEHLED & PROFIL S DOPORUČENÍMI                 -->
+    <!-- TAB 3: VÝKON, TÝDENNÍ PŘEHLED & PROFIL S DOPORUČENÍMI + STYL APLIKACE -->
     <!-- ===================================================================== -->
     <div id="tab-performance" class="view-panel hidden space-y-4">
       <!-- Přehled týdenního objemu a aktivity -->
@@ -709,7 +895,48 @@
         <div id="weeklyOverviewContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs tabular-nums"></div>
       </section>
 
-      <!-- Rozšířený uživatelský profil: věk, fyzické parametry, cíl, preference a doporučení -->
+      <!-- Upgrade 4.1: Přepínání vizuálních stylů aplikace (3 styly, hlavní zachován) -->
+      <section class="glass-panel rounded-3xl p-4 sm:p-6 space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-violet-500/15">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-fuchsia-300">Vzhled a téma rozhraní</span>
+            <h2 class="text-base sm:text-lg font-extrabold text-white">Styl aplikace</h2>
+            <p class="text-xs text-violet-200/70 mt-0.5">Výchozí styl Treadly Violet zůstává hlavní; během aktivního běhu se plynule prolíná s progresivním odstínem.</p>
+          </div>
+          <span id="styleSavedBadge" class="hidden text-xs font-semibold text-fuchsia-300">Styl uložen</span>
+        </div>
+
+        <div id="appStyleCardsContainer" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+          <button type="button" data-style-choice="treadly_violet" onclick="setAppVisualStyle('treadly_violet')"
+            class="style-choice-btn text-left rounded-2xl p-3.5 border transition space-y-1.5 bg-surface-950/85 border-violet-400/50">
+            <div class="flex items-center justify-between">
+              <span class="font-extrabold text-white">1. Treadly Violet</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-violet-500/25 text-violet-200">Hlavní</span>
+            </div>
+            <div class="text-[11px] text-violet-200/70">Tmavě fialové skleněné plochy s progresivním posunem barvy během běhu.</div>
+          </button>
+
+          <button type="button" data-style-choice="obsidian_cyber" onclick="setAppVisualStyle('obsidian_cyber')"
+            class="style-choice-btn text-left rounded-2xl p-3.5 border transition space-y-1.5 bg-surface-950/85 border-violet-500/20">
+            <div class="flex items-center justify-between">
+              <span class="font-extrabold text-white">2. Obsidian Cyan</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-200">Tmavý kontrast</span>
+            </div>
+            <div class="text-[11px] text-violet-200/70">Hluboký uhelný podklad s azurovo-smaragdovými akcenty pro jasnou čitelnost.</div>
+          </button>
+
+          <button type="button" data-style-choice="solar_slate" onclick="setAppVisualStyle('solar_slate')"
+            class="style-choice-btn text-left rounded-2xl p-3.5 border transition space-y-1.5 bg-surface-950/85 border-violet-500/20">
+            <div class="flex items-center justify-between">
+              <span class="font-extrabold text-white">3. Daylight Slate</span>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-200">Světlý</span>
+            </div>
+            <div class="text-[11px] text-violet-200/70">Světlé rozhraní s tmavým textem pro denní světlo nebo silné osvětlení.</div>
+          </button>
+        </div>
+      </section>
+
+      <!-- Rozšířený uživatelský profil -->
       <section class="glass-panel rounded-3xl p-4 sm:p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-violet-500/15">
           <div>
@@ -834,14 +1061,14 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- TAB 4: HISTORIE & EXPORT                                              -->
+    <!-- TAB 4: HISTORIE & EXPORT (včetně 3.1 grafu průběhu a 3.2 porovnání)  -->
     <!-- ===================================================================== -->
     <div id="tab-history" class="view-panel hidden space-y-4">
       <section class="glass-panel rounded-3xl p-4 sm:p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-violet-500/15">
           <div>
             <h2 class="text-base sm:text-lg font-extrabold text-white">Historie běhů, detail a zpětný export</h2>
-            <p class="text-xs text-violet-200/70">Rozklikněte detail záznamu, upravte hodnocení 1–10 se štítky i shrnutím a stáhněte .FIT nebo .TCX</p>
+            <p class="text-xs text-violet-200/70">Rozklikněte detail záznamu pro graf průběhu, porovnání stejného workoutu napříč časy, hodnocení a export .FIT / .TCX</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <button onclick="exportAllBackupJSON()" class="step-btn px-3 py-1.5 rounded-xl text-xs font-semibold text-violet-200 hover:text-white bg-surface-950/80 border border-violet-500/20 transition">Záloha (.JSON)</button>
@@ -910,8 +1137,8 @@
     </div>
   </div>
 
-  <!-- Spodní lišta: pouze minimalistické fialové ikony bez textových popisků -->
-  <nav aria-label="Rychlá navigace ikonami" class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-[#0b0917]/95 backdrop-blur-xl border-t border-violet-500/20 safe-bottom-nav">
+  <!-- Spodní lišta: pouze minimalistické ikony -->
+  <nav aria-label="Rychlá navigace ikonami" class="sm:hidden fixed bottom-0 inset-x-0 z-30 backdrop-blur-xl border-t border-violet-500/20 safe-bottom-nav">
     <div class="max-w-5xl mx-auto px-3 grid grid-cols-4 gap-1">
       <button data-tab="run" onclick="switchTab('run')" aria-label="Běh" title="Běh" class="violet-icon-nav-btn is-active">
         <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -947,14 +1174,17 @@
   </nav>
 
   <script>
-    const STORAGE_PLAN_KEY = 'stridepulse_plan_v14';
-    const STORAGE_PLAN_NAME_KEY = 'stridepulse_active_plan_name_v14';
-    const STORAGE_WORKOUTS_KEY = 'stridepulse_saved_workouts_v14';
-    const STORAGE_HISTORY_KEY = 'stridepulse_history_v14';
-    const STORAGE_PROFILE_KEY = 'stridepulse_profile_v14';
+    const STORAGE_PLAN_KEY = 'treadly_plan_v15';
+    const STORAGE_PLAN_NAME_KEY = 'treadly_active_plan_name_v15';
+    const STORAGE_WORKOUTS_KEY = 'treadly_saved_workouts_v15';
+    const STORAGE_HISTORY_KEY = 'treadly_history_v15';
+    const STORAGE_PROFILE_KEY = 'treadly_profile_v15';
+    const STORAGE_STYLE_KEY = 'treadly_ui_style_v15';
+    const STORAGE_LIVE_BACKUP_KEY = 'treadly_live_run_backup_v15';
+
     const PUBLIC_BENCHMARKS = { km5AvgMin: 29.5 };
     const FEELING_TAGS = [
-      'Lehké', 'Ak akorát', 'Těžké nohy', 'Vysoký tep', 'Skvělá energie',
+      'Lehké', 'Tak akorát', 'Těžké nohy', 'Vysoký tep', 'Skvělá energie',
       'Únava', 'Horko / dusno', 'Plynulý rytmus', 'Potřeboval jsem zvolnit'
     ];
 
@@ -968,6 +1198,7 @@
 
     let currentTab = 'run';
     let deferredPwaPrompt = null;
+    let highlightedEditorTargetId = null;
 
     function uid() { return 'id_' + Math.random().toString(36).slice(2, 10); }
 
@@ -1038,7 +1269,7 @@
 
     function loadUserProfile() {
       try {
-        const raw = localStorage.getItem(STORAGE_PROFILE_KEY);
+        const raw = localStorage.getItem(STORAGE_PROFILE_KEY) || localStorage.getItem('stridepulse_profile_v14');
         if (raw) {
           const p = JSON.parse(raw);
           return {
@@ -1078,6 +1309,7 @@
     let selectedPostRunTags = new Set();
     let pendingClearHistory = false;
     let pendingFinishConfirm = false;
+    let pendingLiveBackup = null;
 
     let treadmillDevice = null, treadmillControlChar = null, treadmillDataChar = null, isTreadmillConnected = false;
     let ftmsLimits = { minSpeedKmh: 0.5, maxSpeedKmh: 25.0, minInclinePct: 0.0, maxInclinePct: 20.0 };
@@ -1110,9 +1342,171 @@
       timerInterval: null
     };
 
+    /* Upgrade 4.1: Vizuální styly (hlavní treadly_violet zachován) */
+    function getSavedVisualStyle() {
+      try {
+        const s = localStorage.getItem(STORAGE_STYLE_KEY);
+        if (['treadly_violet', 'obsidian_cyber', 'solar_slate'].includes(s)) return s;
+      } catch (e) {}
+      return 'treadly_violet';
+    }
+
+    let currentVisualStyle = getSavedVisualStyle();
+
+    function applyVisualStyleDom(styleId) {
+      const valid = ['treadly_violet', 'obsidian_cyber', 'solar_slate'].includes(styleId) ? styleId : 'treadly_violet';
+      document.documentElement.setAttribute('data-style', valid);
+      document.querySelectorAll('.style-choice-btn').forEach(btn => {
+        const active = btn.getAttribute('data-style-choice') === valid;
+        btn.classList.toggle('border-fuchsia-400', active);
+        btn.classList.toggle('border-violet-400/50', active && valid === 'treadly_violet');
+        btn.classList.toggle('ring-2', active);
+        btn.classList.toggle('ring-fuchsia-400/40', active);
+      });
+    }
+
+    function setAppVisualStyle(styleId) {
+      currentVisualStyle = ['treadly_violet', 'obsidian_cyber', 'solar_slate'].includes(styleId) ? styleId : 'treadly_violet';
+      try { localStorage.setItem(STORAGE_STYLE_KEY, currentVisualStyle); } catch (e) {}
+      applyVisualStyleDom(currentVisualStyle);
+      const badge = document.getElementById('styleSavedBadge');
+      if (badge) {
+        badge.classList.remove('hidden');
+        clearTimeout(window.__styleNoticeTimer);
+        window.__styleNoticeTimer = setTimeout(() => badge.classList.add('hidden'), 1800);
+      }
+    }
+
+    /* Upgrade 1.3: Automatické zálohování rozběhnutého tréninku */
+    function saveLiveRunBackup() {
+      if (runState.status === 'idle') return;
+      try {
+        const payload = {
+          savedAt: new Date().toISOString(),
+          status: runState.status,
+          workoutName: runState.workoutName,
+          expandedSteps: runState.expandedSteps,
+          currentStepIndex: runState.currentStepIndex,
+          stepElapsedSec: runState.stepElapsedSec,
+          totalElapsedSec: runState.totalElapsedSec,
+          targetSpeed: runState.targetSpeed,
+          targetIncline: runState.targetIncline,
+          actualSpeed: runState.actualSpeed,
+          actualIncline: runState.actualIncline,
+          currentHR: runState.currentHR,
+          distanceMeters: runState.distanceMeters,
+          elevationGainMeters: runState.elevationGainMeters,
+          startTimeIso: (runState.startTime || new Date()).toISOString(),
+          lapStartSec: runState.lapStartSec,
+          lapStartDistM: runState.lapStartDistM,
+          lapStartElevM: runState.lapStartElevM,
+          lapStartRecordIdx: runState.lapStartRecordIdx,
+          laps: runState.laps,
+          adjustments: runState.adjustments,
+          records: runState.records.slice(-1800).map(r => ({
+            t: r.timestamp instanceof Date ? r.timestamp.toISOString() : r.t,
+            s: r.speedKmh,
+            i: r.inclinePct,
+            d: r.distanceMeters,
+            e: r.elevationMeters,
+            hr: r.heartRate
+          }))
+        };
+        localStorage.setItem(STORAGE_LIVE_BACKUP_KEY, JSON.stringify(payload));
+        const b = document.getElementById('autosaveBadge');
+        if (b) b.textContent = `Záloha ${formatTime(runState.totalElapsedSec)}`;
+      } catch (e) {}
+    }
+
+    function clearLiveRunBackup() {
+      pendingLiveBackup = null;
+      try { localStorage.removeItem(STORAGE_LIVE_BACKUP_KEY); } catch (e) {}
+      document.getElementById('crashRecoveryBanner')?.classList.add('hidden');
+    }
+
+    function checkInterruptedRunBackup() {
+      try {
+        const raw = localStorage.getItem(STORAGE_LIVE_BACKUP_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !Array.isArray(parsed.expandedSteps) || parsed.expandedSteps.length === 0) return;
+        if ((parsed.totalElapsedSec || 0) < 2 && (parsed.distanceMeters || 0) < 1) {
+          clearLiveRunBackup();
+          return;
+        }
+        pendingLiveBackup = parsed;
+        const banner = document.getElementById('crashRecoveryBanner');
+        const textEl = document.getElementById('crashRecoveryText');
+        if (banner && textEl) {
+          const km = ((parsed.distanceMeters || 0) / 1000).toFixed(2);
+          textEl.textContent = `${parsed.workoutName || 'Trénink'} • Čas ${formatTime(parsed.totalElapsedSec || 0)} • ${km} km`;
+          banner.classList.remove('hidden');
+        }
+      } catch (e) {}
+    }
+
+    async function restoreInterruptedRun() {
+      if (!pendingLiveBackup) return;
+      const b = pendingLiveBackup;
+      pendingLiveBackup = null;
+      document.getElementById('crashRecoveryBanner')?.classList.add('hidden');
+      document.getElementById('postRunSummarySection')?.classList.add('hidden');
+
+      switchTab('run');
+      ensureAudioContext();
+
+      runState = {
+        status: 'paused',
+        workoutName: b.workoutName || activePlanName,
+        expandedSteps: b.expandedSteps,
+        currentStepIndex: Math.min(b.expandedSteps.length - 1, Math.max(0, b.currentStepIndex || 0)),
+        stepElapsedSec: Math.max(0, b.stepElapsedSec || 0),
+        totalElapsedSec: Math.max(0, b.totalElapsedSec || 0),
+        lastTickWallMs: null,
+        targetSpeed: b.targetSpeed ?? b.expandedSteps[0].speed,
+        targetIncline: b.targetIncline ?? b.expandedSteps[0].incline,
+        actualSpeed: b.actualSpeed ?? b.targetSpeed ?? 0,
+        actualIncline: b.actualIncline ?? b.targetIncline ?? 0,
+        currentHR: b.currentHR || null,
+        distanceMeters: b.distanceMeters || 0,
+        elevationGainMeters: b.elevationGainMeters || 0,
+        startTime: b.startTimeIso ? new Date(b.startTimeIso) : new Date(),
+        records: (b.records || []).map(r => ({
+          timestamp: new Date(r.t),
+          speedKmh: r.s,
+          inclinePct: r.i,
+          distanceMeters: r.d,
+          elevationMeters: r.e,
+          heartRate: r.hr
+        })),
+        laps: b.laps || [],
+        adjustments: b.adjustments || [],
+        lapStartSec: b.lapStartSec || 0,
+        lapStartDistM: b.lapStartDistM || 0,
+        lapStartElevM: b.lapStartElevM || 0,
+        lapStartRecordIdx: b.lapStartRecordIdx || 0,
+        timerInterval: null
+      };
+
+      setRunSectionsVisibility(true);
+      const step = runState.expandedSteps[runState.currentStepIndex];
+      if (step) {
+        document.getElementById('currentStepTitle').textContent = step.name;
+        document.getElementById('stepCounter').textContent = `${runState.currentStepIndex + 1} / ${runState.expandedSteps.length}`;
+      }
+      updateRunButtonsUI();
+      updateTelemetryDisplay();
+      refreshIdleSummaryAndChart();
+      showSaveFeedback('Obnoven rozběhnutý trénink – stiskněte Pokračovat pro spuštění.');
+    }
+
+    function discardInterruptedRun() {
+      clearLiveRunBackup();
+    }
+
     function loadPlan() {
       try {
-        const raw = localStorage.getItem(STORAGE_PLAN_KEY) || localStorage.getItem('ftms_treadmill_plan_v13') || localStorage.getItem('ftms_treadmill_plan_v3');
+        const raw = localStorage.getItem(STORAGE_PLAN_KEY) || localStorage.getItem('stridepulse_plan_v14') || localStorage.getItem('ftms_treadmill_plan_v13');
         if (raw) {
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed) && parsed.length > 0) return parsed;
@@ -1123,7 +1517,7 @@
 
     function loadActivePlanName() {
       try {
-        return localStorage.getItem(STORAGE_PLAN_NAME_KEY) || localStorage.getItem('ftms_treadmill_active_plan_name_v13') || BUILTIN_TEMPLATES[0].name;
+        return localStorage.getItem(STORAGE_PLAN_NAME_KEY) || localStorage.getItem('stridepulse_active_plan_name_v14') || BUILTIN_TEMPLATES[0].name;
       } catch (e) {
         return BUILTIN_TEMPLATES[0].name;
       }
@@ -1131,7 +1525,7 @@
 
     function loadSavedWorkouts() {
       try {
-        const raw = localStorage.getItem(STORAGE_WORKOUTS_KEY) || localStorage.getItem('ftms_treadmill_saved_workouts_v13');
+        const raw = localStorage.getItem(STORAGE_WORKOUTS_KEY) || localStorage.getItem('stridepulse_saved_workouts_v14');
         if (raw) {
           const arr = JSON.parse(raw);
           if (Array.isArray(arr)) return arr;
@@ -1148,7 +1542,7 @@
 
     function loadHistory() {
       try {
-        const raw = localStorage.getItem(STORAGE_HISTORY_KEY) || localStorage.getItem('ftms_treadmill_history_v13') || localStorage.getItem('ftms_treadmill_history_v3');
+        const raw = localStorage.getItem(STORAGE_HISTORY_KEY) || localStorage.getItem('stridepulse_history_v14');
         if (raw) {
           const arr = JSON.parse(raw);
           if (Array.isArray(arr)) return arr;
@@ -1192,9 +1586,6 @@
       return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
-    function uid() { return 'id_' + Math.random().toString(36).slice(2, 10); }
-
-    /* Přepínání záložek v rámci jedné stránky (bez znovunačtení) */
     function switchTab(tabName) {
       if (!TAB_ORDER.includes(tabName)) return;
       currentTab = tabName;
@@ -1225,10 +1616,12 @@
         if (nameInput) nameInput.value = activePlanName;
         renderSavedWorkouts();
         renderPlanEditor();
+        renderInteractivePlanChart();
         updatePlanSummary();
       }
       if (tabName === 'performance') {
         syncProfileInputs();
+        applyVisualStyleDom(currentVisualStyle);
         renderWeeklyOverview();
         renderRecommendations();
         renderPerformanceScoreboard();
@@ -1238,7 +1631,6 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    /* Minimalistický přechod při swipování */
     function initSwipeGestures() {
       const container = document.getElementById('swipeMainContainer');
       const leftRail = document.getElementById('swipeIndicatorLeft');
@@ -1298,18 +1690,14 @@
 
         if (Math.abs(dx) > 76 && Math.abs(dx) > Math.abs(dy) * 1.6) {
           const idx = TAB_ORDER.indexOf(currentTab);
-          if (dx < 0 && idx < TAB_ORDER.length - 1) {
-            switchTab(TAB_ORDER[idx + 1]);
-          } else if (dx > 0 && idx > 0) {
-            switchTab(TAB_ORDER[idx - 1]);
-          }
+          if (dx < 0 && idx < TAB_ORDER.length - 1) switchTab(TAB_ORDER[idx + 1]);
+          else if (dx > 0 && idx > 0) switchTab(TAB_ORDER[idx - 1]);
         }
       }, { passive: true });
 
       container.addEventListener('touchcancel', hideRails, { passive: true });
     }
 
-    /* PWA instalace */
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredPwaPrompt = e;
@@ -1325,7 +1713,6 @@
       document.getElementById('btnInstallPwa')?.classList.add('hidden');
     }
 
-    /* Profil, cíle, preference a doporučování tréninků */
     function syncProfileInputs() {
       const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v; };
       setVal('profAgeInput', userProfile.age);
@@ -1468,7 +1855,6 @@
       }
     }
 
-    /* Přehled týdenního objemu a aktivity (posledních 7 dní) */
     function renderWeeklyOverview() {
       const container = document.getElementById('weeklyOverviewContainer');
       const badge = document.getElementById('weeklyVolumeBadge');
@@ -1487,9 +1873,7 @@
         ? (last7.reduce((s, w) => s + Number(w.rating || 7), 0) / last7.length).toFixed(1)
         : '--';
 
-      if (badge) {
-        badge.textContent = `${last7.length} běhů • ${totalDistKm.toFixed(2)} km`;
-      }
+      if (badge) badge.textContent = `${last7.length} běhů • ${totalDistKm.toFixed(2)} km`;
 
       container.innerHTML = `
         <div class="stat-tile rounded-2xl p-3.5">
@@ -1515,7 +1899,6 @@
       `;
     }
 
-    /* Editor plánu a knihovna workoutů */
     const PRESETS = {
       intervals_400: BUILTIN_TEMPLATES[0],
       hills: BUILTIN_TEMPLATES[1],
@@ -1572,6 +1955,491 @@
       return { sec, distKm, elevM };
     }
 
+    /* Upgrade 2.2: Kopírování a přesun úseků dovnitř / ven z opakovaného kola */
+    function moveStepIntoLoop(stepIdx, targetLoopIdx, copyOnly = false) {
+      const stepItem = planItems[stepIdx];
+      const loopItem = planItems[targetLoopIdx];
+      if (!stepItem || stepItem.type !== 'step' || !loopItem || loopItem.type !== 'loop') return;
+      const clonedSub = {
+        id: uid(),
+        name: stepItem.name || 'Úsek',
+        duration: Math.max(5, Number(stepItem.duration || 60)),
+        speed: clampSpeed(stepItem.speed ?? 10.0),
+        incline: clampIncline(stepItem.incline ?? 0.0)
+      };
+      loopItem.steps.push(clonedSub);
+      collapsedIds.delete(loopItem.id);
+      collapsedIds.delete(clonedSub.id);
+      if (!copyOnly && planItems.length > 1) {
+        planItems.splice(stepIdx, 1);
+      }
+      savePlan();
+      renderPlanEditor();
+      renderInteractivePlanChart();
+      showSaveFeedback(copyOnly ? `Úsek zkopírován do kola (${loopItem.repeatCount}×).` : `Úsek přesunut do kola (${loopItem.repeatCount}×).`);
+    }
+
+    function extractSubStepToPlan(loopIdx, subIdx, copyOnly = false) {
+      const loopItem = planItems[loopIdx];
+      const sub = loopItem?.steps?.[subIdx];
+      if (!loopItem || !sub) return;
+      const standalone = {
+        id: uid(),
+        type: 'step',
+        name: sub.name || 'Úsek',
+        duration: Math.max(5, Number(sub.duration || 60)),
+        speed: clampSpeed(sub.speed ?? 10.0),
+        incline: clampIncline(sub.incline ?? 0.0)
+      };
+      collapsedIds.delete(standalone.id);
+      planItems.splice(loopIdx + 1, 0, standalone);
+      if (!copyOnly && loopItem.steps.length > 1) {
+        loopItem.steps.splice(subIdx, 1);
+      }
+      savePlan();
+      renderPlanEditor();
+      renderInteractivePlanChart();
+      showSaveFeedback(copyOnly ? 'Úsek zkopírován ven z kola.' : 'Úsek přesunut ven z kola.');
+    }
+
+    /* Upgrade 2.3: Tvorba tréninku z textu & import ze souboru / JSON / TCX / FIT */
+    function fillSampleTextWorkout() {
+      const ta = document.getElementById('textWorkoutInput');
+      if (ta) {
+        ta.value = 'Rozklus 8 min 9.0 km/h, 6x (2 min 14.0 km/h 1.0% + 90s 8.5 km/h), Výklus 5 min 8.0 km/h';
+      }
+    }
+
+    function parseDurationToken(str) {
+      const s = str.toLowerCase().replace(',', '.');
+      let sec = 0;
+      const minMatch = s.match(/(\d+(?:\.\d+)?)\s*(?:min|m\b|minut|minuty|minutu)/);
+      const secMatch = s.match(/(\d+(?:\.\d+)?)\s*(?:s\b|sek|sekund|sekundy|sekundu)/);
+      const colonMatch = s.match(/\b(\d{1,2}):(\d{2})\b/);
+      if (minMatch) sec += Math.round(parseFloat(minMatch[1]) * 60);
+      if (secMatch) sec += Math.round(parseFloat(secMatch[1]));
+      if (!minMatch && !secMatch && colonMatch) {
+        sec += parseInt(colonMatch[1], 10) * 60 + parseInt(colonMatch[2], 10);
+      }
+      return sec >= 5 ? sec : 0;
+    }
+
+    function parseSpeedToken(str) {
+      const s = str.toLowerCase().replace(',', '.');
+      const kmhMatch = s.match(/(\d+(?:\.\d+)?)\s*km\/?h/);
+      if (kmhMatch) return clampSpeed(parseFloat(kmhMatch[1]));
+      const paceMatch = s.match(/(\d{1,2}):(\d{2})\s*\/?\s*km/);
+      if (paceMatch) {
+        const totalMin = parseInt(paceMatch[1], 10) + parseInt(paceMatch[2], 10) / 60;
+        if (totalMin > 0) return clampSpeed(60 / totalMin);
+      }
+      const numMatch = s.match(/(?:rychlost|tempo|speed)?\s*(\d+(?:\.\d+)?)\s*(?:km\/h)?(?![\d:%])/);
+      if (numMatch) {
+        const val = parseFloat(numMatch[1]);
+        if (val >= 2 && val <= 25) return clampSpeed(val);
+      }
+      return 10.0;
+    }
+
+    function parseInclineToken(str) {
+      const s = str.toLowerCase().replace(',', '.');
+      const pctMatch = s.match(/(\d+(?:\.\d+)?)\s*%/);
+      if (pctMatch) return clampIncline(parseFloat(pctMatch[1]));
+      const slopeMatch = s.match(/(?:sklon|kopec|incline)\s*(\d+(?:\.\d+)?)/);
+      if (slopeMatch) return clampIncline(parseFloat(slopeMatch[1]));
+      return 0.0;
+    }
+
+    function parseSingleStepSegment(segText, fallbackName = 'Úsek') {
+      const clean = segText.trim();
+      const duration = parseDurationToken(clean) || 180;
+      const speed = parseSpeedToken(clean);
+      const incline = parseInclineToken(clean);
+      const namePart = clean
+        .replace(/(\d+(?:\.\d+)?)\s*(?:min|minut|minuty|minutu|sek|sekund|sekundy|sekundu)/gi, '')
+        .replace(/(\d+(?:\.\d+)?)\s*km\/?h/gi, '')
+        .replace(/(\d+(?:\.\d+)?)\s*%/g, '')
+        .replace(/\b\d{1,2}:\d{2}(?:\s*\/?\s*km)?\b/g, '')
+        .replace(/\b(rychlost|sklon|kopec|tempo)\b/gi, '')
+        .replace(/[(),+]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+      return {
+        id: uid(),
+        type: 'step',
+        name: namePart ? namePart.slice(0, 36) : fallbackName,
+        duration,
+        speed,
+        incline
+      };
+    }
+
+    function parseWorkoutFromText(rawText) {
+      const text = String(rawText || '').trim();
+      if (!text) return [];
+
+      const items = [];
+      const loopRegex = /(\d+)\s*[x×*]\s*\(([^)]+)\)/gi;
+      let lastIdx = 0;
+      let match;
+
+      const pushFlatSegments = (chunk, prefixName = '') => {
+        const parts = chunk.split(/[,;+\n]+/).map(p => p.trim()).filter(Boolean);
+        parts.forEach((p, idx) => {
+          const st = parseSingleStepSegment(p, prefixName ? `${prefixName} ${idx + 1}` : `Úsek ${items.length + 1}`);
+          items.push(st);
+        });
+      };
+
+      while ((match = loopRegex.exec(text)) !== null) {
+        const before = text.slice(lastIdx, match.index).trim();
+        if (before) pushFlatSegments(before);
+
+        const repeatCount = Math.max(1, Math.min(50, parseInt(match[1], 10) || 1));
+        const innerRaw = match[2];
+        const subParts = innerRaw.split(/[;+\n]+/).map(p => p.trim()).filter(Boolean);
+        const subSteps = subParts.map((sp, sIdx) => {
+          const st = parseSingleStepSegment(sp, `Úsek kola ${sIdx + 1}`);
+          return { id: st.id, name: st.name, duration: st.duration, speed: st.speed, incline: st.incline };
+        });
+        if (subSteps.length > 0) {
+          items.push({ id: uid(), type: 'loop', repeatCount, steps: subSteps });
+        }
+        lastIdx = loopRegex.lastIndex;
+      }
+
+      const tail = text.slice(lastIdx).trim();
+      if (tail) pushFlatSegments(tail);
+      return items;
+    }
+
+    function generatePlanFromTextInput() {
+      const ta = document.getElementById('textWorkoutInput');
+      const statusEl = document.getElementById('textParseStatus');
+      const parsed = parseWorkoutFromText(ta?.value || '');
+      if (!parsed.length) {
+        if (statusEl) statusEl.textContent = 'Nepodařilo se rozpoznat žádné úseky. Zkuste zadat například „10 min 9 km/h, 5 min 8 km/h“.';
+        return;
+      }
+      activeWorkoutId = null;
+      activePlanName = `Textový trénink (${new Date().toLocaleDateString('cs-CZ')})`;
+      planItems = parsed;
+      collapsedIds.clear();
+      const nameInput = document.getElementById('workoutNameInput');
+      if (nameInput) nameInput.value = activePlanName;
+      savePlan();
+      renderPlanEditor();
+      renderInteractivePlanChart();
+      if (statusEl) statusEl.textContent = `Sestaveno ${parsed.length} položek v plánu.`;
+      showSaveFeedback('Trénink z textu byl načten do editoru.');
+    }
+
+    function openJsonPasteBox() {
+      document.getElementById('jsonPastePanel')?.classList.toggle('hidden');
+    }
+
+    function applyImportedWorkoutObject(obj, fallbackTitle = 'Importovaný workout') {
+      if (!obj) return false;
+      if (Array.isArray(obj.items) && obj.items.length > 0) {
+        activeWorkoutId = null;
+        activePlanName = String(obj.name || obj.workoutName || fallbackTitle).trim() || fallbackTitle;
+        planItems = obj.items.map(it => {
+          if (it.type === 'loop') {
+            return {
+              id: uid(),
+              type: 'loop',
+              repeatCount: Math.max(1, Math.min(50, parseInt(it.repeatCount, 10) || 1)),
+              steps: (Array.isArray(it.steps) && it.steps.length ? it.steps : [{ name: 'Úsek', duration: 120, speed: 10, incline: 0 }]).map(s => ({
+                id: uid(),
+                name: String(s.name || 'Úsek'),
+                duration: Math.max(5, parseInt(s.duration, 10) || 60),
+                speed: clampSpeed(s.speed ?? 10),
+                incline: clampIncline(s.incline ?? 0)
+              }))
+            };
+          }
+          return {
+            id: uid(),
+            type: 'step',
+            name: String(it.name || 'Úsek'),
+            duration: Math.max(5, parseInt(it.duration, 10) || 120),
+            speed: clampSpeed(it.speed ?? 10),
+            incline: clampIncline(it.incline ?? 0)
+          };
+        });
+        const nameInput = document.getElementById('workoutNameInput');
+        if (nameInput) nameInput.value = activePlanName;
+        savePlan();
+        renderPlanEditor();
+        renderInteractivePlanChart();
+        showSaveFeedback(`Importován workout „${activePlanName}“.`);
+        return true;
+      }
+      return false;
+    }
+
+    function importWorkoutFromJsonText() {
+      const raw = document.getElementById('rawJsonWorkoutInput')?.value || '';
+      try {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.plan)) {
+          applyImportedWorkoutObject({ name: parsed.activePlanName || 'Importovaný plán', items: parsed.plan });
+          if (Array.isArray(parsed.savedWorkouts)) {
+            savedWorkouts = [...parsed.savedWorkouts, ...savedWorkouts].slice(0, 40);
+            persistSavedWorkouts();
+          }
+          return;
+        }
+        if (!applyImportedWorkoutObject(parsed)) {
+          showSaveFeedback('JSON neobsahuje platné pole items.', true);
+        }
+      } catch (e) {
+        showSaveFeedback('Neplatný formát JSON.', true);
+      }
+    }
+
+    function parseTcxToPlanItems(xmlText) {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(xmlText, 'application/xml');
+      const laps = Array.from(doc.querySelectorAll('Lap'));
+      if (!laps.length) return [];
+      return laps.map((lap, idx) => {
+        const totalSec = Math.max(10, Math.round(parseFloat(lap.querySelector('TotalTimeSeconds')?.textContent || '60')));
+        const distM = Math.max(0, parseFloat(lap.querySelector('DistanceMeters')?.textContent || '0'));
+        const speedKmh = clampSpeed((distM / totalSec) * 3.6 || 9.0);
+        return {
+          id: uid(),
+          type: 'step',
+          name: `Úsek ${idx + 1} (TCX)`,
+          duration: totalSec,
+          speed: speedKmh,
+          incline: 0.0
+        };
+      });
+    }
+
+    function parseFitRecordsToPlanItems(arrayBuffer) {
+      const view = new DataView(arrayBuffer);
+      if (view.byteLength < 14) return [];
+      const headerSize = view.getUint8(0);
+      const dataSize = view.getUint32(4, true);
+      const endPos = Math.min(view.byteLength, headerSize + dataSize);
+      const localDefs = {};
+      const pts = [];
+
+      let pos = headerSize;
+      while (pos < endPos) {
+        const recHdr = view.getUint8(pos++);
+        if ((recHdr & 0x80) !== 0) break;
+        const isDef = (recHdr & 0x40) !== 0;
+        const localNum = recHdr & 0x0f;
+        if (isDef) {
+          if (pos + 4 > endPos) break;
+          pos++; // reserved
+          const arch = view.getUint8(pos++);
+          const little = arch === 0;
+          const globalMesg = little ? view.getUint16(pos, true) : view.getUint16(pos, false);
+          pos += 2;
+          const numFields = view.getUint8(pos++);
+          const fields = [];
+          for (let f = 0; f < numFields && pos + 3 <= endPos; f++) {
+            const fNum = view.getUint8(pos++);
+            const sz = view.getUint8(pos++);
+            const base = view.getUint8(pos++);
+            fields.push({ fNum, sz, base });
+          }
+          localDefs[localNum] = { globalMesg, little, fields };
+        } else {
+          const def = localDefs[localNum];
+          if (!def) break;
+          let ts = null, speedMs = null;
+          for (const fl of def.fields) {
+            if (pos + fl.sz > endPos) { pos = endPos; break; }
+            if (def.globalMesg === 20) {
+              if (fl.fNum === 253 && fl.sz === 4) {
+                ts = def.little ? view.getUint32(pos, true) : view.getUint32(pos, false);
+              } else if (fl.fNum === 6 && fl.sz === 2) {
+                const rawSpd = def.little ? view.getUint16(pos, true) : view.getUint16(pos, false);
+                if (rawSpd !== 0xffff) speedMs = rawSpd / 1000;
+              }
+            }
+            pos += fl.sz;
+          }
+          if (def.globalMesg === 20 && ts !== null && speedMs !== null) {
+            pts.push({ ts, speedKmh: clampSpeed(speedMs * 3.6) });
+          }
+        }
+      }
+
+      if (pts.length < 2) return [];
+      const steps = [];
+      let cur = { name: 'FIT úsek 1', duration: 0, speed: pts[0].speedKmh, incline: 0.0 };
+      for (let i = 1; i < pts.length; i++) {
+        const dt = Math.max(1, Math.min(60, pts[i].ts - pts[i - 1].ts));
+        if (Math.abs(pts[i].speedKmh - cur.speed) <= 0.6 && cur.duration < 600) {
+          cur.duration += dt;
+          cur.speed = clampSpeed((cur.speed + pts[i].speedKmh) / 2);
+        } else {
+          if (cur.duration >= 5) steps.push({ id: uid(), type: 'step', ...cur });
+          cur = { name: `FIT úsek ${steps.length + 1}`, duration: dt, speed: pts[i].speedKmh, incline: 0.0 };
+        }
+      }
+      if (cur.duration >= 5) steps.push({ id: uid(), type: 'step', ...cur });
+      return steps.slice(0, 30);
+    }
+
+    async function handleWorkoutFileImport(event) {
+      const file = event.target?.files?.[0];
+      if (!file) return;
+      const lower = file.name.toLowerCase();
+      try {
+        if (lower.endsWith('.json')) {
+          const txt = await file.text();
+          const parsed = JSON.parse(txt);
+          if (parsed && Array.isArray(parsed.plan)) {
+            applyImportedWorkoutObject({ name: parsed.activePlanName || file.name.replace(/\.json$/i, ''), items: parsed.plan });
+            if (Array.isArray(parsed.savedWorkouts)) {
+              savedWorkouts = [...parsed.savedWorkouts, ...savedWorkouts].slice(0, 40);
+              persistSavedWorkouts();
+            }
+          } else if (!applyImportedWorkoutObject(parsed, file.name.replace(/\.json$/i, ''))) {
+            showSaveFeedback('JSON soubor neobsahuje platný workout.', true);
+          }
+        } else if (lower.endsWith('.tcx')) {
+          const txt = await file.text();
+          const steps = parseTcxToPlanItems(txt);
+          if (!steps.length) { showSaveFeedback('V TCX souboru nebyly nalezeny žádné úseky.', true); return; }
+          activeWorkoutId = null;
+          activePlanName = file.name.replace(/\.tcx$/i, '');
+          planItems = steps;
+          const nameInput = document.getElementById('workoutNameInput');
+          if (nameInput) nameInput.value = activePlanName;
+          savePlan(); renderPlanEditor(); renderInteractivePlanChart();
+          showSaveFeedback(`Načteno ${steps.length} úseků z TCX.`);
+        } else if (lower.endsWith('.fit')) {
+          const buf = await file.arrayBuffer();
+          const steps = parseFitRecordsToPlanItems(buf);
+          if (!steps.length) { showSaveFeedback('Z FIT souboru se nepodařilo sestavit úseky.', true); return; }
+          activeWorkoutId = null;
+          activePlanName = file.name.replace(/\.fit$/i, '');
+          planItems = steps;
+          const nameInput = document.getElementById('workoutNameInput');
+          if (nameInput) nameInput.value = activePlanName;
+          savePlan(); renderPlanEditor(); renderInteractivePlanChart();
+          showSaveFeedback(`Načteno ${steps.length} úseků z FIT.`);
+        } else {
+          showSaveFeedback('Podporované formáty jsou .JSON, .TCX a .FIT.', true);
+        }
+      } catch (err) {
+        showSaveFeedback('Chyba při čtení importovaného souboru.', true);
+      } finally {
+        event.target.value = '';
+      }
+    }
+
+    /* Upgrade 2.4: Interaktivní graf přímo v editoru plánu */
+    function focusEditorTarget(targetDomId, parentLoopId = null) {
+      if (parentLoopId) collapsedIds.delete(parentLoopId);
+      if (targetDomId) {
+        const cleanId = targetDomId.replace(/^editor-item-/, '');
+        collapsedIds.delete(cleanId);
+      }
+      highlightedEditorTargetId = targetDomId;
+      renderPlanEditor();
+
+      requestAnimationFrame(() => {
+        const el = document.getElementById(targetDomId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          el.classList.add('editor-highlight-target');
+          setTimeout(() => el.classList.remove('editor-highlight-target'), 1600);
+        }
+      });
+    }
+
+    function renderInteractivePlanChart() {
+      const chart = document.getElementById('planInteractiveChart');
+      const hintEl = document.getElementById('editorChartActiveHint');
+      if (!chart) return;
+      chart.innerHTML = '';
+
+      const segments = [];
+      planItems.forEach((item, idx) => {
+        if (!item.id) item.id = uid();
+        if (item.type === 'loop') {
+          const rep = Math.max(1, parseInt(item.repeatCount, 10) || 1);
+          const inner = Array.isArray(item.steps) ? item.steps : [];
+          for (let r = 1; r <= rep; r++) {
+            inner.forEach((sub, sIdx) => {
+              if (!sub.id) sub.id = uid();
+              segments.push({
+                label: `${sub.name || 'Úsek'} (${r}/${rep}×)`,
+                duration: Math.max(5, Number(sub.duration || 60)),
+                speed: clampSpeed(sub.speed ?? 10),
+                incline: clampIncline(sub.incline ?? 0),
+                fromLoop: true,
+                domTargetId: `editor-item-${sub.id}`,
+                parentLoopId: item.id
+              });
+            });
+          }
+        } else {
+          segments.push({
+            label: `${idx + 1}. ${item.name || 'Úsek'}`,
+            duration: Math.max(5, Number(item.duration || 60)),
+            speed: clampSpeed(item.speed ?? 10),
+            incline: clampIncline(item.incline ?? 0),
+            fromLoop: false,
+            domTargetId: `editor-item-${item.id}`,
+            parentLoopId: null
+          });
+        }
+      });
+
+      const totalSec = segments.reduce((s, x) => s + x.duration, 0);
+      if (!segments.length || totalSec <= 0) return;
+
+      const maxSpeed = Math.max(ftmsLimits.maxSpeedKmh > 16 ? 16 : ftmsLimits.maxSpeedKmh, ...segments.map(s => s.speed));
+
+      segments.forEach((seg) => {
+        const widthPct = Math.max(5, (seg.duration / totalSec) * 100);
+        const heightPct = Math.max(18, Math.min(100, (seg.speed / maxSpeed) * 100));
+        const isSelected = highlightedEditorTargetId === seg.domTargetId;
+
+        const bar = document.createElement('button');
+        bar.type = 'button';
+        bar.style.width = `${widthPct}%`;
+        bar.style.minWidth = '24px';
+        bar.style.height = `${heightPct}%`;
+
+        const colorCls = seg.fromLoop
+          ? 'bg-gradient-to-t from-fuchsia-700/85 to-fuchsia-400/90'
+          : 'bg-gradient-to-t from-violet-700/85 to-violet-400/90';
+
+        bar.className = `relative rounded-t-lg transition-all duration-200 cursor-pointer flex flex-col justify-start items-center pt-0.5 shrink-0 ${colorCls} ${
+          isSelected ? 'ring-2 ring-amber-300 brightness-110' : 'hover:brightness-110'
+        }`;
+
+        if (seg.incline > 0) {
+          const incBadge = document.createElement('span');
+          incBadge.className = 'text-[9px] font-bold text-amber-200 bg-surface-950/85 px-1 rounded leading-tight';
+          incBadge.textContent = `${seg.incline.toFixed(1)}%`;
+          bar.appendChild(incBadge);
+        }
+
+        const descText = `${seg.label} • ${formatTime(seg.duration)} • ${seg.speed.toFixed(1)} km/h • ${seg.incline.toFixed(1)}%`;
+        bar.addEventListener('mouseenter', () => {
+          if (hintEl) hintEl.textContent = descText;
+        });
+        bar.addEventListener('click', () => {
+          if (hintEl) hintEl.textContent = `Upravujete: ${descText}`;
+          focusEditorTarget(seg.domTargetId, seg.parentLoopId);
+        });
+
+        chart.appendChild(bar);
+      });
+    }
+
     function createNewWorkout() {
       activeWorkoutId = null;
       activePlanName = `Vlastní workout ${savedWorkouts.length + 1}`;
@@ -1585,6 +2453,7 @@
       if (nameInput) { nameInput.value = activePlanName; nameInput.focus(); nameInput.select(); }
       savePlan();
       renderPlanEditor();
+      renderInteractivePlanChart();
       showSaveFeedback('Připraven nový workout – zadejte název a uložte.');
     }
 
@@ -1628,7 +2497,7 @@
       planItems = JSON.parse(JSON.stringify(found.items || []));
       const nameInput = document.getElementById('workoutNameInput');
       if (nameInput) nameInput.value = activePlanName;
-      savePlan(); renderPlanEditor(); renderSavedWorkouts();
+      savePlan(); renderPlanEditor(); renderInteractivePlanChart(); renderSavedWorkouts();
       showSaveFeedback(`Načten workout „${activePlanName}“.`);
     }
 
@@ -1679,6 +2548,7 @@
       } catch (e) {}
       updatePlanSummary();
       refreshIdleSummaryAndChart();
+      renderInteractivePlanChart();
     }
 
     function updatePlanSummary() {
@@ -1697,7 +2567,7 @@
       planItems = JSON.parse(JSON.stringify(PRESETS[val].items));
       const nameInput = document.getElementById('workoutNameInput');
       if (nameInput) nameInput.value = activePlanName;
-      savePlan(); renderPlanEditor();
+      savePlan(); renderPlanEditor(); renderInteractivePlanChart();
       document.getElementById('presetSelect').value = '';
     }
 
@@ -1901,6 +2771,10 @@
       if (!container) return;
       container.innerHTML = '';
 
+      const availableLoops = planItems
+        .map((it, i) => ({ it, i }))
+        .filter(x => x.it.type === 'loop');
+
       planItems.forEach((item, idx) => {
         if (!item.id) item.id = uid();
         const isItemCollapsed = collapsedIds.has(item.id);
@@ -1908,6 +2782,7 @@
         if (item.type === 'loop') {
           const loopDuration = item.steps.reduce((acc, s) => acc + s.duration, 0) * item.repeatCount;
           const card = document.createElement('div');
+          card.id = `editor-item-${item.id}`;
           card.className = 'rounded-2xl border border-fuchsia-400/35 bg-fuchsia-950/15 p-3.5 space-y-3 transition-all';
 
           const subHtml = isItemCollapsed ? '' : item.steps.map((sub, sIdx) => {
@@ -1916,7 +2791,7 @@
             const mins = Math.floor(sub.duration / 60), secs = sub.duration % 60;
 
             return `
-              <div class="bg-surface-950/90 border border-violet-500/15 rounded-xl p-3 space-y-2.5">
+              <div id="editor-item-${sub.id}" class="bg-surface-950/90 border border-violet-500/15 rounded-xl p-3 space-y-2.5">
                 <div class="flex items-center justify-between gap-2">
                   <div class="flex items-center gap-2 flex-1 min-w-0">
                     <button onclick="toggleCollapseItem('${sub.id}')" title="Sbalit / rozbalit úsek"
@@ -1928,8 +2803,10 @@
                       class="step-btn w-full bg-surface-900 border border-violet-500/20 rounded-lg px-2.5 py-1 text-xs font-semibold text-white" />
                   </div>
 
-                  <div class="flex items-center gap-1 shrink-0">
+                  <div class="flex items-center gap-1 shrink-0 flex-wrap justify-end">
                     ${isSubCollapsed ? `<span class="hidden sm:inline text-[11px] text-violet-200/70 px-2 tabular-nums">${formatTime(sub.duration)} • ${sub.speed.toFixed(1)} km/h • ${sub.incline.toFixed(1)}%</span>` : ''}
+                    <button onclick="extractSubStepToPlan(${idx}, ${sIdx}, false)" title="Přesunout ven z kola" class="step-btn px-2 py-1 rounded-lg bg-surface-850 hover:bg-surface-800 text-[11px] text-violet-200">↗ Ven</button>
+                    <button onclick="extractSubStepToPlan(${idx}, ${sIdx}, true)" title="Zkopírovat ven z kola" class="step-btn px-2 py-1 rounded-lg bg-surface-850 hover:bg-surface-800 text-[11px] text-fuchsia-200">⧉ Ven</button>
                     <button onclick="moveSubStep(${idx}, ${sIdx}, -1)" ${sIdx === 0 ? 'disabled' : ''} class="step-btn rounded-lg bg-surface-850 hover:bg-surface-800 disabled:opacity-30 text-xs text-violet-200">↑</button>
                     <button onclick="moveSubStep(${idx}, ${sIdx}, 1)" ${sIdx === item.steps.length - 1 ? 'disabled' : ''} class="step-btn rounded-lg bg-surface-850 hover:bg-surface-800 disabled:opacity-30 text-xs text-violet-200">↓</button>
                     <button onclick="duplicateSubStep(${idx}, ${sIdx})" class="step-btn rounded-lg bg-surface-850 hover:bg-surface-800 text-xs text-violet-200">⧉</button>
@@ -1990,7 +2867,17 @@
           const mins = Math.floor(item.duration / 60), secs = item.duration % 60;
           const canGroupNext = idx < planItems.length - 1 && planItems[idx + 1].type === 'step';
           const card = document.createElement('div');
+          card.id = `editor-item-${item.id}`;
           card.className = 'bg-surface-950/85 border border-violet-500/15 rounded-2xl p-3.5 sm:p-4 space-y-3 transition-all';
+
+          const loopTargetButtons = availableLoops.map(lp => `
+            <button onclick="moveStepIntoLoop(${idx}, ${lp.i}, false)" class="step-btn px-2 py-1 rounded-lg bg-fuchsia-500/15 hover:bg-fuchsia-500/25 text-fuchsia-200 text-[11px] font-semibold border border-fuchsia-400/30">
+              ↘ Do kola (${lp.it.repeatCount}×)
+            </button>
+            <button onclick="moveStepIntoLoop(${idx}, ${lp.i}, true)" class="step-btn px-2 py-1 rounded-lg bg-surface-850 hover:bg-surface-800 text-violet-200 text-[11px] border border-violet-500/20">
+              ⧉ Do kola
+            </button>
+          `).join('');
 
           card.innerHTML = `
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -2006,6 +2893,7 @@
 
               <div class="flex flex-wrap items-center gap-1">
                 ${isItemCollapsed ? `<span class="hidden sm:inline text-[11px] text-violet-200/75 px-2 tabular-nums">${formatTime(item.duration)} • ${item.speed.toFixed(1)} km/h • ${item.incline.toFixed(1)}%</span>` : ''}
+                ${loopTargetButtons}
                 ${canGroupNext ? `<button onclick="groupWithNext(${idx})" class="step-btn px-2.5 py-1 rounded-lg bg-fuchsia-500/15 text-fuchsia-200 text-[11px] font-semibold border border-fuchsia-400/30">↻ Seskupit</button>` : ''}
                 <button onclick="movePlanItem(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} class="step-btn rounded-lg bg-surface-850 disabled:opacity-30 text-xs text-violet-200">↑</button>
                 <button onclick="movePlanItem(${idx}, 1)" ${idx === planItems.length - 1 ? 'disabled' : ''} class="step-btn rounded-lg bg-surface-850 disabled:opacity-30 text-xs text-violet-200">↓</button>
@@ -2035,7 +2923,6 @@
       });
     }
 
-    /* Audio, WakeLock a Bluetooth FTMS/HRM s ošetřením výpadků */
     function ensureAudioContext() {
       try {
         const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -2142,11 +3029,8 @@
       const banner = document.getElementById('btWarningBanner');
       const actionsEl = document.getElementById('btDisconnectActions');
       actionsEl?.classList.add('hidden');
-      if (mode === 'pause' && runState.status === 'running') {
-        pauseWorkout();
-      } else if (mode === 'continue' && runState.status === 'paused') {
-        resumeWorkout();
-      }
+      if (mode === 'pause' && runState.status === 'running') pauseWorkout();
+      else if (mode === 'continue' && runState.status === 'paused') resumeWorkout();
       if (banner) banner.classList.add('hidden');
     }
 
@@ -2193,7 +3077,6 @@
       return { totalSec, totalDistKm, totalElevM };
     }
 
-    /* Modal pro výběr workoutu a spuštění */
     function getAllAvailableWorkouts() {
       const saved = savedWorkouts.map(w => ({
         id: w.id,
@@ -2527,7 +3410,6 @@
       }
     }
 
-    /* Běh, ochrana proti ukončení, indikátor skutečné vs. cílové hodnoty */
     function setRunSectionsVisibility(isActive) {
       const idleSec = document.getElementById('idleLauncherSection');
       const runSec = document.getElementById('activeRunSection');
@@ -2544,7 +3426,8 @@
 
     function applyProgressiveColorScheme(progressRatio) {
       const clamped = Math.max(0, Math.min(1, progressRatio));
-      const hue = Math.round(265 + clamped * 160) % 360;
+      const baseHue = currentVisualStyle === 'obsidian_cyber' ? 185 : (currentVisualStyle === 'solar_slate' ? 235 : 265);
+      const hue = Math.round(baseHue + clamped * 140) % 360;
       document.documentElement.style.setProperty('--pd-hue', String(hue));
 
       let stageName = 'Úvodní fáze';
@@ -2557,13 +3440,15 @@
     }
 
     function resetProgressiveColorScheme() {
-      document.documentElement.style.setProperty('--pd-hue', '265');
+      const baseHue = currentVisualStyle === 'obsidian_cyber' ? 185 : (currentVisualStyle === 'solar_slate' ? 235 : 265);
+      document.documentElement.style.setProperty('--pd-hue', String(baseHue));
     }
 
     async function startWorkout() {
       const expanded = expandItems(planItems);
       if (!expanded.length) return;
 
+      clearLiveRunBackup();
       switchTab('run');
       document.getElementById('postRunSummarySection')?.classList.add('hidden');
       ensureAudioContext();
@@ -2601,6 +3486,7 @@
       updateRunButtonsUI();
       updateTelemetryDisplay();
       refreshIdleSummaryAndChart();
+      saveLiveRunBackup();
 
       clearInterval(runState.timerInterval);
       runState.timerInterval = setInterval(tickSecond, 1000);
@@ -2616,6 +3502,7 @@
       runState.status = 'paused';
       runState.lastTickWallMs = null;
       clearInterval(runState.timerInterval);
+      saveLiveRunBackup();
       sendTreadmillTargets(ftmsLimits.minSpeedKmh, 0);
       updateRunButtonsUI();
     }
@@ -2627,6 +3514,7 @@
       await sendTreadmillStartOrResume();
       sendTreadmillTargets(runState.targetSpeed, runState.targetIncline);
       updateRunButtonsUI();
+      saveLiveRunBackup();
       clearInterval(runState.timerInterval);
       runState.timerInterval = setInterval(tickSecond, 1000);
     }
@@ -2674,6 +3562,7 @@
       if (badge) {
         badge.textContent = `Úpravy: ${runState.adjustments.length} (${kind === 'speed' ? 'rychlost' : 'sklon'} ${nextVal.toFixed(1)})`;
       }
+      saveLiveRunBackup();
     }
 
     function adjustLiveTarget(dIncline, dSpeed) {
@@ -2759,6 +3648,7 @@
         runState.stepElapsedSec = 0;
         triggerStepChangeAlert();
         applyCurrentStepTargets();
+        saveLiveRunBackup();
         updateTelemetryDisplay();
       } else {
         finishWorkout();
@@ -2798,6 +3688,10 @@
         elevationMeters: runState.elevationGainMeters,
         heartRate: runState.currentHR
       });
+
+      if (runState.totalElapsedSec % 5 === 0) {
+        saveLiveRunBackup();
+      }
 
       const remBeforeTransition = step.duration - runState.stepElapsedSec;
       if ([3, 2, 1].includes(remBeforeTransition)) triggerCountdownAlert(remBeforeTransition);
@@ -2886,6 +3780,7 @@
       runState.lastTickWallMs = null;
       pendingFinishConfirm = false;
       document.getElementById('confirmFinishBar')?.classList.add('hidden');
+      clearLiveRunBackup();
       sendTreadmillTargets(ftmsLimits.minSpeedKmh, 0);
       await releaseWakeLock();
       resetProgressiveColorScheme();
@@ -2935,6 +3830,43 @@
       runState.stepElapsedSec = 0;
       setRunSectionsVisibility(false);
       refreshIdleSummaryAndChart();
+    }
+
+    /* Upgrade 3.2: Porovnání stejného workoutu napříč časy */
+    function buildWorkoutComparisonHtml(entry) {
+      const targetName = (entry.workoutName || '').trim().toLowerCase();
+      if (!targetName) return '';
+      const sameRuns = workoutHistory.filter(w => w.id !== entry.id && (w.workoutName || '').trim().toLowerCase() === targetName);
+      if (!sameRuns.length) return '';
+
+      const curSpeed = entry.durationSec > 0 ? ((entry.distanceMeters || 0) / 1000) / (entry.durationSec / 3600) : 0;
+      const curRating = Number(entry.rating || 7);
+      const avgPrevSpeed = sameRuns.reduce((s, w) => s + (w.durationSec > 0 ? ((w.distanceMeters || 0) / 1000) / (w.durationSec / 3600) : 0), 0) / sameRuns.length;
+      const avgPrevRating = sameRuns.reduce((s, w) => s + Number(w.rating || 7), 0) / sameRuns.length;
+      const hrRuns = sameRuns.filter(w => typeof w.avgHR === 'number' && w.avgHR > 0);
+      const avgPrevHr = hrRuns.length ? Math.round(hrRuns.reduce((s, w) => s + w.avgHR, 0) / hrRuns.length) : null;
+
+      const spdDelta = curSpeed - avgPrevSpeed;
+      const ratingDelta = curRating - avgPrevRating;
+      const hrDelta = (entry.avgHR && avgPrevHr) ? (entry.avgHR - avgPrevHr) : null;
+
+      return `
+        <div class="font-bold text-fuchsia-300">Porovnání stejného workoutu napříč časy (${sameRuns.length} předchozí ${sameRuns.length === 1 ? 'pokus' : 'pokusy'})</div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px] tabular-nums">
+          <div class="bg-surface-900/90 border border-violet-500/15 rounded-xl p-2">
+            <div class="text-violet-200/65">Ø Rychlost vs. předchozí</div>
+            <div class="font-bold text-white mt-0.5">${curSpeed.toFixed(1)} km/h <span class="${spdDelta >= 0 ? 'text-emerald-300' : 'text-amber-300'}">(${spdDelta >= 0 ? '+' : ''}${spdDelta.toFixed(1)} km/h)</span></div>
+          </div>
+          <div class="bg-surface-900/90 border border-violet-500/15 rounded-xl p-2">
+            <div class="text-violet-200/65">Ø Tep vs. předchozí</div>
+            <div class="font-bold text-rose-300 mt-0.5">${entry.avgHR ? `${entry.avgHR} bpm` : '--'}${hrDelta !== null ? ` (${hrDelta > 0 ? '+' : ''}${hrDelta} bpm)` : (avgPrevHr ? ` (Ø ${avgPrevHr})` : '')}</div>
+          </div>
+          <div class="bg-surface-900/90 border border-violet-500/15 rounded-xl p-2">
+            <div class="text-violet-200/65">Hodnocení vs. průměr</div>
+            <div class="font-bold text-violet-300 mt-0.5">${curRating}/10 <span class="text-violet-200/75">(Ø ${avgPrevRating.toFixed(1)}/10 • ${ratingDelta >= 0 ? '+' : ''}${ratingDelta.toFixed(1)})</span></div>
+          </div>
+        </div>
+      `;
     }
 
     function renderPostRunFeelingTags() {
@@ -2989,6 +3921,17 @@
           <div class="text-lg font-extrabold text-purple-300 mt-0.5">+${entry.elevationMeters || 0} m <span class="text-xs font-semibold text-rose-300">${entry.avgHR ? `• Ø ${entry.avgHR} bpm` : ''}</span></div>
         </div>
       `;
+
+      const compBox = document.getElementById('postRunWorkoutComparisonBox');
+      const compHtml = buildWorkoutComparisonHtml(entry);
+      if (compBox) {
+        if (compHtml) {
+          compBox.innerHTML = compHtml;
+          compBox.classList.remove('hidden');
+        } else {
+          compBox.classList.add('hidden');
+        }
+      }
 
       const adjList = Array.isArray(entry.adjustments) ? entry.adjustments : [];
       const adjBox = document.getElementById('postRunAdjustmentsBox');
@@ -3078,277 +4021,225 @@
       const enduranceFactor = 1 + Math.min(0.12, Math.max(0, (distKm - 3) * 0.012));
       const hrEfficiency = (typeof w.avgHR === 'number' && w.avgHR > 70 && w.avgHR < 215 && eqSpeedKmh > 3)
         ? Math.max(0.85, Math.min(1.22, (eqSpeedKmh * 13.5) / w.avgHR)) : 1.0;
-      const runningIndex = Math.max(15, Math.min(85, Math.round((eqSpeedKmh * 3.1 * enduranceFactor + Math.min(14, distKm * 1.1)) * hrEfficiency)));
-      const tempoPts = avgSpeedKmh > 8.5 ? (avgSpeedKmh - 8.5) * Math.min(45, durMin) * 1.1 : 0;
-      const total = Math.max(15, Math.round(distKm * 36 + elevM * 0.85 + tempoPts + effortLoad * 0.4));
-
-      let grade = 'C', label = 'Udržovací zátěž', badgeClass = 'bg-surface-900 text-violet-200 border-violet-500/25';
-      if (total >= 650) { grade = 'S'; label = 'Vrcholová zátěž'; badgeClass = 'bg-fuchsia-500/20 text-fuchsia-200 border-fuchsia-400/40'; }
-      else if (total >= 420) { grade = 'A'; label = 'Produktivní trénink'; badgeClass = 'bg-violet-500/20 text-violet-200 border-violet-400/40'; }
-      else if (total >= 220) { grade = 'B'; label = 'Vyvážený rozvoj'; badgeClass = 'bg-purple-500/20 text-purple-200 border-purple-400/40'; }
-
-      return { total, grade, label, badgeClass, effortLoad, runningIndex, eqSpeedKmh };
+      const runningIndex = Math.max(15, Math.min(85, Math.round((eqSpeedKmh * 3.65) * enduranceFactor * hrEfficiency)));
+      const totalPoints = Math.max(5, Math.round(effortLoad * 0.65 + runningIndex * 1.2 + distKm * 6 + (elevM / 100) * 3.5));
+      return { effortLoad, runningIndex, totalPoints, avgSpeedKmh, eqSpeedKmh };
     }
 
-    function getRankFromPoints(pts) {
-      if (pts >= 5000) return 'Maratonská špička';
-      if (pts >= 2500) return 'Vytrvalec';
-      if (pts >= 1000) return 'Pravidelný běžec';
-      if (pts >= 300) return 'Rozbíhá se';
-      return 'Začátečník';
+    function getRankFromIndex(avgIndex) {
+      if (!avgIndex || avgIndex <= 0) return 'Začátečník';
+      if (avgIndex < 34) return 'Rekreační běžec';
+      if (avgIndex < 44) return 'Pravidelný běžec';
+      if (avgIndex < 54) return 'Pokročilý běžec';
+      if (avgIndex < 64) return 'Výkonnostní běžec';
+      return 'Elitní běžec';
     }
 
-    function getFormStatusLabel(recentEfforts, avgRunningIndex) {
-      if (!recentEfforts.length) return { text: 'Čeká na první běh', tone: 'text-violet-200/70' };
-      const avgLoad = recentEfforts.reduce((a, b) => a + b, 0) / recentEfforts.length;
-      if (avgLoad >= 150) return { text: 'Vysoká zátěž – hlídejte regeneraci', tone: 'text-fuchsia-300' };
-      if (avgLoad >= 75 && avgRunningIndex >= 42) return { text: 'Optimální forma a rozvoj', tone: 'text-violet-300' };
-      return { text: 'Stabilní základ – prostor pro intervaly', tone: 'text-purple-300' };
-    }
-
-    function estimatePeerPercentile(eqSpeedKmh, avgDistKm) {
-      const speedScore = Math.max(0, Math.min(100, ((eqSpeedKmh - 7.0) / 8.0) * 100));
-      const distScore = Math.max(0, Math.min(100, (avgDistKm / 10.0) * 100));
-      const percentile = Math.max(5, Math.min(99, Math.round(speedScore * 0.75 + distScore * 0.25)));
-      let summary = 'Rekreační rozběh – pod průměrem hobby běžců', tone = 'text-violet-200/75';
-      if (percentile >= 80) { summary = `Nadprůměr hobby běžců (cca top ${100 - percentile} %)`; tone = 'text-violet-300'; }
-      else if (percentile >= 50) { summary = `Zhruba v horní polovině hobby běžců (${percentile}. percentil)`; tone = 'text-fuchsia-300'; }
-      else if (percentile >= 25) { summary = `Běžný rekreační standard (${percentile}. percentil)`; tone = 'text-purple-300'; }
-      return { percentile, summary, tone };
-    }
-
-    function computeWeightedReference(runs) {
-      const slice = runs.slice(0, 6);
-      let weightSum = 0, weightedSpeedSum = 0, weightedDistSum = 0;
-      slice.forEach((w, idx) => {
-        const distKm = Math.max(0.5, (w.distanceMeters || 0) / 1000);
-        const weight = Math.pow(0.85, idx) * Math.min(2.2, 0.7 + distKm * 0.25);
-        weightSum += weight; weightedSpeedSum += getEquivalentFlatSpeedKmh(w) * weight; weightedDistSum += distKm * weight;
+    function computeRacePredictions() {
+      const validRuns = (workoutHistory || []).filter(w => Number(w.durationSec || 0) >= 60 && Number(w.distanceMeters || 0) >= 200);
+      const distances = [
+        { key: '1k', label: '1 km', km: 1, exp: 1.04 },
+        { key: '3k', label: '3 km', km: 3, exp: 1.06 },
+        { key: '5k', label: '5 km', km: 5, exp: 1.07 },
+        { key: '10k', label: '10 km', km: 10, exp: 1.085 }
+      ];
+      if (!validRuns.length) {
+        return {
+          hasData: false, refPaceStr: '--:-- /km', confidenceLabel: 'Orientační (bez záznamů)',
+          basisText: 'Dokončete alespoň jeden běh nad 1 minutu a 200 m. Model přepočítává ekvivalentní rychlost (včetně sklonu pásu) na vybrané tratě.',
+          noteText: 'Orientační odhad bez historie běhů. Po absolvování několika běhů se zpřesní podle tempa, převýšení a tepové frekvence.',
+          items: distances.map(d => ({ ...d, timeSec: null, paceStr: '--:-- /km', vsAvgText: '' }))
+        };
+      }
+      const scoredRuns = validRuns.slice(0, 12).map((w, idx) => {
+        const recencyWeight = Math.pow(0.88, idx);
+        const volumeWeight = Math.min(1.8, Math.max(0.5, (w.distanceMeters || 0) / 2500));
+        const sc = computeWorkoutScore(w);
+        const hrAdj = (typeof w.avgHR === 'number' && w.avgHR > 75 && w.avgHR < 215)
+          ? Math.max(0.92, Math.min(1.08, 1 + ((w.avgHR - (userProfile.hrRest + (userProfile.hrMax - userProfile.hrRest) * 0.72)) / 220))) : 1.0;
+        const est5kSpeedKmh = Math.max(4.5, Math.min(22.0, sc.eqSpeedKmh * 0.94 * hrAdj));
+        const refDistKm = Math.max(0.5, (w.distanceMeters || 0) / 1000);
+        const tRefSec = (refDistKm / Math.max(3.0, sc.eqSpeedKmh)) * 3600;
+        const speedAt5kFromRunKmh = (5 / (tRefSec * Math.pow(5 / refDistKm, 1.065))) * 3600;
+        const blended5kSpeed = est5kSpeedKmh * 0.45 + speedAt5kFromRunKmh * 0.55;
+        return { weight: recencyWeight * volumeWeight, speed5k: Math.max(4.5, Math.min(22.0, blended5kSpeed)), distKm: refDistKm };
       });
-      const refEqSpeedKmh = weightSum > 0 ? (weightedSpeedSum / weightSum) : 10.0;
-      const refDistKm = weightSum > 0 ? (weightedDistSum / weightSum) : 5.0;
-      return { refDistKm, refTimeSec: Math.max(30, Math.round((refDistKm / Math.max(0.5, refEqSpeedKmh)) * 3600)), refEqSpeedKmh, sampleCount: slice.length };
+      const totalW = scoredRuns.reduce((a, b) => a + b.weight, 0);
+      const base5kSpeedKmh = scoredRuns.reduce((a, b) => a + b.speed5k * b.weight, 0) / Math.max(0.0001, totalW);
+      const maxLoggedKm = Math.max(...scoredRuns.map(r => r.distKm));
+      const confidenceLabel = validRuns.length >= 5 && maxLoggedKm >= 3 ? 'Vysoká' : validRuns.length >= 2 ? 'Střední' : 'Orientační';
+      const items = distances.map(d => {
+        const predSpeedKmh = Math.max(4.0, base5kSpeedKmh * Math.pow(5 / d.km, d.exp - 1.07));
+        const timeSec = Math.round((d.km / predSpeedKmh) * 3600);
+        let vsAvgText = '';
+        if (d.key === '5k') {
+          const diffMin = (timeSec / 60) - PUBLIC_BENCHMARKS.km5AvgMin;
+          vsAvgText = Math.abs(diffMin) < 0.3 ? 'Na úrovni běžného průměru (29:30)' : diffMin < 0
+            ? `O ${Math.abs(diffMin).toFixed(1)} min rychlejší než běžný průměr` : `O ${diffMin.toFixed(1)} min pomalejší než běžný průměr`;
+        }
+        return { ...d, timeSec, paceStr: `${formatPace(predSpeedKmh)} /km`, vsAvgText };
+      });
+      return {
+        hasData: true, refPaceStr: `${formatPace(base5kSpeedKmh)} /km`, confidenceLabel,
+        basisText: `Vypočteno z ${scoredRuns.length} běhů (ekv. rychlost se sklonem a TF, váha novějších a delších běhů).`,
+        noteText: 'Predikce je modelovým odhadem z běžeckého pásu bez vlivu větru, terénu a aktuální únavy.',
+        items
+      };
     }
 
-    function renderRacePredictions() {
-      const basisEl = document.getElementById('racePredictionBasis'), refPaceEl = document.getElementById('predictionRefPace');
-      const confEl = document.getElementById('predictionConfidenceVal'), boxEl = document.getElementById('racePredictionsContainer');
-      const noteEl = document.getElementById('racePredictionNote');
-      if (!basisEl || !boxEl) return;
+    function renderPerformanceScoreboard() {
+      const pred = computeRacePredictions();
+      document.getElementById('predictionRefPace').textContent = pred.refPaceStr;
+      document.getElementById('predictionConfidenceVal').textContent = pred.confidenceLabel;
+      document.getElementById('racePredictionBasis').textContent = pred.basisText;
+      document.getElementById('racePredictionNote').textContent = pred.noteText;
+      document.getElementById('racePredictionsContainer').innerHTML = pred.items.map(item => `
+        <div class="stat-tile rounded-2xl p-3.5 flex flex-col justify-between gap-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold text-white">${item.label}</span>
+            <span class="text-[11px] font-semibold text-violet-300 tabular-nums">${item.paceStr}</span>
+          </div>
+          <div class="text-xl font-extrabold text-fuchsia-300 tabular-nums">${item.timeSec ? formatTime(item.timeSec) : '--:--'}</div>
+          <div class="text-[10px] text-violet-200/65 leading-snug">${item.vsAvgText || `Odhad tempa na trať ${item.label}`}</div>
+        </div>
+      `).join('');
 
-      let refDistKm = 0, refTimeSec = 0, refEqSpeedKmh = 0, basisText = '', confidenceLabel = 'Orientační', isFromHistory = false;
-
-      const validRuns = (workoutHistory || []).filter(w => (w.distanceMeters || 0) >= 500 && (w.durationSec || 0) >= 60);
-      if (validRuns.length > 0) {
-        isFromHistory = true;
-        const wRef = computeWeightedReference(validRuns);
-        refDistKm = wRef.refDistKm; refTimeSec = wRef.refTimeSec; refEqSpeedKmh = wRef.refEqSpeedKmh;
-        basisText = `Vážený průměr z ${wRef.sampleCount} běhů (Ø délka ${refDistKm.toFixed(2)} km, ekv. ${refEqSpeedKmh.toFixed(1)} km/h)`;
-        const maxDist = Math.max(...validRuns.map(r => (r.distanceMeters || 0) / 1000));
-        confidenceLabel = maxDist >= 10 && validRuns.length >= 3 ? 'Vyšší (delší běhy)' : (maxDist >= 5 && validRuns.length >= 2 ? 'Střední' : 'Orientační');
-      } else {
-        let planDistKm = 0, planElevM = 0, planSec = 0;
-        planItems.forEach(item => {
-          const list = item.type === 'loop' ? Array.from({ length: Math.max(1, parseInt(item.repeatCount, 10) || 1) }).flatMap(() => item.steps || []) : [item];
-          list.forEach(s => {
-            planSec += Number(s.duration || 0);
-            const d = Number(s.speed || 0) * (Number(s.duration || 0) / 3600);
-            planDistKm += d; planElevM += (d * 1000) * (Number(s.incline || 0) / 100);
-          });
-        });
-        if (planDistKm >= 0.5 && planSec > 0) {
-          refDistKm = planDistKm;
-          refEqSpeedKmh = (planDistKm + (planElevM / 100) * 0.65) / (planSec / 3600);
-          refTimeSec = Math.max(30, Math.round((refDistKm / Math.max(0.5, refEqSpeedKmh)) * 3600));
-          basisText = `Odhad z aktuálního plánu (${planDistKm.toFixed(2)} km • +${Math.round(planElevM)} m)`;
-          confidenceLabel = 'Z plánu';
-        }
+      const runs = workoutHistory || [];
+      if (!runs.length) {
+        document.getElementById('totalPerformancePoints').textContent = '0 b';
+        document.getElementById('performanceRankBadge').textContent = 'Začátečník';
+        document.getElementById('performanceScoreboardContainer').innerHTML = `
+          <div class="stat-tile rounded-2xl p-3.5"><div class="text-[11px] text-violet-200/70">Zátěž tréninku</div><div class="text-xl font-extrabold text-white mt-1 tabular-nums">0</div><div class="text-[11px] text-violet-200/60 mt-0.5">Čas, sklon a tepová frekvence</div></div>
+          <div class="stat-tile rounded-2xl p-3.5"><div class="text-[11px] text-violet-200/70">Běžecký index</div><div class="text-xl font-extrabold text-violet-300 mt-1 tabular-nums">--</div><div class="text-[11px] text-violet-200/60 mt-0.5">Ekvivalentní tempo vs. TF</div></div>
+          <div class="stat-tile rounded-2xl p-3.5"><div class="text-[11px] text-violet-200/70">Poslední běh</div><div class="text-xl font-extrabold text-fuchsia-300 mt-1 tabular-nums">0 b</div><div class="text-[11px] text-violet-200/60 mt-0.5">Zatím bez záznamů</div></div>`;
+        document.getElementById('peerBenchmarkContainer').innerHTML = `<div class="text-violet-200/75">Po prvním dokončeném běhu se zobrazí srovnání s veřejným průměrem na 5 km (<strong>29:30</strong>) i s vašimi předchozími běhy.</div>`;
+        return;
       }
 
-      if (refDistKm <= 0 || refTimeSec <= 0) {
-        refPaceEl.textContent = '--:-- /km'; confEl.textContent = 'Bez dat';
-        basisEl.textContent = 'Přidejte úseky do plánu nebo dokončete první běh pro výpočet časů.';
-        boxEl.innerHTML = ''; noteEl.textContent = ''; return;
+      const scoredAll = runs.map(w => ({ w, sc: computeWorkoutScore(w) }));
+      const totalPoints = scoredAll.reduce((s, x) => s + x.sc.totalPoints, 0);
+      const lastSc = scoredAll[0].sc;
+      const avgIndex = Math.round(scoredAll.slice(0, 8).reduce((s, x) => s + x.sc.runningIndex, 0) / Math.min(8, scoredAll.length));
+      const rankLabel = getRankFromIndex(avgIndex);
+
+      document.getElementById('totalPerformancePoints').textContent = `${totalPoints} b`;
+      document.getElementById('performanceRankBadge').textContent = rankLabel;
+      document.getElementById('performanceScoreboardContainer').innerHTML = `
+        <div class="stat-tile rounded-2xl p-3.5"><div class="text-[11px] text-violet-200/70">Zátěž posledního běhu</div><div class="text-xl font-extrabold text-white mt-1 tabular-nums">${lastSc.effortLoad}</div><div class="text-[11px] text-violet-200/60 mt-0.5">Délka, převýšení a intenzita</div></div>
+        <div class="stat-tile rounded-2xl p-3.5"><div class="text-[11px] text-violet-200/70">Běžecký index (Ø)</div><div class="text-xl font-extrabold text-violet-300 mt-1 tabular-nums">${avgIndex} <span class="text-xs font-semibold text-violet-200/60">(posl. ${lastSc.runningIndex})</span></div><div class="text-[11px] text-violet-200/60 mt-0.5">Úroveň: ${rankLabel}</div></div>
+        <div class="stat-tile rounded-2xl p-3.5"><div class="text-[11px] text-violet-200/70">Body za poslední běh</div><div class="text-xl font-extrabold text-fuchsia-300 mt-1 tabular-nums">+${lastSc.totalPoints} b</div><div class="text-[11px] text-violet-200/60 mt-0.5">Celkem ${runs.length} ${runs.length === 1 ? 'běh' : runs.length < 5 ? 'běhy' : 'běhů'}</div></div>`;
+
+      const pred5k = pred.items.find(x => x.key === '5k');
+      const pred5kMin = pred5k && pred5k.timeSec ? pred5k.timeSec / 60 : null;
+      const diffVsPublicMin = pred5kMin ? (pred5kMin - PUBLIC_BENCHMARKS.km5AvgMin) : null;
+      let selfCompHtml = 'Dokončete alespoň 2 běhy pro porovnání aktuálního výkonu s vaším předchozím průměrem.';
+      if (scoredAll.length >= 2) {
+        const prevSlice = scoredAll.slice(1, 6);
+        const prevAvgPts = prevSlice.reduce((s, x) => s + x.sc.totalPoints, 0) / prevSlice.length;
+        const ptsDelta = lastSc.totalPoints - prevAvgPts;
+        selfCompHtml = `Váš poslední běh získal <strong>${lastSc.totalPoints} b</strong> oproti průměru předchozích běhů <strong>${Math.round(prevAvgPts)} b</strong> (<strong class="${ptsDelta >= 0 ? 'text-emerald-300' : 'text-amber-300'}">${ptsDelta >= 0 ? '+' : ''}${Math.round(ptsDelta)} b</strong>).`;
+      }
+      document.getElementById('peerBenchmarkContainer').innerHTML = `
+        <div class="font-bold text-white">Srovnání s ostatními běžci a vlastním vývojem</div>
+        <div class="text-violet-200/80 leading-relaxed">${diffVsPublicMin !== null
+          ? `Odhadovaný čas na <strong>5 km</strong> (<strong>${formatTime(pred5k.timeSec)}</strong>) je ${Math.abs(diffVsPublicMin) < 0.35 ? 'zhruba na úrovni veřejného rekreačního průměru (~29:30)' : diffVsPublicMin < 0 ? `<strong class="text-emerald-300">o ${Math.abs(diffVsPublicMin).toFixed(1)} min rychlejší</strong> než veřejný průměr (~29:30)` : `<strong class="text-amber-300">o ${diffVsPublicMin.toFixed(1)} min pomalejší</strong> než veřejný průměr (~29:30)`}.`
+          : 'Odhad na 5 km se zobrazí po zaznamenání běhu.'}</div>
+        <div class="text-violet-200/75 leading-relaxed">${selfCompHtml}</div>`;
+    }
+
+    /* Upgrade 3.1: Graf průběhu rychlosti, tepu a sklonu v detailu historie */
+    function renderHistoryRunTelemetryChart(w) {
+      const recs = Array.isArray(w.records) ? w.records : [];
+      if (recs.length < 2) {
+        return `<div class="text-[11px] text-violet-200/60 bg-surface-900/75 border border-violet-500/15 rounded-xl p-2.5">Detailní sekundový graf průběhu není u tohoto záznamu k dispozici.</div>`;
       }
 
-      confEl.textContent = confidenceLabel;
-      const exponent = refDistKm < 2.0 ? 1.08 : (refDistKm < 5.0 ? 1.065 : 1.055);
-      refPaceEl.textContent = `${formatPace(refEqSpeedKmh)} /km`;
-      basisEl.textContent = basisText;
+      const targetBuckets = Math.min(48, recs.length);
+      const bucketSize = Math.max(1, Math.floor(recs.length / targetBuckets));
+      const buckets = [];
+      for (let i = 0; i < recs.length; i += bucketSize) {
+        const chunk = recs.slice(i, i + bucketSize);
+        if (!chunk.length) continue;
+        const avgSpd = chunk.reduce((s, r) => s + Number(r.s || 0), 0) / chunk.length;
+        const avgInc = chunk.reduce((s, r) => s + Number(r.i || 0), 0) / chunk.length;
+        const hrs = chunk.map(r => r.hr).filter(h => typeof h === 'number' && h > 0);
+        const avgHr = hrs.length ? Math.round(hrs.reduce((a, b) => a + b, 0) / hrs.length) : null;
+        buckets.push({ avgSpd, avgInc, avgHr });
+      }
 
-      boxEl.innerHTML = [
-        { label: '1 km', km: 1 }, { label: '5 km', km: 5 }, { label: '10 km', km: 10 }, { label: 'Půlmaraton', km: 21.0975 }
-      ].map(t => {
-        const basePredSec = Math.max(10, Math.round(refTimeSec * Math.pow(t.km / refDistKm, exponent)));
+      const maxSpd = Math.max(12, ...buckets.map(b => b.avgSpd));
+      const maxHr = Math.max(160, userProfile.hrMax || 190, ...buckets.map(b => b.avgHr || 0));
+
+      const barsHtml = buckets.map((b, idx) => {
+        const hPct = Math.max(12, Math.min(100, (b.avgSpd / maxSpd) * 100));
+        const hrDotPct = b.avgHr ? Math.max(8, Math.min(96, (b.avgHr / maxHr) * 100)) : null;
         return `
-          <div class="stat-tile rounded-2xl p-3.5">
-            <div class="text-[11px] text-violet-200/70 font-medium">${t.label}</div>
-            <div class="text-base sm:text-lg font-extrabold text-white mt-0.5 tabular-nums">${formatTime(basePredSec)}</div>
-            <div class="text-[11px] text-violet-300 mt-0.5 tabular-nums">${formatPace(t.km / (basePredSec / 3600))} /km</div>
-            <div class="text-[10px] text-violet-200/50 mt-1 tabular-nums">Rozmezí: ${formatTime(Math.round(basePredSec * 0.96))}–${formatTime(Math.round(basePredSec * 1.04))}</div>
+          <div title="#${idx + 1}: ${b.avgSpd.toFixed(1)} km/h • sklon ${b.avgInc.toFixed(1)}%${b.avgHr ? ` • ${b.avgHr} bpm` : ''}"
+            class="relative flex-1 min-w-[6px] h-full flex items-end group">
+            <div style="height: ${hPct}%" class="w-full rounded-t-sm bg-gradient-to-t from-violet-600/80 to-fuchsia-400/85"></div>
+            ${hrDotPct !== null ? `<span style="bottom: ${hrDotPct}%" class="w-1.5 h-1.5 rounded-full bg-rose-400 border border-surface-950 absolute left-1/2 -translate-x-1/2"></span>` : ''}
           </div>
         `;
       }).join('');
 
-      noteEl.textContent = isFromHistory
-        ? 'Vážený Riegelův model s ekvivalentem převýšení. Běh na pásu postrádá odpor vzduchu a venkovní podmínky, proto berte delší tratě orientačně.'
-        : 'Orientační odhad z aktuálního plánu. Po uložení odběhnutého běhu se predikce přepne na reálná data.';
-    }
-
-    function renderPerformanceScoreboard() {
-      syncProfileInputs();
-      renderRacePredictions();
-      const totalEl = document.getElementById('totalPerformancePoints'), rankEl = document.getElementById('performanceRankBadge');
-      const boxEl = document.getElementById('performanceScoreboardContainer'), peerEl = document.getElementById('peerBenchmarkContainer');
-      if (!totalEl || !boxEl) return;
-
-      if (!workoutHistory.length) {
-        totalEl.textContent = '0 b'; rankEl.textContent = 'Začátečník';
-        boxEl.innerHTML = `
-          <div class="stat-tile rounded-2xl p-3.5">
-            <div class="text-[11px] text-violet-200/70">Stav hodnocení</div>
-            <div class="text-base font-bold text-white mt-1">Zatím bez odběhnutého tréninku</div>
-            <p class="text-[11px] text-violet-200/65 mt-1">Body se přičtou ve chvíli, kdy dokončíte a uložíte běh.</p>
-          </div>
-          <div class="stat-tile rounded-2xl p-3.5">
-            <div class="text-[11px] text-violet-200/70">Zátěž (HRR TRIMP) &amp; RAI</div>
-            <p class="text-[11px] text-violet-100/80 mt-1.5">Zátěž počítá z trvání a tepové rezervy (případně rychlosti a sklonu), RAI hodnotí efektivitu běhu.</p>
-          </div>
-          <div class="stat-tile rounded-2xl p-3.5">
-            <div class="text-[11px] text-violet-200/70">Třídy výkonu</div>
-            <div class="flex flex-wrap gap-1.5 mt-2">
-              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-fuchsia-500/20 text-fuchsia-200 border border-fuchsia-400/35">S ≥ 650 b</span>
-              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-violet-500/20 text-violet-200 border border-violet-400/35">A ≥ 420 b</span>
-              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-500/20 text-purple-200 border border-purple-400/35">B ≥ 220 b</span>
-              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-surface-900 text-violet-200/70 border border-violet-500/20">C &lt; 220 b</span>
+      return `
+        <div class="bg-surface-900/90 border border-violet-500/20 rounded-xl p-3 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+            <span class="font-bold text-white">Průběh rychlosti a tepové frekvence</span>
+            <div class="flex items-center gap-3 text-[10px] text-violet-200/75">
+              <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-sm bg-fuchsia-400"></span>Rychlost (max ${maxSpd.toFixed(1)} km/h)</span>
+              <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-400"></span>Tep (max ${maxHr} bpm)</span>
             </div>
           </div>
-        `;
-        peerEl.innerHTML = `<div class="font-semibold text-white">Srovnání s veřejnými statistikami hobby běžců</div><p class="text-[11px] text-violet-200/65">Po dokončení běhu porovná vaše tempo a objem s hobby běžci (5 km běžně kolem ~29,5 min).</p>`;
-        return;
-      }
-
-      const scored = workoutHistory.map(w => ({ w, score: computeWorkoutScore(w) }));
-      const sumPts = scored.reduce((acc, item) => acc + item.score.total, 0);
-      const bestItem = scored.reduce((best, cur) => cur.score.total > best.score.total ? cur : best, scored[0]);
-      const latestItem = scored[0], recentSlice = scored.slice(0, 5);
-      const avgEffort = Math.round(recentSlice.reduce((a, b) => a + b.score.effortLoad, 0) / recentSlice.length);
-      const avgRunIdx = Math.round(recentSlice.reduce((a, b) => a + b.score.runningIndex, 0) / recentSlice.length);
-      const avgEqSpeed = recentSlice.reduce((a, b) => a + b.score.eqSpeedKmh, 0) / recentSlice.length;
-      const avgDistKm = recentSlice.reduce((a, b) => a + ((b.w.distanceMeters || 0) / 1000), 0) / recentSlice.length;
-      const formStatus = getFormStatusLabel(recentSlice.map(x => x.score.effortLoad), avgRunIdx);
-      const peer = estimatePeerPercentile(avgEqSpeed, avgDistKm);
-
-      totalEl.textContent = `${sumPts.toLocaleString('cs-CZ')} b`;
-      rankEl.textContent = `${peer.percentile}. percentil • ${getRankFromPoints(sumPts)}`;
-
-      boxEl.innerHTML = `
-        <div class="stat-tile rounded-2xl p-3.5">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] text-violet-200/70">Poslední běh (${new Date(latestItem.w.dateIso).toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric' })})</span>
-            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold border ${latestItem.score.badgeClass}">Třída ${latestItem.score.grade}</span>
-          </div>
-          <div class="text-xl font-extrabold text-white mt-1 tabular-nums">${latestItem.score.total} b</div>
-          <div class="text-[11px] text-violet-200/70 mt-0.5">${latestItem.score.label} • Zátěž ${latestItem.score.effortLoad}</div>
-        </div>
-        <div class="stat-tile rounded-2xl p-3.5">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-[11px] text-violet-200/70">Běžecký index (Ø 5 běhů)</span>
-            <span class="text-[11px] font-bold text-violet-300 tabular-nums">RAI ${avgRunIdx}</span>
-          </div>
-          <div class="text-xl font-extrabold text-fuchsia-300 mt-1 tabular-nums">Zátěž ${avgEffort}</div>
-          <div class="text-[11px] mt-0.5 ${formStatus.tone}">${formStatus.text}</div>
-        </div>
-        <div class="stat-tile rounded-2xl p-3.5">
-          <div class="text-[11px] text-violet-200/70">Nejlepší běh v historii</div>
-          <div class="text-xl font-extrabold text-purple-300 mt-1 tabular-nums">${bestItem.score.total} b</div>
-          <div class="text-[11px] text-violet-200/70 mt-0.5">${((bestItem.w.distanceMeters || 0) / 1000).toFixed(2)} km • ${formatTime(bestItem.w.durationSec || 0)}</div>
-        </div>
-      `;
-
-      const est5kMin = (5 / Math.max(3, avgEqSpeed)) * 60 * Math.pow(5 / Math.max(1, avgDistKm), 0.04);
-      const diffVsAvgMin = Math.round(PUBLIC_BENCHMARKS.km5AvgMin - est5kMin);
-      const diffLabel = diffVsAvgMin >= 0
-        ? `cca o ${diffVsAvgMin} min rychlejší než rekreační průměr (~${PUBLIC_BENCHMARKS.km5AvgMin} min)`
-        : `cca o ${Math.abs(diffVsAvgMin)} min pomalejší než rekreační průměr (~${PUBLIC_BENCHMARKS.km5AvgMin} min)`;
-
-      peerEl.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="font-semibold text-white">Srovnání s veřejnými statistikami hobby běžců</span>
-          <span class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-surface-900 border border-violet-500/20 ${peer.tone}">${peer.summary}</span>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1 text-[11px] tabular-nums">
-          <div class="bg-surface-900/85 border border-violet-500/15 rounded-xl p-2.5">
-            <div class="text-violet-200/65">Vaše ekv. tempo (Ø 5 běhů)</div>
-            <div class="text-sm font-bold text-violet-300 mt-0.5">${formatPace(avgEqSpeed)} /km (${avgEqSpeed.toFixed(1)} km/h)</div>
-          </div>
-          <div class="bg-surface-900/85 border border-violet-500/15 rounded-xl p-2.5">
-            <div class="text-violet-200/65">Odhad 5 km vs. hobby průměr</div>
-            <div class="text-sm font-bold text-white mt-0.5">${formatTime(Math.round(est5kMin * 60))} <span class="text-[11px] font-normal text-violet-200/60">vs. ${PUBLIC_BENCHMARKS.km5AvgMin}:00</span></div>
-          </div>
-          <div class="bg-surface-900/85 border border-violet-500/15 rounded-xl p-2.5">
-            <div class="text-violet-200/65">Orientace vůči veřejným datům</div>
-            <div class="text-xs font-semibold mt-0.5 ${peer.tone}">${diffLabel}</div>
+          <div class="h-24 bg-surface-950/90 border border-violet-500/15 rounded-lg px-2 pt-2 pb-1 flex items-end gap-0.5 overflow-hidden">
+            ${barsHtml}
           </div>
         </div>
       `;
     }
 
-    /* Historie, detail záznamu, štítky a potvrzení mazání */
-    function showHistoryNotice(msg) {
-      const el = document.getElementById('historyStatusMsg');
-      if (!el) return;
-      el.textContent = msg;
-      el.classList.remove('hidden');
-      clearTimeout(window.__histNoticeTimer);
-      window.__histNoticeTimer = setTimeout(() => el.classList.add('hidden'), 3000);
-    }
-
-    function toggleRunDetail(runId) {
-      if (expandedDetailIds.has(runId)) expandedDetailIds.delete(runId);
-      else expandedDetailIds.add(runId);
+    /* Historie běhů, detail, editace a zpětný export .FIT / .TCX / .JSON */
+    function toggleHistoryDetail(id) {
+      if (expandedDetailIds.has(id)) expandedDetailIds.delete(id);
+      else expandedDetailIds.add(id);
       renderHistory();
     }
 
-    function toggleDetailFeelingTag(runId, tag) {
-      const idx = workoutHistory.findIndex(w => w.id === runId);
-      if (idx === -1) return;
-      const cur = new Set(Array.isArray(workoutHistory[idx].feelingTags) ? workoutHistory[idx].feelingTags : []);
+    function updateHistoryRating(id, val) {
+      const w = workoutHistory.find(x => x.id === id);
+      if (!w) return;
+      w.rating = Math.max(1, Math.min(10, parseInt(val, 10) || 7));
+      saveHistory();
+    }
+
+    function toggleHistoryFeelingTag(id, tag) {
+      const w = workoutHistory.find(x => x.id === id);
+      if (!w) return;
+      const cur = new Set(Array.isArray(w.feelingTags) ? w.feelingTags : []);
       if (cur.has(tag)) cur.delete(tag);
       else cur.add(tag);
-      workoutHistory[idx].feelingTags = Array.from(cur);
+      w.feelingTags = Array.from(cur);
       saveHistory();
     }
 
-    function saveRetrospectiveReview(runId) {
-      const idx = workoutHistory.findIndex(w => w.id === runId);
-      if (idx === -1) return;
-
-      const ratingEl = document.getElementById(`rating_${runId}`);
-      const typeEl = document.getElementById(`type_${runId}`);
-      const goodEl = document.getElementById(`good_${runId}`);
-      const badEl = document.getElementById(`bad_${runId}`);
-
-      const parsedRating = Math.max(1, Math.min(10, parseInt(ratingEl?.value, 10) || 7));
-      workoutHistory[idx].rating = parsedRating;
-      workoutHistory[idx].summaryType = (typeEl?.value || '').trim();
-      workoutHistory[idx].summaryGood = (goodEl?.value || '').trim();
-      workoutHistory[idx].summaryBad = (badEl?.value || '').trim();
-      saveHistory();
-      showHistoryNotice(`Uloženo hodnocení (${parsedRating}/10) a shrnutí běhu.`);
+    function updateHistoryField(id, field, value) {
+      const w = workoutHistory.find(x => x.id === id);
+      if (!w) return;
+      w[field] = value;
+      try { localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(workoutHistory)); } catch (e) {}
     }
 
-    function deleteSingleRun(runId) {
-      const idx = workoutHistory.findIndex(w => w.id === runId);
-      if (idx === -1) return;
-      workoutHistory.splice(idx, 1);
-      expandedDetailIds.delete(runId);
+    function deleteHistoryItem(id) {
+      workoutHistory = workoutHistory.filter(x => x.id !== id);
+      expandedDetailIds.delete(id);
+      if (lastCompletedWorkoutId === id) {
+        lastCompletedWorkoutId = null;
+        document.getElementById('postRunSummarySection').classList.add('hidden');
+      }
       saveHistory();
-      showHistoryNotice('Záznam běhu byl odstraněn.');
     }
 
     function requestClearHistory() {
-      if (!workoutHistory.length) return;
       pendingClearHistory = true;
       document.getElementById('confirmClearAllBar')?.classList.remove('hidden');
     }
@@ -3363,375 +4254,399 @@
       document.getElementById('confirmClearAllBar')?.classList.add('hidden');
       workoutHistory = [];
       expandedDetailIds.clear();
+      lastCompletedWorkoutId = null;
+      document.getElementById('postRunSummarySection').classList.add('hidden');
       saveHistory();
-      showHistoryNotice('Historie běhů byla vymazána.');
-    }
-
-    function triggerDownload(blob, filename) {
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url; a.download = filename;
-      document.body.appendChild(a); a.click();
-      setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 100);
-    }
-
-    function exportAllBackupJSON() {
-      triggerDownload(
-        new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), profile: userProfile, plan: planItems, savedWorkouts, history: workoutHistory }, null, 2)], { type: 'application/json' }),
-        `stridepulse_zaloha_${new Date().toISOString().slice(0, 10)}.json`
-      );
     }
 
     function renderHistory() {
       const container = document.getElementById('historyContainer');
       if (!container) return;
-      const query = (document.getElementById('historySearchInput')?.value || '').trim().toLowerCase();
-      const minRating = parseInt(document.getElementById('historyMinRatingSelect')?.value || '0', 10);
 
-      const filtered = workoutHistory.filter(w => {
-        const rating = Number(w.rating || 7);
-        if (minRating === 8 && rating < 8) return false;
-        if (minRating === 6 && rating < 6) return false;
-        if (minRating === 5 && rating > 5) return false;
+      const query = (document.getElementById('historySearchInput')?.value || '').trim().toLowerCase();
+      const minRating = parseInt(document.getElementById('historyMinRatingSelect')?.value || '0', 10) || 0;
+
+      const filtered = (workoutHistory || []).filter(w => {
+        const r = Number(w.rating || 7);
+        if (minRating === 8 && r < 8) return false;
+        if (minRating === 6 && r < 6) return false;
+        if (minRating === 5 && r > 5) return false;
         if (!query) return true;
-        const dtStr = new Date(w.dateIso).toLocaleString('cs-CZ').toLowerCase();
-        const tagsStr = Array.isArray(w.feelingTags) ? w.feelingTags.join(' ') : '';
-        const haystack = [
+        const hay = [
           w.workoutName || '',
-          tagsStr,
           w.summaryType || '',
           w.summaryGood || '',
           w.summaryBad || '',
-          dtStr,
-          `${rating}/10`
+          ...(Array.isArray(w.feelingTags) ? w.feelingTags : [])
         ].join(' ').toLowerCase();
-        return haystack.includes(query);
+        return hay.includes(query);
       });
 
       if (!filtered.length) {
-        container.innerHTML = `<div class="text-xs text-violet-200/60 bg-surface-950/70 border border-violet-500/15 rounded-2xl p-4 text-center">
-          ${workoutHistory.length ? 'Žádný uložený běh neodpovídá zvolenému filtru.' : 'Zatím nemáte žádné dokončené tréninky. Spusťte běh na kartě Běh (klidně v Demo režimu).'}
-        </div>`;
+        container.innerHTML = `<div class="text-xs text-violet-200/60 py-6 text-center bg-surface-950/60 rounded-2xl border border-violet-500/15">${
+          workoutHistory.length ? 'Žádný záznam neodpovídá zvolenému filtru.' : 'Zatím žádné dokončené běhy.'
+        }</div>`;
         return;
       }
 
-      container.innerHTML = filtered.map((w) => {
-        const runId = w.id;
+      container.innerHTML = '';
+      filtered.forEach((w) => {
         const dt = new Date(w.dateIso);
         const dateStr = dt.toLocaleString('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' });
         const distKm = ((w.distanceMeters || 0) / 1000).toFixed(2);
-        const avgSpeedNum = w.durationSec > 0 ? ((w.distanceMeters / 1000) / (w.durationSec / 3600)) : 0;
-        const avgSpeed = avgSpeedNum.toFixed(1);
-        const hrText = w.avgHR ? ` • Ø ${w.avgHR} bpm` : '';
-        const rating = Number(w.rating || 7);
-        const isOpen = expandedDetailIds.has(runId);
+        const avgSpeed = w.durationSec > 0 ? ((w.distanceMeters / 1000) / (w.durationSec / 3600)).toFixed(1) : '0.0';
+        const avgPace = formatPace(parseFloat(avgSpeed));
+        const sc = computeWorkoutScore(w);
+        const isExpanded = expandedDetailIds.has(w.id);
         const adjCount = Array.isArray(w.adjustments) ? w.adjustments.length : 0;
         const tags = Array.isArray(w.feelingTags) ? w.feelingTags : [];
-        const recsCount = Array.isArray(w.records) ? w.records.length : 0;
-        const lapsCount = Array.isArray(w.laps) ? w.laps.length : 0;
+        const compHtml = buildWorkoutComparisonHtml(w);
 
-        return `
-          <div class="bg-surface-950/85 border border-violet-500/15 rounded-2xl p-3.5 sm:p-4 space-y-3">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div class="space-y-1 min-w-0">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="text-xs font-extrabold text-white">${escapeHtml(w.workoutName || 'Trénink na pásu')}</span>
-                  <span class="text-[11px] text-violet-200/60">${dateStr}</span>
-                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-violet-500/20 text-violet-200 border border-violet-400/30 tabular-nums">
-                    Hodnocení ${rating}/10
-                  </span>
-                  ${tags.map(t => `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-fuchsia-500/15 text-fuchsia-200 border border-fuchsia-400/25">${escapeHtml(t)}</span>`).join('')}
-                  ${adjCount > 0 ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-purple-500/15 text-purple-200 border border-purple-400/25 tabular-nums">${adjCount} úprav</span>` : ''}
-                </div>
-                <div class="text-xs text-violet-200/75 tabular-nums">
-                  Čas: <strong class="text-white">${formatTime(w.durationSec)}</strong> •
-                  Vzdálenost: <strong class="text-violet-300">${distKm} km</strong> •
-                  Tempo: <strong class="text-fuchsia-300">${formatPace(avgSpeedNum)} /km</strong> (${avgSpeed} km/h) •
-                  Převýšení: <strong class="text-purple-300">+${w.elevationMeters || 0} m</strong>${hrText}
-                </div>
-                ${(w.summaryType || w.summaryGood || w.summaryBad) ? `
-                  <div class="text-[11px] text-violet-200/70 pt-0.5 line-clamp-2">
-                    ${w.summaryType ? `<span class="text-violet-200 font-medium">Typ:</span> ${escapeHtml(w.summaryType)} ` : ''}
-                    ${w.summaryGood ? `<span class="text-emerald-300 font-medium">• Dobré:</span> ${escapeHtml(w.summaryGood)} ` : ''}
-                    ${w.summaryBad ? `<span class="text-rose-300 font-medium">• Špatné:</span> ${escapeHtml(w.summaryBad)}` : ''}
-                  </div>
-                ` : ''}
-              </div>
+        const card = document.createElement('div');
+        card.className = 'bg-surface-950/85 border border-violet-500/15 rounded-2xl p-3.5 sm:p-4 space-y-3';
 
-              <div class="grid grid-cols-3 sm:flex items-center gap-1.5 shrink-0">
-                <button onclick="toggleRunDetail('${runId}')" class="touch-btn px-3 py-2 sm:py-1.5 rounded-xl text-xs font-semibold bg-surface-850 hover:bg-surface-800 text-violet-200 border border-violet-500/25 transition">
-                  ${isOpen ? 'Skrýt' : 'Detail'}
-                </button>
-                <button onclick="downloadWorkoutFITById('${runId}')" class="touch-btn px-3 py-2 sm:py-1.5 rounded-xl text-xs font-bold bg-gradient-to-r from-violet-500 to-fuchsia-500 hover:from-violet-400 hover:to-fuchsia-400 text-white transition">
-                  .FIT
-                </button>
-                <button onclick="downloadWorkoutTCXById('${runId}')" class="touch-btn px-3 py-2 sm:py-1.5 rounded-xl text-xs font-semibold bg-surface-850 hover:bg-surface-800 text-violet-200 border border-violet-500/20 transition">
-                  .TCX
-                </button>
+        card.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-bold text-sm text-white truncate">${escapeHtml(w.workoutName || 'Trénink')}</span>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-violet-500/20 text-violet-200 border border-violet-400/35 tabular-nums">${w.rating || 7}/10</span>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-fuchsia-500/15 text-fuchsia-300 border border-fuchsia-400/30 tabular-nums">+${sc.totalPoints} b</span>
+                ${adjCount > 0 ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/15 text-amber-200 border border-amber-400/30 tabular-nums">${adjCount} úprav</span>` : ''}
               </div>
+              <div class="text-xs text-violet-200/70 mt-1 tabular-nums">
+                ${dateStr} • <strong class="text-white">${distKm} km</strong> • ${formatTime(w.durationSec)} • Ø ${avgPace} /km (${avgSpeed} km/h)${w.elevationMeters ? ` • +${w.elevationMeters} m` : ''}${w.avgHR ? ` • Ø ${w.avgHR} bpm` : ''}
+              </div>
+              ${tags.length ? `<div class="flex flex-wrap gap-1 mt-1.5">${tags.map(t => `<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold bg-surface-900 border border-violet-500/20 text-fuchsia-200">${escapeHtml(t)}</span>`).join('')}</div>` : ''}
             </div>
 
-            ${isOpen ? `
-              <div class="pt-3 border-t border-violet-500/15 space-y-3 text-xs">
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] tabular-nums">
-                  <div class="bg-surface-900/90 border border-violet-500/15 rounded-xl p-2.5">
-                    <div class="text-violet-200/60">Max TF / Ø TF</div>
-                    <div class="font-bold text-rose-300 mt-0.5">${w.maxHR ? `${w.maxHR} bpm` : '--'} / ${w.avgHR ? `${w.avgHR} bpm` : '--'}</div>
-                  </div>
-                  <div class="bg-surface-900/90 border border-violet-500/15 rounded-xl p-2.5">
-                    <div class="text-violet-200/60">Počet kol / úseků</div>
-                    <div class="font-bold text-white mt-0.5">${lapsCount} kol</div>
-                  </div>
-                  <div class="bg-surface-900/90 border border-violet-500/15 rounded-xl p-2.5">
-                    <div class="text-violet-200/60">Vzorky záznamu</div>
-                    <div class="font-bold text-violet-300 mt-0.5">${recsCount} bodů</div>
-                  </div>
-                  <div class="bg-surface-900/90 border border-violet-500/15 rounded-xl p-2.5">
-                    <div class="text-violet-200/60">Úpravy za běhu</div>
-                    <div class="font-bold text-fuchsia-300 mt-0.5">${adjCount} změn</div>
-                  </div>
-                </div>
+            <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+              <button onclick="toggleHistoryDetail('${w.id}')" class="step-btn px-3 py-1.5 rounded-xl bg-surface-850 hover:bg-surface-800 text-xs font-bold text-violet-100 border border-violet-500/20">
+                ${isExpanded ? 'Skrýt detail' : 'Detail'}
+              </button>
+              <button onclick="exportHistoryFIT('${w.id}')" class="step-btn px-2.5 py-1.5 rounded-xl bg-violet-500/20 hover:bg-violet-500/35 text-xs font-bold text-violet-200 border border-violet-400/35">.FIT</button>
+              <button onclick="exportHistoryTCX('${w.id}')" class="step-btn px-2.5 py-1.5 rounded-xl bg-surface-850 hover:bg-surface-800 text-xs font-semibold text-violet-200 border border-violet-500/20">.TCX</button>
+              <button onclick="deleteHistoryItem('${w.id}')" class="step-btn px-2.5 py-1.5 rounded-xl bg-surface-850 hover:bg-rose-500/20 text-xs text-rose-400">✕</button>
+            </div>
+          </div>
 
-                <div class="space-y-1.5">
-                  <div class="text-[11px] font-semibold text-violet-200/80">Štítky únavy a pocitů:</div>
-                  <div class="flex flex-wrap gap-1.5">
-                    ${FEELING_TAGS.map(t => {
-                      const active = tags.includes(t);
-                      return `<button type="button" onclick="toggleDetailFeelingTag('${runId}', '${escapeHtml(t)}')"
-                        class="step-btn px-2.5 py-1 rounded-xl text-[11px] font-semibold transition ${
-                          active ? 'bg-fuchsia-500/25 text-fuchsia-100 border border-fuchsia-400/50' : 'bg-surface-900 text-violet-200/75 border border-violet-500/20'
-                        }">${escapeHtml(t)}</button>`;
-                    }).join('')}
-                  </div>
-                </div>
+          ${isExpanded ? `
+            <div class="pt-3 border-t border-violet-500/15 space-y-3 text-xs">
+              ${renderHistoryRunTelemetryChart(w)}
+              ${compHtml ? `<div class="bg-surface-900/90 border border-violet-500/20 rounded-xl p-3 space-y-2">${compHtml}</div>` : ''}
 
-                <div class="grid grid-cols-1 md:grid-cols-4 gap-2.5">
-                  <div>
-                    <label class="block text-[11px] font-semibold text-violet-200/80 mb-1">Hodnocení (1–10)</label>
-                    <select id="rating_${runId}" class="touch-btn w-full bg-surface-900 border border-violet-500/25 rounded-xl px-2.5 py-1.5 font-bold text-white tabular-nums">
-                      ${Array.from({ length: 10 }, (_, n) => n + 1).map(v => `<option value="${v}" ${v === rating ? 'selected' : ''}>${v} / 10</option>`).join('')}
-                    </select>
-                  </div>
-                  <div>
-                    <label class="block text-[11px] font-semibold text-violet-200 mb-1">Co to bylo za trénink</label>
-                    <input id="type_${runId}" type="text" value="${escapeHtml(w.summaryType || '')}" placeholder="Např. Intervaly / kopce / tempo"
-                      class="touch-btn w-full bg-surface-900 border border-violet-500/20 rounded-xl px-2.5 py-1.5 text-white" />
-                  </div>
-                  <div>
-                    <label class="block text-[11px] font-semibold text-emerald-300 mb-1">V čem byl dobrý</label>
-                    <input id="good_${runId}" type="text" value="${escapeHtml(w.summaryGood || '')}" placeholder="Silné stránky běhu"
-                      class="touch-btn w-full bg-surface-900 border border-violet-500/20 rounded-xl px-2.5 py-1.5 text-white" />
-                  </div>
-                  <div>
-                    <label class="block text-[11px] font-semibold text-rose-300 mb-1">V čem byl špatný</label>
-                    <input id="bad_${runId}" type="text" value="${escapeHtml(w.summaryBad || '')}" placeholder="Co šlo hůř / zlepšit"
-                      class="touch-btn w-full bg-surface-900 border border-violet-500/20 rounded-xl px-2.5 py-1.5 text-white" />
-                  </div>
-                </div>
-
-                ${adjCount > 0 ? `
-                  <div class="bg-surface-900/80 border border-violet-500/15 rounded-xl p-2.5 text-[11px] text-violet-200/80">
-                    <div class="font-semibold text-fuchsia-300 mb-1">Záznam změn rychlosti a sklonu během běhu:</div>
-                    ${w.adjustments.map(a => `<span class="inline-block mr-2 mb-1 tabular-nums">[${formatTime(a.elapsedSec)} • ${escapeHtml(a.stepName)}] ${a.kind === 'speed' ? 'Rychlost' : 'Sklon'} ${a.fromVal} → <strong>${a.toVal}</strong></span>`).join('')}
-                  </div>
-                ` : ''}
-
-                <div class="flex items-center justify-between gap-2">
-                  <button onclick="deleteSingleRun('${runId}')" class="step-btn px-3 py-1.5 rounded-xl text-xs font-semibold text-rose-300 hover:bg-rose-500/15 border border-rose-500/25 transition">
-                    Smazat tento běh
-                  </button>
-                  <button onclick="saveRetrospectiveReview('${runId}')" class="touch-btn px-4 py-2 rounded-xl text-xs font-bold bg-violet-500 hover:bg-violet-400 text-white transition">
-                    Uložit hodnocení a shrnutí
-                  </button>
+              <div class="flex flex-wrap items-center justify-between gap-2 bg-surface-900/80 rounded-xl p-2.5 border border-violet-500/15">
+                <span class="font-semibold text-violet-200">Hodnocení běhu (1–10):</span>
+                <div class="flex flex-wrap gap-1">
+                  ${Array.from({ length: 10 }, (_, k) => k + 1).map(n => `
+                    <button type="button" onclick="updateHistoryRating('${w.id}', ${n})"
+                      class="w-7 h-7 rounded-lg text-[11px] font-bold tabular-nums ${
+                        (w.rating || 7) === n ? 'bg-gradient-to-br from-violet-500 to-fuchsia-500 text-white' : 'bg-surface-950 text-violet-200/75 border border-violet-500/20'
+                      }">${n}</button>
+                  `).join('')}
                 </div>
               </div>
-            ` : ''}
-          </div>
+
+              <div class="space-y-1">
+                <div class="text-[11px] font-semibold text-violet-200/80">Štítky pocitů a únavy:</div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${FEELING_TAGS.map(tag => {
+                    const active = tags.includes(tag);
+                    return `<button type="button" onclick="toggleHistoryFeelingTag('${w.id}', '${escapeHtml(tag)}')"
+                      class="px-2.5 py-1 rounded-lg text-[11px] font-semibold ${
+                        active ? 'bg-fuchsia-500/25 text-fuchsia-100 border border-fuchsia-400/45' : 'bg-surface-900 text-violet-200/70 border border-violet-500/15'
+                      }">${escapeHtml(tag)}</button>`;
+                  }).join('')}
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+                <div>
+                  <label class="block text-[11px] font-semibold text-violet-200 mb-1">Co to bylo za trénink</label>
+                  <textarea rows="2" onchange="updateHistoryField('${w.id}', 'summaryType', this.value)"
+                    class="w-full bg-surface-900 border border-violet-500/20 rounded-xl p-2 text-white focus:outline-none">${escapeHtml(w.summaryType || '')}</textarea>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-emerald-300 mb-1">V čem byl dobrý</label>
+                  <textarea rows="2" onchange="updateHistoryField('${w.id}', 'summaryGood', this.value)"
+                    class="w-full bg-surface-900 border border-violet-500/20 rounded-xl p-2 text-white focus:outline-none">${escapeHtml(w.summaryGood || '')}</textarea>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-rose-300 mb-1">V čem byl špatný / co zlepšit</label>
+                  <textarea rows="2" onchange="updateHistoryField('${w.id}', 'summaryBad', this.value)"
+                    class="w-full bg-surface-900 border border-violet-500/20 rounded-xl p-2 text-white focus:outline-none">${escapeHtml(w.summaryBad || '')}</textarea>
+                </div>
+              </div>
+
+              ${Array.isArray(w.adjustments) && w.adjustments.length ? `
+                <div class="bg-surface-900/75 border border-violet-500/15 rounded-xl p-2.5 space-y-1">
+                  <div class="font-semibold text-fuchsia-300 text-[11px]">Úpravy rychlosti a sklonu během běhu (${w.adjustments.length}):</div>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${w.adjustments.map(a => `<span class="px-2 py-0.5 rounded bg-surface-950 border border-violet-500/15 text-[11px] text-violet-100 tabular-nums">${formatTime(a.elapsedSec)} (${escapeHtml(a.stepName)}): ${a.kind === 'speed' ? 'Rychlost' : 'Sklon'} ${a.fromVal} → <strong>${a.toVal}</strong>${a.kind === 'speed' ? ' km/h' : ' %'}</span>`).join('')}
+                  </div>
+                </div>` : ''}
+
+              ${Array.isArray(w.laps) && w.laps.length ? `
+                <div class="bg-surface-900/75 border border-violet-500/15 rounded-xl p-2.5 space-y-1.5">
+                  <div class="font-semibold text-violet-200 text-[11px]">Úseky / kola (${w.laps.length}):</div>
+                  <div class="max-h-40 overflow-y-auto divide-y divide-violet-500/10 text-[11px] tabular-nums">
+                    ${w.laps.map(lp => `<div class="py-1 flex items-center justify-between gap-2">
+                      <span class="truncate text-white">${lp.lapIndex}. ${escapeHtml(lp.stepName)}</span>
+                      <span class="shrink-0 text-violet-200/75">${formatTime(lp.durationSec)} • ${((lp.distanceMeters || 0) / 1000).toFixed(2)} km${lp.avgHR ? ` • Ø ${lp.avgHR} bpm` : ''}</span>
+                    </div>`).join('')}
+                  </div>
+                </div>` : ''}
+            </div>
+          ` : ''}
         `;
-      }).join('');
+        container.appendChild(card);
+      });
     }
 
-    function downloadWorkoutTCXById(runId) {
-      const w = workoutHistory.find(item => item.id === runId) || workoutHistory[0];
-      if (!w) return;
-      const trackpoints = (w.records || []).map(r => `
-        <Trackpoint>
-          <Time>${r.t}</Time>
-          <AltitudeMeters>${(200 + Number(r.e || 0)).toFixed(1)}</AltitudeMeters>
-          <DistanceMeters>${Number(r.d || 0).toFixed(2)}</DistanceMeters>
-          ${r.hr ? `<HeartRateBpm><Value>${r.hr}</Value></HeartRateBpm>` : ''}
-          <Extensions><TPX xmlns="http://www.garmin.com/xmlschemas/ActivityExtension/v2"><Speed>${(Number(r.s || 0) / 3.6).toFixed(3)}</Speed></TPX></Extensions>
-        </Trackpoint>`).join('');
-      const tcx = `<?xml version="1.0" encoding="UTF-8"?>
-<TrainingCenterDatabase xmlns="http://www.garmin.com/xmlschemas/TrainingCenterDatabase/v2">
-  <Activities><Activity Sport="Running"><Id>${w.dateIso}</Id>
-    <Lap StartTime="${w.dateIso}">
-      <TotalTimeSeconds>${w.durationSec}</TotalTimeSeconds>
-      <DistanceMeters>${w.distanceMeters}</DistanceMeters>
-      <Calories>${Math.round((w.distanceMeters / 1000) * 65)}</Calories>
-      <Intensity>Active</Intensity><TriggerMethod>Manual</TriggerMethod>
-      <Track>${trackpoints}</Track>
-    </Lap>
-  </Activity></Activities>
-</TrainingCenterDatabase>`;
-      triggerDownload(new Blob([tcx], { type: 'application/vnd.garmin.tcx+xml' }), `stridepulse_${w.dateIso.slice(0, 10)}.tcx`);
+    function exportAllBackupJSON() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        app: 'Treadly',
+        style: currentVisualStyle,
+        profile: userProfile,
+        activePlanName,
+        plan: planItems,
+        savedWorkouts,
+        history: workoutHistory
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `treadly-zaloha-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
-    function fitCRC(uint8Arr) {
-      const crcTable = [
-        0x0000, 0xCC01, 0xD801, 0x1400, 0xF001, 0x3C00, 0x2800, 0xE401,
-        0xA001, 0x6C00, 0x7800, 0xB401, 0x5000, 0x9C01, 0x8801, 0x4400
-      ];
+    /* Generování a export .FIT a .TCX ze záznamu historie */
+    const FIT_EPOCH_MS = Date.UTC(1989, 11, 31, 0, 0, 0);
+    function toFitTimestamp(dateObj) { return Math.max(0, Math.floor((dateObj.getTime() - FIT_EPOCH_MS) / 1000)); }
+    function crc16Fit(bytes) {
+      const table = [0x0000, 0xCC01, 0xD801, 0x1400, 0xF001, 0x3C00, 0x2800, 0xE401, 0xA001, 0x6C00, 0x7800, 0xB401, 0x5000, 0x9C01, 0x8801, 0x4400];
       let crc = 0;
-      for (let i = 0; i < uint8Arr.length; i++) {
-        const byte = uint8Arr[i];
-        let tmp = crcTable[crc & 0xF];
-        crc = ((crc >> 4) & 0x0FFF) ^ tmp ^ crcTable[byte & 0xF];
-        tmp = crcTable[crc & 0xF];
-        crc = ((crc >> 4) & 0x0FFF) ^ tmp ^ crcTable[(byte >> 4) & 0xF];
+      for (let i = 0; i < bytes.length; i++) {
+        const byte = bytes[i];
+        let tmp = table[crc & 0xF];
+        crc = (crc >> 4) & 0x0FFF;
+        crc = crc ^ tmp ^ table[byte & 0xF];
+        tmp = table[crc & 0xF];
+        crc = (crc >> 4) & 0x0FFF;
+        crc = crc ^ tmp ^ table[(byte >> 4) & 0xF];
       }
       return crc;
     }
 
-    function downloadWorkoutFITById(runId) {
-      const w = workoutHistory.find(item => item.id === runId) || workoutHistory[0];
-      if (!w) return;
-      const fitEpochMs = Date.UTC(1989, 11, 31, 0, 0, 0);
-      const toFitTs = (iso) => Math.max(0, Math.round((new Date(iso).getTime() - fitEpochMs) / 1000));
-      const bytes = [];
-      const pushU8 = (v) => bytes.push(v & 0xff);
-      const pushU16 = (v) => { const val = Math.max(0, Math.min(0xffff, Math.round(v))); bytes.push(val & 0xff, (val >> 8) & 0xff); };
-      const pushU32 = (v) => { const val = Math.max(0, Math.min(0xffffffff, Math.round(v))); bytes.push(val & 0xff, (val >> 8) & 0xff, (val >> 16) & 0xff, (val >> 24) & 0xff); };
-      const pushDef = (localNum, globalMesgNum, fieldDefs) => {
-        pushU8(0x40 | (localNum & 0x0f)); pushU8(0x00); pushU8(0x00); pushU16(globalMesgNum); pushU8(fieldDefs.length);
-        for (const [fNum, size, baseType] of fieldDefs) { pushU8(fNum); pushU8(size); pushU8(baseType); }
-      };
+    class FitBuilder {
+      constructor() { this.chunks = []; }
+      pushByte(b) { this.chunks.push(b & 0xff); }
+      pushBytes(arr) { for (const b of arr) this.pushByte(b); }
+      pushUint16(v) { this.pushByte(v & 0xff); this.pushByte((v >> 8) & 0xff); }
+      pushUint32(v) { this.pushByte(v & 0xff); this.pushByte((v >> 8) & 0xff); this.pushByte((v >> 16) & 0xff); this.pushByte((v >> 24) & 0xff); }
+      writeDefinition(localNum, globalMesgNum, fields) {
+        this.pushByte(0x40 | (localNum & 0x0f));
+        this.pushByte(0x00); this.pushByte(0x00);
+        this.pushUint16(globalMesgNum);
+        this.pushByte(fields.length);
+        for (const f of fields) { this.pushByte(f.num); this.pushByte(f.size); this.pushByte(f.baseType); }
+      }
+      writeRecordHeader(localNum) { this.pushByte(localNum & 0x0f); }
+      toUint8Array() {
+        const dataBytes = new Uint8Array(this.chunks);
+        const header = new Uint8Array(14);
+        header[0] = 14; header[1] = 0x20; header[2] = 0x84; header[3] = 0x08;
+        header[4] = dataBytes.length & 0xff; header[5] = (dataBytes.length >> 8) & 0xff;
+        header[6] = (dataBytes.length >> 16) & 0xff; header[7] = (dataBytes.length >> 24) & 0xff;
+        header[8] = 46; header[9] = 70; header[10] = 73; header[11] = 84;
+        const hCrc = crc16Fit(header.subarray(0, 12));
+        header[12] = hCrc & 0xff; header[13] = (hCrc >> 8) & 0xff;
+        const full = new Uint8Array(14 + dataBytes.length + 2);
+        full.set(header, 0); full.set(dataBytes, 14);
+        const combinedForCrc = new Uint8Array(14 + dataBytes.length);
+        combinedForCrc.set(header, 0); combinedForCrc.set(dataBytes, 14);
+        const fCrc = crc16Fit(combinedForCrc);
+        full[full.length - 2] = fCrc & 0xff; full[full.length - 1] = (fCrc >> 8) & 0xff;
+        return full;
+      }
+    }
 
-      const records = Array.isArray(w.records) ? w.records : [];
-      const startTs = toFitTs(w.dateIso);
-      const elapsedSec = Math.max(1, Math.round(w.durationSec || 1));
-      const totalDistM = Math.max(0, Number(w.distanceMeters || 0));
-      const totalElevM = Math.max(0, Number(w.elevationMeters || 0));
-      const avgSpeedMs = totalDistM / elapsedSec;
-      const maxSpeedMs = records.reduce((acc, r) => Math.max(acc, Math.max(0, Number(r.s || 0) / 3.6)), avgSpeedMs);
-      const validHrs = records.map(r => r.hr).filter(h => typeof h === 'number' && Number.isFinite(h) && h >= 1 && h <= 254).map(h => Math.round(h));
-      const avgHr = typeof w.avgHR === 'number' ? Math.round(w.avgHR) : (validHrs.length ? Math.round(validHrs.reduce((a, b) => a + b, 0) / validHrs.length) : 0xff);
-      const maxHr = typeof w.maxHR === 'number' ? Math.round(w.maxHR) : (validHrs.length ? Math.max(...validHrs) : 0xff);
+    function buildFitFromRunRecord(w) {
+      const startDate = new Date(w.dateIso);
+      const startTs = toFitTimestamp(startDate);
+      const totalElapsedSec = Math.max(1, Number(w.durationSec || 1));
+      const endTs = startTs + totalElapsedSec;
+      const distM = Math.max(0, Number(w.distanceMeters || 0));
+      const elevM = Math.max(0, Number(w.elevationMeters || 0));
+      const avgSpeedMs = distM / totalElapsedSec;
 
-      pushDef(0, 0, [[0, 1, 0x00], [1, 2, 0x84], [2, 2, 0x84], [4, 4, 0x86]]);
-      pushU8(0x00); pushU8(4); pushU16(1); pushU16(1); pushU32(startTs);
-
-      pushDef(1, 20, [[253, 4, 0x86], [5, 4, 0x86], [6, 2, 0x84], [2, 2, 0x84], [3, 1, 0x02]]);
-      let prevTs = startTs;
-      records.forEach((r, idx) => {
-        let ts = Math.max(prevTs, toFitTs(r.t));
-        if (idx > 0 && ts === prevTs) ts = prevTs + 1;
-        prevTs = ts;
-        pushU8(0x01); pushU32(ts);
-        pushU32(Math.max(0, Math.round(Number(r.d || 0) * 100)));
-        pushU16(Math.max(0, Math.min(65534, Math.round((Number(r.s || 0) / 3.6) * 1000))));
-        pushU16(Math.max(0, Math.min(65534, Math.round((200 + Number(r.e || 0) + 500) * 5))));
-        pushU8(typeof r.hr === 'number' && r.hr >= 1 && r.hr <= 254 ? Math.round(r.hr) : 0xff);
-      });
-
-      const rawLaps = (Array.isArray(w.laps) && w.laps.length > 0) ? w.laps : [{
-        startTimeIso: w.dateIso, endTimeIso: new Date(new Date(w.dateIso).getTime() + elapsedSec * 1000).toISOString(),
-        durationSec: elapsedSec, distanceMeters: totalDistM, elevationMeters: totalElevM, avgSpeedMs, maxSpeedMs,
-        avgHR: avgHr === 0xff ? null : avgHr, maxHR: maxHr === 0xff ? null : maxHr
+      const rawRecs = Array.isArray(w.records) && w.records.length > 0 ? w.records : [{
+        t: startDate.toISOString(),
+        s: avgSpeedMs * 3.6,
+        i: 0,
+        d: distM,
+        e: elevM,
+        hr: w.avgHR || null
       }];
 
-      pushDef(2, 19, [[253, 4, 0x86], [2, 4, 0x86], [7, 4, 0x86], [8, 4, 0x86], [9, 4, 0x86], [13, 2, 0x84], [14, 2, 0x84], [22, 2, 0x84], [15, 1, 0x02], [16, 1, 0x02], [0, 1, 0x00], [1, 1, 0x00], [25, 1, 0x00]]);
-      let lapCursorTs = startTs;
-      rawLaps.forEach(lp => {
-        const lDurSec = Math.max(1, Math.round(lp.durationSec || 1));
-        const lStartTs = Math.max(lapCursorTs, lp.startTimeIso ? toFitTs(lp.startTimeIso) : lapCursorTs);
-        const lEndTs = Math.max(lStartTs + 1, lp.endTimeIso ? toFitTs(lp.endTimeIso) : (lStartTs + lDurSec));
-        lapCursorTs = lEndTs;
-        pushU8(0x02); pushU32(lEndTs); pushU32(lStartTs); pushU32(lDurSec * 1000); pushU32(lDurSec * 1000);
-        pushU32(Math.round(Math.max(0, Number(lp.distanceMeters || 0)) * 100));
-        pushU16(Math.round((typeof lp.avgSpeedMs === 'number' ? lp.avgSpeedMs : avgSpeedMs) * 1000));
-        pushU16(Math.round((typeof lp.maxSpeedMs === 'number' ? lp.maxSpeedMs : maxSpeedMs) * 1000));
-        pushU16(Math.round(Math.max(0, Number(lp.elevationMeters || 0))));
-        pushU8(typeof lp.avgHR === 'number' ? Math.round(lp.avgHR) : avgHr);
-        pushU8(typeof lp.maxHR === 'number' ? Math.round(lp.maxHR) : maxHr);
-        pushU8(9); pushU8(1); pushU8(1);
+      const validHrs = rawRecs.map(r => r.hr).filter(h => typeof h === 'number' && h > 0);
+      const avgHr = validHrs.length ? Math.round(validHrs.reduce((a, b) => a + b, 0) / validHrs.length) : (w.avgHR || 0xff);
+      const maxHr = validHrs.length ? Math.max(...validHrs) : (w.maxHR || 0xff);
+      const maxSpeedMs = rawRecs.reduce((m, r) => Math.max(m, (r.s || 0) / 3.6), avgSpeedMs);
+
+      const b = new FitBuilder();
+      b.writeDefinition(0, 0, [{ num: 0, size: 1, baseType: 0x00 }, { num: 1, size: 1, baseType: 0x00 }, { num: 2, size: 2, baseType: 0x84 }, { num: 3, size: 4, baseType: 0x86 }, { num: 4, size: 4, baseType: 0x86 }]);
+      b.writeRecordHeader(0); b.pushByte(4); b.pushByte(1); b.pushUint16(1); b.pushUint32(startTs); b.pushUint32(1);
+
+      b.writeDefinition(1, 20, [{ num: 253, size: 4, baseType: 0x86 }, { num: 5, size: 4, baseType: 0x86 }, { num: 6, size: 2, baseType: 0x84 }, { num: 3, size: 1, baseType: 0x02 }]);
+      rawRecs.forEach((r, idx) => {
+        const rDate = r.t ? new Date(r.t) : new Date(startDate.getTime() + idx * 1000);
+        const rTs = Math.max(startTs, toFitTimestamp(rDate));
+        const rDistMm = Math.max(0, Math.round((r.d ?? ((distM / rawRecs.length) * (idx + 1))) * 100));
+        const rSpeedMmS = Math.max(0, Math.round(((r.s ?? (avgSpeedMs * 3.6)) / 3.6) * 1000));
+        const rHrByte = (typeof r.hr === 'number' && r.hr > 0 && r.hr < 255) ? r.hr : 0xff;
+        b.writeRecordHeader(1); b.pushUint32(rTs); b.pushUint32(rDistMm); b.pushUint16(rSpeedMmS); b.pushByte(rHrByte);
       });
 
-      const sessionEndTs = Math.max(startTs + elapsedSec, prevTs, lapCursorTs);
-      pushDef(3, 18, [[253, 4, 0x86], [2, 4, 0x86], [7, 4, 0x86], [8, 4, 0x86], [9, 4, 0x86], [14, 2, 0x84], [15, 2, 0x84], [22, 2, 0x84], [26, 2, 0x84], [5, 1, 0x00], [6, 1, 0x00], [16, 1, 0x02], [17, 1, 0x02], [0, 1, 0x00], [1, 1, 0x00]]);
-      pushU8(0x03); pushU32(sessionEndTs); pushU32(startTs); pushU32(elapsedSec * 1000); pushU32(elapsedSec * 1000);
-      pushU32(Math.round(totalDistM * 100)); pushU16(Math.round(avgSpeedMs * 1000)); pushU16(Math.round(maxSpeedMs * 1000));
-      pushU16(Math.round(totalElevM)); pushU16(rawLaps.length); pushU8(1); pushU8(1); pushU8(avgHr); pushU8(maxHr); pushU8(24); pushU8(1);
+      const laps = Array.isArray(w.laps) && w.laps.length > 0 ? w.laps : [{
+        startTimeIso: startDate.toISOString(),
+        durationSec: totalElapsedSec,
+        distanceMeters: distM,
+        elevationMeters: elevM,
+        avgSpeedMs,
+        maxSpeedMs,
+        avgHR: w.avgHR || null,
+        maxHR: w.maxHR || null
+      }];
 
-      pushDef(4, 34, [[253, 4, 0x86], [0, 4, 0x86], [1, 2, 0x84], [2, 1, 0x00], [3, 1, 0x00], [4, 1, 0x00]]);
-      pushU8(0x04); pushU32(sessionEndTs); pushU32(elapsedSec * 1000); pushU16(1); pushU8(0); pushU8(26); pushU8(1);
+      b.writeDefinition(2, 19, [{ num: 253, size: 4, baseType: 0x86 }, { num: 2, size: 4, baseType: 0x86 }, { num: 7, size: 4, baseType: 0x86 }, { num: 8, size: 4, baseType: 0x86 }, { num: 9, size: 4, baseType: 0x86 }, { num: 13, size: 2, baseType: 0x84 }, { num: 14, size: 2, baseType: 0x84 }, { num: 15, size: 1, baseType: 0x02 }, { num: 16, size: 1, baseType: 0x02 }, { num: 25, size: 2, baseType: 0x84 }, { num: 26, size: 2, baseType: 0x84 }, { num: 24, size: 1, baseType: 0x00 }, { num: 0, size: 1, baseType: 0x00 }]);
+      laps.forEach(lp => {
+        const lpStart = toFitTimestamp(new Date(lp.startTimeIso || startDate.toISOString()));
+        const lpDur = Math.max(1, Number(lp.durationSec || 1));
+        b.writeRecordHeader(2);
+        b.pushUint32(lpStart + lpDur); b.pushUint32(lpStart);
+        b.pushUint32(Math.max(0, Math.round((lp.distanceMeters || 0) * 100)));
+        b.pushUint32(lpDur * 1000); b.pushUint32(lpDur * 1000);
+        b.pushUint16(Math.max(0, Math.round((lp.avgSpeedMs || avgSpeedMs) * 1000)));
+        b.pushUint16(Math.max(0, Math.round((lp.maxSpeedMs || maxSpeedMs) * 1000)));
+        b.pushByte(lp.avgHR ? lp.avgHR : 0xff); b.pushByte(lp.maxHR ? lp.maxHR : 0xff);
+        b.pushUint16(0xffff); b.pushUint16(Math.max(0, Math.round(lp.elevationMeters || 0)));
+        b.pushByte(1); b.pushByte(0);
+      });
 
-      const dataBytes = new Uint8Array(bytes), dataSize = dataBytes.length, header = new Uint8Array(14);
-      header[0] = 14; header[1] = 0x20; header[2] = 0x54; header[3] = 0x08;
-      header[4] = dataSize & 0xff; header[5] = (dataSize >> 8) & 0xff; header[6] = (dataSize >> 16) & 0xff; header[7] = (dataSize >> 24) & 0xff;
-      header[8] = 0x2e; header[9] = 0x46; header[10] = 0x49; header[11] = 0x54;
-      const headerCrc = fitCRC(header.subarray(0, 12));
-      header[12] = headerCrc & 0xff; header[13] = (headerCrc >> 8) & 0xff;
+      b.writeDefinition(3, 18, [{ num: 253, size: 4, baseType: 0x86 }, { num: 2, size: 4, baseType: 0x86 }, { num: 7, size: 4, baseType: 0x86 }, { num: 8, size: 4, baseType: 0x86 }, { num: 9, size: 4, baseType: 0x86 }, { num: 14, size: 2, baseType: 0x84 }, { num: 15, size: 2, baseType: 0x84 }, { num: 16, size: 1, baseType: 0x02 }, { num: 17, size: 1, baseType: 0x02 }, { num: 22, size: 2, baseType: 0x84 }, { num: 23, size: 2, baseType: 0x84 }, { num: 5, size: 1, baseType: 0x00 }, { num: 6, size: 1, baseType: 0x00 }]);
+      b.writeRecordHeader(3);
+      b.pushUint32(endTs); b.pushUint32(startTs);
+      b.pushUint32(Math.max(0, Math.round(distM * 100)));
+      b.pushUint32(totalElapsedSec * 1000); b.pushUint32(totalElapsedSec * 1000);
+      b.pushUint16(Math.max(0, Math.round(avgSpeedMs * 1000)));
+      b.pushUint16(Math.max(0, Math.round(maxSpeedMs * 1000)));
+      b.pushByte(avgHr); b.pushByte(maxHr);
+      b.pushUint16(0xffff); b.pushUint16(Math.max(0, Math.round(elevM)));
+      b.pushByte(4); b.pushByte(1);
 
-      const fileCrc = fitCRC(dataBytes);
-      const fullFile = new Uint8Array(header.length + dataBytes.length + 2);
-      fullFile.set(header, 0); fullFile.set(dataBytes, header.length);
-      fullFile[header.length + dataBytes.length] = fileCrc & 0xff;
-      fullFile[header.length + dataBytes.length + 1] = (fileCrc >> 8) & 0xff;
+      b.writeDefinition(4, 34, [{ num: 253, size: 4, baseType: 0x86 }, { num: 3, size: 4, baseType: 0x86 }, { num: 4, size: 2, baseType: 0x84 }, { num: 5, size: 2, baseType: 0x84 }]);
+      b.writeRecordHeader(4); b.pushUint32(endTs); b.pushUint32(startTs); b.pushUint16(0); b.pushUint16(laps.length);
 
-      triggerDownload(new Blob([fullFile], { type: 'application/octet-stream' }), `stridepulse_${w.dateIso.slice(0, 10)}.fit`);
+      return b.toUint8Array();
+    }
+
+    function buildTcxFromRunRecord(w) {
+      const startIso = new Date(w.dateIso).toISOString();
+      const totalSec = Math.max(1, Number(w.durationSec || 1));
+      const totalDistM = Math.max(0, Number(w.distanceMeters || 0));
+      const recs = Array.isArray(w.records) && w.records.length > 0 ? w.records : [{
+        t: startIso, d: totalDistM, s: ((totalDistM / totalSec) * 3.6), hr: w.avgHR || null
+      }];
+      const trackpointsXml = recs.map((r, idx) => {
+        const ptTime = r.t ? new Date(r.t).toISOString() : new Date(new Date(startIso).getTime() + idx * 1000).toISOString();
+        const ptDist = Math.max(0, Number(r.d ?? ((totalDistM / recs.length) * (idx + 1)))).toFixed(2);
+        const speedMs = Math.max(0, Number(r.s || 0) / 3.6).toFixed(2);
+        const hrXml = (typeof r.hr === 'number' && r.hr > 0) ? `\n            <HeartRateBpm><Value>${Math.round(r.hr)}</Value></HeartRateBpm>` : '';
+        return `          <Trackpoint>\n            <Time>${ptTime}</Time>\n            <DistanceMeters>${ptDist}</DistanceMeters>${hrXml}\n            <Extensions><TPX xmlns="http://www.garmin.com/xmlschemas/ActivityExtension/v2"><Speed>${speedMs}</Speed></TPX></Extensions>\n          </Trackpoint>`;
+      }).join('\n');
+      return `<?xml version="1.0" encoding="UTF-8"?>\n<TrainingCenterDatabase xmlns="http://www.garmin.com/xmlschemas/TrainingCenterDatabase/v2">\n  <Activities>\n    <Activity Sport="Running">\n      <Id>${startIso}</Id>\n      <Lap StartTime="${startIso}">\n        <TotalTimeSeconds>${totalSec}</TotalTimeSeconds>\n        <DistanceMeters>${totalDistM.toFixed(2)}</DistanceMeters>\n        <Calories>0</Calories>\n        <Intensity>Active</Intensity>\n        <TriggerMethod>Manual</TriggerMethod>\n        <Track>\n${trackpointsXml}\n        </Track>\n      </Lap>\n    </Activity>\n  </Activities>\n</TrainingCenterDatabase>`;
+    }
+
+    function triggerDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
+
+    function exportHistoryFIT(id) {
+      const w = workoutHistory.find(x => x.id === id);
+      if (!w) return;
+      const fitBytes = buildFitFromRunRecord(w);
+      triggerDownload(new Blob([fitBytes], { type: 'application/octet-stream' }), `treadly-${new Date(w.dateIso).toISOString().slice(0, 10)}.fit`);
+    }
+
+    function exportHistoryTCX(id) {
+      const w = workoutHistory.find(x => x.id === id);
+      if (!w) return;
+      const tcxXml = buildTcxFromRunRecord(w);
+      triggerDownload(new Blob([tcxXml], { type: 'application/vnd.garmin.tcx+xml' }), `treadly-${new Date(w.dateIso).toISOString().slice(0, 10)}.tcx`);
     }
 
     function exportPostRunFIT() {
-      if (lastCompletedWorkoutId) downloadWorkoutFITById(lastCompletedWorkoutId);
-      else if (workoutHistory[0]) downloadWorkoutFITById(workoutHistory[0].id);
+      if (!lastCompletedWorkoutId) return;
+      exportHistoryFIT(lastCompletedWorkoutId);
     }
 
     function exportPostRunTCX() {
-      if (lastCompletedWorkoutId) downloadWorkoutTCXById(lastCompletedWorkoutId);
-      else if (workoutHistory[0]) downloadWorkoutTCXById(workoutHistory[0].id);
+      if (!lastCompletedWorkoutId) return;
+      exportHistoryTCX(lastCompletedWorkoutId);
     }
 
     document.addEventListener('visibilitychange', async () => {
       if (document.visibilityState === 'visible') {
-        ensureAudioContext();
-        if (runState.status === 'running' && runState.lastTickWallMs) {
-          const missedSec = Math.floor((Date.now() - runState.lastTickWallMs) / 1000);
-          if (missedSec > 1 && missedSec < 600) {
-            for (let i = 0; i < missedSec - 1; i++) {
-              if (runState.status !== 'running') break;
-              tickSecond();
+        if (runState.status === 'running') {
+          if (wakeLockDesired) await requestWakeLock();
+          if (runState.lastTickWallMs) {
+            const missedSec = Math.floor((Date.now() - runState.lastTickWallMs) / 1000);
+            if (missedSec > 1 && missedSec < 7200) {
+              for (let i = 0; i < missedSec - 1; i++) {
+                if (runState.status !== 'running') break;
+                tickSecond();
+              }
             }
           }
           runState.lastTickWallMs = Date.now();
+          updateTelemetryDisplay();
         }
-        if (wakeLockDesired && runState.status === 'running') {
-          await requestWakeLock();
-        }
+      } else if (runState.status !== 'idle') {
+        saveLiveRunBackup();
       }
     });
 
-    window.addEventListener('DOMContentLoaded', () => {
-      const d = new Date();
+    window.addEventListener('beforeunload', () => {
+      if (runState.status !== 'idle') saveLiveRunBackup();
+    });
+
+    (function initApp() {
+      const now = new Date();
       const dateEl = document.getElementById('headerDate');
       if (dateEl) {
-        dateEl.textContent = d.toLocaleDateString('cs-CZ', { weekday: 'long', day: 'numeric', month: 'long' });
+        dateEl.textContent = now.toLocaleDateString('cs-CZ', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
       }
-      if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      }
+      applyVisualStyleDom(currentVisualStyle);
       syncProfileInputs();
-      refreshIdleSummaryAndChart();
-      renderRecommendations();
-      renderWeeklyOverview();
-      renderPerformanceScoreboard();
-      renderHistory();
       renderSavedWorkouts();
       renderPlanEditor();
+      renderInteractivePlanChart();
       updatePlanSummary();
+      refreshIdleSummaryAndChart();
+      renderWeeklyOverview();
+      renderRecommendations();
+      renderPerformanceScoreboard();
+      renderHistory();
       initSwipeGestures();
-      updateWakeLockUI();
-    });
+      checkInterruptedRunBackup();
+    })();
   </script>
 </body>
 </html>
