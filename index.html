@@ -4666,6 +4666,16 @@
       initSwipeGestures();
       checkInterruptedRunBackup();
     })();
+    <!-- Těsně před zavírací </script> na konci index.html -->
+<script>
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js', { scope: './' }).catch((err) => {
+        console.warn('Registrace Service Workeru selhala:', err);
+      });
+    });
+  }
+</script>
   </script>
 </body>
 </html>
