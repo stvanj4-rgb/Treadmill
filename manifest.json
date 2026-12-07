@@ -1,6 +1,6 @@
 {
-  "name": "StridePulse — FTMS Běžecký Pás",
-  "short_name": "StridePulse",
+  "name": "Treadly — FTMS Běžecký Pás",
+  "short_name": "Treadly",
   "description": "PWA pro řízení běžeckého pásu přes Bluetooth FTMS, tepový snímač, tréninkové plány, profil s doporučeními, historii a .FIT/.TCX export.",
   "start_url": "./index.html",
   "scope": "./",
