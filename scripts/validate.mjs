@@ -192,7 +192,7 @@ check('Treadly Calibration Lab computes reference factors without changing saved
 
 check('Treadly Labs navigation groups mobile tools into accessible sections', () => {
   const nav = read('treadly-labs-navigation.js');
-  for (const feature of ['<details', 'aria-label', 'scrollIntoView', 'treadlyArsenalRoot', 'treadlyCalibrationRoot']) {
+  for (const feature of ['createElement(\'details\')', 'aria-label', 'scrollIntoView', 'treadlyArsenalRoot', 'treadlyCalibrationRoot']) {
     if (!nav.includes(feature)) throw new Error('Missing labs navigation feature: ' + feature);
   }
   if (!html.includes('treadly-labs-navigation.js')) throw new Error('Labs navigation script is not loaded');
