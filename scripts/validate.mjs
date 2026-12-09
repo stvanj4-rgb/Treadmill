@@ -11,7 +11,7 @@ const check = (label, fn) => {
 const html = read('index.html');
 const roadmap = read('TREADLY-1000-UPGRADES.md');
 
-check('FTMS incline parser decodes the Inclination flag and skips Total Energy correctly', () => {
+check('FTMS incline parser decodes Inclination, signed values and Total Energy correctly', () => {
   const match = html.match(/function parseFTMSTreadmillData\(value\) \{[\s\S]*?\n    \}/);
   if (!match) throw new Error('FTMS parser not found');
   const parse = vm.runInNewContext('(' + match[0] + ')');
@@ -73,7 +73,7 @@ for (const file of ['treadly-hq.css', 'treadly-experience.css', 'treadly-redesig
   check(file + ' has balanced braces', () => {
     const css = read(file)
       .replace(/\/\*[\s\S]*?\*\//g, '')
-      .replace(/"(?:\.|[^"\])*"|'(?:\.|[^'\])*'/g, '');
+      .replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g, '');
     let depth = 0;
     for (const char of css) {
       if (char === '{') depth++;
@@ -86,7 +86,7 @@ for (const file of ['treadly-hq.css', 'treadly-experience.css', 'treadly-redesig
   });
 }
 
-check('index references all app assets', () => {
+check('index references all app scripts and existing stylesheets', () => {
   for (const asset of ['treadly-hq.css', 'treadly-experience.css', 'treadly-redesign.css', 'treadly-hq.js', 'treadly-experience.js', 'treadly-redesign.js', 'treadly-next.js']) {
     if (!html.includes(asset)) throw new Error('Missing reference: ' + asset);
   }
