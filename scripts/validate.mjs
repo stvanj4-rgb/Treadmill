@@ -9,9 +9,10 @@ const check = (label, fn) => {
 };
 
 const html = read('index.html');
+const roadmap = read('TREADLY-1000-UPGRADES.md');
 
 check('FTMS incline parser decodes the Inclination flag and skips Total Energy correctly', () => {
-  const match = html.match(/function parseFTMSTreadmillData\\(value\\) \\{[\\s\\S]*?\\n    \\}/);
+  const match = html.match(/function parseFTMSTreadmillData\(value\) \{[\s\S]*?\n    \}/);
   if (!match) throw new Error('FTMS parser not found');
   const parse = vm.runInNewContext('(' + match[0] + ')');
   const view = bytes => new DataView(Uint8Array.from(bytes).buffer);
@@ -25,7 +26,12 @@ check('FTMS incline parser decodes the Inclination flag and skips Total Energy c
 });
 
 check('FIT export includes the standard Record.grade field', () => {
-  if (!/b\\.writeDefinition\\(1,20,\\[[^\\]]*num:9,size:2,baseType:0x84/.test(html)) throw new Error('FIT grade field 9 is missing');
+  if (!/b\.writeDefinition\(1,20,\[[^\]]*num:9,size:2,baseType:0x84/.test(html)) throw new Error('FIT grade field 9 is missing');
+});
+
+check('1000-upgrade roadmap contains exactly 1000 numbered ideas', () => {
+  const count = [...roadmap.matchAll(/^\\d+\\. /gm)].length;
+  if (count !== 1000) throw new Error('Expected 1000 ideas, found ' + count);
 });
 
 check('manifest.json is valid JSON', () => {
@@ -63,7 +69,7 @@ for (const file of ['treadly-hq.css', 'treadly-experience.css', 'treadly-redesig
   check(file + ' has balanced braces', () => {
     const css = read(file)
       .replace(/\/\*[\s\S]*?\*\//g, '')
-      .replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g, '');
+      .replace(/"(?:\.|[^"\])*"|'(?:\.|[^'\])*'/g, '');
     let depth = 0;
     for (const char of css) {
       if (char === '{') depth++;
