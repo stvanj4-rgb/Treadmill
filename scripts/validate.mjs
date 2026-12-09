@@ -30,7 +30,7 @@ check('FIT export includes the standard Record.grade field', () => {
 });
 
 check('1000-upgrade roadmap contains exactly 1000 numbered ideas', () => {
-  const count = [...roadmap.matchAll(/^\\d+\\. /gm)].length;
+  const count = [...roadmap.matchAll(/^\d+\\. /gm)].length;
   if (count !== 1000) throw new Error('Expected 1000 ideas, found ' + count);
 });
 
