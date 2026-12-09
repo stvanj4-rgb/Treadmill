@@ -50,7 +50,7 @@
     const run = $('activeRunSection');
     if(run && !$('tlxRunAssist')){
       const assist=document.createElement('section'); assist.id='tlxRunAssist'; assist.className='tlx-run-assist';
-      assist.innerHTML='<div id="tlxGhost"></div><div id="tlxInterval"></div><div id="tlxChallenge"></div>';
+      assist.innerHTML='<div class="tlx-active-mode-switcher" aria-label="Přepnout režim">'+MODES.map(m=>'<button type="button" data-mode="'+m.id+'">'+m.icon+' '+m.name+'</button>').join('')+'</div><div id="tlxPaceCoach"></div><div id="tlxGhost"></div><div id="tlxInterval"></div><div id="tlxChallenge"></div>'; assist.querySelectorAll('[data-mode]').forEach(btn=>btn.addEventListener('click',()=>setMode(btn.dataset.mode)));
       run.insertBefore(assist,run.firstChild.nextSibling);
     }
     const statIds={speed:'liveSpeed',incline:'liveIncline',hr:'liveHR',elapsed:'liveElapsed',distance:'liveDistance',elevation:'liveElevation'};
@@ -63,7 +63,7 @@
     if(!MODES.some(m=>m.id===id)) return;
     settings.mode=id; persist();
     document.documentElement.dataset.treadlyMode=id;
-    document.querySelectorAll('.tlx-mode-btn').forEach(btn=>{
+    document.querySelectorAll('.tlx-mode-btn,[data-mode].tlx-active-mode-switcher button').forEach(btn=>{
       const active=btn.dataset.mode===id; btn.classList.toggle('is-active',active); btn.setAttribute('aria-pressed',String(active));
     });
     const badge=$('workoutBadge');
@@ -147,11 +147,12 @@
   }
 
   function renderRunAssist(){
-    const ghost=$('tlxGhost'),interval=$('tlxInterval'),challenge=$('tlxChallenge');
+    const ghost=$('tlxGhost'),interval=$('tlxInterval'),challenge=$('tlxChallenge'),pace=$('tlxPaceCoach');
     if(typeof runState==='undefined'||runState.status==='idle'){
-      if(ghost)ghost.innerHTML='';if(interval)interval.innerHTML='';if(challenge)challenge.innerHTML='';return;
+      if(ghost)ghost.innerHTML='';if(interval)interval.innerHTML='';if(challenge)challenge.innerHTML='';if(pace)pace.innerHTML='';return;
     }
     const list=runs(), prior=list.slice().reverse().find(w=>w.workoutName===runState.workoutName);
+    if(pace){const actual=Number(runState.actualSpeed)||0,target=Number(runState.targetSpeed)||0,diff=actual-target;pace.innerHTML='<div class="tlx-assist-box"><span class="tlx-eyebrow">PACE COACH</span><strong>'+fmt(actual)+' / '+fmt(target)+' km/h</strong><p>'+(Math.abs(diff)<0.3?'Držíš cílové tempo.':diff>0.3?'Jsi rychlejší než plán. Zvaž, jestli je tempo stále pohodlné.':'Zaostáváš za cílem. Zrychluj jen pokud se cítíš dobře.')+'</p></div>';}
     if(ghost){
       if(prior && km(prior)>0 && mins(prior)>0){
         const expected=km(prior)*(Math.max(0,Number(runState.totalElapsedSec)||0)/Math.max(1,Number(prior.durationSec)||1));
