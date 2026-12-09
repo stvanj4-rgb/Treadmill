@@ -1,0 +1,162 @@
+/* Reference-faithful Treadly visual rebuild: mobile-first layout inspired by the supplied three-screen concept. */
+:root{--tly-bg:#080612;--tly-card:#171126;--tly-card2:#211633;--tly-purple:#8d24f5;--tly-purple2:#c04cff;--tly-lilac:#d8b8ff;--tly-muted:#aa9bbd;--tly-border:rgba(184,139,255,.17)}
+html,body{background:#080612!important;color:#fff!important}
+body{background-image:radial-gradient(520px 360px at 85% -5%,rgba(119,38,202,.24),transparent 70%),radial-gradient(500px 320px at 0 42%,rgba(78,31,135,.13),transparent 70%)!important;font-family:Inter,system-ui,sans-serif!important;padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}
+.safe-header{background:rgba(8,6,18,.96)!important;border-bottom:1px solid rgba(172,119,255,.13)!important;backdrop-filter:blur(20px)!important;padding-top:calc(8px + env(safe-area-inset-top))!important}
+.safe-header>div{max-width:760px!important;padding-bottom:8px!important;gap:7px!important}
+.safe-header h1{font-size:18px!important;letter-spacing:.045em!important;text-transform:uppercase}
+.safe-header .w-9.h-9{width:37px!important;height:37px!important;border-radius:13px!important;background:transparent!important;box-shadow:none!important}
+.safe-header .w-9.h-9 svg{width:31px!important;height:31px!important;color:#bb55ff!important;stroke-width:2.7!important}
+.safe-header .flex.items-center.gap-2\.5.min-w-0{gap:7px!important}
+.safe-header #headerDate,.safe-header .hidden.sm\:inline-block{display:none!important}
+.safe-header #btnAlertToggle,.safe-header #btnWakeLock,.safe-header label:has(#demoModeToggle),.safe-header #btnInstallPwa{display:none!important}
+.safe-header .grid.grid-cols-2{gap:8px!important}
+.safe-header .grid.grid-cols-2 button{min-height:37px!important;border-radius:13px!important;background:rgba(25,18,42,.92)!important;border:1px solid var(--tly-border)!important;font-size:11px!important}
+.safe-header nav{display:none!important}
+#swipeMainContainer{max-width:760px!important;padding:12px 12px 18px!important;gap:12px!important}
+.glass-panel,.stat-tile,.progressive-hero{background:linear-gradient(155deg,rgba(30,22,47,.97),rgba(12,9,23,.99))!important;border:1px solid var(--tly-border)!important;border-radius:21px!important;box-shadow:0 12px 34px -26px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.045)!important}
+.touch-btn,button{touch-action:manipulation}
+button:focus-visible{outline:2px solid #d5a5ff!important;outline-offset:3px}
+#idleLauncherSection{padding:14px!important;border-radius:23px!important;background:radial-gradient(400px 190px at 100% 0,rgba(143,43,244,.16),transparent 70%),linear-gradient(150deg,#1d1530,#100c1c)!important}
+#idleLauncherSection>div:first-child{display:block!important}
+#idleLauncherSection>div:first-child>div:first-child{max-width:none!important}
+#idleLauncherSection h2{font-size:23px!important;line-height:1.08!important;letter-spacing:-.05em!important}
+#idleLauncherSection p{font-size:11px!important;color:#b9aaca!important}
+#idleLauncherSection #recommendedWorkoutsStrip{display:none!important}
+#idleLauncherSection .pt-1.flex.flex-wrap{display:none!important}
+#idleLauncherSection>div:first-child>div:last-child{width:100%!important;display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;margin-top:12px}
+#idleLauncherSection #btnOpenWorkoutModal{grid-column:1/-1!important;min-height:54px!important;border-radius:17px!important;background:linear-gradient(100deg,#8115e9,#c12cff)!important;box-shadow:0 9px 26px rgba(148,39,242,.3)!important}
+#idleLauncherSection #btnOpenWorkoutModal span:first-child{font-size:14px!important}
+#idleLauncherSection #tlyIdleExtras{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.tly-idle-card{min-width:0;padding:12px;border:1px solid var(--tly-border);border-radius:17px;background:linear-gradient(155deg,#211735,#110d1f)}
+.tly-idle-card h3{font-size:10px;font-weight:850;color:#eee5ff;margin:0 0 9px}
+.tly-idle-card .tly-idle-big{font-size:18px;font-weight:950;color:#fff;letter-spacing:-.04em}
+.tly-idle-card small{font-size:9px;color:#a99bb9}
+.tly-week-bars{height:56px;display:flex;align-items:end;gap:5px;margin-top:8px}
+.tly-week-bars i{display:block;flex:1;min-width:0;border-radius:5px 5px 2px 2px;background:linear-gradient(180deg,#d34cff,#7d1de3);box-shadow:0 0 12px rgba(164,48,244,.18)}
+.tly-idle-last{display:grid;grid-template-columns:1fr auto;gap:4px;align-items:center}
+.tly-idle-last strong{font-size:15px;color:#fff}
+.tly-idle-last span{font-size:9px;color:#bcaed0}
+#activeRunSection{padding:12px!important;gap:10px!important;border-radius:23px!important;background:linear-gradient(155deg,#1d1530,#0e0a1a)!important}
+#activeRunSection>div:first-child{align-items:center!important}
+#activeRunSection>div:first-child h2{font-size:14px!important}
+#activeRunSection>div:first-child>div:last-child{padding:4px 8px!important;background:rgba(7,5,15,.5)!important}
+#activeRunSection>div:nth-child(2){display:none!important}
+#activeRunSection .grid.grid-cols-2.sm\:grid-cols-3.lg\:grid-cols-6{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}
+#activeRunSection .grid.grid-cols-2.sm\:grid-cols-3.lg\:grid-cols-6>.stat-tile{padding:9px 7px!important;border-radius:14px!important;min-width:0!important}
+#activeRunSection .grid.grid-cols-2.sm\:grid-cols-3.lg\:grid-cols-6>.stat-tile:first-child{grid-column:1/-1!important;min-height:204px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;position:relative!important;overflow:hidden!important;background:radial-gradient(circle at 50% 45%,rgba(136,44,238,.17),transparent 53%),linear-gradient(155deg,#191128,#100b1e)!important}
+#activeRunSection .grid.grid-cols-2.sm\:grid-cols-3.lg\:grid-cols-6>.stat-tile:first-child:before{content:"";position:absolute;width:176px;height:176px;border-radius:50%;background:conic-gradient(from 220deg,#7d19e9 0deg,#c442ff 210deg,rgba(111,68,155,.12) 211deg 280deg,transparent 281deg);mask:radial-gradient(circle,transparent 64%,#000 66%);opacity:.95}
+#activeRunSection .grid.grid-cols-2.sm\:grid-cols-3.lg\:grid-cols-6>.stat-tile:first-child>div{position:relative;z-index:1;text-align:center!important}
+#activeRunSection .grid.grid-cols-2.sm\:grid-cols-3.lg\:grid-cols-6>.stat-tile:first-child>div:first-child{font-size:12px!important;color:#d4c2e8!important}
+#activeRunSection #liveSpeed{font-size:54px!important;line-height:1!important;color:#fff!important;letter-spacing:-.06em}
+#activeRunSection .grid.grid-cols-2.sm\:grid-cols-3.lg\:grid-cols-6>.stat-tile:first-child .text-xs{font-size:13px!important}
+#activeRunSection #speedTargetDiffLine{font-size:9px!important;max-width:240px}
+#activeRunSection .grid.grid-cols-2.sm\:grid-cols-3.lg\:grid-cols-6>.stat-tile:nth-child(2){grid-column:1!important}
+#activeRunSection .grid.grid-cols-2.sm\:grid-cols-3.lg\:grid-cols-6>.stat-tile:nth-child(3){display:none!important}
+#activeRunSection .grid.grid-cols-2.sm\:grid-cols-3.lg\:grid-cols-6>.stat-tile:nth-child(4){grid-column:3!important}
+#activeRunSection .grid.grid-cols-2.sm\:grid-cols-3.lg\:grid-cols-6>.stat-tile:nth-child(5){grid-column:2!important;grid-row:2!important}
+#activeRunSection .grid.grid-cols-2.sm\:grid-cols-3.lg\:grid-cols-6>.stat-tile:nth-child(6){display:none!important}
+#activeRunSection .stat-tile>div:first-child{font-size:9px!important;color:#b8a8ca!important}
+#activeRunSection .stat-tile .text-2xl{font-size:20px!important}
+#activeRunSection .stat-tile .text-xs{font-size:10px!important}
+#activeRunSection>div:nth-of-type(4){display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}
+#activeRunSection #btnStartPause{grid-column:1/-1!important;min-height:56px!important;border-radius:999px!important;background:linear-gradient(100deg,#8516ed,#bd2cff)!important;font-size:15px!important;box-shadow:0 8px 24px rgba(153,35,247,.28)!important}
+#activeRunSection #btnNextStep,#activeRunSection #btnFinishSave{min-height:47px!important;border-radius:999px!important;background:rgba(43,31,66,.85)!important;border:1px solid rgba(194,154,255,.15)!important;color:#f5edff!important}
+#activeRunSection #btnFinishSave{background:rgba(55,24,51,.7)!important;color:#ffb7d9!important}
+#activeRunSection>div.pt-3\.5{padding-top:10px!important}
+#activeRunSection>div.pt-3\.5>div:first-child span:first-child{font-size:10px!important}
+#activeRunSection>div.pt-3\.5>div:last-child{gap:8px!important}
+#activeRunSection>div.pt-3\.5>div:last-child>div{padding:10px!important;border-radius:15px!important}
+#tab-hq{gap:11px!important}
+#treadlyHqRoot{gap:11px!important;padding-bottom:12px!important}
+.hq-game-hero{min-height:0!important;overflow:hidden!important;border-radius:24px!important;border:1px solid rgba(195,142,255,.24)!important;background:#17102a url('./treadly-world.svg') center 38%/cover no-repeat!important;box-shadow:0 18px 45px -26px rgba(119,48,200,.55)!important}
+.hq-game-sky{display:none!important}
+.hq-game-hero-content{padding:180px 15px 15px!important;background:linear-gradient(180deg,transparent 0%,rgba(14,9,28,.06) 23%,rgba(13,9,25,.94) 61%,#100c1d 100%)!important}
+.hq-game-topline{align-items:center}
+.hq-game-kicker{font-size:9px!important;letter-spacing:.16em!important;color:#e3c2ff!important}
+.hq-game-season{background:rgba(27,14,47,.75)!important;backdrop-filter:blur(10px)}
+.hq-game-title-row{align-items:flex-end!important;margin-top:10px!important}
+.hq-game-title-row h2{font-size:24px!important;max-width:260px!important;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.hq-game-title-row p{font-size:10px!important;max-width:260px!important;color:#e1d3ee!important}
+.hq-game-level{width:58px!important;height:58px!important;border-radius:19px!important}
+.hq-game-xp{margin-top:13px!important}
+.hq-game-quickstats{gap:7px!important}
+.hq-game-quickstats article{padding:10px 8px!important;border-radius:15px!important;background:linear-gradient(155deg,#211735,#100c1c)!important}
+.hq-game-quickstats article>span{font-size:16px!important}
+.hq-game-quickstats small,.hq-game-quickstats em{font-size:8px!important}
+.hq-game-quickstats strong{font-size:14px!important}
+.hq-game-panel{padding:13px!important;border-radius:19px!important;background:linear-gradient(155deg,#20162f,#100c1b)!important;border:1px solid rgba(184,139,255,.15)!important}
+.hq-game-section-head{align-items:center!important;margin-bottom:11px!important}
+.hq-game-section-head h3{font-size:17px!important}
+.hq-game-section-head p{font-size:9px!important}
+.hq-game-pill{font-size:8px!important}
+.hq-game-mission{padding:10px!important;gap:8px!important;border-radius:14px!important}
+.hq-game-mission-icon{width:35px!important;height:35px!important}
+.hq-game-mission-body>strong{font-size:11px!important}
+.hq-game-rewards{gap:6px!important}
+.hq-game-reward{padding:8px 4px!important;border-radius:13px!important}
+.hq-game-badges{gap:6px!important}
+.hq-game-badge{padding:8px 4px!important;border-radius:13px!important}
+.hq-game-badge>span{width:37px!important;height:37px!important}
+.hq-game-badge strong{font-size:8px!important}
+.hq-game-bosses article{padding:11px!important;border-radius:14px!important}
+.hq-game-settings{border-radius:14px!important}
+.hq-game-pass-open{min-height:34px;padding:7px 10px;border-radius:11px;background:linear-gradient(100deg,#8516ed,#b92cff);color:#fff;font-size:9px;font-weight:900;white-space:nowrap}
+.tly-season-screen{position:fixed;z-index:80;inset:0;background:#090614;overflow-y:auto;padding:calc(16px + env(safe-area-inset-top)) 14px calc(88px + env(safe-area-inset-bottom));background-image:radial-gradient(400px 250px at 80% 0,rgba(151,47,246,.2),transparent 70%)}
+#treadlyHqRoot.is-season-open>:not(.tly-season-screen){display:none!important}
+.tly-season-top{display:flex;align-items:center;gap:12px;margin:0 -2px 13px}
+.tly-season-top button{width:38px;height:38px;border-radius:13px;background:rgba(255,255,255,.07);font-size:22px;color:#e8d6ff}
+.tly-season-top h2{font-size:19px;font-weight:950;letter-spacing:-.04em}
+.tly-season-hero{position:relative;overflow:hidden;min-height:210px;border-radius:22px;border:1px solid rgba(205,154,255,.23);background:#24133f url('./treadly-world.svg') center/cover no-repeat}
+.tly-season-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,9,36,.94),rgba(18,9,36,.44) 72%,rgba(18,9,36,.16))}
+.tly-season-hero-content{position:relative;z-index:1;padding:20px 17px;max-width:78%}
+.tly-season-hero h3{font-size:22px;line-height:1.05;font-weight:950;letter-spacing:-.045em;margin:10px 0 7px}
+.tly-season-hero p{font-size:10px;line-height:1.5;color:#e0cfee}
+.tly-season-chip{display:inline-flex;padding:7px 10px;border-radius:999px;background:linear-gradient(100deg,#8c20e9,#bf35f1);font-size:9px;font-weight:900}
+.tly-season-progress{margin:12px 0 16px;padding:13px;border-radius:16px;background:#1a1229;border:1px solid var(--tly-border)}
+.tly-season-progress>div:first-child{display:flex;justify-content:space-between;font-size:10px;color:#e9ddf6}
+.tly-season-track{height:9px;border-radius:99px;background:#080612;overflow:hidden;margin-top:9px}
+.tly-season-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#8b1ce9,#db43ff);box-shadow:0 0 14px rgba(188,49,255,.45)}
+.tly-season-list{position:relative;display:grid;gap:8px;padding-left:17px}
+.tly-season-list:before{content:"";position:absolute;left:28px;top:15px;bottom:15px;width:3px;border-radius:9px;background:linear-gradient(#c33dff,#4e2c76 80%,#241c36)}
+.tly-season-step{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr) 70px;gap:9px;align-items:center;min-height:70px;padding:8px 9px 8px 0;border-radius:16px;border:1px solid rgba(180,137,255,.12);background:linear-gradient(120deg,#1c142b,#100c1b)}
+.tly-season-node{position:relative;z-index:1;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;margin-left:-7px;background:#2c1a47;border:2px solid #8761c7;color:#e6d3ff;font-weight:950;box-shadow:0 0 0 4px #0b0715}
+.tly-season-step.is-claimed .tly-season-node,.tly-season-step.is-ready .tly-season-node{background:linear-gradient(145deg,#d64dff,#7d1fe4);border-color:#e4a9ff;color:white;box-shadow:0 0 18px rgba(188,52,255,.4)}
+.tly-season-step>div:nth-child(2){min-width:0}
+.tly-season-step strong{display:block;font-size:12px;color:#fff}
+.tly-season-step small{display:block;font-size:9px;color:#ac9dbd;margin-top:3px}
+.tly-season-step .tly-season-reward{width:68px;height:52px;display:grid;place-content:center;text-align:center;border-radius:12px;background:linear-gradient(145deg,rgba(119,50,175,.35),rgba(31,18,50,.9));border:1px solid rgba(186,134,255,.18);font-size:20px}
+.tly-season-step .tly-season-reward b{font-size:8px;color:#e9d8ff}
+.tly-season-step.is-locked{opacity:.63}
+.tly-season-step button{grid-column:2/-1;justify-self:start;margin-top:2px;padding:7px 12px;border-radius:9px;background:linear-gradient(90deg,#8120e5,#c132ef);font-size:9px;font-weight:900;color:#fff}
+.tly-season-bottom{position:sticky;bottom:-1px;margin-top:14px;padding:12px;border-radius:16px;background:rgba(20,12,35,.95);border:1px solid var(--tly-border);backdrop-filter:blur(12px)}
+.tly-season-bottom button{width:100%;min-height:48px;border-radius:999px;background:linear-gradient(100deg,#8715e9,#c32cff);font-size:12px;font-weight:950}
+.safe-bottom-nav{background:rgba(7,5,15,.97)!important;border-top:1px solid rgba(180,132,255,.18)!important;backdrop-filter:blur(20px)!important;box-shadow:0 -10px 30px rgba(0,0,0,.34)!important}
+.safe-bottom-nav>div{max-width:760px!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;padding:4px 8px calc(3px + env(safe-area-inset-bottom))!important;gap:2px!important}
+.violet-icon-nav-btn{min-height:53px!important;display:flex!important;flex-direction:column!important;gap:2px!important;align-items:center!important;justify-content:center!important;border-radius:13px!important;color:#9e8ab8!important;opacity:.85!important}
+.violet-icon-nav-btn svg{width:21px!important;height:21px!important}
+.violet-icon-nav-btn:after{display:none!important}
+.violet-icon-nav-btn.is-active{color:#d98aff!important;background:linear-gradient(180deg,rgba(158,45,245,.2),rgba(118,39,190,.05))!important;opacity:1!important}
+.violet-icon-nav-btn .tly-nav-label{font-size:9px;line-height:1.1;font-weight:700;color:inherit}
+.tly-tools-launcher{display:none!important}
+.tly-hub-modal{display:none!important}
+@media(min-width:640px){body{padding-bottom:24px!important}#swipeMainContainer{padding:24px!important}.safe-header>div{padding-bottom:12px!important}.safe-header nav{display:flex!important}.safe-bottom-nav{display:none!important}.hq-game-hero-content{padding-top:230px!important}.hq-game-hero{min-height:390px!important}.tly-season-screen{position:absolute;inset:0;border-radius:24px}}
+@media(max-width:370px){#activeRunSection .grid.grid-cols-2.sm\:grid-cols-3.lg\:grid-cols-6>.stat-tile:first-child{min-height:184px!important}#activeRunSection #liveSpeed{font-size:48px!important}.tly-season-step{grid-template-columns:36px minmax(0,1fr) 60px}.tly-season-step .tly-season-reward{width:58px}}
+@media(prefers-reduced-motion:no-preference){.hq-game-hero,.tly-idle-card,.tly-season-step{animation:tlyRise .38s ease both}@keyframes tlyRise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}}
+@media(prefers-reduced-motion:reduce){.hq-game-hero,.tly-idle-card,.tly-season-step{animation:none!important}}
+
+#tlyCrownShortcut{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;color:#ffc64e;font-size:23px;background:linear-gradient(145deg,rgba(255,199,70,.15),rgba(146,76,255,.1));border:1px solid rgba(255,204,88,.22);margin-left:3px}
+#activeRunSection .grid.grid-cols-2.sm\\:grid-cols-3.lg\\:grid-cols-6>.stat-tile:nth-child(3):after{content:"";position:absolute;right:9px;bottom:9px;width:42%;height:34px;opacity:.85;background-repeat:no-repeat;background-size:100% 100%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 42'%3E%3Cpath d='M0 35 Q18 28 29 30 T58 22 T88 26 T118 12 T146 18 T180 2' fill='none' stroke='%23d94dff' stroke-width='2'/%3E%3Cpath d='M0 35 Q18 28 29 30 T58 22 T88 26 T118 12 T146 18 T180 2 V42 H0Z' fill='%23c13cff' opacity='.12'/%3E%3C/svg%3E")}
+
+#idleLauncherSection #tlyIdleExtras{grid-template-columns:1fr 1fr}
+.tly-idle-gauge{grid-column:1/-1;position:relative;overflow:hidden;padding:11px 12px 13px;border:1px solid rgba(181,122,255,.2);border-radius:18px;background:radial-gradient(circle at 50% 45%,rgba(126,36,231,.19),transparent 52%),linear-gradient(150deg,#1d1431,#100b1e)}
+.tly-idle-gauge-status{display:flex;align-items:center;gap:7px;font-size:10px;font-weight:800;color:#eee4fa}
+.tly-idle-gauge-status>span{width:9px;height:9px;border-radius:50%;background:#7d718b;box-shadow:0 0 0 4px rgba(141,113,160,.12)}
+.tly-idle-gauge-status>span.is-connected{background:#54df79;box-shadow:0 0 0 4px rgba(84,223,121,.13),0 0 12px rgba(84,223,121,.5)}
+.tly-idle-gauge-status b{margin-left:auto;color:#39a4ff;font-size:17px}
+.tly-idle-speed-ring{width:158px;height:158px;margin:6px auto 9px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;background:none;filter:drop-shadow(0 0 9px rgba(166,60,255,.2))}.tly-idle-speed-ring:before{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 220deg,#7d1de9 0deg,#c44cff 205deg,rgba(100,69,137,.12) 206deg 280deg,transparent 281deg);mask:radial-gradient(circle,transparent 67%,#000 69%)}
+.tly-idle-speed-ring:after{content:"";position:absolute;inset:8px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#211333,#100b1c 72%);z-index:0}
+.tly-idle-speed-ring small,.tly-idle-speed-ring strong,.tly-idle-speed-ring span{position:relative;z-index:2}
+.tly-idle-speed-ring small{font-size:11px;color:#c6b5d8}.tly-idle-speed-ring strong{font-size:43px;line-height:1.04;color:white;letter-spacing:-.06em}.tly-idle-speed-ring span{font-size:11px;color:#c6b5d8}
+.tly-idle-gauge-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;border-top:1px solid rgba(188,146,255,.12);padding-top:10px}
+.tly-idle-gauge-stats span{font-size:8px;color:#ad9abd;text-align:center}.tly-idle-gauge-stats b{display:block;color:#fff;font-size:14px;margin-top:3px}
