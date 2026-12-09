@@ -8,7 +8,7 @@ header.safe-header #btnAlertToggle,header.safe-header #btnWakeLock,header.safe-h
 #swipeMainContainer{max-width:760px;margin:0 auto;padding:12px 12px 100px}
 #idleLauncherSection{position:relative;isolation:isolate;overflow:hidden;min-height:290px;padding:22px!important;border-radius:28px!important;border:1px solid rgba(216,180,254,.35)!important;background:#17102c url('./treadly-home-scene.svg') center/cover no-repeat!important;box-shadow:0 20px 55px -24px rgba(139,92,246,.55),inset 0 1px 0 rgba(255,255,255,.1)!important}
 #idleLauncherSection:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(8,5,20,.96) 0%,rgba(11,6,26,.88) 45%,rgba(11,6,26,.22) 100%),linear-gradient(0deg,rgba(8,5,20,.45),transparent 60%)}
-#idleLauncherSection>div{position:relative;z-index:1;min-height:245px;align-items:flex-end!important}
+#idleLauncherSection>div{position:relative;z-index:1;min-height:245px;flex-direction:column!important;align-items:flex-start!important;justify-content:flex-end!important;gap:14px!important}
 #idleLauncherSection>div>div:first-child{max-width:64%!important}
 #idleLauncherSection h2{font-size:clamp(25px,6.8vw,34px)!important;line-height:1.04!important;letter-spacing:-.045em!important;max-width:260px}
 #idleLauncherSection p{font-size:12px!important;color:#e5d7ff!important;max-width:240px}
@@ -30,7 +30,7 @@ header.safe-header #btnAlertToggle,header.safe-header #btnWakeLock,header.safe-h
 .tly-home-head strong{font-size:14px;font-weight:900;color:#fff;letter-spacing:-.02em}
 .tly-home-head span{font-size:10px;color:#c4b5fd}
 .tly-week-wrap{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center;gap:14px}
-.tly-ring{width:100px;height:100px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#c026d3 var(--progress),#8b5cf6 0,#33204c 0);position:relative;box-shadow:0 0 25px rgba(168,85,247,.18)}
+.tly-ring{width:100px;height:100px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#c026d3 0 var(--progress),#33204c var(--progress) 100%);position:relative;box-shadow:0 0 25px rgba(168,85,247,.18)}
 .tly-ring:before{content:"";position:absolute;inset:9px;border-radius:50%;background:#160f27;border:1px solid rgba(216,180,254,.12)}
 .tly-ring strong{position:relative;font-size:22px;font-weight:900;color:#fff}
 .tly-ring small{position:relative;display:block;font-size:9px;color:#c4b5fd;text-align:center;margin-top:-22px}
@@ -62,10 +62,10 @@ header.safe-header #btnAlertToggle,header.safe-header #btnWakeLock,header.safe-h
 #tab-plan button,#tab-history button{border-radius:13px}
 #treadlyHqRoot{display:grid;gap:14px;padding-bottom:12px}
 .hq-game-hero{position:relative;isolation:isolate;overflow:hidden;min-height:430px;border-radius:28px;border:1px solid rgba(216,180,254,.35);background:#1b1040;box-shadow:0 24px 60px -28px rgba(139,92,246,.55)}
-.hq-game-sky{position:absolute;inset:0;height:100%;z-index:-1;background:url('./treadly-world.svg') center 38%/cover no-repeat}
+.hq-game-sky{position:absolute;inset:0;height:100%;z-index:0;background:url('./treadly-world.svg') center 38%/cover no-repeat}
 .hq-game-sky:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,6,25,.05) 0%,rgba(13,7,30,.12) 34%,rgba(11,6,24,.92) 72%,#0d0819 100%)}
 .hq-game-sun{display:none}.hq-game-mountain,.hq-game-trail,.hq-game-stars{display:none}.hq-game-runner{display:none}
-.hq-game-hero-content{position:relative;min-height:430px;display:flex;flex-direction:column;justify-content:flex-end;padding:18px}
+.hq-game-hero-content{position:relative;z-index:1;min-height:430px;display:flex;flex-direction:column;justify-content:flex-end;padding:18px}
 .hq-game-topline{display:flex;align-items:center;justify-content:space-between;gap:8px;position:absolute;top:15px;left:16px;right:16px}
 .hq-game-kicker{font-size:9px;font-weight:950;letter-spacing:.18em;color:#e9d5ff;text-shadow:0 1px 10px #2e1060}
 .hq-game-season{padding:6px 9px;border:1px solid rgba(233,213,255,.24);border-radius:999px;background:rgba(17,9,38,.5);font-size:9px;font-weight:900;letter-spacing:.12em;color:#f5d0fe}
