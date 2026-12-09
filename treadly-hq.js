@@ -23,13 +23,15 @@ var today=day(Date.now()),yesterday=day(Date.now()-86400000),current=0;if(days.i
 return{runs:list.length,km:km,mins:mins,bestStreak:bestStreak,current:current,bestSpeed:bestSpeed,longest:longest,longestMin:longestMin,elev:elev,rated:rated,bestWeek:Math.max.apply(null,[0].concat(Object.keys(weeks).map(function(k){return weeks[k];}))),early:early};}
 function grant(key,xp){if(state.claimed.indexOf(key)>=0)return;state.claimed.push(key);state.xp+=xp;}
 function level(){var i=0;LEVELS.forEach(function(x,k){if(state.xp>=x[1])i=k;});var a=LEVELS[i],b=LEVELS[i+1];return{i:i,name:a[0],next:b,pct:b?Math.min(100,(state.xp-a[1])/(b[1]-a[1])*100):100,left:b?b[1]-state.xp:0};}
-function period(list){var f=state.gentle ? 0.7 : 1,d=day(Date.now()),w=week(Date.now()),mo=month(Date.now()),daily=list.filter(function(x){return day(x.dateIso)===d;}),weekly=list.filter(function(x){return week(x.dateIso)===w;}),monthly=list.filter(function(x){return month(x.dateIso)===mo;}),sum=function(a,k){return a.reduce(function(s,x){return s+n(x[k]);},0);};
-return{f:f,d:d,w:w,mo:mo,daily:daily,weekly:weekly,monthly:monthly,wb:sum(weekly,'distanceMeters')/1000,mb:sum(monthly,'distanceMeters')/1000,missions:[
-{key:'d-'+d,label:'Dnešní běžecký impuls',desc:(2*f).toFixed(1)+' km nebo '+Math.round(15*f)+' min',v:Math.max(sum(daily,'distanceMeters')/1000/(2*f),sum(daily,'durationSec')/60/(15*f)),t:1,xp:35,period:'Dnes'},
-{key:'wr-'+w,label:'Tři tréninky',desc:Math.max(1,Math.round(3*f))+' dokončené běhy',v:weekly.length,t:Math.max(1,Math.round(3*f)),xp:75,period:'Týden'},
-{key:'wk-'+w,label:'Týdenní objem',desc:(10*f).toFixed(1)+' km',v:sum(weekly,'distanceMeters')/1000,t:10*f,xp:65,period:'Týden'},
-{key:'wt-'+w,label:'Čas v pohybu',desc:Math.round(60*f)+' minut',v:sum(weekly,'durationSec')/60,t:60*f,xp:55,period:'Týden'},
-{key:'mk-'+mo,label:'Měsíční výprava',desc:Math.round(30*f)+' km',v:sum(monthly,'distanceMeters')/1000,t:30*f,xp:180,period:'Měsíc'}]};}
+function period(list){
+var f=state.gentle?0.7:1,d=day(Date.now()),w=week(Date.now()),mo=month(Date.now());
+var daily=list.filter(function(x){return day(x.dateIso)===d;}),weekly=list.filter(function(x){return week(x.dateIso)===w;}),monthly=list.filter(function(x){return month(x.dateIso)===mo;});
+var sum=function(a,k){return a.reduce(function(s,x){return s+n(x[k]);},0);};
+var dailyKm=sum(daily,'distanceMeters')/1000,weeklyKm=sum(weekly,'distanceMeters')/1000;
+return{f:f,d:d,w:w,mo:mo,daily:daily,weekly:weekly,monthly:monthly,dailyKm:dailyKm,wb:weeklyKm,mb:sum(monthly,'distanceMeters')/1000,missions:[
+{key:'hq-daily-'+d,label:'Uběhni 3 km',desc:'Denní mise',v:dailyKm,t:3*f,xp:100,period:'Dnes'},
+{key:'hq-weekly-'+w,label:'Uběhni 70 km tento týden',desc:'Týdenní výzva',v:weeklyKm,t:70*f,xp:500,period:'Týden'}]};
+}
 function seasonPass(list){
 var now=new Date(),q=Math.floor(now.getMonth()/3),start=new Date(now.getFullYear(),q*3,1),end=new Date(now.getFullYear(),q*3+3,1),key=now.getFullYear()+'-Q'+(q+1);
 var km=list.filter(function(w){var d=new Date(w.dateIso);return d>=start&&d<end;}).reduce(function(s,w){return s+n(w.distanceMeters)/1000;},0);
@@ -48,46 +50,53 @@ function render(){
 var root=$('treadlyHqRoot');if(!root)return;
 var list=getRuns(),m=stats(list),lv=level(),p=period(list),earned=state.badges.length;
 var recent=list.slice().sort(function(a,b){return new Date(b.dateIso)-new Date(a.dateIso);}).slice(0,3);
-var fmt=function(x){return n(x).toFixed(1);};
+var fmt=function(x){return n(x).toFixed(1);},barPct=function(v,t){return bar(v,t).toFixed(1);};
 var completed=p.missions.filter(function(x){return x.v>=x.t;}).length;
-var missions='';
-p.missions.forEach(function(x,i){
-var done=x.v>=x.t,pct=bar(x.v,x.t);
-missions+='<article class="hq-game-mission '+(done?'is-done':'')+'"><div class="hq-game-mission-icon">'+(['🎯','👟','🗺️','⏱️','🌟'][i])+'</div><div class="hq-game-mission-body"><div class="hq-game-mission-meta"><span>'+x.period+'</span><b>+'+x.xp+' XP</b></div><strong>'+esc(x.label)+'</strong><small>'+esc(x.desc)+'</small><div class="hq-game-track"><i style="width:'+pct+'%"></i></div><div class="hq-game-mission-foot"><span>'+(done?'Výzva splněna ✓':(x.v>=10?x.v.toFixed(1):x.v.toFixed(1))+' / '+x.t.toFixed(1))+'</span><span>'+(done?'Odměna připsána':'')+'</span></div></div></article>';
-});
 var pass=seasonPass(list),passCards='';
+var rewardIcons=['👟','⚡','🧰','👑','👕','💎','🏆','🛡️'];
 pass.steps.forEach(function(goal,i){
 var id=pass.key+'-'+i,claimed=pass.claimed.indexOf(id)>=0,ready=pass.km>=goal;
-passCards+='<article class="hq-game-reward '+(claimed?'is-claimed':ready?'is-ready':'is-locked')+'"><div class="hq-game-reward-icon">'+(['🌱','👟','⚡','🧭','🏅','🔥','💎','👑'][i])+'</div><small>MILNÍK '+(i+1)+'</small><strong>'+goal+' km</strong><span>+'+pass.rewards[i]+' XP</span>'+(claimed?'<b>Vyzvednuto ✓</b>':ready?'<button type="button" onclick="TreadlyHQ.claimPass('+i+')">Vyzvednout</button>':'<b>Ještě zamčeno</b>')+'</article>';
+passCards+='<article class="hq-ref-reward '+(claimed?'is-claimed':ready?'is-ready':'is-locked')+'"><div class="hq-ref-reward-icon">'+rewardIcons[i]+'</div><b>'+goal+'<small> km</small></b><span>'+(claimed?'✓':ready?'Odemčeno':'Zamčeno')+'</span>'+(ready&&!claimed?'<button type="button" onclick="TreadlyHQ.claimPass('+i+')" aria-label="Vyzvednout odměnu za '+goal+' kilometrů">Vyzvednout</button>':'')+'<i>'+(i+1)+'</i></article>';
 });
-var badges='';
-BADGES.forEach(function(x){
+var daily=p.missions[0],weekly=p.missions[1];
+function missionCard(x,icon,kind){
+var done=x.v>=x.t;
+return '<article class="hq-ref-mission '+(done?'is-done':'')+'"><div class="hq-ref-mission-head"><span class="hq-ref-icon">'+icon+'</span><strong>'+kind+'</strong><b>'+fmt(Math.min(x.v,x.t))+' / '+fmt(x.t)+' km</b></div><p>'+esc(x.label)+'</p><div class="hq-ref-reward-line"><span>✦ <b>+'+x.xp+' XP</b></span><span>'+(done?'✓ Splněno':'')+'</span></div><div class="hq-ref-bar"><i style="width:'+barPct(x.v,x.t)+'%"></i></div></article>';
+}
+var badgeIcons=['🏔️','🏃','⭐','🔥'];
+var badgeCards='';
+BADGES.slice(0,4).forEach(function(x,i){
 var ok=state.badges.indexOf(x[0])>=0;
-badges+='<article class="hq-game-badge '+(ok?'is-unlocked':'is-locked')+'"><span>'+(ok?x[3]:'🔒')+'</span><strong>'+esc(x[1])+'</strong><small>'+esc(x[2])+'</small></article>';
+badgeCards+='<div class="hq-ref-badge '+(ok?'earned':'')+'"><span>'+badgeIcons[i]+'</span></div>';
 });
+var best5k=null;
+list.forEach(function(w){if(n(w.distanceMeters)>=5000&&n(w.durationSec)>0&&(!best5k||n(w.durationSec)<best5k))best5k=n(w.durationSec);});
+var best5kText=best5k?String(Math.floor(best5k/60)).padStart(2,'0')+':'+String(Math.floor(best5k%60)).padStart(2,'0'):'—';
+var now=new Date(),quarterEnd=new Date(now.getFullYear(),Math.floor(now.getMonth()/3)*3+3,1),daysLeft=Math.max(0,Math.ceil((quarterEnd-now)/86400000));
+var seasonNames=['Winter Run','Spring Run','Summer Run','Autumn Run'],seasonName=seasonNames[Math.floor(now.getMonth()/3)];
+var badges='';
+BADGES.forEach(function(x){var ok=state.badges.indexOf(x[0])>=0;badges+='<article class="hq-game-badge '+(ok?'is-unlocked':'is-locked')+'"><span>'+(ok?x[3]:'🔒')+'</span><strong>'+esc(x[1])+'</strong><small>'+esc(x[2])+'</small></article>';});
 var chests='';
-state.chests.slice().reverse().forEach(function(c){
-chests+='<article class="hq-game-chest '+(c.opened?'is-opened':'')+'"><span>'+(c.opened?'🎁':'🧰')+'</span><div><strong>Truhla úrovně '+(c.level+1)+'</strong><small>'+(c.opened?'Odměna vyzvednuta':'Bonusová odměna • '+(35+c.level*15)+' XP')+'</small></div>'+(c.opened?'<b>Otevřeno ✓</b>':'<button onclick="TreadlyHQ.openChest(&quot;'+c.id+'&quot;)">Otevřít</button>')+'</article>';
-});
+state.chests.slice().reverse().forEach(function(c){chests+='<article class="hq-game-chest '+(c.opened?'is-opened':'')+'"><span>'+(c.opened?'🎁':'🧰')+'</span><div><strong>Truhla úrovně '+(c.level+1)+'</strong><small>'+(c.opened?'Odměna vyzvednuta':'Bonusová odměna • '+(35+c.level*15)+' XP')+'</small></div>'+(c.opened?'<b>Otevřeno ✓</b>':'<button onclick="TreadlyHQ.openChest(&quot;'+c.id+'&quot;)">Otevřít</button>')+'</article>';});
 var latest='';
-recent.forEach(function(w){
-latest+='<article class="hq-game-recent-row"><span>'+esc(new Date(w.dateIso).toLocaleDateString('cs-CZ',{day:'numeric',month:'short'}))+'</span><strong>'+esc(w.workoutName||'Běh')+'</strong><b>'+(n(w.distanceMeters)/1000).toFixed(2)+' km</b></article>';
-});
-var streakLabel=m.current?m.current+' dní':'Začni sérii';
+recent.forEach(function(w){latest+='<article class="hq-game-recent-row"><span>'+esc(new Date(w.dateIso).toLocaleDateString('cs-CZ',{day:'numeric',month:'short'}))+'</span><strong>'+esc(w.workoutName||'Běh')+'</strong><b>'+(n(w.distanceMeters)/1000).toFixed(2)+' km</b></article>';});
+var xpLabel=lv.next?Math.floor(state.xp)+' / '+lv.next[1]+' XP':Math.floor(state.xp)+' XP';
 root.innerHTML=
-'<section class="hq-game-hero">'+
-'<div class="hq-game-sky"><div class="hq-game-sun"></div><div class="hq-game-mountain hq-game-mountain-back"></div><div class="hq-game-mountain hq-game-mountain-mid"></div><div class="hq-game-mountain hq-game-mountain-front"></div><div class="hq-game-trail"></div><div class="hq-game-runner" aria-hidden="true">🏃</div><div class="hq-game-stars">✦　·　✧　　 ·　✦</div></div>'+
-'<div class="hq-game-hero-content"><div class="hq-game-topline"><span class="hq-game-kicker">TREADLY ADVENTURE CLUB</span><span class="hq-game-season">SEZÓNA '+(Math.floor(new Date().getMonth()/3)+1)+'</span></div><div class="hq-game-title-row"><div><h2>Tvoje další výprava začíná.</h2><p>Každý běh tě posune o kus dál. Sbírej XP, plň mise a odemykej odznaky.</p></div><div class="hq-game-level"><small>ÚROVEŇ</small><strong>'+(lv.i+1)+'</strong></div></div>'+
-'<div class="hq-game-xp"><div><span>'+esc(lv.name)+'</span><b>'+Math.floor(state.xp).toLocaleString('cs-CZ')+' XP</b></div><div class="hq-game-track"><i style="width:'+lv.pct+'%"></i></div><small>'+(lv.next?lv.left+' XP do úrovně '+(lv.i+2):'Dosáhl jsi nejvyšší úrovně')+'</small></div></div></section>'+
-'<section class="hq-game-quickstats"><article><span>🔥</span><small>Série</small><strong>'+streakLabel+'</strong><em>Nejlepší '+m.bestStreak+' dní</em></article><article><span>🏃</span><small>Uběhnuto</small><strong>'+fmt(m.km)+' km</strong><em>'+m.runs+' dokončených běhů</em></article><article><span>🏆</span><small>Sbírka</small><strong>'+earned+'/'+BADGES.length+'</strong><em>Odemčené odznaky</em></article></section>'+
-'<section class="hq-game-panel"><div class="hq-game-section-head"><div><span class="hq-game-kicker">TVŮJ DALŠÍ KROK</span><h3>Mise a výpravy</h3><p>Malé cíle, které tě posouvají dál.</p></div><span class="hq-game-pill">'+completed+'/5 hotovo</span></div><div class="hq-game-missions">'+missions+'</div></section>'+
-'<section class="hq-game-panel hq-game-pass"><div class="hq-game-section-head"><div><span class="hq-game-kicker">SEZÓNNÍ DOBRODRUŽSTVÍ</span><h3>Běžecký pas</h3><p>Osm milníků. Osm bonusových odměn. Tvůj postup zůstává navždy tvůj.</p></div><span class="hq-game-pill">'+pass.km.toFixed(1)+' / 100 km</span></div><div class="hq-game-pass-progress"><div class="hq-game-track"><i style="width:'+bar(pass.km,100)+'%"></i></div><small>Postup v tomto čtvrtletí</small></div><div class="hq-game-rewards">'+passCards+'</div><p class="hq-game-note">Všechny odměny jsou bonusové. Žádné důležité funkce aplikace nejsou zamčené.</p></section>'+
+'<div class="hq-ref-shell">'+
+'<header class="hq-ref-header"><button class="hq-ref-gear" onclick="document.getElementById(\'hqSettingsPanel\').scrollIntoView({behavior:\'smooth\'})" aria-label="Nastavení HQ">⚙</button><div class="hq-ref-brand"><span class="hq-ref-crown">👑</span><div><h2>Treadly HQ</h2><p>Tvůj běžecký svět</p></div></div><div class="hq-ref-level"><strong>Lv. '+(lv.i+1)+'</strong><div class="hq-ref-mini-track"><i style="width:'+lv.pct+'%"></i></div><small>'+xpLabel+'</small></div><div class="hq-ref-avatar">●</div></header>'+
+'<section class="hq-ref-world"><div class="hq-ref-world-shade"></div><div class="hq-ref-progress"><span class="hq-ref-shoe">👟</span><div><small>Tvůj pokrok</small><strong>'+fmt(m.km)+' <em>km</em></strong><p>do další úrovně</p></div><div class="hq-ref-bar"><i style="width:'+lv.pct+'%"></i></div></div><button class="hq-ref-season" onclick="document.getElementById(\'hqSeasonPass\').scrollIntoView({behavior:\'smooth\'})"><span>🛡️</span><div><small>Aktivní sezóna</small><strong>'+seasonName+'</strong><small>Končí za '+daysLeft+' dní</small></div><b>›</b></button></section>'+
+'<section class="hq-ref-missions">'+missionCard(daily,'🎯','Denní mise')+missionCard(weekly,'▦','Týdenní výzva')+'</section>'+
+'<section class="hq-ref-pass" id="hqSeasonPass"><div class="hq-ref-pass-head"><span class="hq-ref-pass-medal">👑</span><div><h3>Sezónní běžecký pas</h3><p>Získej exkluzivní odměny!</p></div><button onclick="document.getElementById(\'hqPassRewards\').scrollIntoView({behavior:\'smooth\'})">Zobrazit pas ›</button></div><div class="hq-ref-pass-track"><div class="hq-ref-pass-line"></div>'+passCards+'</div><div class="hq-ref-pass-total">'+pass.km.toFixed(1)+' / 100 km v této sezóně</div></section>'+
+'<section class="hq-ref-bottom"><article class="hq-ref-panel"><div class="hq-ref-panel-head"><span>🏆</span><strong>Moje úspěchy</strong><b>'+earned+' / '+BADGES.length+'</b></div><div class="hq-ref-badges">'+badgeCards+'</div><button class="hq-ref-text-link" onclick="document.getElementById(\'hqExtraDetails\').open=true;document.getElementById(\'hqExtraDetails\').scrollIntoView({behavior:\'smooth\'})">Všechny úspěchy ›</button></article><article class="hq-ref-panel hq-ref-record"><div class="hq-ref-panel-head"><span>▥</span><strong>Osobní rekordy</strong></div><div class="hq-ref-runner">🏃</div><small>Nejrychlejší 5 km</small><strong class="hq-ref-time">'+best5kText+'</strong><div class="hq-ref-record-foot">'+fmt(m.longest)+' km nejdelší běh</div></article></section>'+
+'<details class="hq-ref-extra" id="hqExtraDetails"><summary>Další výzvy, odznaky a statistiky <span>Rozbalit</span></summary>'+
 '<section class="hq-game-panel"><div class="hq-game-section-head"><div><span class="hq-game-kicker">TVÁ SBÍRKA</span><h3>Odznaky a trofeje</h3><p>Odemkni je svými skutečnými běhy.</p></div><span class="hq-game-pill">'+earned+' / '+BADGES.length+'</span></div><div class="hq-game-badges">'+badges+'</div></section>'+
-'<section class="hq-game-panel"><div class="hq-game-section-head"><div><span class="hq-game-kicker">VELKÉ VÝPRAVY</span><h3>Výzvy sezóny</h3><p>Dlouhodobé cíle bez tlaku a trestů.</p></div></div><div class="hq-game-bosses"><article><span>⚔️ TÝDENNÍ VÝPRAVA</span><strong>Strážce kilometrů</strong><b>'+fmt(p.wb)+' <small>/ '+(20*p.f).toFixed(0)+' km</small></b><div class="hq-game-track"><i style="width:'+bar(p.wb,20*p.f)+'%"></i></div><p>'+(p.wb>=20*p.f?'Výprava dokončena! +180 XP získáno.':'Nasbírej kilometry během tohoto týdne.')+'</p></article><article><span>🏔️ MĚSÍČNÍ VÝPRAVA</span><strong>Král vytrvalosti</strong><b>'+fmt(p.mb)+' <small>/ '+(80*p.f).toFixed(0)+' km</small></b><div class="hq-game-track"><i style="width:'+bar(p.mb,80*p.f)+'%"></i></div><p>'+(p.mb>=80*p.f?'Výprava dokončena! +450 XP získáno.':'Dlouhodobá cesta, kterou zvládneš vlastním tempem.')+'</p></article></div></section>'+
-(chests?'<section class="hq-game-panel"><div class="hq-game-section-head"><div><span class="hq-game-kicker">BONUSY ZA POSTUP</span><h3>Odměnové truhly</h3></div><span class="hq-game-pill">'+state.chests.filter(function(c){return !c.opened;}).length+' čeká</span></div><div class="hq-game-chests">'+chests+'</div></section>':'')+
-'<section class="hq-game-panel"><div class="hq-game-section-head"><div><span class="hq-game-kicker">TVŮJ PŘÍBĚH</span><h3>Nejlepší výkony</h3></div></div><div class="hq-game-records"><article><small>Nejdelší běh</small><strong>'+fmt(m.longest)+' km</strong></article><article><small>Nejvyšší průměr</small><strong>'+fmt(m.bestSpeed)+' km/h</strong></article><article><small>Nejdelší trénink</small><strong>'+Math.floor(m.longestMin)+' min</strong></article><article><small>Převýšení</small><strong>'+Math.round(m.elev)+' m</strong></article></div></section>'+
-'<section class="hq-game-panel"><div class="hq-game-section-head"><div><span class="hq-game-kicker">POSLEDNÍ KAPITOLA</span><h3>Nedávné běhy</h3></div><button class="hq-game-link" onclick="switchTab(\'history\')">Historie →</button></div>'+(latest?'<div class="hq-game-recent">'+latest+'</div>':'<p class="hq-game-empty">Tady se objeví tvé první běžecké dobrodružství. Stačí dokončit první běh.</p>')+'</section>'+
-'<section class="hq-game-settings"><label><input id="hqEnabled" type="checkbox" '+(state.enabled?'checked':'')+'><span>Herní odměny</span></label><label><input id="hqGentle" type="checkbox" '+(state.gentle?'checked':'')+'><span>Klidnější mise</span></label><p>Odpočinek není prohra. Za vynechaný den se žádné XP neodečítají.</p></section>';
+'<section class="hq-game-panel"><div class="hq-game-section-head"><div><span class="hq-game-kicker">VELKÉ VÝPRAVY</span><h3>Výzvy sezóny</h3></div></div><div class="hq-game-bosses"><article><span>⚔️ TÝDENNÍ VÝPRAVA</span><strong>Strážce kilometrů</strong><b>'+fmt(p.wb)+' <small>/ '+(70*p.f).toFixed(0)+' km</small></b><div class="hq-game-track"><i style="width:'+bar(p.wb,70*p.f)+'%"></i></div><p>'+(p.wb>=70*p.f?'Výprava dokončena!':'Nasbírej kilometry během tohoto týdne.')+'</p></article><article><span>🏔️ MĚSÍČNÍ VÝPRAVA</span><strong>Král vytrvalosti</strong><b>'+fmt(p.mb)+' <small>/ '+(80*p.f).toFixed(0)+' km</small></b><div class="hq-game-track"><i style="width:'+bar(p.mb,80*p.f)+'%"></i></div><p>Dlouhodobá cesta vlastním tempem.</p></article></div></section>'+
+(state.chests.length?'<section class="hq-game-panel"><div class="hq-game-section-head"><div><span class="hq-game-kicker">BONUSY ZA POSTUP</span><h3>Odměnové truhly</h3></div></div><div class="hq-game-chests">'+chests+'</div></section>':'')+
+'<section class="hq-game-panel"><div class="hq-game-section-head"><div><span class="hq-game-kicker">TVŮJ PŘÍBĚH</span><h3>Další osobní rekordy</h3></div></div><div class="hq-game-records"><article><small>Nejdelší běh</small><strong>'+fmt(m.longest)+' km</strong></article><article><small>Nejvyšší průměr</small><strong>'+fmt(m.bestSpeed)+' km/h</strong></article><article><small>Nejdelší trénink</small><strong>'+Math.floor(m.longestMin)+' min</strong></article><article><small>Převýšení</small><strong>'+Math.round(m.elev)+' m</strong></article></div></section>'+
+'<section class="hq-game-panel"><div class="hq-game-section-head"><div><span class="hq-game-kicker">POSLEDNÍ KAPITOLA</span><h3>Nedávné běhy</h3></div><button class="hq-game-link" onclick="switchTab(\'history\')">Historie →</button></div>'+(latest?'<div class="hq-game-recent">'+latest+'</div>':'<p class="hq-game-empty">Tady se objeví tvé první běžecké dobrodružství.</p>')+'</section>'+
+'<section class="hq-game-panel hq-game-pass" id="hqPassRewards"><div class="hq-game-section-head"><div><span class="hq-game-kicker">SEZÓNNÍ DOBRODRUŽSTVÍ</span><h3>Bonusové odměny</h3><p>Všechny odměny jsou bonusové; důležité funkce zůstávají volně dostupné.</p></div></div><div class="hq-game-rewards">'+passCards+'</div></section>'+
+'<section class="hq-game-settings" id="hqSettingsPanel"><label><input id="hqEnabled" type="checkbox" '+(state.enabled?'checked':'')+'><span>Herní odměny</span></label><label><input id="hqGentle" type="checkbox" '+(state.gentle?'checked':'')+'><span>Klidnější mise</span></label><p>Odpočinek není prohra. Za vynechaný den se žádné XP neodečítají.</p></section>'+
+'</details></div>';
 $('hqEnabled').addEventListener('change',function(e){state.enabled=e.target.checked;save();render();});
 $('hqGentle').addEventListener('change',function(e){state.gentle=e.target.checked;sync();});
 }
