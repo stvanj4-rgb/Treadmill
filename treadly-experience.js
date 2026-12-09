@@ -63,7 +63,7 @@
     if(!MODES.some(m=>m.id===id)) return;
     settings.mode=id; persist();
     document.documentElement.dataset.treadlyMode=id;
-    document.querySelectorAll('.tlx-mode-btn,[data-mode].tlx-active-mode-switcher button').forEach(btn=>{
+    document.querySelectorAll('.tlx-mode-btn,.tlx-active-mode-switcher [data-mode]').forEach(btn=>{
       const active=btn.dataset.mode===id; btn.classList.toggle('is-active',active); btn.setAttribute('aria-pressed',String(active));
     });
     const badge=$('workoutBadge');
