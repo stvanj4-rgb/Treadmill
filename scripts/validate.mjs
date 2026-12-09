@@ -34,6 +34,10 @@ check('1000-upgrade roadmap contains exactly 1000 numbered ideas', () => {
   if (count !== 1000) throw new Error('Expected 1000 ideas, found ' + count);
 });
 
+check('Treadly NEXT dynamically loads its mobile stylesheet', () => {
+  if (!read('treadly-next.js').includes('treadly-next.css')) throw new Error('Treadly NEXT stylesheet loader is missing');
+});
+
 check('manifest.json is valid JSON', () => {
   const manifest = JSON.parse(read('manifest.json'));
   if (!manifest.name || !manifest.start_url || !manifest.icons?.length) throw new Error('Required PWA fields are missing');
