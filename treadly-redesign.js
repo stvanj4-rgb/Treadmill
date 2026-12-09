@@ -2,8 +2,8 @@
 (function(){
 'use strict';
 var $=function(id){return document.getElementById(id);};
-var goalNames={endurance:'Vytrvalost',speed:'Rychlost',hills_strength:'Síla a kopce',recovery_health:'Kondice a regenerace'};
-var goalIcons={endurance:'◉',speed:'↗',hills_strength:'△',recovery_health:'✳'};
+var goalNames={starter:'Začít běhat',endurance:'Vytrvalost',race5k:'Příprava na 5 km',race10k:'Příprava na 10 km',speed:'Rychlost',hills_strength:'Síla a kopce',fitness:'Kondice',recovery_health:'Regenerace'};
+var goalIcons={starter:'➜',endurance:'◉',race5k:'🏁',race10k:'🏅',speed:'↗',hills_strength:'△',fitness:'✳',recovery_health:'☼'};
 var modeInfo=[
 {id:'performance',icon:'◈',label:'Výkon',hint:'Živý výkon'},
 {id:'challenge',icon:'✦',label:'Výzva',hint:'Mise a soupeření'},
