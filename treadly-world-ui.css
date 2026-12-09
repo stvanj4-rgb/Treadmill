@@ -155,3 +155,59 @@ header.safe-header #btnAlertToggle,header.safe-header #btnWakeLock,header.safe-h
 @media(min-width:640px){#swipeMainContainer{padding-left:22px;padding-right:22px}.hq-game-hero,.hq-game-hero-content{min-height:490px}.hq-game-hero-content{padding:24px}.hq-game-badges{grid-template-columns:repeat(5,minmax(0,1fr))}.hq-game-rewards{grid-template-columns:repeat(4,minmax(0,1fr))}.hq-game-bosses{grid-template-columns:repeat(2,minmax(0,1fr))}.hq-game-records{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:370px){#idleLauncherSection{padding:17px!important;min-height:260px}#idleLauncherSection>div{min-height:220px}#idleLauncherSection>div>div:first-child{max-width:72%!important}.tly-week-wrap{grid-template-columns:86px minmax(0,1fr);gap:9px}.tly-ring{width:84px;height:84px}.hq-game-panel{padding:13px}.hq-game-quickstats{gap:5px}.hq-game-quickstats article{padding:9px 7px}}
 @media(prefers-reduced-motion:reduce){.hq-game-track i,.tly-ring{transition:none!important}}
+
+/* HQ visual direction: illustrated violet running kingdom, compact mobile cards */
+#treadlyHqRoot{gap:12px}
+.hq-game-hero{min-height:500px;border-color:rgba(216,180,254,.38);background:#130b2d;box-shadow:0 24px 64px -30px rgba(139,92,246,.62),inset 0 1px 0 rgba(255,255,255,.1)}
+.hq-game-sky{background-image:url('./treadly-hq-world.svg');background-position:center 42%;background-size:cover}
+.hq-game-sky:after{background:linear-gradient(180deg,rgba(8,4,22,.12) 0%,rgba(12,6,29,.02) 28%,rgba(11,6,24,.34) 52%,rgba(9,5,21,.96) 84%,#0d0819 100%)}
+.hq-game-hero-content{min-height:500px;padding:17px}
+.hq-game-topline{top:14px;left:15px;right:15px}
+.hq-game-kicker{color:#f3e8ff;text-shadow:0 2px 14px #1c073f}
+.hq-game-season{background:rgba(12,6,29,.68);border-color:rgba(233,213,255,.3)}
+.hq-game-title-row h2{max-width:250px;font-size:clamp(27px,7vw,35px);text-shadow:0 3px 22px rgba(0,0,0,.7)}
+.hq-game-title-row p{max-width:245px;color:#eee3ff}
+.hq-game-level{width:66px;height:74px;border-radius:20px;background:linear-gradient(150deg,#d8b4fe,#9333ea 62%,#581c87);box-shadow:0 0 28px rgba(192,132,252,.4)}
+.hq-game-xp{background:rgba(10,5,26,.78);border-color:rgba(233,213,255,.23)}
+.hq-game-quickstats{gap:7px}
+.hq-game-quickstats article{padding:11px 9px;border-radius:16px;background:linear-gradient(150deg,#25143f,#10091f);border-color:rgba(192,132,252,.22)}
+.hq-game-quickstats article>span{font-size:18px}
+.hq-game-panel{padding:14px;border-radius:21px;border-color:rgba(192,132,252,.2);background:linear-gradient(145deg,rgba(32,19,54,.98),rgba(10,7,21,.99));box-shadow:0 14px 36px -28px #000,inset 0 1px 0 rgba(255,255,255,.05)}
+.hq-game-section-head h3{font-size:17px}
+.hq-game-pass{background:radial-gradient(420px 190px at 100% 0,rgba(168,85,247,.22),transparent 72%),linear-gradient(145deg,#24113e,#10091f)}
+.hq-game-rewards{display:flex;gap:8px;overflow-x:auto;padding:3px 2px 10px;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#8b5cf6 #1a102c}
+.hq-game-reward{flex:0 0 104px;scroll-snap-align:start;padding:10px 7px;border-radius:15px}
+.hq-game-reward-icon{width:40px;height:40px}
+.hq-game-reward.is-ready{box-shadow:0 0 20px rgba(192,132,252,.17)}
+.hq-game-reward.is-ready button{font-size:9px}
+.hq-game-note{margin-top:8px}
+.hq-game-badges{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.hq-game-badge{padding:10px 4px;border-radius:14px}
+.hq-game-badge>span{font-size:23px}
+.hq-game-badge strong{font-size:8px}
+.hq-game-badge small{font-size:7px}
+.hq-game-bosses article{border-radius:16px}
+.hq-game-records article{background:linear-gradient(145deg,rgba(35,21,58,.8),rgba(7,4,17,.62))}
+.hq-game-settings{border-radius:16px}
+@media(min-width:640px){
+ .hq-game-hero,.hq-game-hero-content{min-height:560px}
+ .hq-game-hero-content{padding:24px}
+ .hq-game-reward{flex-basis:112px}
+ .hq-game-badges{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+@media(max-width:370px){
+ .hq-game-hero,.hq-game-hero-content{min-height:470px}
+ .hq-game-hero-content{padding:13px}
+ .hq-game-quickstats article{padding:9px 6px}
+ .hq-game-quickstats strong{font-size:13px}
+ .hq-game-reward{flex-basis:96px}
+ .hq-game-badges{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:no-preference){
+ .hq-game-hero{animation:hqWorldArrive .65s ease both}
+ .hq-game-level{animation:hqLevelFloat 4.5s ease-in-out infinite}
+ .hq-game-reward.is-ready .hq-game-reward-icon{animation:hqRewardGlow 2.8s ease-in-out infinite}
+}
+@keyframes hqWorldArrive{from{opacity:.82;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes hqLevelFloat{0%,100%{transform:translateY(0) rotate(3deg)}50%{transform:translateY(-4px) rotate(1deg)}}
+@keyframes hqRewardGlow{0%,100%{filter:drop-shadow(0 0 0 rgba(216,180,254,0))}50%{filter:drop-shadow(0 0 10px rgba(216,180,254,.55))}}

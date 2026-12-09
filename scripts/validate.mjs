@@ -35,8 +35,9 @@ check('Core stylesheets have balanced braces', () => {
     if(depth!==0) throw new Error(path + ' has unclosed CSS blocks');
   }
 });
-check('Service worker precaches only essential assets and uses a fresh cache', () => {
-  if (!sw.includes("treadly-pwa-v39")) throw new Error('Cache version is not v39');
+check('HQ running-world artwork is included in the offline cache', () => {
+  if (!sw.includes("treadly-pwa-v40")) throw new Error('Cache version is not v40');
+  if (!sw.includes('./treadly-hq-world.svg')) throw new Error('HQ scene is missing from precache');
   for (const asset of ['./index.html','./manifest.json','./treadly-hq.js','./treadly-hq.css','./treadly-world-ui.css','./treadly-home.js','./treadly-world.svg','./treadly-home-scene.svg']) if (!sw.includes(asset)) throw new Error('Missing essential asset ' + asset);
   if (sw.includes('treadly-arsenal.js') || sw.includes('treadly-redesign.js')) throw new Error('Optional tools remain in precache');
 });
