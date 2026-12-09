@@ -198,7 +198,7 @@
     if(hill&&Number.isFinite(d)&&Number.isFinite(incl))hill.textContent='Při stálém '+(incl>=0?'+':'')+fmtNum(incl,1)+' % na '+fmtNum(d,1)+' km: '+Math.round(Math.max(0,d*1000*incl/100))+' m nahoru.';
   }
   function exportReport() {
-    const runs=getRuns(),m=loadMetrics(runs),payload={app:'Treadly',reportVersion:1,createdAt:new Date().toISOString(),summary:{runs:runs.length,totalKm:allKm(runs),load7Minutes:m.load7,load28Minutes:m.load28,averagePaceMinKm:m.meanPace,averageHeartRate:m.avgHr,elevationMeters:m.elevation,elevationSourceRuns:m.elevationRuns},predictions:{5k:prediction(runs,5),10k:prediction(runs,10),half:prediction(runs,21.0975),marathon:prediction(runs,42.195)},weeklyGoalKm:state.weeklyGoal,shoes:state.shoes,effort:state.effort};
+    const runs=getRuns(),m=loadMetrics(runs),payload={app:'Treadly',reportVersion:1,createdAt:new Date().toISOString(),summary:{runs:runs.length,totalKm:allKm(runs),load7Minutes:m.load7,load28Minutes:m.load28,averagePaceMinKm:m.meanPace,averageHeartRate:m.avgHr,elevationMeters:m.elevation,elevationSourceRuns:m.elevationRuns},predictions:{'5k':prediction(runs,5),'10k':prediction(runs,10),half:prediction(runs,21.0975),marathon:prediction(runs,42.195)},weeklyGoalKm:state.weeklyGoal,shoes:state.shoes,effort:state.effort};
     download('treadly-report-'+new Date().toISOString().slice(0,10)+'.json',JSON.stringify(payload,null,2),'application/json');toast('Analytický report je připraven.');
   }
   function onClick(e) {
