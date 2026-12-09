@@ -1,1064 +1,1064 @@
 # Treadly — katalog 1 000 možných vylepšení
 
-Tento dokument je **backlog nápadů**, nikoli tvrzení, že všech 1 000 funkcí už je naprogramováno. V této aktualizaci se implementuje vybraná bezpečná první sada; další body je vhodné zavádět po etapách a vždy ověřit, že nepoškodí FTMS, řízení pásu, telemetrii, historii ani exporty.
+Toto je **rozsáhlý backlog 1 000 konkrétních směrů**, nikoli tvrzení, že je všech 1 000 funkcí už naprogramováno. V této aktualizaci je implementována první sada. Další body se mají zavádět postupně, s testy a bez narušení Bluetooth/FTMS, ovládání pásu, historie a exportů.
 
 ## 1. Živá telemetrie
 
-1. **Živá telemetrie — kompaktní přehled na hlavní obrazovce**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-2. **Živá telemetrie — rozšířený detail s vysvětlením**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-3. **Živá telemetrie — časový graf s filtrováním**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-4. **Živá telemetrie — denní a týdenní souhrn**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-5. **Živá telemetrie — měsíční a roční trend**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-6. **Živá telemetrie — srovnání s minulým obdobím**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-7. **Živá telemetrie — srovnání s osobním rekordem**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-8. **Živá telemetrie — kontextové upozornění**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-9. **Živá telemetrie — nastavitelný limit a varování**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-10. **Živá telemetrie — chytré doporučení podle historie**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-11. **Živá telemetrie — rychlá akce jedním klepnutím**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-12. **Živá telemetrie — ovládání gesty pro telefon**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-13. **Živá telemetrie — hlasové přečtení důležitých údajů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-14. **Živá telemetrie — jemná haptická odezva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-15. **Živá telemetrie — přizpůsobitelné rozložení karet**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-16. **Živá telemetrie — minimalistický režim bez rušivých prvků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-17. **Živá telemetrie — pokročilý režim pro detailní analýzu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-18. **Živá telemetrie — přehledná legenda a vysvětlivky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-19. **Živá telemetrie — barevné rozlišení stavů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-20. **Živá telemetrie — podpora vysokého kontrastu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-21. **Živá telemetrie — větší písmo a lepší čitelnost**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-22. **Živá telemetrie — podpora čteček obrazovky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-23. **Živá telemetrie — offline dostupnost posledních údajů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-24. **Živá telemetrie — ochrana proti duplicitním záznamům**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-25. **Živá telemetrie — kontrola úplnosti a kvality dat**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-26. **Živá telemetrie — automatické označení důležitých okamžiků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-27. **Živá telemetrie — časová osa změn a událostí**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-28. **Živá telemetrie — porovnání dvou vybraných tréninků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-29. **Živá telemetrie — porovnání s vlastním průměrem**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-30. **Živá telemetrie — export vybraného období**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-31. **Živá telemetrie — záloha s kontrolou integrity**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-32. **Živá telemetrie — bezpečné obnovení po přerušení**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-33. **Živá telemetrie — personalizované cílové pásmo**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-34. **Živá telemetrie — přehled dosažených milníků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-35. **Živá telemetrie — odměna za dlouhodobou konzistenci**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-36. **Živá telemetrie — týdenní mini-výzva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-37. **Živá telemetrie — měsíční tematická výzva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-38. **Živá telemetrie — sezónní speciální událost**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-39. **Živá telemetrie — doporučení dalšího kroku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-40. **Živá telemetrie — vysvětlení proč se doporučení zobrazilo**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-41. **Živá telemetrie — historie změn nastavení**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-42. **Živá telemetrie — rychlé předvolby pro začátečníky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-43. **Živá telemetrie — vlastní předvolby pokročilého uživatele**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-44. **Živá telemetrie — automatické shrnutí po tréninku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-45. **Živá telemetrie — poznámka a osobní reflexe**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-46. **Živá telemetrie — kalendář s přehledem aktivity**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-47. **Živá telemetrie — mapa nebo vizuální cesta postupu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-48. **Živá telemetrie — sdílitelná karta výsledku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-49. **Živá telemetrie — soukromí a lokální správa dat**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-50. **Živá telemetrie — testovací scénáře a diagnostika**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
+1. **Živá telemetrie — rychlost: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: rychlost.
+2. **Živá telemetrie — rychlost: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: rychlost.
+3. **Živá telemetrie — rychlost: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: rychlost.
+4. **Živá telemetrie — rychlost: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: rychlost.
+5. **Živá telemetrie — rychlost: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: rychlost.
+6. **Živá telemetrie — sklon: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: sklon.
+7. **Živá telemetrie — sklon: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: sklon.
+8. **Živá telemetrie — sklon: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: sklon.
+9. **Živá telemetrie — sklon: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: sklon.
+10. **Živá telemetrie — sklon: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: sklon.
+11. **Živá telemetrie — tempo na kilometr: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: tempo na kilometr.
+12. **Živá telemetrie — tempo na kilometr: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: tempo na kilometr.
+13. **Živá telemetrie — tempo na kilometr: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: tempo na kilometr.
+14. **Živá telemetrie — tempo na kilometr: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: tempo na kilometr.
+15. **Živá telemetrie — tempo na kilometr: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: tempo na kilometr.
+16. **Živá telemetrie — vzdálenost: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: vzdálenost.
+17. **Živá telemetrie — vzdálenost: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: vzdálenost.
+18. **Živá telemetrie — vzdálenost: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: vzdálenost.
+19. **Živá telemetrie — vzdálenost: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: vzdálenost.
+20. **Živá telemetrie — vzdálenost: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: vzdálenost.
+21. **Živá telemetrie — čas běhu: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: čas běhu.
+22. **Živá telemetrie — čas běhu: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: čas běhu.
+23. **Živá telemetrie — čas běhu: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: čas běhu.
+24. **Živá telemetrie — čas běhu: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: čas běhu.
+25. **Živá telemetrie — čas běhu: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: čas běhu.
+26. **Živá telemetrie — tepová frekvence: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: tepová frekvence.
+27. **Živá telemetrie — tepová frekvence: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: tepová frekvence.
+28. **Živá telemetrie — tepová frekvence: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: tepová frekvence.
+29. **Živá telemetrie — tepová frekvence: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: tepová frekvence.
+30. **Živá telemetrie — tepová frekvence: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: tepová frekvence.
+31. **Živá telemetrie — převýšení: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: převýšení.
+32. **Živá telemetrie — převýšení: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: převýšení.
+33. **Živá telemetrie — převýšení: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: převýšení.
+34. **Živá telemetrie — převýšení: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: převýšení.
+35. **Živá telemetrie — převýšení: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: převýšení.
+36. **Živá telemetrie — kadence: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: kadence.
+37. **Živá telemetrie — kadence: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: kadence.
+38. **Živá telemetrie — kadence: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: kadence.
+39. **Živá telemetrie — kadence: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: kadence.
+40. **Živá telemetrie — kadence: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: kadence.
+41. **Živá telemetrie — aktuální interval: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: aktuální interval.
+42. **Živá telemetrie — aktuální interval: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: aktuální interval.
+43. **Živá telemetrie — aktuální interval: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: aktuální interval.
+44. **Živá telemetrie — aktuální interval: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: aktuální interval.
+45. **Živá telemetrie — aktuální interval: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: aktuální interval.
+46. **Živá telemetrie — kvalita signálu: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: kvalita signálu.
+47. **Živá telemetrie — kvalita signálu: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: kvalita signálu.
+48. **Živá telemetrie — kvalita signálu: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: kvalita signálu.
+49. **Živá telemetrie — kvalita signálu: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: kvalita signálu.
+50. **Živá telemetrie — kvalita signálu: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: kvalita signálu.
 
 ## 2. Bluetooth a FTMS
 
-51. **Bluetooth a FTMS — kompaktní přehled na hlavní obrazovce**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-52. **Bluetooth a FTMS — rozšířený detail s vysvětlením**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-53. **Bluetooth a FTMS — časový graf s filtrováním**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-54. **Bluetooth a FTMS — denní a týdenní souhrn**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-55. **Bluetooth a FTMS — měsíční a roční trend**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-56. **Bluetooth a FTMS — srovnání s minulým obdobím**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-57. **Bluetooth a FTMS — srovnání s osobním rekordem**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-58. **Bluetooth a FTMS — kontextové upozornění**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-59. **Bluetooth a FTMS — nastavitelný limit a varování**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-60. **Bluetooth a FTMS — chytré doporučení podle historie**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-61. **Bluetooth a FTMS — rychlá akce jedním klepnutím**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-62. **Bluetooth a FTMS — ovládání gesty pro telefon**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-63. **Bluetooth a FTMS — hlasové přečtení důležitých údajů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-64. **Bluetooth a FTMS — jemná haptická odezva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-65. **Bluetooth a FTMS — přizpůsobitelné rozložení karet**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-66. **Bluetooth a FTMS — minimalistický režim bez rušivých prvků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-67. **Bluetooth a FTMS — pokročilý režim pro detailní analýzu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-68. **Bluetooth a FTMS — přehledná legenda a vysvětlivky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-69. **Bluetooth a FTMS — barevné rozlišení stavů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-70. **Bluetooth a FTMS — podpora vysokého kontrastu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-71. **Bluetooth a FTMS — větší písmo a lepší čitelnost**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-72. **Bluetooth a FTMS — podpora čteček obrazovky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-73. **Bluetooth a FTMS — offline dostupnost posledních údajů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-74. **Bluetooth a FTMS — ochrana proti duplicitním záznamům**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-75. **Bluetooth a FTMS — kontrola úplnosti a kvality dat**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-76. **Bluetooth a FTMS — automatické označení důležitých okamžiků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-77. **Bluetooth a FTMS — časová osa změn a událostí**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-78. **Bluetooth a FTMS — porovnání dvou vybraných tréninků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-79. **Bluetooth a FTMS — porovnání s vlastním průměrem**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-80. **Bluetooth a FTMS — export vybraného období**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-81. **Bluetooth a FTMS — záloha s kontrolou integrity**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-82. **Bluetooth a FTMS — bezpečné obnovení po přerušení**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-83. **Bluetooth a FTMS — personalizované cílové pásmo**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-84. **Bluetooth a FTMS — přehled dosažených milníků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-85. **Bluetooth a FTMS — odměna za dlouhodobou konzistenci**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-86. **Bluetooth a FTMS — týdenní mini-výzva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-87. **Bluetooth a FTMS — měsíční tematická výzva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-88. **Bluetooth a FTMS — sezónní speciální událost**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-89. **Bluetooth a FTMS — doporučení dalšího kroku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-90. **Bluetooth a FTMS — vysvětlení proč se doporučení zobrazilo**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-91. **Bluetooth a FTMS — historie změn nastavení**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-92. **Bluetooth a FTMS — rychlé předvolby pro začátečníky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-93. **Bluetooth a FTMS — vlastní předvolby pokročilého uživatele**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-94. **Bluetooth a FTMS — automatické shrnutí po tréninku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-95. **Bluetooth a FTMS — poznámka a osobní reflexe**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-96. **Bluetooth a FTMS — kalendář s přehledem aktivity**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-97. **Bluetooth a FTMS — mapa nebo vizuální cesta postupu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-98. **Bluetooth a FTMS — sdílitelná karta výsledku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-99. **Bluetooth a FTMS — soukromí a lokální správa dat**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-100. **Bluetooth a FTMS — testovací scénáře a diagnostika**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
+51. **Bluetooth a FTMS — vyhledání zařízení: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: vyhledání zařízení.
+52. **Bluetooth a FTMS — vyhledání zařízení: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: vyhledání zařízení.
+53. **Bluetooth a FTMS — vyhledání zařízení: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: vyhledání zařízení.
+54. **Bluetooth a FTMS — vyhledání zařízení: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: vyhledání zařízení.
+55. **Bluetooth a FTMS — vyhledání zařízení: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: vyhledání zařízení.
+56. **Bluetooth a FTMS — párování pásu: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: párování pásu.
+57. **Bluetooth a FTMS — párování pásu: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: párování pásu.
+58. **Bluetooth a FTMS — párování pásu: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: párování pásu.
+59. **Bluetooth a FTMS — párování pásu: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: párování pásu.
+60. **Bluetooth a FTMS — párování pásu: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: párování pásu.
+61. **Bluetooth a FTMS — kontrola FTMS služby: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: kontrola FTMS služby.
+62. **Bluetooth a FTMS — kontrola FTMS služby: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: kontrola FTMS služby.
+63. **Bluetooth a FTMS — kontrola FTMS služby: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: kontrola FTMS služby.
+64. **Bluetooth a FTMS — kontrola FTMS služby: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: kontrola FTMS služby.
+65. **Bluetooth a FTMS — kontrola FTMS služby: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: kontrola FTMS služby.
+66. **Bluetooth a FTMS — řídicí bod: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: řídicí bod.
+67. **Bluetooth a FTMS — řídicí bod: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: řídicí bod.
+68. **Bluetooth a FTMS — řídicí bod: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: řídicí bod.
+69. **Bluetooth a FTMS — řídicí bod: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: řídicí bod.
+70. **Bluetooth a FTMS — řídicí bod: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: řídicí bod.
+71. **Bluetooth a FTMS — notifikace telemetrie: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: notifikace telemetrie.
+72. **Bluetooth a FTMS — notifikace telemetrie: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: notifikace telemetrie.
+73. **Bluetooth a FTMS — notifikace telemetrie: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: notifikace telemetrie.
+74. **Bluetooth a FTMS — notifikace telemetrie: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: notifikace telemetrie.
+75. **Bluetooth a FTMS — notifikace telemetrie: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: notifikace telemetrie.
+76. **Bluetooth a FTMS — automatické opětovné připojení: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: automatické opětovné připojení.
+77. **Bluetooth a FTMS — automatické opětovné připojení: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: automatické opětovné připojení.
+78. **Bluetooth a FTMS — automatické opětovné připojení: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: automatické opětovné připojení.
+79. **Bluetooth a FTMS — automatické opětovné připojení: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: automatické opětovné připojení.
+80. **Bluetooth a FTMS — automatické opětovné připojení: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: automatické opětovné připojení.
+81. **Bluetooth a FTMS — dekódování datových paketů: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: dekódování datových paketů.
+82. **Bluetooth a FTMS — dekódování datových paketů: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: dekódování datových paketů.
+83. **Bluetooth a FTMS — dekódování datových paketů: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: dekódování datových paketů.
+84. **Bluetooth a FTMS — dekódování datových paketů: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: dekódování datových paketů.
+85. **Bluetooth a FTMS — dekódování datových paketů: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: dekódování datových paketů.
+86. **Bluetooth a FTMS — podporované funkce pásu: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: podporované funkce pásu.
+87. **Bluetooth a FTMS — podporované funkce pásu: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: podporované funkce pásu.
+88. **Bluetooth a FTMS — podporované funkce pásu: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: podporované funkce pásu.
+89. **Bluetooth a FTMS — podporované funkce pásu: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: podporované funkce pásu.
+90. **Bluetooth a FTMS — podporované funkce pásu: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: podporované funkce pásu.
+91. **Bluetooth a FTMS — oprávnění Bluetooth: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: oprávnění Bluetooth.
+92. **Bluetooth a FTMS — oprávnění Bluetooth: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: oprávnění Bluetooth.
+93. **Bluetooth a FTMS — oprávnění Bluetooth: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: oprávnění Bluetooth.
+94. **Bluetooth a FTMS — oprávnění Bluetooth: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: oprávnění Bluetooth.
+95. **Bluetooth a FTMS — oprávnění Bluetooth: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: oprávnění Bluetooth.
+96. **Bluetooth a FTMS — obnova po odpojení: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: obnova po odpojení.
+97. **Bluetooth a FTMS — obnova po odpojení: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: obnova po odpojení.
+98. **Bluetooth a FTMS — obnova po odpojení: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: obnova po odpojení.
+99. **Bluetooth a FTMS — obnova po odpojení: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: obnova po odpojení.
+100. **Bluetooth a FTMS — obnova po odpojení: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: obnova po odpojení.
 
 ## 3. Ovládání rychlosti
 
-101. **Ovládání rychlosti — kompaktní přehled na hlavní obrazovce**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-102. **Ovládání rychlosti — rozšířený detail s vysvětlením**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-103. **Ovládání rychlosti — časový graf s filtrováním**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-104. **Ovládání rychlosti — denní a týdenní souhrn**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-105. **Ovládání rychlosti — měsíční a roční trend**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-106. **Ovládání rychlosti — srovnání s minulým obdobím**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-107. **Ovládání rychlosti — srovnání s osobním rekordem**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-108. **Ovládání rychlosti — kontextové upozornění**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-109. **Ovládání rychlosti — nastavitelný limit a varování**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-110. **Ovládání rychlosti — chytré doporučení podle historie**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-111. **Ovládání rychlosti — rychlá akce jedním klepnutím**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-112. **Ovládání rychlosti — ovládání gesty pro telefon**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-113. **Ovládání rychlosti — hlasové přečtení důležitých údajů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-114. **Ovládání rychlosti — jemná haptická odezva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-115. **Ovládání rychlosti — přizpůsobitelné rozložení karet**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-116. **Ovládání rychlosti — minimalistický režim bez rušivých prvků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-117. **Ovládání rychlosti — pokročilý režim pro detailní analýzu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-118. **Ovládání rychlosti — přehledná legenda a vysvětlivky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-119. **Ovládání rychlosti — barevné rozlišení stavů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-120. **Ovládání rychlosti — podpora vysokého kontrastu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-121. **Ovládání rychlosti — větší písmo a lepší čitelnost**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-122. **Ovládání rychlosti — podpora čteček obrazovky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-123. **Ovládání rychlosti — offline dostupnost posledních údajů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-124. **Ovládání rychlosti — ochrana proti duplicitním záznamům**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-125. **Ovládání rychlosti — kontrola úplnosti a kvality dat**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-126. **Ovládání rychlosti — automatické označení důležitých okamžiků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-127. **Ovládání rychlosti — časová osa změn a událostí**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-128. **Ovládání rychlosti — porovnání dvou vybraných tréninků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-129. **Ovládání rychlosti — porovnání s vlastním průměrem**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-130. **Ovládání rychlosti — export vybraného období**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-131. **Ovládání rychlosti — záloha s kontrolou integrity**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-132. **Ovládání rychlosti — bezpečné obnovení po přerušení**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-133. **Ovládání rychlosti — personalizované cílové pásmo**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-134. **Ovládání rychlosti — přehled dosažených milníků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-135. **Ovládání rychlosti — odměna za dlouhodobou konzistenci**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-136. **Ovládání rychlosti — týdenní mini-výzva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-137. **Ovládání rychlosti — měsíční tematická výzva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-138. **Ovládání rychlosti — sezónní speciální událost**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-139. **Ovládání rychlosti — doporučení dalšího kroku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-140. **Ovládání rychlosti — vysvětlení proč se doporučení zobrazilo**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-141. **Ovládání rychlosti — historie změn nastavení**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-142. **Ovládání rychlosti — rychlé předvolby pro začátečníky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-143. **Ovládání rychlosti — vlastní předvolby pokročilého uživatele**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-144. **Ovládání rychlosti — automatické shrnutí po tréninku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-145. **Ovládání rychlosti — poznámka a osobní reflexe**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-146. **Ovládání rychlosti — kalendář s přehledem aktivity**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-147. **Ovládání rychlosti — mapa nebo vizuální cesta postupu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-148. **Ovládání rychlosti — sdílitelná karta výsledku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-149. **Ovládání rychlosti — soukromí a lokální správa dat**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-150. **Ovládání rychlosti — testovací scénáře a diagnostika**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
+101. **Ovládání rychlosti — krok změny rychlosti: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: krok změny rychlosti.
+102. **Ovládání rychlosti — krok změny rychlosti: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: krok změny rychlosti.
+103. **Ovládání rychlosti — krok změny rychlosti: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: krok změny rychlosti.
+104. **Ovládání rychlosti — krok změny rychlosti: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: krok změny rychlosti.
+105. **Ovládání rychlosti — krok změny rychlosti: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: krok změny rychlosti.
+106. **Ovládání rychlosti — plynulé zrychlení: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: plynulé zrychlení.
+107. **Ovládání rychlosti — plynulé zrychlení: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: plynulé zrychlení.
+108. **Ovládání rychlosti — plynulé zrychlení: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: plynulé zrychlení.
+109. **Ovládání rychlosti — plynulé zrychlení: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: plynulé zrychlení.
+110. **Ovládání rychlosti — plynulé zrychlení: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: plynulé zrychlení.
+111. **Ovládání rychlosti — plynulé zpomalení: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: plynulé zpomalení.
+112. **Ovládání rychlosti — plynulé zpomalení: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: plynulé zpomalení.
+113. **Ovládání rychlosti — plynulé zpomalení: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: plynulé zpomalení.
+114. **Ovládání rychlosti — plynulé zpomalení: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: plynulé zpomalení.
+115. **Ovládání rychlosti — plynulé zpomalení: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: plynulé zpomalení.
+116. **Ovládání rychlosti — rychlostní předvolby: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: rychlostní předvolby.
+117. **Ovládání rychlosti — rychlostní předvolby: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: rychlostní předvolby.
+118. **Ovládání rychlosti — rychlostní předvolby: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: rychlostní předvolby.
+119. **Ovládání rychlosti — rychlostní předvolby: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: rychlostní předvolby.
+120. **Ovládání rychlosti — rychlostní předvolby: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: rychlostní předvolby.
+121. **Ovládání rychlosti — bezpečnostní limit: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: bezpečnostní limit.
+122. **Ovládání rychlosti — bezpečnostní limit: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: bezpečnostní limit.
+123. **Ovládání rychlosti — bezpečnostní limit: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: bezpečnostní limit.
+124. **Ovládání rychlosti — bezpečnostní limit: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: bezpečnostní limit.
+125. **Ovládání rychlosti — bezpečnostní limit: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: bezpečnostní limit.
+126. **Ovládání rychlosti — odezva pásu: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: odezva pásu.
+127. **Ovládání rychlosti — odezva pásu: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: odezva pásu.
+128. **Ovládání rychlosti — odezva pásu: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: odezva pásu.
+129. **Ovládání rychlosti — odezva pásu: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: odezva pásu.
+130. **Ovládání rychlosti — odezva pásu: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: odezva pásu.
+131. **Ovládání rychlosti — odchylka cílové rychlosti: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: odchylka cílové rychlosti.
+132. **Ovládání rychlosti — odchylka cílové rychlosti: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: odchylka cílové rychlosti.
+133. **Ovládání rychlosti — odchylka cílové rychlosti: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: odchylka cílové rychlosti.
+134. **Ovládání rychlosti — odchylka cílové rychlosti: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: odchylka cílové rychlosti.
+135. **Ovládání rychlosti — odchylka cílové rychlosti: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: odchylka cílové rychlosti.
+136. **Ovládání rychlosti — pauza a pokračování: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: pauza a pokračování.
+137. **Ovládání rychlosti — pauza a pokračování: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: pauza a pokračování.
+138. **Ovládání rychlosti — pauza a pokračování: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: pauza a pokračování.
+139. **Ovládání rychlosti — pauza a pokračování: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: pauza a pokračování.
+140. **Ovládání rychlosti — pauza a pokračování: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: pauza a pokračování.
+141. **Ovládání rychlosti — kalibrace rychlosti: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: kalibrace rychlosti.
+142. **Ovládání rychlosti — kalibrace rychlosti: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: kalibrace rychlosti.
+143. **Ovládání rychlosti — kalibrace rychlosti: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: kalibrace rychlosti.
+144. **Ovládání rychlosti — kalibrace rychlosti: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: kalibrace rychlosti.
+145. **Ovládání rychlosti — kalibrace rychlosti: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: kalibrace rychlosti.
+146. **Ovládání rychlosti — nouzové zastavení: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: nouzové zastavení.
+147. **Ovládání rychlosti — nouzové zastavení: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: nouzové zastavení.
+148. **Ovládání rychlosti — nouzové zastavení: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: nouzové zastavení.
+149. **Ovládání rychlosti — nouzové zastavení: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: nouzové zastavení.
+150. **Ovládání rychlosti — nouzové zastavení: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: nouzové zastavení.
 
 ## 4. Ovládání sklonu
 
-151. **Ovládání sklonu — kompaktní přehled na hlavní obrazovce**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-152. **Ovládání sklonu — rozšířený detail s vysvětlením**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-153. **Ovládání sklonu — časový graf s filtrováním**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-154. **Ovládání sklonu — denní a týdenní souhrn**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-155. **Ovládání sklonu — měsíční a roční trend**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-156. **Ovládání sklonu — srovnání s minulým obdobím**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-157. **Ovládání sklonu — srovnání s osobním rekordem**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-158. **Ovládání sklonu — kontextové upozornění**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-159. **Ovládání sklonu — nastavitelný limit a varování**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-160. **Ovládání sklonu — chytré doporučení podle historie**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-161. **Ovládání sklonu — rychlá akce jedním klepnutím**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-162. **Ovládání sklonu — ovládání gesty pro telefon**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-163. **Ovládání sklonu — hlasové přečtení důležitých údajů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-164. **Ovládání sklonu — jemná haptická odezva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-165. **Ovládání sklonu — přizpůsobitelné rozložení karet**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-166. **Ovládání sklonu — minimalistický režim bez rušivých prvků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-167. **Ovládání sklonu — pokročilý režim pro detailní analýzu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-168. **Ovládání sklonu — přehledná legenda a vysvětlivky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-169. **Ovládání sklonu — barevné rozlišení stavů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-170. **Ovládání sklonu — podpora vysokého kontrastu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-171. **Ovládání sklonu — větší písmo a lepší čitelnost**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-172. **Ovládání sklonu — podpora čteček obrazovky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-173. **Ovládání sklonu — offline dostupnost posledních údajů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-174. **Ovládání sklonu — ochrana proti duplicitním záznamům**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-175. **Ovládání sklonu — kontrola úplnosti a kvality dat**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-176. **Ovládání sklonu — automatické označení důležitých okamžiků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-177. **Ovládání sklonu — časová osa změn a událostí**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-178. **Ovládání sklonu — porovnání dvou vybraných tréninků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-179. **Ovládání sklonu — porovnání s vlastním průměrem**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-180. **Ovládání sklonu — export vybraného období**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-181. **Ovládání sklonu — záloha s kontrolou integrity**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-182. **Ovládání sklonu — bezpečné obnovení po přerušení**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-183. **Ovládání sklonu — personalizované cílové pásmo**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-184. **Ovládání sklonu — přehled dosažených milníků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-185. **Ovládání sklonu — odměna za dlouhodobou konzistenci**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-186. **Ovládání sklonu — týdenní mini-výzva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-187. **Ovládání sklonu — měsíční tematická výzva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-188. **Ovládání sklonu — sezónní speciální událost**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-189. **Ovládání sklonu — doporučení dalšího kroku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-190. **Ovládání sklonu — vysvětlení proč se doporučení zobrazilo**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-191. **Ovládání sklonu — historie změn nastavení**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-192. **Ovládání sklonu — rychlé předvolby pro začátečníky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-193. **Ovládání sklonu — vlastní předvolby pokročilého uživatele**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-194. **Ovládání sklonu — automatické shrnutí po tréninku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-195. **Ovládání sklonu — poznámka a osobní reflexe**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-196. **Ovládání sklonu — kalendář s přehledem aktivity**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-197. **Ovládání sklonu — mapa nebo vizuální cesta postupu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-198. **Ovládání sklonu — sdílitelná karta výsledku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-199. **Ovládání sklonu — soukromí a lokální správa dat**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-200. **Ovládání sklonu — testovací scénáře a diagnostika**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
+151. **Ovládání sklonu — krok změny sklonu: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: krok změny sklonu.
+152. **Ovládání sklonu — krok změny sklonu: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: krok změny sklonu.
+153. **Ovládání sklonu — krok změny sklonu: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: krok změny sklonu.
+154. **Ovládání sklonu — krok změny sklonu: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: krok změny sklonu.
+155. **Ovládání sklonu — krok změny sklonu: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: krok změny sklonu.
+156. **Ovládání sklonu — záporný sklon: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: záporný sklon.
+157. **Ovládání sklonu — záporný sklon: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: záporný sklon.
+158. **Ovládání sklonu — záporný sklon: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: záporný sklon.
+159. **Ovládání sklonu — záporný sklon: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: záporný sklon.
+160. **Ovládání sklonu — záporný sklon: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: záporný sklon.
+161. **Ovládání sklonu — cílový a skutečný sklon: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: cílový a skutečný sklon.
+162. **Ovládání sklonu — cílový a skutečný sklon: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: cílový a skutečný sklon.
+163. **Ovládání sklonu — cílový a skutečný sklon: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: cílový a skutečný sklon.
+164. **Ovládání sklonu — cílový a skutečný sklon: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: cílový a skutečný sklon.
+165. **Ovládání sklonu — cílový a skutečný sklon: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: cílový a skutečný sklon.
+166. **Ovládání sklonu — úhel rampy: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: úhel rampy.
+167. **Ovládání sklonu — úhel rampy: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: úhel rampy.
+168. **Ovládání sklonu — úhel rampy: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: úhel rampy.
+169. **Ovládání sklonu — úhel rampy: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: úhel rampy.
+170. **Ovládání sklonu — úhel rampy: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: úhel rampy.
+171. **Ovládání sklonu — plynulý přechod sklonu: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: plynulý přechod sklonu.
+172. **Ovládání sklonu — plynulý přechod sklonu: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: plynulý přechod sklonu.
+173. **Ovládání sklonu — plynulý přechod sklonu: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: plynulý přechod sklonu.
+174. **Ovládání sklonu — plynulý přechod sklonu: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: plynulý přechod sklonu.
+175. **Ovládání sklonu — plynulý přechod sklonu: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: plynulý přechod sklonu.
+176. **Ovládání sklonu — limity sklonu: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: limity sklonu.
+177. **Ovládání sklonu — limity sklonu: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: limity sklonu.
+178. **Ovládání sklonu — limity sklonu: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: limity sklonu.
+179. **Ovládání sklonu — limity sklonu: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: limity sklonu.
+180. **Ovládání sklonu — limity sklonu: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: limity sklonu.
+181. **Ovládání sklonu — kalibrace sklonu: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: kalibrace sklonu.
+182. **Ovládání sklonu — kalibrace sklonu: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: kalibrace sklonu.
+183. **Ovládání sklonu — kalibrace sklonu: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: kalibrace sklonu.
+184. **Ovládání sklonu — kalibrace sklonu: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: kalibrace sklonu.
+185. **Ovládání sklonu — kalibrace sklonu: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: kalibrace sklonu.
+186. **Ovládání sklonu — profil stoupání: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: profil stoupání.
+187. **Ovládání sklonu — profil stoupání: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: profil stoupání.
+188. **Ovládání sklonu — profil stoupání: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: profil stoupání.
+189. **Ovládání sklonu — profil stoupání: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: profil stoupání.
+190. **Ovládání sklonu — profil stoupání: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: profil stoupání.
+191. **Ovládání sklonu — zastaralá telemetrie sklonu: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: zastaralá telemetrie sklonu.
+192. **Ovládání sklonu — zastaralá telemetrie sklonu: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: zastaralá telemetrie sklonu.
+193. **Ovládání sklonu — zastaralá telemetrie sklonu: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: zastaralá telemetrie sklonu.
+194. **Ovládání sklonu — zastaralá telemetrie sklonu: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: zastaralá telemetrie sklonu.
+195. **Ovládání sklonu — zastaralá telemetrie sklonu: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: zastaralá telemetrie sklonu.
+196. **Ovládání sklonu — sklon v exportu: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: sklon v exportu.
+197. **Ovládání sklonu — sklon v exportu: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: sklon v exportu.
+198. **Ovládání sklonu — sklon v exportu: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: sklon v exportu.
+199. **Ovládání sklonu — sklon v exportu: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: sklon v exportu.
+200. **Ovládání sklonu — sklon v exportu: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: sklon v exportu.
 
 ## 5. Tepová frekvence
 
-201. **Tepová frekvence — kompaktní přehled na hlavní obrazovce**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-202. **Tepová frekvence — rozšířený detail s vysvětlením**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-203. **Tepová frekvence — časový graf s filtrováním**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-204. **Tepová frekvence — denní a týdenní souhrn**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-205. **Tepová frekvence — měsíční a roční trend**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-206. **Tepová frekvence — srovnání s minulým obdobím**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-207. **Tepová frekvence — srovnání s osobním rekordem**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-208. **Tepová frekvence — kontextové upozornění**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-209. **Tepová frekvence — nastavitelný limit a varování**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-210. **Tepová frekvence — chytré doporučení podle historie**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-211. **Tepová frekvence — rychlá akce jedním klepnutím**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-212. **Tepová frekvence — ovládání gesty pro telefon**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-213. **Tepová frekvence — hlasové přečtení důležitých údajů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-214. **Tepová frekvence — jemná haptická odezva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-215. **Tepová frekvence — přizpůsobitelné rozložení karet**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-216. **Tepová frekvence — minimalistický režim bez rušivých prvků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-217. **Tepová frekvence — pokročilý režim pro detailní analýzu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-218. **Tepová frekvence — přehledná legenda a vysvětlivky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-219. **Tepová frekvence — barevné rozlišení stavů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-220. **Tepová frekvence — podpora vysokého kontrastu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-221. **Tepová frekvence — větší písmo a lepší čitelnost**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-222. **Tepová frekvence — podpora čteček obrazovky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-223. **Tepová frekvence — offline dostupnost posledních údajů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-224. **Tepová frekvence — ochrana proti duplicitním záznamům**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-225. **Tepová frekvence — kontrola úplnosti a kvality dat**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-226. **Tepová frekvence — automatické označení důležitých okamžiků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-227. **Tepová frekvence — časová osa změn a událostí**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-228. **Tepová frekvence — porovnání dvou vybraných tréninků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-229. **Tepová frekvence — porovnání s vlastním průměrem**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-230. **Tepová frekvence — export vybraného období**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-231. **Tepová frekvence — záloha s kontrolou integrity**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-232. **Tepová frekvence — bezpečné obnovení po přerušení**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-233. **Tepová frekvence — personalizované cílové pásmo**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-234. **Tepová frekvence — přehled dosažených milníků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-235. **Tepová frekvence — odměna za dlouhodobou konzistenci**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-236. **Tepová frekvence — týdenní mini-výzva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-237. **Tepová frekvence — měsíční tematická výzva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-238. **Tepová frekvence — sezónní speciální událost**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-239. **Tepová frekvence — doporučení dalšího kroku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-240. **Tepová frekvence — vysvětlení proč se doporučení zobrazilo**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-241. **Tepová frekvence — historie změn nastavení**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-242. **Tepová frekvence — rychlé předvolby pro začátečníky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-243. **Tepová frekvence — vlastní předvolby pokročilého uživatele**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-244. **Tepová frekvence — automatické shrnutí po tréninku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-245. **Tepová frekvence — poznámka a osobní reflexe**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-246. **Tepová frekvence — kalendář s přehledem aktivity**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-247. **Tepová frekvence — mapa nebo vizuální cesta postupu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-248. **Tepová frekvence — sdílitelná karta výsledku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-249. **Tepová frekvence — soukromí a lokální správa dat**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-250. **Tepová frekvence — testovací scénáře a diagnostika**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
+201. **Tepová frekvence — aktuální BPM: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: aktuální BPM.
+202. **Tepová frekvence — aktuální BPM: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: aktuální BPM.
+203. **Tepová frekvence — aktuální BPM: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: aktuální BPM.
+204. **Tepová frekvence — aktuální BPM: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: aktuální BPM.
+205. **Tepová frekvence — aktuální BPM: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: aktuální BPM.
+206. **Tepová frekvence — tepové zóny: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: tepové zóny.
+207. **Tepová frekvence — tepové zóny: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: tepové zóny.
+208. **Tepová frekvence — tepové zóny: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: tepové zóny.
+209. **Tepová frekvence — tepové zóny: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: tepové zóny.
+210. **Tepová frekvence — tepové zóny: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: tepové zóny.
+211. **Tepová frekvence — maximální tep: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: maximální tep.
+212. **Tepová frekvence — maximální tep: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: maximální tep.
+213. **Tepová frekvence — maximální tep: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: maximální tep.
+214. **Tepová frekvence — maximální tep: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: maximální tep.
+215. **Tepová frekvence — maximální tep: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: maximální tep.
+216. **Tepová frekvence — průměrný tep: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: průměrný tep.
+217. **Tepová frekvence — průměrný tep: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: průměrný tep.
+218. **Tepová frekvence — průměrný tep: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: průměrný tep.
+219. **Tepová frekvence — průměrný tep: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: průměrný tep.
+220. **Tepová frekvence — průměrný tep: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: průměrný tep.
+221. **Tepová frekvence — tepový drift: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: tepový drift.
+222. **Tepová frekvence — tepový drift: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: tepový drift.
+223. **Tepová frekvence — tepový drift: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: tepový drift.
+224. **Tepová frekvence — tepový drift: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: tepový drift.
+225. **Tepová frekvence — tepový drift: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: tepový drift.
+226. **Tepová frekvence — zotavení tepu: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: zotavení tepu.
+227. **Tepová frekvence — zotavení tepu: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: zotavení tepu.
+228. **Tepová frekvence — zotavení tepu: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: zotavení tepu.
+229. **Tepová frekvence — zotavení tepu: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: zotavení tepu.
+230. **Tepová frekvence — zotavení tepu: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: zotavení tepu.
+231. **Tepová frekvence — připojení snímače: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: připojení snímače.
+232. **Tepová frekvence — připojení snímače: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: připojení snímače.
+233. **Tepová frekvence — připojení snímače: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: připojení snímače.
+234. **Tepová frekvence — připojení snímače: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: připojení snímače.
+235. **Tepová frekvence — připojení snímače: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: připojení snímače.
+236. **Tepová frekvence — výpadky snímače: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: výpadky snímače.
+237. **Tepová frekvence — výpadky snímače: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: výpadky snímače.
+238. **Tepová frekvence — výpadky snímače: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: výpadky snímače.
+239. **Tepová frekvence — výpadky snímače: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: výpadky snímače.
+240. **Tepová frekvence — výpadky snímače: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: výpadky snímače.
+241. **Tepová frekvence — upozornění na zónu: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: upozornění na zónu.
+242. **Tepová frekvence — upozornění na zónu: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: upozornění na zónu.
+243. **Tepová frekvence — upozornění na zónu: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: upozornění na zónu.
+244. **Tepová frekvence — upozornění na zónu: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: upozornění na zónu.
+245. **Tepová frekvence — upozornění na zónu: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: upozornění na zónu.
+246. **Tepová frekvence — graf tepu: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: graf tepu.
+247. **Tepová frekvence — graf tepu: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: graf tepu.
+248. **Tepová frekvence — graf tepu: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: graf tepu.
+249. **Tepová frekvence — graf tepu: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: graf tepu.
+250. **Tepová frekvence — graf tepu: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: graf tepu.
 
 ## 6. Tréninkové plány
 
-251. **Tréninkové plány — kompaktní přehled na hlavní obrazovce**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-252. **Tréninkové plány — rozšířený detail s vysvětlením**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-253. **Tréninkové plány — časový graf s filtrováním**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-254. **Tréninkové plány — denní a týdenní souhrn**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-255. **Tréninkové plány — měsíční a roční trend**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-256. **Tréninkové plány — srovnání s minulým obdobím**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-257. **Tréninkové plány — srovnání s osobním rekordem**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-258. **Tréninkové plány — kontextové upozornění**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-259. **Tréninkové plány — nastavitelný limit a varování**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-260. **Tréninkové plány — chytré doporučení podle historie**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-261. **Tréninkové plány — rychlá akce jedním klepnutím**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-262. **Tréninkové plány — ovládání gesty pro telefon**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-263. **Tréninkové plány — hlasové přečtení důležitých údajů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-264. **Tréninkové plány — jemná haptická odezva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-265. **Tréninkové plány — přizpůsobitelné rozložení karet**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-266. **Tréninkové plány — minimalistický režim bez rušivých prvků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-267. **Tréninkové plány — pokročilý režim pro detailní analýzu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-268. **Tréninkové plány — přehledná legenda a vysvětlivky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-269. **Tréninkové plány — barevné rozlišení stavů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-270. **Tréninkové plány — podpora vysokého kontrastu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-271. **Tréninkové plány — větší písmo a lepší čitelnost**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-272. **Tréninkové plány — podpora čteček obrazovky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-273. **Tréninkové plány — offline dostupnost posledních údajů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-274. **Tréninkové plány — ochrana proti duplicitním záznamům**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-275. **Tréninkové plány — kontrola úplnosti a kvality dat**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-276. **Tréninkové plány — automatické označení důležitých okamžiků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-277. **Tréninkové plány — časová osa změn a událostí**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-278. **Tréninkové plány — porovnání dvou vybraných tréninků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-279. **Tréninkové plány — porovnání s vlastním průměrem**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-280. **Tréninkové plány — export vybraného období**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-281. **Tréninkové plány — záloha s kontrolou integrity**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-282. **Tréninkové plány — bezpečné obnovení po přerušení**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-283. **Tréninkové plány — personalizované cílové pásmo**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-284. **Tréninkové plány — přehled dosažených milníků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-285. **Tréninkové plány — odměna za dlouhodobou konzistenci**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-286. **Tréninkové plány — týdenní mini-výzva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-287. **Tréninkové plány — měsíční tematická výzva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-288. **Tréninkové plány — sezónní speciální událost**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-289. **Tréninkové plány — doporučení dalšího kroku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-290. **Tréninkové plány — vysvětlení proč se doporučení zobrazilo**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-291. **Tréninkové plány — historie změn nastavení**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-292. **Tréninkové plány — rychlé předvolby pro začátečníky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-293. **Tréninkové plány — vlastní předvolby pokročilého uživatele**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-294. **Tréninkové plány — automatické shrnutí po tréninku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-295. **Tréninkové plány — poznámka a osobní reflexe**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-296. **Tréninkové plány — kalendář s přehledem aktivity**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-297. **Tréninkové plány — mapa nebo vizuální cesta postupu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-298. **Tréninkové plány — sdílitelná karta výsledku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-299. **Tréninkové plány — soukromí a lokální správa dat**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-300. **Tréninkové plány — testovací scénáře a diagnostika**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
+251. **Tréninkové plány — šablony tréninků: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: šablony tréninků.
+252. **Tréninkové plány — šablony tréninků: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: šablony tréninků.
+253. **Tréninkové plány — šablony tréninků: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: šablony tréninků.
+254. **Tréninkové plány — šablony tréninků: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: šablony tréninků.
+255. **Tréninkové plány — šablony tréninků: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: šablony tréninků.
+256. **Tréninkové plány — rozcvičení: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: rozcvičení.
+257. **Tréninkové plány — rozcvičení: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: rozcvičení.
+258. **Tréninkové plány — rozcvičení: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: rozcvičení.
+259. **Tréninkové plány — rozcvičení: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: rozcvičení.
+260. **Tréninkové plány — rozcvičení: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: rozcvičení.
+261. **Tréninkové plány — hlavní část: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: hlavní část.
+262. **Tréninkové plány — hlavní část: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: hlavní část.
+263. **Tréninkové plány — hlavní část: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: hlavní část.
+264. **Tréninkové plány — hlavní část: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: hlavní část.
+265. **Tréninkové plány — hlavní část: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: hlavní část.
+266. **Tréninkové plány — výklus: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: výklus.
+267. **Tréninkové plány — výklus: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: výklus.
+268. **Tréninkové plány — výklus: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: výklus.
+269. **Tréninkové plány — výklus: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: výklus.
+270. **Tréninkové plány — výklus: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: výklus.
+271. **Tréninkové plány — délka tréninku: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: délka tréninku.
+272. **Tréninkové plány — délka tréninku: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: délka tréninku.
+273. **Tréninkové plány — délka tréninku: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: délka tréninku.
+274. **Tréninkové plány — délka tréninku: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: délka tréninku.
+275. **Tréninkové plány — délka tréninku: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: délka tréninku.
+276. **Tréninkové plány — cílové tempo: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: cílové tempo.
+277. **Tréninkové plány — cílové tempo: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: cílové tempo.
+278. **Tréninkové plány — cílové tempo: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: cílové tempo.
+279. **Tréninkové plány — cílové tempo: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: cílové tempo.
+280. **Tréninkové plány — cílové tempo: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: cílové tempo.
+281. **Tréninkové plány — cílový sklon: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: cílový sklon.
+282. **Tréninkové plány — cílový sklon: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: cílový sklon.
+283. **Tréninkové plány — cílový sklon: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: cílový sklon.
+284. **Tréninkové plány — cílový sklon: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: cílový sklon.
+285. **Tréninkové plány — cílový sklon: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: cílový sklon.
+286. **Tréninkové plány — opakování úseků: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: opakování úseků.
+287. **Tréninkové plány — opakování úseků: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: opakování úseků.
+288. **Tréninkové plány — opakování úseků: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: opakování úseků.
+289. **Tréninkové plány — opakování úseků: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: opakování úseků.
+290. **Tréninkové plány — opakování úseků: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: opakování úseků.
+291. **Tréninkové plány — vlastní kroky plánu: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: vlastní kroky plánu.
+292. **Tréninkové plány — vlastní kroky plánu: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: vlastní kroky plánu.
+293. **Tréninkové plány — vlastní kroky plánu: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: vlastní kroky plánu.
+294. **Tréninkové plány — vlastní kroky plánu: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: vlastní kroky plánu.
+295. **Tréninkové plány — vlastní kroky plánu: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: vlastní kroky plánu.
+296. **Tréninkové plány — sdílení plánů: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: sdílení plánů.
+297. **Tréninkové plány — sdílení plánů: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: sdílení plánů.
+298. **Tréninkové plány — sdílení plánů: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: sdílení plánů.
+299. **Tréninkové plány — sdílení plánů: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: sdílení plánů.
+300. **Tréninkové plány — sdílení plánů: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: sdílení plánů.
 
 ## 7. Intervalové tréninky
 
-301. **Intervalové tréninky — kompaktní přehled na hlavní obrazovce**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-302. **Intervalové tréninky — rozšířený detail s vysvětlením**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-303. **Intervalové tréninky — časový graf s filtrováním**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-304. **Intervalové tréninky — denní a týdenní souhrn**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-305. **Intervalové tréninky — měsíční a roční trend**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-306. **Intervalové tréninky — srovnání s minulým obdobím**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-307. **Intervalové tréninky — srovnání s osobním rekordem**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-308. **Intervalové tréninky — kontextové upozornění**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-309. **Intervalové tréninky — nastavitelný limit a varování**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-310. **Intervalové tréninky — chytré doporučení podle historie**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-311. **Intervalové tréninky — rychlá akce jedním klepnutím**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-312. **Intervalové tréninky — ovládání gesty pro telefon**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-313. **Intervalové tréninky — hlasové přečtení důležitých údajů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-314. **Intervalové tréninky — jemná haptická odezva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-315. **Intervalové tréninky — přizpůsobitelné rozložení karet**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-316. **Intervalové tréninky — minimalistický režim bez rušivých prvků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-317. **Intervalové tréninky — pokročilý režim pro detailní analýzu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-318. **Intervalové tréninky — přehledná legenda a vysvětlivky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-319. **Intervalové tréninky — barevné rozlišení stavů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-320. **Intervalové tréninky — podpora vysokého kontrastu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-321. **Intervalové tréninky — větší písmo a lepší čitelnost**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-322. **Intervalové tréninky — podpora čteček obrazovky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-323. **Intervalové tréninky — offline dostupnost posledních údajů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-324. **Intervalové tréninky — ochrana proti duplicitním záznamům**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-325. **Intervalové tréninky — kontrola úplnosti a kvality dat**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-326. **Intervalové tréninky — automatické označení důležitých okamžiků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-327. **Intervalové tréninky — časová osa změn a událostí**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-328. **Intervalové tréninky — porovnání dvou vybraných tréninků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-329. **Intervalové tréninky — porovnání s vlastním průměrem**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-330. **Intervalové tréninky — export vybraného období**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-331. **Intervalové tréninky — záloha s kontrolou integrity**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-332. **Intervalové tréninky — bezpečné obnovení po přerušení**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-333. **Intervalové tréninky — personalizované cílové pásmo**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-334. **Intervalové tréninky — přehled dosažených milníků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-335. **Intervalové tréninky — odměna za dlouhodobou konzistenci**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-336. **Intervalové tréninky — týdenní mini-výzva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-337. **Intervalové tréninky — měsíční tematická výzva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-338. **Intervalové tréninky — sezónní speciální událost**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-339. **Intervalové tréninky — doporučení dalšího kroku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-340. **Intervalové tréninky — vysvětlení proč se doporučení zobrazilo**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-341. **Intervalové tréninky — historie změn nastavení**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-342. **Intervalové tréninky — rychlé předvolby pro začátečníky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-343. **Intervalové tréninky — vlastní předvolby pokročilého uživatele**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-344. **Intervalové tréninky — automatické shrnutí po tréninku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-345. **Intervalové tréninky — poznámka a osobní reflexe**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-346. **Intervalové tréninky — kalendář s přehledem aktivity**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-347. **Intervalové tréninky — mapa nebo vizuální cesta postupu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-348. **Intervalové tréninky — sdílitelná karta výsledku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-349. **Intervalové tréninky — soukromí a lokální správa dat**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-350. **Intervalové tréninky — testovací scénáře a diagnostika**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
+301. **Intervalové tréninky — poměr práce a odpočinku: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: poměr práce a odpočinku.
+302. **Intervalové tréninky — poměr práce a odpočinku: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: poměr práce a odpočinku.
+303. **Intervalové tréninky — poměr práce a odpočinku: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: poměr práce a odpočinku.
+304. **Intervalové tréninky — poměr práce a odpočinku: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: poměr práce a odpočinku.
+305. **Intervalové tréninky — poměr práce a odpočinku: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: poměr práce a odpočinku.
+306. **Intervalové tréninky — počet kol: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: počet kol.
+307. **Intervalové tréninky — počet kol: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: počet kol.
+308. **Intervalové tréninky — počet kol: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: počet kol.
+309. **Intervalové tréninky — počet kol: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: počet kol.
+310. **Intervalové tréninky — počet kol: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: počet kol.
+311. **Intervalové tréninky — přechod mezi úseky: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: přechod mezi úseky.
+312. **Intervalové tréninky — přechod mezi úseky: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: přechod mezi úseky.
+313. **Intervalové tréninky — přechod mezi úseky: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: přechod mezi úseky.
+314. **Intervalové tréninky — přechod mezi úseky: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: přechod mezi úseky.
+315. **Intervalové tréninky — přechod mezi úseky: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: přechod mezi úseky.
+316. **Intervalové tréninky — zvukový signál: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: zvukový signál.
+317. **Intervalové tréninky — zvukový signál: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: zvukový signál.
+318. **Intervalové tréninky — zvukový signál: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: zvukový signál.
+319. **Intervalové tréninky — zvukový signál: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: zvukový signál.
+320. **Intervalové tréninky — zvukový signál: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: zvukový signál.
+321. **Intervalové tréninky — cílová rychlost úseku: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: cílová rychlost úseku.
+322. **Intervalové tréninky — cílová rychlost úseku: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: cílová rychlost úseku.
+323. **Intervalové tréninky — cílová rychlost úseku: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: cílová rychlost úseku.
+324. **Intervalové tréninky — cílová rychlost úseku: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: cílová rychlost úseku.
+325. **Intervalové tréninky — cílová rychlost úseku: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: cílová rychlost úseku.
+326. **Intervalové tréninky — cílový sklon úseku: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: cílový sklon úseku.
+327. **Intervalové tréninky — cílový sklon úseku: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: cílový sklon úseku.
+328. **Intervalové tréninky — cílový sklon úseku: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: cílový sklon úseku.
+329. **Intervalové tréninky — cílový sklon úseku: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: cílový sklon úseku.
+330. **Intervalové tréninky — cílový sklon úseku: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: cílový sklon úseku.
+331. **Intervalové tréninky — pauza intervalu: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: pauza intervalu.
+332. **Intervalové tréninky — pauza intervalu: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: pauza intervalu.
+333. **Intervalové tréninky — pauza intervalu: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: pauza intervalu.
+334. **Intervalové tréninky — pauza intervalu: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: pauza intervalu.
+335. **Intervalové tréninky — pauza intervalu: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: pauza intervalu.
+336. **Intervalové tréninky — odpočet do změny: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: odpočet do změny.
+337. **Intervalové tréninky — odpočet do změny: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: odpočet do změny.
+338. **Intervalové tréninky — odpočet do změny: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: odpočet do změny.
+339. **Intervalové tréninky — odpočet do změny: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: odpočet do změny.
+340. **Intervalové tréninky — odpočet do změny: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: odpočet do změny.
+341. **Intervalové tréninky — průběh intervalů: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: průběh intervalů.
+342. **Intervalové tréninky — průběh intervalů: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: průběh intervalů.
+343. **Intervalové tréninky — průběh intervalů: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: průběh intervalů.
+344. **Intervalové tréninky — průběh intervalů: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: průběh intervalů.
+345. **Intervalové tréninky — průběh intervalů: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: průběh intervalů.
+346. **Intervalové tréninky — uložené intervalové šablony: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: uložené intervalové šablony.
+347. **Intervalové tréninky — uložené intervalové šablony: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: uložené intervalové šablony.
+348. **Intervalové tréninky — uložené intervalové šablony: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: uložené intervalové šablony.
+349. **Intervalové tréninky — uložené intervalové šablony: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: uložené intervalové šablony.
+350. **Intervalové tréninky — uložené intervalové šablony: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: uložené intervalové šablony.
 
 ## 8. Pace Coach
 
-351. **Pace Coach — kompaktní přehled na hlavní obrazovce**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-352. **Pace Coach — rozšířený detail s vysvětlením**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-353. **Pace Coach — časový graf s filtrováním**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-354. **Pace Coach — denní a týdenní souhrn**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-355. **Pace Coach — měsíční a roční trend**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-356. **Pace Coach — srovnání s minulým obdobím**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-357. **Pace Coach — srovnání s osobním rekordem**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-358. **Pace Coach — kontextové upozornění**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-359. **Pace Coach — nastavitelný limit a varování**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-360. **Pace Coach — chytré doporučení podle historie**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-361. **Pace Coach — rychlá akce jedním klepnutím**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-362. **Pace Coach — ovládání gesty pro telefon**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-363. **Pace Coach — hlasové přečtení důležitých údajů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-364. **Pace Coach — jemná haptická odezva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-365. **Pace Coach — přizpůsobitelné rozložení karet**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-366. **Pace Coach — minimalistický režim bez rušivých prvků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-367. **Pace Coach — pokročilý režim pro detailní analýzu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-368. **Pace Coach — přehledná legenda a vysvětlivky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-369. **Pace Coach — barevné rozlišení stavů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-370. **Pace Coach — podpora vysokého kontrastu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-371. **Pace Coach — větší písmo a lepší čitelnost**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-372. **Pace Coach — podpora čteček obrazovky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-373. **Pace Coach — offline dostupnost posledních údajů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-374. **Pace Coach — ochrana proti duplicitním záznamům**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-375. **Pace Coach — kontrola úplnosti a kvality dat**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-376. **Pace Coach — automatické označení důležitých okamžiků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-377. **Pace Coach — časová osa změn a událostí**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-378. **Pace Coach — porovnání dvou vybraných tréninků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-379. **Pace Coach — porovnání s vlastním průměrem**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-380. **Pace Coach — export vybraného období**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-381. **Pace Coach — záloha s kontrolou integrity**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-382. **Pace Coach — bezpečné obnovení po přerušení**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-383. **Pace Coach — personalizované cílové pásmo**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-384. **Pace Coach — přehled dosažených milníků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-385. **Pace Coach — odměna za dlouhodobou konzistenci**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-386. **Pace Coach — týdenní mini-výzva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-387. **Pace Coach — měsíční tematická výzva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-388. **Pace Coach — sezónní speciální událost**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-389. **Pace Coach — doporučení dalšího kroku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-390. **Pace Coach — vysvětlení proč se doporučení zobrazilo**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-391. **Pace Coach — historie změn nastavení**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-392. **Pace Coach — rychlé předvolby pro začátečníky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-393. **Pace Coach — vlastní předvolby pokročilého uživatele**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-394. **Pace Coach — automatické shrnutí po tréninku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-395. **Pace Coach — poznámka a osobní reflexe**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-396. **Pace Coach — kalendář s přehledem aktivity**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-397. **Pace Coach — mapa nebo vizuální cesta postupu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-398. **Pace Coach — sdílitelná karta výsledku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-399. **Pace Coach — soukromí a lokální správa dat**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-400. **Pace Coach — testovací scénáře a diagnostika**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
+351. **Pace Coach — cílové tempo: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: cílové tempo.
+352. **Pace Coach — cílové tempo: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: cílové tempo.
+353. **Pace Coach — cílové tempo: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: cílové tempo.
+354. **Pace Coach — cílové tempo: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: cílové tempo.
+355. **Pace Coach — cílové tempo: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: cílové tempo.
+356. **Pace Coach — odchylka tempa: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: odchylka tempa.
+357. **Pace Coach — odchylka tempa: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: odchylka tempa.
+358. **Pace Coach — odchylka tempa: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: odchylka tempa.
+359. **Pace Coach — odchylka tempa: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: odchylka tempa.
+360. **Pace Coach — odchylka tempa: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: odchylka tempa.
+361. **Pace Coach — stabilita tempa: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: stabilita tempa.
+362. **Pace Coach — stabilita tempa: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: stabilita tempa.
+363. **Pace Coach — stabilita tempa: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: stabilita tempa.
+364. **Pace Coach — stabilita tempa: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: stabilita tempa.
+365. **Pace Coach — stabilita tempa: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: stabilita tempa.
+366. **Pace Coach — odhad mezičasu: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: odhad mezičasu.
+367. **Pace Coach — odhad mezičasu: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: odhad mezičasu.
+368. **Pace Coach — odhad mezičasu: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: odhad mezičasu.
+369. **Pace Coach — odhad mezičasu: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: odhad mezičasu.
+370. **Pace Coach — odhad mezičasu: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: odhad mezičasu.
+371. **Pace Coach — negativní split: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: negativní split.
+372. **Pace Coach — negativní split: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: negativní split.
+373. **Pace Coach — negativní split: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: negativní split.
+374. **Pace Coach — negativní split: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: negativní split.
+375. **Pace Coach — negativní split: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: negativní split.
+376. **Pace Coach — upozornění na přepálení: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: upozornění na přepálení.
+377. **Pace Coach — upozornění na přepálení: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: upozornění na přepálení.
+378. **Pace Coach — upozornění na přepálení: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: upozornění na přepálení.
+379. **Pace Coach — upozornění na přepálení: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: upozornění na přepálení.
+380. **Pace Coach — upozornění na přepálení: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: upozornění na přepálení.
+381. **Pace Coach — tempo intervalu: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: tempo intervalu.
+382. **Pace Coach — tempo intervalu: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: tempo intervalu.
+383. **Pace Coach — tempo intervalu: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: tempo intervalu.
+384. **Pace Coach — tempo intervalu: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: tempo intervalu.
+385. **Pace Coach — tempo intervalu: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: tempo intervalu.
+386. **Pace Coach — osobní tempové zóny: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: osobní tempové zóny.
+387. **Pace Coach — osobní tempové zóny: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: osobní tempové zóny.
+388. **Pace Coach — osobní tempové zóny: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: osobní tempové zóny.
+389. **Pace Coach — osobní tempové zóny: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: osobní tempové zóny.
+390. **Pace Coach — osobní tempové zóny: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: osobní tempové zóny.
+391. **Pace Coach — tempo při únavě: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: tempo při únavě.
+392. **Pace Coach — tempo při únavě: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: tempo při únavě.
+393. **Pace Coach — tempo při únavě: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: tempo při únavě.
+394. **Pace Coach — tempo při únavě: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: tempo při únavě.
+395. **Pace Coach — tempo při únavě: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: tempo při únavě.
+396. **Pace Coach — závěrečné vyhodnocení tempa: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: závěrečné vyhodnocení tempa.
+397. **Pace Coach — závěrečné vyhodnocení tempa: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: závěrečné vyhodnocení tempa.
+398. **Pace Coach — závěrečné vyhodnocení tempa: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: závěrečné vyhodnocení tempa.
+399. **Pace Coach — závěrečné vyhodnocení tempa: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: závěrečné vyhodnocení tempa.
+400. **Pace Coach — závěrečné vyhodnocení tempa: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: závěrečné vyhodnocení tempa.
 
 ## 9. Historie běhů
 
-401. **Historie běhů — kompaktní přehled na hlavní obrazovce**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-402. **Historie běhů — rozšířený detail s vysvětlením**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-403. **Historie běhů — časový graf s filtrováním**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-404. **Historie běhů — denní a týdenní souhrn**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-405. **Historie běhů — měsíční a roční trend**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-406. **Historie běhů — srovnání s minulým obdobím**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-407. **Historie běhů — srovnání s osobním rekordem**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-408. **Historie běhů — kontextové upozornění**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-409. **Historie běhů — nastavitelný limit a varování**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-410. **Historie běhů — chytré doporučení podle historie**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-411. **Historie běhů — rychlá akce jedním klepnutím**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-412. **Historie běhů — ovládání gesty pro telefon**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-413. **Historie běhů — hlasové přečtení důležitých údajů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-414. **Historie běhů — jemná haptická odezva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-415. **Historie běhů — přizpůsobitelné rozložení karet**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-416. **Historie běhů — minimalistický režim bez rušivých prvků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-417. **Historie běhů — pokročilý režim pro detailní analýzu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-418. **Historie běhů — přehledná legenda a vysvětlivky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-419. **Historie běhů — barevné rozlišení stavů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-420. **Historie běhů — podpora vysokého kontrastu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-421. **Historie běhů — větší písmo a lepší čitelnost**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-422. **Historie běhů — podpora čteček obrazovky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-423. **Historie běhů — offline dostupnost posledních údajů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-424. **Historie běhů — ochrana proti duplicitním záznamům**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-425. **Historie běhů — kontrola úplnosti a kvality dat**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-426. **Historie běhů — automatické označení důležitých okamžiků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-427. **Historie běhů — časová osa změn a událostí**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-428. **Historie běhů — porovnání dvou vybraných tréninků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-429. **Historie běhů — porovnání s vlastním průměrem**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-430. **Historie běhů — export vybraného období**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-431. **Historie běhů — záloha s kontrolou integrity**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-432. **Historie běhů — bezpečné obnovení po přerušení**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-433. **Historie běhů — personalizované cílové pásmo**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-434. **Historie běhů — přehled dosažených milníků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-435. **Historie běhů — odměna za dlouhodobou konzistenci**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-436. **Historie běhů — týdenní mini-výzva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-437. **Historie běhů — měsíční tematická výzva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-438. **Historie běhů — sezónní speciální událost**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-439. **Historie běhů — doporučení dalšího kroku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-440. **Historie běhů — vysvětlení proč se doporučení zobrazilo**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-441. **Historie běhů — historie změn nastavení**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-442. **Historie běhů — rychlé předvolby pro začátečníky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-443. **Historie běhů — vlastní předvolby pokročilého uživatele**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-444. **Historie běhů — automatické shrnutí po tréninku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-445. **Historie běhů — poznámka a osobní reflexe**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-446. **Historie běhů — kalendář s přehledem aktivity**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-447. **Historie běhů — mapa nebo vizuální cesta postupu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-448. **Historie běhů — sdílitelná karta výsledku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-449. **Historie běhů — soukromí a lokální správa dat**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-450. **Historie běhů — testovací scénáře a diagnostika**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
+401. **Historie běhů — vyhledávání: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: vyhledávání.
+402. **Historie běhů — vyhledávání: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: vyhledávání.
+403. **Historie běhů — vyhledávání: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: vyhledávání.
+404. **Historie běhů — vyhledávání: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: vyhledávání.
+405. **Historie běhů — vyhledávání: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: vyhledávání.
+406. **Historie běhů — pokročilé filtry: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: pokročilé filtry.
+407. **Historie běhů — pokročilé filtry: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: pokročilé filtry.
+408. **Historie běhů — pokročilé filtry: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: pokročilé filtry.
+409. **Historie běhů — pokročilé filtry: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: pokročilé filtry.
+410. **Historie běhů — pokročilé filtry: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: pokročilé filtry.
+411. **Historie běhů — štítky tréninků: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: štítky tréninků.
+412. **Historie běhů — štítky tréninků: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: štítky tréninků.
+413. **Historie běhů — štítky tréninků: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: štítky tréninků.
+414. **Historie běhů — štítky tréninků: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: štítky tréninků.
+415. **Historie běhů — štítky tréninků: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: štítky tréninků.
+416. **Historie běhů — osobní poznámky: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: osobní poznámky.
+417. **Historie běhů — osobní poznámky: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: osobní poznámky.
+418. **Historie běhů — osobní poznámky: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: osobní poznámky.
+419. **Historie běhů — osobní poznámky: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: osobní poznámky.
+420. **Historie běhů — osobní poznámky: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: osobní poznámky.
+421. **Historie běhů — detail záznamu: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: detail záznamu.
+422. **Historie běhů — detail záznamu: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: detail záznamu.
+423. **Historie běhů — detail záznamu: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: detail záznamu.
+424. **Historie běhů — detail záznamu: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: detail záznamu.
+425. **Historie běhů — detail záznamu: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: detail záznamu.
+426. **Historie běhů — kalendář běhů: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: kalendář běhů.
+427. **Historie běhů — kalendář běhů: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: kalendář běhů.
+428. **Historie běhů — kalendář běhů: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: kalendář běhů.
+429. **Historie běhů — kalendář běhů: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: kalendář běhů.
+430. **Historie běhů — kalendář běhů: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: kalendář běhů.
+431. **Historie běhů — porovnání běhů: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: porovnání běhů.
+432. **Historie běhů — porovnání běhů: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: porovnání běhů.
+433. **Historie běhů — porovnání běhů: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: porovnání běhů.
+434. **Historie běhů — porovnání běhů: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: porovnání běhů.
+435. **Historie běhů — porovnání běhů: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: porovnání běhů.
+436. **Historie běhů — detekce duplicit: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: detekce duplicit.
+437. **Historie běhů — detekce duplicit: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: detekce duplicit.
+438. **Historie běhů — detekce duplicit: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: detekce duplicit.
+439. **Historie běhů — detekce duplicit: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: detekce duplicit.
+440. **Historie běhů — detekce duplicit: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: detekce duplicit.
+441. **Historie běhů — záloha historie: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: záloha historie.
+442. **Historie běhů — záloha historie: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: záloha historie.
+443. **Historie běhů — záloha historie: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: záloha historie.
+444. **Historie běhů — záloha historie: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: záloha historie.
+445. **Historie běhů — záloha historie: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: záloha historie.
+446. **Historie běhů — obnova historie: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: obnova historie.
+447. **Historie běhů — obnova historie: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: obnova historie.
+448. **Historie běhů — obnova historie: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: obnova historie.
+449. **Historie běhů — obnova historie: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: obnova historie.
+450. **Historie běhů — obnova historie: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: obnova historie.
 
 ## 10. Pokročilé statistiky
 
-451. **Pokročilé statistiky — kompaktní přehled na hlavní obrazovce**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-452. **Pokročilé statistiky — rozšířený detail s vysvětlením**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-453. **Pokročilé statistiky — časový graf s filtrováním**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-454. **Pokročilé statistiky — denní a týdenní souhrn**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-455. **Pokročilé statistiky — měsíční a roční trend**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-456. **Pokročilé statistiky — srovnání s minulým obdobím**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-457. **Pokročilé statistiky — srovnání s osobním rekordem**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-458. **Pokročilé statistiky — kontextové upozornění**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-459. **Pokročilé statistiky — nastavitelný limit a varování**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-460. **Pokročilé statistiky — chytré doporučení podle historie**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-461. **Pokročilé statistiky — rychlá akce jedním klepnutím**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-462. **Pokročilé statistiky — ovládání gesty pro telefon**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-463. **Pokročilé statistiky — hlasové přečtení důležitých údajů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-464. **Pokročilé statistiky — jemná haptická odezva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-465. **Pokročilé statistiky — přizpůsobitelné rozložení karet**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-466. **Pokročilé statistiky — minimalistický režim bez rušivých prvků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-467. **Pokročilé statistiky — pokročilý režim pro detailní analýzu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-468. **Pokročilé statistiky — přehledná legenda a vysvětlivky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-469. **Pokročilé statistiky — barevné rozlišení stavů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-470. **Pokročilé statistiky — podpora vysokého kontrastu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-471. **Pokročilé statistiky — větší písmo a lepší čitelnost**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-472. **Pokročilé statistiky — podpora čteček obrazovky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-473. **Pokročilé statistiky — offline dostupnost posledních údajů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-474. **Pokročilé statistiky — ochrana proti duplicitním záznamům**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-475. **Pokročilé statistiky — kontrola úplnosti a kvality dat**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-476. **Pokročilé statistiky — automatické označení důležitých okamžiků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-477. **Pokročilé statistiky — časová osa změn a událostí**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-478. **Pokročilé statistiky — porovnání dvou vybraných tréninků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-479. **Pokročilé statistiky — porovnání s vlastním průměrem**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-480. **Pokročilé statistiky — export vybraného období**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-481. **Pokročilé statistiky — záloha s kontrolou integrity**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-482. **Pokročilé statistiky — bezpečné obnovení po přerušení**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-483. **Pokročilé statistiky — personalizované cílové pásmo**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-484. **Pokročilé statistiky — přehled dosažených milníků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-485. **Pokročilé statistiky — odměna za dlouhodobou konzistenci**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-486. **Pokročilé statistiky — týdenní mini-výzva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-487. **Pokročilé statistiky — měsíční tematická výzva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-488. **Pokročilé statistiky — sezónní speciální událost**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-489. **Pokročilé statistiky — doporučení dalšího kroku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-490. **Pokročilé statistiky — vysvětlení proč se doporučení zobrazilo**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-491. **Pokročilé statistiky — historie změn nastavení**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-492. **Pokročilé statistiky — rychlé předvolby pro začátečníky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-493. **Pokročilé statistiky — vlastní předvolby pokročilého uživatele**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-494. **Pokročilé statistiky — automatické shrnutí po tréninku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-495. **Pokročilé statistiky — poznámka a osobní reflexe**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-496. **Pokročilé statistiky — kalendář s přehledem aktivity**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-497. **Pokročilé statistiky — mapa nebo vizuální cesta postupu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-498. **Pokročilé statistiky — sdílitelná karta výsledku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-499. **Pokročilé statistiky — soukromí a lokální správa dat**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-500. **Pokročilé statistiky — testovací scénáře a diagnostika**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
+451. **Pokročilé statistiky — týdenní vzdálenost: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: týdenní vzdálenost.
+452. **Pokročilé statistiky — týdenní vzdálenost: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: týdenní vzdálenost.
+453. **Pokročilé statistiky — týdenní vzdálenost: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: týdenní vzdálenost.
+454. **Pokročilé statistiky — týdenní vzdálenost: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: týdenní vzdálenost.
+455. **Pokročilé statistiky — týdenní vzdálenost: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: týdenní vzdálenost.
+456. **Pokročilé statistiky — měsíční vzdálenost: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: měsíční vzdálenost.
+457. **Pokročilé statistiky — měsíční vzdálenost: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: měsíční vzdálenost.
+458. **Pokročilé statistiky — měsíční vzdálenost: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: měsíční vzdálenost.
+459. **Pokročilé statistiky — měsíční vzdálenost: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: měsíční vzdálenost.
+460. **Pokročilé statistiky — měsíční vzdálenost: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: měsíční vzdálenost.
+461. **Pokročilé statistiky — průměrné tempo: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: průměrné tempo.
+462. **Pokročilé statistiky — průměrné tempo: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: průměrné tempo.
+463. **Pokročilé statistiky — průměrné tempo: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: průměrné tempo.
+464. **Pokročilé statistiky — průměrné tempo: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: průměrné tempo.
+465. **Pokročilé statistiky — průměrné tempo: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: průměrné tempo.
+466. **Pokročilé statistiky — průměrná rychlost: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: průměrná rychlost.
+467. **Pokročilé statistiky — průměrná rychlost: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: průměrná rychlost.
+468. **Pokročilé statistiky — průměrná rychlost: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: průměrná rychlost.
+469. **Pokročilé statistiky — průměrná rychlost: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: průměrná rychlost.
+470. **Pokročilé statistiky — průměrná rychlost: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: průměrná rychlost.
+471. **Pokročilé statistiky — čas ve sklonu: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: čas ve sklonu.
+472. **Pokročilé statistiky — čas ve sklonu: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: čas ve sklonu.
+473. **Pokročilé statistiky — čas ve sklonu: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: čas ve sklonu.
+474. **Pokročilé statistiky — čas ve sklonu: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: čas ve sklonu.
+475. **Pokročilé statistiky — čas ve sklonu: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: čas ve sklonu.
+476. **Pokročilé statistiky — převýšení: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: převýšení.
+477. **Pokročilé statistiky — převýšení: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: převýšení.
+478. **Pokročilé statistiky — převýšení: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: převýšení.
+479. **Pokročilé statistiky — převýšení: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: převýšení.
+480. **Pokročilé statistiky — převýšení: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: převýšení.
+481. **Pokročilé statistiky — tepové statistiky: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: tepové statistiky.
+482. **Pokročilé statistiky — tepové statistiky: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: tepové statistiky.
+483. **Pokročilé statistiky — tepové statistiky: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: tepové statistiky.
+484. **Pokročilé statistiky — tepové statistiky: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: tepové statistiky.
+485. **Pokročilé statistiky — tepové statistiky: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: tepové statistiky.
+486. **Pokročilé statistiky — pravidelnost: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: pravidelnost.
+487. **Pokročilé statistiky — pravidelnost: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: pravidelnost.
+488. **Pokročilé statistiky — pravidelnost: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: pravidelnost.
+489. **Pokročilé statistiky — pravidelnost: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: pravidelnost.
+490. **Pokročilé statistiky — pravidelnost: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: pravidelnost.
+491. **Pokročilé statistiky — osobní rekordy: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: osobní rekordy.
+492. **Pokročilé statistiky — osobní rekordy: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: osobní rekordy.
+493. **Pokročilé statistiky — osobní rekordy: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: osobní rekordy.
+494. **Pokročilé statistiky — osobní rekordy: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: osobní rekordy.
+495. **Pokročilé statistiky — osobní rekordy: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: osobní rekordy.
+496. **Pokročilé statistiky — tréninková zátěž: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: tréninková zátěž.
+497. **Pokročilé statistiky — tréninková zátěž: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: tréninková zátěž.
+498. **Pokročilé statistiky — tréninková zátěž: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: tréninková zátěž.
+499. **Pokročilé statistiky — tréninková zátěž: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: tréninková zátěž.
+500. **Pokročilé statistiky — tréninková zátěž: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: tréninková zátěž.
 
 ## 11. Osobní cíle
 
-501. **Osobní cíle — kompaktní přehled na hlavní obrazovce**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-502. **Osobní cíle — rozšířený detail s vysvětlením**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-503. **Osobní cíle — časový graf s filtrováním**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-504. **Osobní cíle — denní a týdenní souhrn**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-505. **Osobní cíle — měsíční a roční trend**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-506. **Osobní cíle — srovnání s minulým obdobím**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-507. **Osobní cíle — srovnání s osobním rekordem**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-508. **Osobní cíle — kontextové upozornění**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-509. **Osobní cíle — nastavitelný limit a varování**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-510. **Osobní cíle — chytré doporučení podle historie**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-511. **Osobní cíle — rychlá akce jedním klepnutím**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-512. **Osobní cíle — ovládání gesty pro telefon**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-513. **Osobní cíle — hlasové přečtení důležitých údajů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-514. **Osobní cíle — jemná haptická odezva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-515. **Osobní cíle — přizpůsobitelné rozložení karet**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-516. **Osobní cíle — minimalistický režim bez rušivých prvků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-517. **Osobní cíle — pokročilý režim pro detailní analýzu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-518. **Osobní cíle — přehledná legenda a vysvětlivky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-519. **Osobní cíle — barevné rozlišení stavů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-520. **Osobní cíle — podpora vysokého kontrastu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-521. **Osobní cíle — větší písmo a lepší čitelnost**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-522. **Osobní cíle — podpora čteček obrazovky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-523. **Osobní cíle — offline dostupnost posledních údajů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-524. **Osobní cíle — ochrana proti duplicitním záznamům**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-525. **Osobní cíle — kontrola úplnosti a kvality dat**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-526. **Osobní cíle — automatické označení důležitých okamžiků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-527. **Osobní cíle — časová osa změn a událostí**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-528. **Osobní cíle — porovnání dvou vybraných tréninků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-529. **Osobní cíle — porovnání s vlastním průměrem**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-530. **Osobní cíle — export vybraného období**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-531. **Osobní cíle — záloha s kontrolou integrity**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-532. **Osobní cíle — bezpečné obnovení po přerušení**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-533. **Osobní cíle — personalizované cílové pásmo**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-534. **Osobní cíle — přehled dosažených milníků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-535. **Osobní cíle — odměna za dlouhodobou konzistenci**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-536. **Osobní cíle — týdenní mini-výzva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-537. **Osobní cíle — měsíční tematická výzva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-538. **Osobní cíle — sezónní speciální událost**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-539. **Osobní cíle — doporučení dalšího kroku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-540. **Osobní cíle — vysvětlení proč se doporučení zobrazilo**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-541. **Osobní cíle — historie změn nastavení**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-542. **Osobní cíle — rychlé předvolby pro začátečníky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-543. **Osobní cíle — vlastní předvolby pokročilého uživatele**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-544. **Osobní cíle — automatické shrnutí po tréninku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-545. **Osobní cíle — poznámka a osobní reflexe**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-546. **Osobní cíle — kalendář s přehledem aktivity**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-547. **Osobní cíle — mapa nebo vizuální cesta postupu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-548. **Osobní cíle — sdílitelná karta výsledku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-549. **Osobní cíle — soukromí a lokální správa dat**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-550. **Osobní cíle — testovací scénáře a diagnostika**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
+501. **Osobní cíle — týdenní kilometry: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: týdenní kilometry.
+502. **Osobní cíle — týdenní kilometry: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: týdenní kilometry.
+503. **Osobní cíle — týdenní kilometry: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: týdenní kilometry.
+504. **Osobní cíle — týdenní kilometry: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: týdenní kilometry.
+505. **Osobní cíle — týdenní kilometry: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: týdenní kilometry.
+506. **Osobní cíle — minuty pohybu: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: minuty pohybu.
+507. **Osobní cíle — minuty pohybu: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: minuty pohybu.
+508. **Osobní cíle — minuty pohybu: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: minuty pohybu.
+509. **Osobní cíle — minuty pohybu: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: minuty pohybu.
+510. **Osobní cíle — minuty pohybu: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: minuty pohybu.
+511. **Osobní cíle — počet běhů: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: počet běhů.
+512. **Osobní cíle — počet běhů: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: počet běhů.
+513. **Osobní cíle — počet běhů: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: počet běhů.
+514. **Osobní cíle — počet běhů: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: počet běhů.
+515. **Osobní cíle — počet běhů: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: počet běhů.
+516. **Osobní cíle — běžecká série: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: běžecká série.
+517. **Osobní cíle — běžecká série: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: běžecká série.
+518. **Osobní cíle — běžecká série: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: běžecká série.
+519. **Osobní cíle — běžecká série: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: běžecká série.
+520. **Osobní cíle — běžecká série: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: běžecká série.
+521. **Osobní cíle — nejdelší běh: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: nejdelší běh.
+522. **Osobní cíle — nejdelší běh: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: nejdelší běh.
+523. **Osobní cíle — nejdelší běh: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: nejdelší běh.
+524. **Osobní cíle — nejdelší běh: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: nejdelší běh.
+525. **Osobní cíle — nejdelší běh: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: nejdelší běh.
+526. **Osobní cíle — rychlostní cíl: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: rychlostní cíl.
+527. **Osobní cíle — rychlostní cíl: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: rychlostní cíl.
+528. **Osobní cíle — rychlostní cíl: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: rychlostní cíl.
+529. **Osobní cíle — rychlostní cíl: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: rychlostní cíl.
+530. **Osobní cíle — rychlostní cíl: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: rychlostní cíl.
+531. **Osobní cíle — vzdálenostní cíl: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: vzdálenostní cíl.
+532. **Osobní cíle — vzdálenostní cíl: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: vzdálenostní cíl.
+533. **Osobní cíle — vzdálenostní cíl: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: vzdálenostní cíl.
+534. **Osobní cíle — vzdálenostní cíl: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: vzdálenostní cíl.
+535. **Osobní cíle — vzdálenostní cíl: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: vzdálenostní cíl.
+536. **Osobní cíle — převýšení: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: převýšení.
+537. **Osobní cíle — převýšení: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: převýšení.
+538. **Osobní cíle — převýšení: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: převýšení.
+539. **Osobní cíle — převýšení: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: převýšení.
+540. **Osobní cíle — převýšení: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: převýšení.
+541. **Osobní cíle — sezónní cíl: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: sezónní cíl.
+542. **Osobní cíle — sezónní cíl: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: sezónní cíl.
+543. **Osobní cíle — sezónní cíl: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: sezónní cíl.
+544. **Osobní cíle — sezónní cíl: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: sezónní cíl.
+545. **Osobní cíle — sezónní cíl: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: sezónní cíl.
+546. **Osobní cíle — vlastní cíl: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: vlastní cíl.
+547. **Osobní cíle — vlastní cíl: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: vlastní cíl.
+548. **Osobní cíle — vlastní cíl: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: vlastní cíl.
+549. **Osobní cíle — vlastní cíl: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: vlastní cíl.
+550. **Osobní cíle — vlastní cíl: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: vlastní cíl.
 
 ## 12. Adaptivní trenér
 
-551. **Adaptivní trenér — kompaktní přehled na hlavní obrazovce**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-552. **Adaptivní trenér — rozšířený detail s vysvětlením**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-553. **Adaptivní trenér — časový graf s filtrováním**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-554. **Adaptivní trenér — denní a týdenní souhrn**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-555. **Adaptivní trenér — měsíční a roční trend**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-556. **Adaptivní trenér — srovnání s minulým obdobím**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-557. **Adaptivní trenér — srovnání s osobním rekordem**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-558. **Adaptivní trenér — kontextové upozornění**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-559. **Adaptivní trenér — nastavitelný limit a varování**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-560. **Adaptivní trenér — chytré doporučení podle historie**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-561. **Adaptivní trenér — rychlá akce jedním klepnutím**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-562. **Adaptivní trenér — ovládání gesty pro telefon**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-563. **Adaptivní trenér — hlasové přečtení důležitých údajů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-564. **Adaptivní trenér — jemná haptická odezva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-565. **Adaptivní trenér — přizpůsobitelné rozložení karet**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-566. **Adaptivní trenér — minimalistický režim bez rušivých prvků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-567. **Adaptivní trenér — pokročilý režim pro detailní analýzu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-568. **Adaptivní trenér — přehledná legenda a vysvětlivky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-569. **Adaptivní trenér — barevné rozlišení stavů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-570. **Adaptivní trenér — podpora vysokého kontrastu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-571. **Adaptivní trenér — větší písmo a lepší čitelnost**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-572. **Adaptivní trenér — podpora čteček obrazovky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-573. **Adaptivní trenér — offline dostupnost posledních údajů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-574. **Adaptivní trenér — ochrana proti duplicitním záznamům**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-575. **Adaptivní trenér — kontrola úplnosti a kvality dat**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-576. **Adaptivní trenér — automatické označení důležitých okamžiků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-577. **Adaptivní trenér — časová osa změn a událostí**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-578. **Adaptivní trenér — porovnání dvou vybraných tréninků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-579. **Adaptivní trenér — porovnání s vlastním průměrem**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-580. **Adaptivní trenér — export vybraného období**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-581. **Adaptivní trenér — záloha s kontrolou integrity**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-582. **Adaptivní trenér — bezpečné obnovení po přerušení**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-583. **Adaptivní trenér — personalizované cílové pásmo**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-584. **Adaptivní trenér — přehled dosažených milníků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-585. **Adaptivní trenér — odměna za dlouhodobou konzistenci**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-586. **Adaptivní trenér — týdenní mini-výzva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-587. **Adaptivní trenér — měsíční tematická výzva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-588. **Adaptivní trenér — sezónní speciální událost**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-589. **Adaptivní trenér — doporučení dalšího kroku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-590. **Adaptivní trenér — vysvětlení proč se doporučení zobrazilo**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-591. **Adaptivní trenér — historie změn nastavení**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-592. **Adaptivní trenér — rychlé předvolby pro začátečníky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-593. **Adaptivní trenér — vlastní předvolby pokročilého uživatele**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-594. **Adaptivní trenér — automatické shrnutí po tréninku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-595. **Adaptivní trenér — poznámka a osobní reflexe**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-596. **Adaptivní trenér — kalendář s přehledem aktivity**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-597. **Adaptivní trenér — mapa nebo vizuální cesta postupu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-598. **Adaptivní trenér — sdílitelná karta výsledku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-599. **Adaptivní trenér — soukromí a lokální správa dat**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-600. **Adaptivní trenér — testovací scénáře a diagnostika**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
+551. **Adaptivní trenér — týdenní rozvrh: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: týdenní rozvrh.
+552. **Adaptivní trenér — týdenní rozvrh: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: týdenní rozvrh.
+553. **Adaptivní trenér — týdenní rozvrh: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: týdenní rozvrh.
+554. **Adaptivní trenér — týdenní rozvrh: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: týdenní rozvrh.
+555. **Adaptivní trenér — týdenní rozvrh: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: týdenní rozvrh.
+556. **Adaptivní trenér — tréninková zátěž: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: tréninková zátěž.
+557. **Adaptivní trenér — tréninková zátěž: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: tréninková zátěž.
+558. **Adaptivní trenér — tréninková zátěž: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: tréninková zátěž.
+559. **Adaptivní trenér — tréninková zátěž: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: tréninková zátěž.
+560. **Adaptivní trenér — tréninková zátěž: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: tréninková zátěž.
+561. **Adaptivní trenér — doporučení odpočinku: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: doporučení odpočinku.
+562. **Adaptivní trenér — doporučení odpočinku: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: doporučení odpočinku.
+563. **Adaptivní trenér — doporučení odpočinku: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: doporučení odpočinku.
+564. **Adaptivní trenér — doporučení odpočinku: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: doporučení odpočinku.
+565. **Adaptivní trenér — doporučení odpočinku: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: doporučení odpočinku.
+566. **Adaptivní trenér — doporučené tempo: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: doporučené tempo.
+567. **Adaptivní trenér — doporučené tempo: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: doporučené tempo.
+568. **Adaptivní trenér — doporučené tempo: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: doporučené tempo.
+569. **Adaptivní trenér — doporučené tempo: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: doporučené tempo.
+570. **Adaptivní trenér — doporučené tempo: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: doporučené tempo.
+571. **Adaptivní trenér — postupné navyšování objemu: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: postupné navyšování objemu.
+572. **Adaptivní trenér — postupné navyšování objemu: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: postupné navyšování objemu.
+573. **Adaptivní trenér — postupné navyšování objemu: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: postupné navyšování objemu.
+574. **Adaptivní trenér — postupné navyšování objemu: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: postupné navyšování objemu.
+575. **Adaptivní trenér — postupné navyšování objemu: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: postupné navyšování objemu.
+576. **Adaptivní trenér — intervalové doporučení: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: intervalové doporučení.
+577. **Adaptivní trenér — intervalové doporučení: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: intervalové doporučení.
+578. **Adaptivní trenér — intervalové doporučení: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: intervalové doporučení.
+579. **Adaptivní trenér — intervalové doporučení: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: intervalové doporučení.
+580. **Adaptivní trenér — intervalové doporučení: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: intervalové doporučení.
+581. **Adaptivní trenér — pravidelnost: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: pravidelnost.
+582. **Adaptivní trenér — pravidelnost: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: pravidelnost.
+583. **Adaptivní trenér — pravidelnost: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: pravidelnost.
+584. **Adaptivní trenér — pravidelnost: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: pravidelnost.
+585. **Adaptivní trenér — pravidelnost: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: pravidelnost.
+586. **Adaptivní trenér — plán pro začátečníka: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: plán pro začátečníka.
+587. **Adaptivní trenér — plán pro začátečníka: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: plán pro začátečníka.
+588. **Adaptivní trenér — plán pro začátečníka: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: plán pro začátečníka.
+589. **Adaptivní trenér — plán pro začátečníka: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: plán pro začátečníka.
+590. **Adaptivní trenér — plán pro začátečníka: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: plán pro začátečníka.
+591. **Adaptivní trenér — návrat po pauze: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: návrat po pauze.
+592. **Adaptivní trenér — návrat po pauze: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: návrat po pauze.
+593. **Adaptivní trenér — návrat po pauze: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: návrat po pauze.
+594. **Adaptivní trenér — návrat po pauze: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: návrat po pauze.
+595. **Adaptivní trenér — návrat po pauze: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: návrat po pauze.
+596. **Adaptivní trenér — vysvětlení doporučení: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: vysvětlení doporučení.
+597. **Adaptivní trenér — vysvětlení doporučení: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: vysvětlení doporučení.
+598. **Adaptivní trenér — vysvětlení doporučení: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: vysvětlení doporučení.
+599. **Adaptivní trenér — vysvětlení doporučení: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: vysvětlení doporučení.
+600. **Adaptivní trenér — vysvětlení doporučení: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: vysvětlení doporučení.
 
 ## 13. Regenerace a odpočinek
 
-601. **Regenerace a odpočinek — kompaktní přehled na hlavní obrazovce**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-602. **Regenerace a odpočinek — rozšířený detail s vysvětlením**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-603. **Regenerace a odpočinek — časový graf s filtrováním**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-604. **Regenerace a odpočinek — denní a týdenní souhrn**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-605. **Regenerace a odpočinek — měsíční a roční trend**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-606. **Regenerace a odpočinek — srovnání s minulým obdobím**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-607. **Regenerace a odpočinek — srovnání s osobním rekordem**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-608. **Regenerace a odpočinek — kontextové upozornění**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-609. **Regenerace a odpočinek — nastavitelný limit a varování**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-610. **Regenerace a odpočinek — chytré doporučení podle historie**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-611. **Regenerace a odpočinek — rychlá akce jedním klepnutím**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-612. **Regenerace a odpočinek — ovládání gesty pro telefon**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-613. **Regenerace a odpočinek — hlasové přečtení důležitých údajů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-614. **Regenerace a odpočinek — jemná haptická odezva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-615. **Regenerace a odpočinek — přizpůsobitelné rozložení karet**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-616. **Regenerace a odpočinek — minimalistický režim bez rušivých prvků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-617. **Regenerace a odpočinek — pokročilý režim pro detailní analýzu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-618. **Regenerace a odpočinek — přehledná legenda a vysvětlivky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-619. **Regenerace a odpočinek — barevné rozlišení stavů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-620. **Regenerace a odpočinek — podpora vysokého kontrastu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-621. **Regenerace a odpočinek — větší písmo a lepší čitelnost**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-622. **Regenerace a odpočinek — podpora čteček obrazovky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-623. **Regenerace a odpočinek — offline dostupnost posledních údajů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-624. **Regenerace a odpočinek — ochrana proti duplicitním záznamům**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-625. **Regenerace a odpočinek — kontrola úplnosti a kvality dat**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-626. **Regenerace a odpočinek — automatické označení důležitých okamžiků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-627. **Regenerace a odpočinek — časová osa změn a událostí**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-628. **Regenerace a odpočinek — porovnání dvou vybraných tréninků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-629. **Regenerace a odpočinek — porovnání s vlastním průměrem**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-630. **Regenerace a odpočinek — export vybraného období**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-631. **Regenerace a odpočinek — záloha s kontrolou integrity**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-632. **Regenerace a odpočinek — bezpečné obnovení po přerušení**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-633. **Regenerace a odpočinek — personalizované cílové pásmo**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-634. **Regenerace a odpočinek — přehled dosažených milníků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-635. **Regenerace a odpočinek — odměna za dlouhodobou konzistenci**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-636. **Regenerace a odpočinek — týdenní mini-výzva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-637. **Regenerace a odpočinek — měsíční tematická výzva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-638. **Regenerace a odpočinek — sezónní speciální událost**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-639. **Regenerace a odpočinek — doporučení dalšího kroku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-640. **Regenerace a odpočinek — vysvětlení proč se doporučení zobrazilo**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-641. **Regenerace a odpočinek — historie změn nastavení**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-642. **Regenerace a odpočinek — rychlé předvolby pro začátečníky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-643. **Regenerace a odpočinek — vlastní předvolby pokročilého uživatele**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-644. **Regenerace a odpočinek — automatické shrnutí po tréninku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-645. **Regenerace a odpočinek — poznámka a osobní reflexe**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-646. **Regenerace a odpočinek — kalendář s přehledem aktivity**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-647. **Regenerace a odpočinek — mapa nebo vizuální cesta postupu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-648. **Regenerace a odpočinek — sdílitelná karta výsledku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-649. **Regenerace a odpočinek — soukromí a lokální správa dat**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-650. **Regenerace a odpočinek — testovací scénáře a diagnostika**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
+601. **Regenerace a odpočinek — volný den: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: volný den.
+602. **Regenerace a odpočinek — volný den: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: volný den.
+603. **Regenerace a odpočinek — volný den: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: volný den.
+604. **Regenerace a odpočinek — volný den: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: volný den.
+605. **Regenerace a odpočinek — volný den: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: volný den.
+606. **Regenerace a odpočinek — subjektivní hodnocení spánku: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: subjektivní hodnocení spánku.
+607. **Regenerace a odpočinek — subjektivní hodnocení spánku: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: subjektivní hodnocení spánku.
+608. **Regenerace a odpočinek — subjektivní hodnocení spánku: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: subjektivní hodnocení spánku.
+609. **Regenerace a odpočinek — subjektivní hodnocení spánku: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: subjektivní hodnocení spánku.
+610. **Regenerace a odpočinek — subjektivní hodnocení spánku: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: subjektivní hodnocení spánku.
+611. **Regenerace a odpočinek — poznámka o svalové únavě: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: poznámka o svalové únavě.
+612. **Regenerace a odpočinek — poznámka o svalové únavě: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: poznámka o svalové únavě.
+613. **Regenerace a odpočinek — poznámka o svalové únavě: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: poznámka o svalové únavě.
+614. **Regenerace a odpočinek — poznámka o svalové únavě: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: poznámka o svalové únavě.
+615. **Regenerace a odpočinek — poznámka o svalové únavě: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: poznámka o svalové únavě.
+616. **Regenerace a odpočinek — připomínka pitného režimu: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: připomínka pitného režimu.
+617. **Regenerace a odpočinek — připomínka pitného režimu: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: připomínka pitného režimu.
+618. **Regenerace a odpočinek — připomínka pitného režimu: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: připomínka pitného režimu.
+619. **Regenerace a odpočinek — připomínka pitného režimu: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: připomínka pitného režimu.
+620. **Regenerace a odpočinek — připomínka pitného režimu: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: připomínka pitného režimu.
+621. **Regenerace a odpočinek — výklus po běhu: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: výklus po běhu.
+622. **Regenerace a odpočinek — výklus po běhu: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: výklus po běhu.
+623. **Regenerace a odpočinek — výklus po běhu: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: výklus po běhu.
+624. **Regenerace a odpočinek — výklus po běhu: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: výklus po běhu.
+625. **Regenerace a odpočinek — výklus po běhu: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: výklus po běhu.
+626. **Regenerace a odpočinek — rozcvičení před během: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: rozcvičení před během.
+627. **Regenerace a odpočinek — rozcvičení před během: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: rozcvičení před během.
+628. **Regenerace a odpočinek — rozcvičení před během: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: rozcvičení před během.
+629. **Regenerace a odpočinek — rozcvičení před během: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: rozcvičení před během.
+630. **Regenerace a odpočinek — rozcvičení před během: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: rozcvičení před během.
+631. **Regenerace a odpočinek — pocitová únava: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: pocitová únava.
+632. **Regenerace a odpočinek — pocitová únava: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: pocitová únava.
+633. **Regenerace a odpočinek — pocitová únava: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: pocitová únava.
+634. **Regenerace a odpočinek — pocitová únava: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: pocitová únava.
+635. **Regenerace a odpočinek — pocitová únava: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: pocitová únava.
+636. **Regenerace a odpočinek — rozestupy tréninků: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: rozestupy tréninků.
+637. **Regenerace a odpočinek — rozestupy tréninků: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: rozestupy tréninků.
+638. **Regenerace a odpočinek — rozestupy tréninků: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: rozestupy tréninků.
+639. **Regenerace a odpočinek — rozestupy tréninků: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: rozestupy tréninků.
+640. **Regenerace a odpočinek — rozestupy tréninků: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: rozestupy tréninků.
+641. **Regenerace a odpočinek — trend regenerace: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: trend regenerace.
+642. **Regenerace a odpočinek — trend regenerace: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: trend regenerace.
+643. **Regenerace a odpočinek — trend regenerace: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: trend regenerace.
+644. **Regenerace a odpočinek — trend regenerace: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: trend regenerace.
+645. **Regenerace a odpočinek — trend regenerace: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: trend regenerace.
+646. **Regenerace a odpočinek — připomínky odpočinku: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: připomínky odpočinku.
+647. **Regenerace a odpočinek — připomínky odpočinku: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: připomínky odpočinku.
+648. **Regenerace a odpočinek — připomínky odpočinku: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: připomínky odpočinku.
+649. **Regenerace a odpočinek — připomínky odpočinku: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: připomínky odpočinku.
+650. **Regenerace a odpočinek — připomínky odpočinku: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: připomínky odpočinku.
 
 ## 14. Gamifikace
 
-651. **Gamifikace — kompaktní přehled na hlavní obrazovce**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-652. **Gamifikace — rozšířený detail s vysvětlením**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-653. **Gamifikace — časový graf s filtrováním**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-654. **Gamifikace — denní a týdenní souhrn**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-655. **Gamifikace — měsíční a roční trend**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-656. **Gamifikace — srovnání s minulým obdobím**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-657. **Gamifikace — srovnání s osobním rekordem**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-658. **Gamifikace — kontextové upozornění**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-659. **Gamifikace — nastavitelný limit a varování**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-660. **Gamifikace — chytré doporučení podle historie**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-661. **Gamifikace — rychlá akce jedním klepnutím**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-662. **Gamifikace — ovládání gesty pro telefon**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-663. **Gamifikace — hlasové přečtení důležitých údajů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-664. **Gamifikace — jemná haptická odezva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-665. **Gamifikace — přizpůsobitelné rozložení karet**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-666. **Gamifikace — minimalistický režim bez rušivých prvků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-667. **Gamifikace — pokročilý režim pro detailní analýzu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-668. **Gamifikace — přehledná legenda a vysvětlivky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-669. **Gamifikace — barevné rozlišení stavů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-670. **Gamifikace — podpora vysokého kontrastu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-671. **Gamifikace — větší písmo a lepší čitelnost**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-672. **Gamifikace — podpora čteček obrazovky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-673. **Gamifikace — offline dostupnost posledních údajů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-674. **Gamifikace — ochrana proti duplicitním záznamům**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-675. **Gamifikace — kontrola úplnosti a kvality dat**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-676. **Gamifikace — automatické označení důležitých okamžiků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-677. **Gamifikace — časová osa změn a událostí**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-678. **Gamifikace — porovnání dvou vybraných tréninků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-679. **Gamifikace — porovnání s vlastním průměrem**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-680. **Gamifikace — export vybraného období**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-681. **Gamifikace — záloha s kontrolou integrity**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-682. **Gamifikace — bezpečné obnovení po přerušení**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-683. **Gamifikace — personalizované cílové pásmo**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-684. **Gamifikace — přehled dosažených milníků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-685. **Gamifikace — odměna za dlouhodobou konzistenci**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-686. **Gamifikace — týdenní mini-výzva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-687. **Gamifikace — měsíční tematická výzva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-688. **Gamifikace — sezónní speciální událost**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-689. **Gamifikace — doporučení dalšího kroku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-690. **Gamifikace — vysvětlení proč se doporučení zobrazilo**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-691. **Gamifikace — historie změn nastavení**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-692. **Gamifikace — rychlé předvolby pro začátečníky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-693. **Gamifikace — vlastní předvolby pokročilého uživatele**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-694. **Gamifikace — automatické shrnutí po tréninku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-695. **Gamifikace — poznámka a osobní reflexe**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-696. **Gamifikace — kalendář s přehledem aktivity**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-697. **Gamifikace — mapa nebo vizuální cesta postupu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-698. **Gamifikace — sdílitelná karta výsledku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-699. **Gamifikace — soukromí a lokální správa dat**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-700. **Gamifikace — testovací scénáře a diagnostika**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
+651. **Gamifikace — XP odměny: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: XP odměny.
+652. **Gamifikace — XP odměny: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: XP odměny.
+653. **Gamifikace — XP odměny: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: XP odměny.
+654. **Gamifikace — XP odměny: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: XP odměny.
+655. **Gamifikace — XP odměny: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: XP odměny.
+656. **Gamifikace — úrovně: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: úrovně.
+657. **Gamifikace — úrovně: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: úrovně.
+658. **Gamifikace — úrovně: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: úrovně.
+659. **Gamifikace — úrovně: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: úrovně.
+660. **Gamifikace — úrovně: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: úrovně.
+661. **Gamifikace — odznaky: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: odznaky.
+662. **Gamifikace — odznaky: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: odznaky.
+663. **Gamifikace — odznaky: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: odznaky.
+664. **Gamifikace — odznaky: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: odznaky.
+665. **Gamifikace — odznaky: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: odznaky.
+666. **Gamifikace — mise: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: mise.
+667. **Gamifikace — mise: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: mise.
+668. **Gamifikace — mise: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: mise.
+669. **Gamifikace — mise: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: mise.
+670. **Gamifikace — mise: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: mise.
+671. **Gamifikace — truhly: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: truhly.
+672. **Gamifikace — truhly: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: truhly.
+673. **Gamifikace — truhly: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: truhly.
+674. **Gamifikace — truhly: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: truhly.
+675. **Gamifikace — truhly: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: truhly.
+676. **Gamifikace — běžecké série: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: běžecké série.
+677. **Gamifikace — běžecké série: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: běžecké série.
+678. **Gamifikace — běžecké série: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: běžecké série.
+679. **Gamifikace — běžecké série: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: běžecké série.
+680. **Gamifikace — běžecké série: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: běžecké série.
+681. **Gamifikace — odměny za rekordy: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: odměny za rekordy.
+682. **Gamifikace — odměny za rekordy: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: odměny za rekordy.
+683. **Gamifikace — odměny za rekordy: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: odměny za rekordy.
+684. **Gamifikace — odměny za rekordy: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: odměny za rekordy.
+685. **Gamifikace — odměny za rekordy: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: odměny za rekordy.
+686. **Gamifikace — achievementy: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: achievementy.
+687. **Gamifikace — achievementy: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: achievementy.
+688. **Gamifikace — achievementy: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: achievementy.
+689. **Gamifikace — achievementy: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: achievementy.
+690. **Gamifikace — achievementy: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: achievementy.
+691. **Gamifikace — profilové motivy: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: profilové motivy.
+692. **Gamifikace — profilové motivy: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: profilové motivy.
+693. **Gamifikace — profilové motivy: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: profilové motivy.
+694. **Gamifikace — profilové motivy: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: profilové motivy.
+695. **Gamifikace — profilové motivy: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: profilové motivy.
+696. **Gamifikace — sezónní postup: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: sezónní postup.
+697. **Gamifikace — sezónní postup: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: sezónní postup.
+698. **Gamifikace — sezónní postup: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: sezónní postup.
+699. **Gamifikace — sezónní postup: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: sezónní postup.
+700. **Gamifikace — sezónní postup: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: sezónní postup.
 
-## 15. Sezónní výzvy
+## 15. Výzvy
 
-701. **Sezónní výzvy — kompaktní přehled na hlavní obrazovce**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-702. **Sezónní výzvy — rozšířený detail s vysvětlením**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-703. **Sezónní výzvy — časový graf s filtrováním**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-704. **Sezónní výzvy — denní a týdenní souhrn**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-705. **Sezónní výzvy — měsíční a roční trend**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-706. **Sezónní výzvy — srovnání s minulým obdobím**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-707. **Sezónní výzvy — srovnání s osobním rekordem**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-708. **Sezónní výzvy — kontextové upozornění**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-709. **Sezónní výzvy — nastavitelný limit a varování**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-710. **Sezónní výzvy — chytré doporučení podle historie**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-711. **Sezónní výzvy — rychlá akce jedním klepnutím**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-712. **Sezónní výzvy — ovládání gesty pro telefon**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-713. **Sezónní výzvy — hlasové přečtení důležitých údajů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-714. **Sezónní výzvy — jemná haptická odezva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-715. **Sezónní výzvy — přizpůsobitelné rozložení karet**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-716. **Sezónní výzvy — minimalistický režim bez rušivých prvků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-717. **Sezónní výzvy — pokročilý režim pro detailní analýzu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-718. **Sezónní výzvy — přehledná legenda a vysvětlivky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-719. **Sezónní výzvy — barevné rozlišení stavů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-720. **Sezónní výzvy — podpora vysokého kontrastu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-721. **Sezónní výzvy — větší písmo a lepší čitelnost**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-722. **Sezónní výzvy — podpora čteček obrazovky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-723. **Sezónní výzvy — offline dostupnost posledních údajů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-724. **Sezónní výzvy — ochrana proti duplicitním záznamům**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-725. **Sezónní výzvy — kontrola úplnosti a kvality dat**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-726. **Sezónní výzvy — automatické označení důležitých okamžiků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-727. **Sezónní výzvy — časová osa změn a událostí**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-728. **Sezónní výzvy — porovnání dvou vybraných tréninků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-729. **Sezónní výzvy — porovnání s vlastním průměrem**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-730. **Sezónní výzvy — export vybraného období**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-731. **Sezónní výzvy — záloha s kontrolou integrity**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-732. **Sezónní výzvy — bezpečné obnovení po přerušení**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-733. **Sezónní výzvy — personalizované cílové pásmo**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-734. **Sezónní výzvy — přehled dosažených milníků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-735. **Sezónní výzvy — odměna za dlouhodobou konzistenci**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-736. **Sezónní výzvy — týdenní mini-výzva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-737. **Sezónní výzvy — měsíční tematická výzva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-738. **Sezónní výzvy — sezónní speciální událost**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-739. **Sezónní výzvy — doporučení dalšího kroku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-740. **Sezónní výzvy — vysvětlení proč se doporučení zobrazilo**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-741. **Sezónní výzvy — historie změn nastavení**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-742. **Sezónní výzvy — rychlé předvolby pro začátečníky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-743. **Sezónní výzvy — vlastní předvolby pokročilého uživatele**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-744. **Sezónní výzvy — automatické shrnutí po tréninku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-745. **Sezónní výzvy — poznámka a osobní reflexe**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-746. **Sezónní výzvy — kalendář s přehledem aktivity**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-747. **Sezónní výzvy — mapa nebo vizuální cesta postupu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-748. **Sezónní výzvy — sdílitelná karta výsledku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-749. **Sezónní výzvy — soukromí a lokální správa dat**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-750. **Sezónní výzvy — testovací scénáře a diagnostika**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
+701. **Výzvy — denní výzva: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: denní výzva.
+702. **Výzvy — denní výzva: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: denní výzva.
+703. **Výzvy — denní výzva: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: denní výzva.
+704. **Výzvy — denní výzva: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: denní výzva.
+705. **Výzvy — denní výzva: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: denní výzva.
+706. **Výzvy — týdenní výzva: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: týdenní výzva.
+707. **Výzvy — týdenní výzva: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: týdenní výzva.
+708. **Výzvy — týdenní výzva: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: týdenní výzva.
+709. **Výzvy — týdenní výzva: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: týdenní výzva.
+710. **Výzvy — týdenní výzva: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: týdenní výzva.
+711. **Výzvy — měsíční výzva: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: měsíční výzva.
+712. **Výzvy — měsíční výzva: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: měsíční výzva.
+713. **Výzvy — měsíční výzva: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: měsíční výzva.
+714. **Výzvy — měsíční výzva: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: měsíční výzva.
+715. **Výzvy — měsíční výzva: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: měsíční výzva.
+716. **Výzvy — sezónní výzva: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: sezónní výzva.
+717. **Výzvy — sezónní výzva: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: sezónní výzva.
+718. **Výzvy — sezónní výzva: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: sezónní výzva.
+719. **Výzvy — sezónní výzva: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: sezónní výzva.
+720. **Výzvy — sezónní výzva: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: sezónní výzva.
+721. **Výzvy — vzdálenostní výzva: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: vzdálenostní výzva.
+722. **Výzvy — vzdálenostní výzva: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: vzdálenostní výzva.
+723. **Výzvy — vzdálenostní výzva: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: vzdálenostní výzva.
+724. **Výzvy — vzdálenostní výzva: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: vzdálenostní výzva.
+725. **Výzvy — vzdálenostní výzva: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: vzdálenostní výzva.
+726. **Výzvy — časová výzva: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: časová výzva.
+727. **Výzvy — časová výzva: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: časová výzva.
+728. **Výzvy — časová výzva: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: časová výzva.
+729. **Výzvy — časová výzva: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: časová výzva.
+730. **Výzvy — časová výzva: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: časová výzva.
+731. **Výzvy — výzva ve sklonu: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: výzva ve sklonu.
+732. **Výzvy — výzva ve sklonu: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: výzva ve sklonu.
+733. **Výzvy — výzva ve sklonu: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: výzva ve sklonu.
+734. **Výzvy — výzva ve sklonu: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: výzva ve sklonu.
+735. **Výzvy — výzva ve sklonu: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: výzva ve sklonu.
+736. **Výzvy — výzva pravidelnosti: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: výzva pravidelnosti.
+737. **Výzvy — výzva pravidelnosti: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: výzva pravidelnosti.
+738. **Výzvy — výzva pravidelnosti: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: výzva pravidelnosti.
+739. **Výzvy — výzva pravidelnosti: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: výzva pravidelnosti.
+740. **Výzvy — výzva pravidelnosti: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: výzva pravidelnosti.
+741. **Výzvy — intervalová výzva: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: intervalová výzva.
+742. **Výzvy — intervalová výzva: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: intervalová výzva.
+743. **Výzvy — intervalová výzva: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: intervalová výzva.
+744. **Výzvy — intervalová výzva: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: intervalová výzva.
+745. **Výzvy — intervalová výzva: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: intervalová výzva.
+746. **Výzvy — osobní výzva: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: osobní výzva.
+747. **Výzvy — osobní výzva: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: osobní výzva.
+748. **Výzvy — osobní výzva: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: osobní výzva.
+749. **Výzvy — osobní výzva: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: osobní výzva.
+750. **Výzvy — osobní výzva: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: osobní výzva.
 
 ## 16. Virtuální expedice
 
-751. **Virtuální expedice — kompaktní přehled na hlavní obrazovce**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-752. **Virtuální expedice — rozšířený detail s vysvětlením**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-753. **Virtuální expedice — časový graf s filtrováním**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-754. **Virtuální expedice — denní a týdenní souhrn**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-755. **Virtuální expedice — měsíční a roční trend**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-756. **Virtuální expedice — srovnání s minulým obdobím**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-757. **Virtuální expedice — srovnání s osobním rekordem**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-758. **Virtuální expedice — kontextové upozornění**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-759. **Virtuální expedice — nastavitelný limit a varování**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-760. **Virtuální expedice — chytré doporučení podle historie**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-761. **Virtuální expedice — rychlá akce jedním klepnutím**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-762. **Virtuální expedice — ovládání gesty pro telefon**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-763. **Virtuální expedice — hlasové přečtení důležitých údajů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-764. **Virtuální expedice — jemná haptická odezva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-765. **Virtuální expedice — přizpůsobitelné rozložení karet**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-766. **Virtuální expedice — minimalistický režim bez rušivých prvků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-767. **Virtuální expedice — pokročilý režim pro detailní analýzu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-768. **Virtuální expedice — přehledná legenda a vysvětlivky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-769. **Virtuální expedice — barevné rozlišení stavů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-770. **Virtuální expedice — podpora vysokého kontrastu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-771. **Virtuální expedice — větší písmo a lepší čitelnost**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-772. **Virtuální expedice — podpora čteček obrazovky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-773. **Virtuální expedice — offline dostupnost posledních údajů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-774. **Virtuální expedice — ochrana proti duplicitním záznamům**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-775. **Virtuální expedice — kontrola úplnosti a kvality dat**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-776. **Virtuální expedice — automatické označení důležitých okamžiků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-777. **Virtuální expedice — časová osa změn a událostí**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-778. **Virtuální expedice — porovnání dvou vybraných tréninků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-779. **Virtuální expedice — porovnání s vlastním průměrem**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-780. **Virtuální expedice — export vybraného období**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-781. **Virtuální expedice — záloha s kontrolou integrity**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-782. **Virtuální expedice — bezpečné obnovení po přerušení**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-783. **Virtuální expedice — personalizované cílové pásmo**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-784. **Virtuální expedice — přehled dosažených milníků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-785. **Virtuální expedice — odměna za dlouhodobou konzistenci**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-786. **Virtuální expedice — týdenní mini-výzva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-787. **Virtuální expedice — měsíční tematická výzva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-788. **Virtuální expedice — sezónní speciální událost**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-789. **Virtuální expedice — doporučení dalšího kroku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-790. **Virtuální expedice — vysvětlení proč se doporučení zobrazilo**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-791. **Virtuální expedice — historie změn nastavení**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-792. **Virtuální expedice — rychlé předvolby pro začátečníky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-793. **Virtuální expedice — vlastní předvolby pokročilého uživatele**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-794. **Virtuální expedice — automatické shrnutí po tréninku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-795. **Virtuální expedice — poznámka a osobní reflexe**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-796. **Virtuální expedice — kalendář s přehledem aktivity**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-797. **Virtuální expedice — mapa nebo vizuální cesta postupu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-798. **Virtuální expedice — sdílitelná karta výsledku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-799. **Virtuální expedice — soukromí a lokální správa dat**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-800. **Virtuální expedice — testovací scénáře a diagnostika**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
+751. **Virtuální expedice — trasa expedice: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: trasa expedice.
+752. **Virtuální expedice — trasa expedice: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: trasa expedice.
+753. **Virtuální expedice — trasa expedice: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: trasa expedice.
+754. **Virtuální expedice — trasa expedice: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: trasa expedice.
+755. **Virtuální expedice — trasa expedice: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: trasa expedice.
+756. **Virtuální expedice — kontrolní body: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: kontrolní body.
+757. **Virtuální expedice — kontrolní body: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: kontrolní body.
+758. **Virtuální expedice — kontrolní body: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: kontrolní body.
+759. **Virtuální expedice — kontrolní body: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: kontrolní body.
+760. **Virtuální expedice — kontrolní body: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: kontrolní body.
+761. **Virtuální expedice — různé typy terénu: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: různé typy terénu.
+762. **Virtuální expedice — různé typy terénu: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: různé typy terénu.
+763. **Virtuální expedice — různé typy terénu: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: různé typy terénu.
+764. **Virtuální expedice — různé typy terénu: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: různé typy terénu.
+765. **Virtuální expedice — různé typy terénu: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: různé typy terénu.
+766. **Virtuální expedice — vzdálenostní milníky: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: vzdálenostní milníky.
+767. **Virtuální expedice — vzdálenostní milníky: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: vzdálenostní milníky.
+768. **Virtuální expedice — vzdálenostní milníky: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: vzdálenostní milníky.
+769. **Virtuální expedice — vzdálenostní milníky: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: vzdálenostní milníky.
+770. **Virtuální expedice — vzdálenostní milníky: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: vzdálenostní milníky.
+771. **Virtuální expedice — mapa postupu: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: mapa postupu.
+772. **Virtuální expedice — mapa postupu: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: mapa postupu.
+773. **Virtuální expedice — mapa postupu: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: mapa postupu.
+774. **Virtuální expedice — mapa postupu: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: mapa postupu.
+775. **Virtuální expedice — mapa postupu: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: mapa postupu.
+776. **Virtuální expedice — virtuální památky: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: virtuální památky.
+777. **Virtuální expedice — virtuální památky: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: virtuální památky.
+778. **Virtuální expedice — virtuální památky: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: virtuální památky.
+779. **Virtuální expedice — virtuální památky: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: virtuální památky.
+780. **Virtuální expedice — virtuální památky: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: virtuální památky.
+781. **Virtuální expedice — měřítko vzdálenosti: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: měřítko vzdálenosti.
+782. **Virtuální expedice — měřítko vzdálenosti: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: měřítko vzdálenosti.
+783. **Virtuální expedice — měřítko vzdálenosti: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: měřítko vzdálenosti.
+784. **Virtuální expedice — měřítko vzdálenosti: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: měřítko vzdálenosti.
+785. **Virtuální expedice — měřítko vzdálenosti: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: měřítko vzdálenosti.
+786. **Virtuální expedice — společný postup: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: společný postup.
+787. **Virtuální expedice — společný postup: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: společný postup.
+788. **Virtuální expedice — společný postup: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: společný postup.
+789. **Virtuální expedice — společný postup: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: společný postup.
+790. **Virtuální expedice — společný postup: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: společný postup.
+791. **Virtuální expedice — cílová karta: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: cílová karta.
+792. **Virtuální expedice — cílová karta: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: cílová karta.
+793. **Virtuální expedice — cílová karta: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: cílová karta.
+794. **Virtuální expedice — cílová karta: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: cílová karta.
+795. **Virtuální expedice — cílová karta: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: cílová karta.
+796. **Virtuální expedice — opakování expedice: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: opakování expedice.
+797. **Virtuální expedice — opakování expedice: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: opakování expedice.
+798. **Virtuální expedice — opakování expedice: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: opakování expedice.
+799. **Virtuální expedice — opakování expedice: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: opakování expedice.
+800. **Virtuální expedice — opakování expedice: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: opakování expedice.
 
 ## 17. Mobilní prostředí
 
-801. **Mobilní prostředí — kompaktní přehled na hlavní obrazovce**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-802. **Mobilní prostředí — rozšířený detail s vysvětlením**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-803. **Mobilní prostředí — časový graf s filtrováním**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-804. **Mobilní prostředí — denní a týdenní souhrn**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-805. **Mobilní prostředí — měsíční a roční trend**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-806. **Mobilní prostředí — srovnání s minulým obdobím**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-807. **Mobilní prostředí — srovnání s osobním rekordem**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-808. **Mobilní prostředí — kontextové upozornění**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-809. **Mobilní prostředí — nastavitelný limit a varování**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-810. **Mobilní prostředí — chytré doporučení podle historie**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-811. **Mobilní prostředí — rychlá akce jedním klepnutím**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-812. **Mobilní prostředí — ovládání gesty pro telefon**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-813. **Mobilní prostředí — hlasové přečtení důležitých údajů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-814. **Mobilní prostředí — jemná haptická odezva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-815. **Mobilní prostředí — přizpůsobitelné rozložení karet**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-816. **Mobilní prostředí — minimalistický režim bez rušivých prvků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-817. **Mobilní prostředí — pokročilý režim pro detailní analýzu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-818. **Mobilní prostředí — přehledná legenda a vysvětlivky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-819. **Mobilní prostředí — barevné rozlišení stavů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-820. **Mobilní prostředí — podpora vysokého kontrastu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-821. **Mobilní prostředí — větší písmo a lepší čitelnost**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-822. **Mobilní prostředí — podpora čteček obrazovky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-823. **Mobilní prostředí — offline dostupnost posledních údajů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-824. **Mobilní prostředí — ochrana proti duplicitním záznamům**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-825. **Mobilní prostředí — kontrola úplnosti a kvality dat**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-826. **Mobilní prostředí — automatické označení důležitých okamžiků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-827. **Mobilní prostředí — časová osa změn a událostí**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-828. **Mobilní prostředí — porovnání dvou vybraných tréninků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-829. **Mobilní prostředí — porovnání s vlastním průměrem**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-830. **Mobilní prostředí — export vybraného období**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-831. **Mobilní prostředí — záloha s kontrolou integrity**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-832. **Mobilní prostředí — bezpečné obnovení po přerušení**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-833. **Mobilní prostředí — personalizované cílové pásmo**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-834. **Mobilní prostředí — přehled dosažených milníků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-835. **Mobilní prostředí — odměna za dlouhodobou konzistenci**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-836. **Mobilní prostředí — týdenní mini-výzva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-837. **Mobilní prostředí — měsíční tematická výzva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-838. **Mobilní prostředí — sezónní speciální událost**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-839. **Mobilní prostředí — doporučení dalšího kroku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-840. **Mobilní prostředí — vysvětlení proč se doporučení zobrazilo**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-841. **Mobilní prostředí — historie změn nastavení**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-842. **Mobilní prostředí — rychlé předvolby pro začátečníky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-843. **Mobilní prostředí — vlastní předvolby pokročilého uživatele**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-844. **Mobilní prostředí — automatické shrnutí po tréninku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-845. **Mobilní prostředí — poznámka a osobní reflexe**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-846. **Mobilní prostředí — kalendář s přehledem aktivity**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-847. **Mobilní prostředí — mapa nebo vizuální cesta postupu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-848. **Mobilní prostředí — sdílitelná karta výsledku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-849. **Mobilní prostředí — soukromí a lokální správa dat**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-850. **Mobilní prostředí — testovací scénáře a diagnostika**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
+801. **Mobilní prostředí — domovská obrazovka: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: domovská obrazovka.
+802. **Mobilní prostředí — domovská obrazovka: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: domovská obrazovka.
+803. **Mobilní prostředí — domovská obrazovka: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: domovská obrazovka.
+804. **Mobilní prostředí — domovská obrazovka: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: domovská obrazovka.
+805. **Mobilní prostředí — domovská obrazovka: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: domovská obrazovka.
+806. **Mobilní prostředí — spodní navigace: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: spodní navigace.
+807. **Mobilní prostředí — spodní navigace: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: spodní navigace.
+808. **Mobilní prostředí — spodní navigace: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: spodní navigace.
+809. **Mobilní prostředí — spodní navigace: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: spodní navigace.
+810. **Mobilní prostředí — spodní navigace: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: spodní navigace.
+811. **Mobilní prostředí — ovládání gesty: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: ovládání gesty.
+812. **Mobilní prostředí — ovládání gesty: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: ovládání gesty.
+813. **Mobilní prostředí — ovládání gesty: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: ovládání gesty.
+814. **Mobilní prostředí — ovládání gesty: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: ovládání gesty.
+815. **Mobilní prostředí — ovládání gesty: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: ovládání gesty.
+816. **Mobilní prostředí — bezpečné okraje displeje: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: bezpečné okraje displeje.
+817. **Mobilní prostředí — bezpečné okraje displeje: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: bezpečné okraje displeje.
+818. **Mobilní prostředí — bezpečné okraje displeje: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: bezpečné okraje displeje.
+819. **Mobilní prostředí — bezpečné okraje displeje: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: bezpečné okraje displeje.
+820. **Mobilní prostředí — bezpečné okraje displeje: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: bezpečné okraje displeje.
+821. **Mobilní prostředí — haptická odezva: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: haptická odezva.
+822. **Mobilní prostředí — haptická odezva: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: haptická odezva.
+823. **Mobilní prostředí — haptická odezva: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: haptická odezva.
+824. **Mobilní prostředí — haptická odezva: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: haptická odezva.
+825. **Mobilní prostředí — haptická odezva: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: haptická odezva.
+826. **Mobilní prostředí — rychlé ovládací prvky: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: rychlé ovládací prvky.
+827. **Mobilní prostředí — rychlé ovládací prvky: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: rychlé ovládací prvky.
+828. **Mobilní prostředí — rychlé ovládací prvky: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: rychlé ovládací prvky.
+829. **Mobilní prostředí — rychlé ovládací prvky: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: rychlé ovládací prvky.
+830. **Mobilní prostředí — rychlé ovládací prvky: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: rychlé ovládací prvky.
+831. **Mobilní prostředí — ovládání jednou rukou: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: ovládání jednou rukou.
+832. **Mobilní prostředí — ovládání jednou rukou: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: ovládání jednou rukou.
+833. **Mobilní prostředí — ovládání jednou rukou: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: ovládání jednou rukou.
+834. **Mobilní prostředí — ovládání jednou rukou: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: ovládání jednou rukou.
+835. **Mobilní prostředí — ovládání jednou rukou: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: ovládání jednou rukou.
+836. **Mobilní prostředí — velké živé metriky: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: velké živé metriky.
+837. **Mobilní prostředí — velké živé metriky: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: velké živé metriky.
+838. **Mobilní prostředí — velké živé metriky: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: velké živé metriky.
+839. **Mobilní prostředí — velké živé metriky: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: velké živé metriky.
+840. **Mobilní prostředí — velké živé metriky: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: velké živé metriky.
+841. **Mobilní prostředí — šetření baterie: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: šetření baterie.
+842. **Mobilní prostředí — šetření baterie: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: šetření baterie.
+843. **Mobilní prostředí — šetření baterie: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: šetření baterie.
+844. **Mobilní prostředí — šetření baterie: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: šetření baterie.
+845. **Mobilní prostředí — šetření baterie: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: šetření baterie.
+846. **Mobilní prostředí — offline použití: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: offline použití.
+847. **Mobilní prostředí — offline použití: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: offline použití.
+848. **Mobilní prostředí — offline použití: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: offline použití.
+849. **Mobilní prostředí — offline použití: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: offline použití.
+850. **Mobilní prostředí — offline použití: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: offline použití.
 
 ## 18. Přístupnost
 
-851. **Přístupnost — kompaktní přehled na hlavní obrazovce**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-852. **Přístupnost — rozšířený detail s vysvětlením**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-853. **Přístupnost — časový graf s filtrováním**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-854. **Přístupnost — denní a týdenní souhrn**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-855. **Přístupnost — měsíční a roční trend**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-856. **Přístupnost — srovnání s minulým obdobím**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-857. **Přístupnost — srovnání s osobním rekordem**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-858. **Přístupnost — kontextové upozornění**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-859. **Přístupnost — nastavitelný limit a varování**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-860. **Přístupnost — chytré doporučení podle historie**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-861. **Přístupnost — rychlá akce jedním klepnutím**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-862. **Přístupnost — ovládání gesty pro telefon**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-863. **Přístupnost — hlasové přečtení důležitých údajů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-864. **Přístupnost — jemná haptická odezva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-865. **Přístupnost — přizpůsobitelné rozložení karet**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-866. **Přístupnost — minimalistický režim bez rušivých prvků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-867. **Přístupnost — pokročilý režim pro detailní analýzu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-868. **Přístupnost — přehledná legenda a vysvětlivky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-869. **Přístupnost — barevné rozlišení stavů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-870. **Přístupnost — podpora vysokého kontrastu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-871. **Přístupnost — větší písmo a lepší čitelnost**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-872. **Přístupnost — podpora čteček obrazovky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-873. **Přístupnost — offline dostupnost posledních údajů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-874. **Přístupnost — ochrana proti duplicitním záznamům**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-875. **Přístupnost — kontrola úplnosti a kvality dat**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-876. **Přístupnost — automatické označení důležitých okamžiků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-877. **Přístupnost — časová osa změn a událostí**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-878. **Přístupnost — porovnání dvou vybraných tréninků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-879. **Přístupnost — porovnání s vlastním průměrem**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-880. **Přístupnost — export vybraného období**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-881. **Přístupnost — záloha s kontrolou integrity**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-882. **Přístupnost — bezpečné obnovení po přerušení**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-883. **Přístupnost — personalizované cílové pásmo**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-884. **Přístupnost — přehled dosažených milníků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-885. **Přístupnost — odměna za dlouhodobou konzistenci**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-886. **Přístupnost — týdenní mini-výzva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-887. **Přístupnost — měsíční tematická výzva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-888. **Přístupnost — sezónní speciální událost**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-889. **Přístupnost — doporučení dalšího kroku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-890. **Přístupnost — vysvětlení proč se doporučení zobrazilo**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-891. **Přístupnost — historie změn nastavení**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-892. **Přístupnost — rychlé předvolby pro začátečníky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-893. **Přístupnost — vlastní předvolby pokročilého uživatele**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-894. **Přístupnost — automatické shrnutí po tréninku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-895. **Přístupnost — poznámka a osobní reflexe**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-896. **Přístupnost — kalendář s přehledem aktivity**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-897. **Přístupnost — mapa nebo vizuální cesta postupu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-898. **Přístupnost — sdílitelná karta výsledku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-899. **Přístupnost — soukromí a lokální správa dat**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-900. **Přístupnost — testovací scénáře a diagnostika**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
+851. **Přístupnost — čtečka obrazovky: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: čtečka obrazovky.
+852. **Přístupnost — čtečka obrazovky: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: čtečka obrazovky.
+853. **Přístupnost — čtečka obrazovky: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: čtečka obrazovky.
+854. **Přístupnost — čtečka obrazovky: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: čtečka obrazovky.
+855. **Přístupnost — čtečka obrazovky: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: čtečka obrazovky.
+856. **Přístupnost — kontrast: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: kontrast.
+857. **Přístupnost — kontrast: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: kontrast.
+858. **Přístupnost — kontrast: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: kontrast.
+859. **Přístupnost — kontrast: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: kontrast.
+860. **Přístupnost — kontrast: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: kontrast.
+861. **Přístupnost — velikost písma: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: velikost písma.
+862. **Přístupnost — velikost písma: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: velikost písma.
+863. **Přístupnost — velikost písma: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: velikost písma.
+864. **Přístupnost — velikost písma: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: velikost písma.
+865. **Přístupnost — velikost písma: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: velikost písma.
+866. **Přístupnost — omezení animací: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: omezení animací.
+867. **Přístupnost — omezení animací: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: omezení animací.
+868. **Přístupnost — omezení animací: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: omezení animací.
+869. **Přístupnost — omezení animací: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: omezení animací.
+870. **Přístupnost — omezení animací: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: omezení animací.
+871. **Přístupnost — ovládání klávesnicí: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: ovládání klávesnicí.
+872. **Přístupnost — ovládání klávesnicí: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: ovládání klávesnicí.
+873. **Přístupnost — ovládání klávesnicí: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: ovládání klávesnicí.
+874. **Přístupnost — ovládání klávesnicí: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: ovládání klávesnicí.
+875. **Přístupnost — ovládání klávesnicí: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: ovládání klávesnicí.
+876. **Přístupnost — velikost dotykových cílů: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: velikost dotykových cílů.
+877. **Přístupnost — velikost dotykových cílů: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: velikost dotykových cílů.
+878. **Přístupnost — velikost dotykových cílů: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: velikost dotykových cílů.
+879. **Přístupnost — velikost dotykových cílů: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: velikost dotykových cílů.
+880. **Přístupnost — velikost dotykových cílů: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: velikost dotykových cílů.
+881. **Přístupnost — barvoslepý režim: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: barvoslepý režim.
+882. **Přístupnost — barvoslepý režim: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: barvoslepý režim.
+883. **Přístupnost — barvoslepý režim: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: barvoslepý režim.
+884. **Přístupnost — barvoslepý režim: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: barvoslepý režim.
+885. **Přístupnost — barvoslepý režim: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: barvoslepý režim.
+886. **Přístupnost — viditelný fokus: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: viditelný fokus.
+887. **Přístupnost — viditelný fokus: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: viditelný fokus.
+888. **Přístupnost — viditelný fokus: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: viditelný fokus.
+889. **Přístupnost — viditelný fokus: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: viditelný fokus.
+890. **Přístupnost — viditelný fokus: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: viditelný fokus.
+891. **Přístupnost — popisky ikon: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: popisky ikon.
+892. **Přístupnost — popisky ikon: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: popisky ikon.
+893. **Přístupnost — popisky ikon: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: popisky ikon.
+894. **Přístupnost — popisky ikon: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: popisky ikon.
+895. **Přístupnost — popisky ikon: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: popisky ikon.
+896. **Přístupnost — jazykové mutace: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: jazykové mutace.
+897. **Přístupnost — jazykové mutace: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: jazykové mutace.
+898. **Přístupnost — jazykové mutace: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: jazykové mutace.
+899. **Přístupnost — jazykové mutace: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: jazykové mutace.
+900. **Přístupnost — jazykové mutace: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: jazykové mutace.
 
 ## 19. Export a import dat
 
-901. **Export a import dat — kompaktní přehled na hlavní obrazovce**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-902. **Export a import dat — rozšířený detail s vysvětlením**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-903. **Export a import dat — časový graf s filtrováním**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-904. **Export a import dat — denní a týdenní souhrn**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-905. **Export a import dat — měsíční a roční trend**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-906. **Export a import dat — srovnání s minulým obdobím**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-907. **Export a import dat — srovnání s osobním rekordem**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-908. **Export a import dat — kontextové upozornění**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-909. **Export a import dat — nastavitelný limit a varování**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-910. **Export a import dat — chytré doporučení podle historie**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-911. **Export a import dat — rychlá akce jedním klepnutím**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-912. **Export a import dat — ovládání gesty pro telefon**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-913. **Export a import dat — hlasové přečtení důležitých údajů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-914. **Export a import dat — jemná haptická odezva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-915. **Export a import dat — přizpůsobitelné rozložení karet**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-916. **Export a import dat — minimalistický režim bez rušivých prvků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-917. **Export a import dat — pokročilý režim pro detailní analýzu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-918. **Export a import dat — přehledná legenda a vysvětlivky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-919. **Export a import dat — barevné rozlišení stavů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-920. **Export a import dat — podpora vysokého kontrastu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-921. **Export a import dat — větší písmo a lepší čitelnost**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-922. **Export a import dat — podpora čteček obrazovky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-923. **Export a import dat — offline dostupnost posledních údajů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-924. **Export a import dat — ochrana proti duplicitním záznamům**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-925. **Export a import dat — kontrola úplnosti a kvality dat**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-926. **Export a import dat — automatické označení důležitých okamžiků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-927. **Export a import dat — časová osa změn a událostí**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-928. **Export a import dat — porovnání dvou vybraných tréninků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-929. **Export a import dat — porovnání s vlastním průměrem**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-930. **Export a import dat — export vybraného období**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-931. **Export a import dat — záloha s kontrolou integrity**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-932. **Export a import dat — bezpečné obnovení po přerušení**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-933. **Export a import dat — personalizované cílové pásmo**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-934. **Export a import dat — přehled dosažených milníků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-935. **Export a import dat — odměna za dlouhodobou konzistenci**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-936. **Export a import dat — týdenní mini-výzva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-937. **Export a import dat — měsíční tematická výzva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-938. **Export a import dat — sezónní speciální událost**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-939. **Export a import dat — doporučení dalšího kroku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-940. **Export a import dat — vysvětlení proč se doporučení zobrazilo**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-941. **Export a import dat — historie změn nastavení**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-942. **Export a import dat — rychlé předvolby pro začátečníky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-943. **Export a import dat — vlastní předvolby pokročilého uživatele**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-944. **Export a import dat — automatické shrnutí po tréninku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-945. **Export a import dat — poznámka a osobní reflexe**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-946. **Export a import dat — kalendář s přehledem aktivity**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-947. **Export a import dat — mapa nebo vizuální cesta postupu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-948. **Export a import dat — sdílitelná karta výsledku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-949. **Export a import dat — soukromí a lokální správa dat**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-950. **Export a import dat — testovací scénáře a diagnostika**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
+901. **Export a import dat — FIT export: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: FIT export.
+902. **Export a import dat — FIT export: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: FIT export.
+903. **Export a import dat — FIT export: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: FIT export.
+904. **Export a import dat — FIT export: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: FIT export.
+905. **Export a import dat — FIT export: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: FIT export.
+906. **Export a import dat — TCX export: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: TCX export.
+907. **Export a import dat — TCX export: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: TCX export.
+908. **Export a import dat — TCX export: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: TCX export.
+909. **Export a import dat — TCX export: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: TCX export.
+910. **Export a import dat — TCX export: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: TCX export.
+911. **Export a import dat — JSON záloha: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: JSON záloha.
+912. **Export a import dat — JSON záloha: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: JSON záloha.
+913. **Export a import dat — JSON záloha: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: JSON záloha.
+914. **Export a import dat — JSON záloha: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: JSON záloha.
+915. **Export a import dat — JSON záloha: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: JSON záloha.
+916. **Export a import dat — CSV export: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: CSV export.
+917. **Export a import dat — CSV export: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: CSV export.
+918. **Export a import dat — CSV export: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: CSV export.
+919. **Export a import dat — CSV export: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: CSV export.
+920. **Export a import dat — CSV export: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: CSV export.
+921. **Export a import dat — obnova ze zálohy: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: obnova ze zálohy.
+922. **Export a import dat — obnova ze zálohy: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: obnova ze zálohy.
+923. **Export a import dat — obnova ze zálohy: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: obnova ze zálohy.
+924. **Export a import dat — obnova ze zálohy: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: obnova ze zálohy.
+925. **Export a import dat — obnova ze zálohy: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: obnova ze zálohy.
+926. **Export a import dat — sloučení historie: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: sloučení historie.
+927. **Export a import dat — sloučení historie: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: sloučení historie.
+928. **Export a import dat — sloučení historie: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: sloučení historie.
+929. **Export a import dat — sloučení historie: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: sloučení historie.
+930. **Export a import dat — sloučení historie: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: sloučení historie.
+931. **Export a import dat — validace importu: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: validace importu.
+932. **Export a import dat — validace importu: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: validace importu.
+933. **Export a import dat — validace importu: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: validace importu.
+934. **Export a import dat — validace importu: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: validace importu.
+935. **Export a import dat — validace importu: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: validace importu.
+936. **Export a import dat — sklon v souboru: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: sklon v souboru.
+937. **Export a import dat — sklon v souboru: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: sklon v souboru.
+938. **Export a import dat — sklon v souboru: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: sklon v souboru.
+939. **Export a import dat — sklon v souboru: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: sklon v souboru.
+940. **Export a import dat — sklon v souboru: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: sklon v souboru.
+941. **Export a import dat — správnost kol: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: správnost kol.
+942. **Export a import dat — správnost kol: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: správnost kol.
+943. **Export a import dat — správnost kol: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: správnost kol.
+944. **Export a import dat — správnost kol: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: správnost kol.
+945. **Export a import dat — správnost kol: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: správnost kol.
+946. **Export a import dat — soulad se Stravou: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: soulad se Stravou.
+947. **Export a import dat — soulad se Stravou: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: soulad se Stravou.
+948. **Export a import dat — soulad se Stravou: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: soulad se Stravou.
+949. **Export a import dat — soulad se Stravou: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: soulad se Stravou.
+950. **Export a import dat — soulad se Stravou: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: soulad se Stravou.
 
 ## 20. Spolehlivost a offline režim
 
-951. **Spolehlivost a offline režim — kompaktní přehled na hlavní obrazovce**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-952. **Spolehlivost a offline režim — rozšířený detail s vysvětlením**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-953. **Spolehlivost a offline režim — časový graf s filtrováním**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-954. **Spolehlivost a offline režim — denní a týdenní souhrn**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-955. **Spolehlivost a offline režim — měsíční a roční trend**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-956. **Spolehlivost a offline režim — srovnání s minulým obdobím**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-957. **Spolehlivost a offline režim — srovnání s osobním rekordem**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-958. **Spolehlivost a offline režim — kontextové upozornění**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-959. **Spolehlivost a offline režim — nastavitelný limit a varování**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-960. **Spolehlivost a offline režim — chytré doporučení podle historie**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-961. **Spolehlivost a offline režim — rychlá akce jedním klepnutím**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-962. **Spolehlivost a offline režim — ovládání gesty pro telefon**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-963. **Spolehlivost a offline režim — hlasové přečtení důležitých údajů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-964. **Spolehlivost a offline režim — jemná haptická odezva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-965. **Spolehlivost a offline režim — přizpůsobitelné rozložení karet**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-966. **Spolehlivost a offline režim — minimalistický režim bez rušivých prvků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-967. **Spolehlivost a offline režim — pokročilý režim pro detailní analýzu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-968. **Spolehlivost a offline režim — přehledná legenda a vysvětlivky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-969. **Spolehlivost a offline režim — barevné rozlišení stavů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-970. **Spolehlivost a offline režim — podpora vysokého kontrastu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-971. **Spolehlivost a offline režim — větší písmo a lepší čitelnost**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-972. **Spolehlivost a offline režim — podpora čteček obrazovky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-973. **Spolehlivost a offline režim — offline dostupnost posledních údajů**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-974. **Spolehlivost a offline režim — ochrana proti duplicitním záznamům**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-975. **Spolehlivost a offline režim — kontrola úplnosti a kvality dat**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-976. **Spolehlivost a offline režim — automatické označení důležitých okamžiků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-977. **Spolehlivost a offline režim — časová osa změn a událostí**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-978. **Spolehlivost a offline režim — porovnání dvou vybraných tréninků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-979. **Spolehlivost a offline režim — porovnání s vlastním průměrem**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-980. **Spolehlivost a offline režim — export vybraného období**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-981. **Spolehlivost a offline režim — záloha s kontrolou integrity**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-982. **Spolehlivost a offline režim — bezpečné obnovení po přerušení**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-983. **Spolehlivost a offline režim — personalizované cílové pásmo**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-984. **Spolehlivost a offline režim — přehled dosažených milníků**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-985. **Spolehlivost a offline režim — odměna za dlouhodobou konzistenci**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-986. **Spolehlivost a offline režim — týdenní mini-výzva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-987. **Spolehlivost a offline režim — měsíční tematická výzva**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-988. **Spolehlivost a offline režim — sezónní speciální událost**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-989. **Spolehlivost a offline režim — doporučení dalšího kroku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-990. **Spolehlivost a offline režim — vysvětlení proč se doporučení zobrazilo**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-991. **Spolehlivost a offline režim — historie změn nastavení**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-992. **Spolehlivost a offline režim — rychlé předvolby pro začátečníky**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-993. **Spolehlivost a offline režim — vlastní předvolby pokročilého uživatele**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-994. **Spolehlivost a offline režim — automatické shrnutí po tréninku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-995. **Spolehlivost a offline režim — poznámka a osobní reflexe**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-996. **Spolehlivost a offline režim — kalendář s přehledem aktivity**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-997. **Spolehlivost a offline režim — mapa nebo vizuální cesta postupu**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-998. **Spolehlivost a offline režim — sdílitelná karta výsledku**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-999. **Spolehlivost a offline režim — soukromí a lokální správa dat**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
-1000. **Spolehlivost a offline režim — testovací scénáře a diagnostika**: rozšíření této oblasti o samostatně ověřitelný prvek s nastavením, srozumitelným stavem a bezpečným chováním při chybě nebo chybějících datech.
+951. **Spolehlivost a offline režim — automatické ukládání: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: automatické ukládání.
+952. **Spolehlivost a offline režim — automatické ukládání: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: automatické ukládání.
+953. **Spolehlivost a offline režim — automatické ukládání: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: automatické ukládání.
+954. **Spolehlivost a offline režim — automatické ukládání: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: automatické ukládání.
+955. **Spolehlivost a offline režim — automatické ukládání: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: automatické ukládání.
+956. **Spolehlivost a offline režim — obnova přerušeného běhu: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: obnova přerušeného běhu.
+957. **Spolehlivost a offline režim — obnova přerušeného běhu: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: obnova přerušeného běhu.
+958. **Spolehlivost a offline režim — obnova přerušeného běhu: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: obnova přerušeného běhu.
+959. **Spolehlivost a offline režim — obnova přerušeného běhu: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: obnova přerušeného běhu.
+960. **Spolehlivost a offline režim — obnova přerušeného běhu: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: obnova přerušeného běhu.
+961. **Spolehlivost a offline režim — verzování cache: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: verzování cache.
+962. **Spolehlivost a offline režim — verzování cache: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: verzování cache.
+963. **Spolehlivost a offline režim — verzování cache: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: verzování cache.
+964. **Spolehlivost a offline režim — verzování cache: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: verzování cache.
+965. **Spolehlivost a offline režim — verzování cache: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: verzování cache.
+966. **Spolehlivost a offline režim — synchronizace dat: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: synchronizace dat.
+967. **Spolehlivost a offline režim — synchronizace dat: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: synchronizace dat.
+968. **Spolehlivost a offline režim — synchronizace dat: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: synchronizace dat.
+969. **Spolehlivost a offline režim — synchronizace dat: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: synchronizace dat.
+970. **Spolehlivost a offline režim — synchronizace dat: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: synchronizace dat.
+971. **Spolehlivost a offline režim — integrita historie: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: integrita historie.
+972. **Spolehlivost a offline režim — integrita historie: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: integrita historie.
+973. **Spolehlivost a offline režim — integrita historie: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: integrita historie.
+974. **Spolehlivost a offline režim — integrita historie: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: integrita historie.
+975. **Spolehlivost a offline režim — integrita historie: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: integrita historie.
+976. **Spolehlivost a offline režim — diagnostické záznamy: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: diagnostické záznamy.
+977. **Spolehlivost a offline režim — diagnostické záznamy: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: diagnostické záznamy.
+978. **Spolehlivost a offline režim — diagnostické záznamy: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: diagnostické záznamy.
+979. **Spolehlivost a offline režim — diagnostické záznamy: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: diagnostické záznamy.
+980. **Spolehlivost a offline režim — diagnostické záznamy: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: diagnostické záznamy.
+981. **Spolehlivost a offline režim — chybové stavy: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: chybové stavy.
+982. **Spolehlivost a offline režim — chybové stavy: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: chybové stavy.
+983. **Spolehlivost a offline režim — chybové stavy: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: chybové stavy.
+984. **Spolehlivost a offline režim — chybové stavy: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: chybové stavy.
+985. **Spolehlivost a offline režim — chybové stavy: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: chybové stavy.
+986. **Spolehlivost a offline režim — obnova Bluetooth: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: obnova Bluetooth.
+987. **Spolehlivost a offline režim — obnova Bluetooth: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: obnova Bluetooth.
+988. **Spolehlivost a offline režim — obnova Bluetooth: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: obnova Bluetooth.
+989. **Spolehlivost a offline režim — obnova Bluetooth: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: obnova Bluetooth.
+990. **Spolehlivost a offline režim — obnova Bluetooth: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: obnova Bluetooth.
+991. **Spolehlivost a offline režim — testovací FTMS pakety: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: testovací FTMS pakety.
+992. **Spolehlivost a offline režim — testovací FTMS pakety: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: testovací FTMS pakety.
+993. **Spolehlivost a offline režim — testovací FTMS pakety: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: testovací FTMS pakety.
+994. **Spolehlivost a offline režim — testovací FTMS pakety: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: testovací FTMS pakety.
+995. **Spolehlivost a offline režim — testovací FTMS pakety: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: testovací FTMS pakety.
+996. **Spolehlivost a offline režim — výkon aplikace: živý mini-graf**. Zobrazit průběh a poslední hodnoty přímo při běhu. Oblast: výkon aplikace.
+997. **Spolehlivost a offline režim — výkon aplikace: historický trend**. Přidat časový přehled s filtrem 7, 30 a 90 dní. Oblast: výkon aplikace.
+998. **Spolehlivost a offline režim — výkon aplikace: chytré upozornění**. Umožnit nastavit hranici, upozornění i jeho vypnutí. Oblast: výkon aplikace.
+999. **Spolehlivost a offline režim — výkon aplikace: osobní nastavení**. Přidat vlastní cíle, prahy a chování pro různé režimy. Oblast: výkon aplikace.
+1000. **Spolehlivost a offline režim — výkon aplikace: srovnání a export**. Porovnat výsledek s minulým obdobím a vyexportovat vybraná data. Oblast: výkon aplikace.
 
