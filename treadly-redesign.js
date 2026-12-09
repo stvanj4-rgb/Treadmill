@@ -120,11 +120,12 @@ function renderHundred(){
  var root=$('treadlyHqRoot');if(!root)return;
  var old=$('tlrHundred');if(old)old.remove();
  var s=calcStats(),unlocked=0,totalXP=0,html='';
- categories.forEach(function(c){
- var val=c.get(s);
- c.values.forEach(function(target,i){var ok=val>=target;if(ok)unlocked++;var xp=25+(i*10);if(ok)totalXP+=xp;var progress=Math.max(0,Math.min(100,val/target*100));var shown=Number.isInteger(target)?target:target.toLocaleString('cs-CZ');
- html+='<article class="tlr-trophy '+(ok?'is-unlocked':'is-locked')+'"><div class="tlr-trophy-icon">'+(ok?c.icon:'🔒')+'</div><div class="tlr-trophy-copy"><strong>'+c.name+' <small>#'+(i+1)+'</small></strong><span>'+shown+' '+c.unit+'</span><div class="tlr-trophy-bar"><i style="width:'+progress+'%"></i></div></div><b class="tlr-trophy-xp">'+(ok?'+'+xp:'+'+xp+' XP')+'</b></article>';
+ categories.forEach(function(c,ci){
+ var val=c.get(s),groupCards='',groupUnlocked=0;
+ c.values.forEach(function(target,i){var ok=val>=target;if(ok){unlocked++;groupUnlocked++;}var xp=25+(i*10);if(ok)totalXP+=xp;var progress=Math.max(0,Math.min(100,val/target*100));var shown=Number.isInteger(target)?target:target.toLocaleString('cs-CZ');
+ groupCards+='<article class="tlr-trophy '+(ok?'is-unlocked':'is-locked')+'"><div class="tlr-trophy-icon">'+(ok?c.icon:'🔒')+'</div><div class="tlr-trophy-copy"><strong>'+c.name+' <small>#'+(i+1)+'</small></strong><span>'+shown+' '+c.unit+'</span><div class="tlr-trophy-bar"><i style="width:'+progress+'%"></i></div></div><b class="tlr-trophy-xp">'+(ok?'+'+xp:'+'+xp+' XP')+'</b></article>';
  });
+ html+='<details class="tlr-trophy-category" '+(ci===0?'open':'')+'><summary><span class="tlr-category-icon">'+c.icon+'</span><strong>'+c.name+'</strong><small>'+groupUnlocked+'/10</small><i>⌄</i></summary><div class="tlr-trophy-grid">'+groupCards+'</div></details>';
  });
  var level=Math.floor(totalXP/300)+1,levelProgress=(totalXP%300)/3;
  var panel=document.createElement('section');panel.id='tlrHundred';panel.className='tlr-hundred-panel';
