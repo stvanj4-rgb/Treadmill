@@ -1,4 +1,4 @@
-const CACHE_NAME = 'treadly-pwa-v34';
+const CACHE_NAME = 'treadly-pwa-v35';
 const ASSETS = [
   './',
   './index.html',
