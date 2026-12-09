@@ -82,11 +82,11 @@ check('inline JavaScript parses', () => {
   if (!count) throw new Error('No inline scripts were checked');
 });
 
-for (const file of ['treadly-hq.js', 'treadly-experience.js', 'treadly-redesign.js', 'treadly-next.js', 'treadly-arsenal.js', 'treadly-coachlab.js', 'treadly-elevation-recovery.js', 'treadly-season.js', 'treadly-journal.js', 'treadly-hr-lab.js', 'treadly-weekly-planner.js', 'treadly-maintenance.js', 'treadly-readiness.js', 'treadly-calibration.js', 'treadly-labs-navigation.js', 'treadly-challenge-studio.js', 'treadly-interval-timer.js', 'treadly-segment-analyzer.js', 'treadly-data-quality.js', 'treadly-benchmark-lab.js', 'treadly-full-backup.js', 'treadly-mobile-settings.js', 'sw.js']) {
+for (const file of ['treadly-hq.js', 'treadly-experience.js', 'treadly-redesign.js', 'treadly-next.js', 'treadly-arsenal.js', 'treadly-coachlab.js', 'treadly-elevation-recovery.js', 'treadly-season.js', 'treadly-journal.js', 'treadly-hr-lab.js', 'treadly-weekly-planner.js', 'treadly-maintenance.js', 'treadly-readiness.js', 'treadly-calibration.js', 'treadly-labs-navigation.js', 'treadly-challenge-studio.js', 'treadly-interval-timer.js', 'treadly-segment-analyzer.js', 'treadly-data-quality.js', 'treadly-benchmark-lab.js', 'treadly-full-backup.js', 'treadly-mobile-settings.js', 'treadly-load-lab.js', 'sw.js']) {
   check(file + ' parses', () => new vm.Script(read(file), { filename: file }));
 }
 
-for (const file of ['treadly-hq.css', 'treadly-experience.css', 'treadly-redesign.css', 'treadly-next.css', 'treadly-arsenal.css', 'treadly-coachlab.css', 'treadly-elevation-recovery.css', 'treadly-season.css', 'treadly-journal.css', 'treadly-hr-lab.css', 'treadly-weekly-planner.css', 'treadly-maintenance.css', 'treadly-readiness.css', 'treadly-calibration.css', 'treadly-labs-navigation.css', 'treadly-challenge-studio.css', 'treadly-interval-timer.css', 'treadly-segment-analyzer.css', 'treadly-data-quality.css', 'treadly-benchmark-lab.css', 'treadly-full-backup.css', 'treadly-mobile-settings.css']) {
+for (const file of ['treadly-hq.css', 'treadly-experience.css', 'treadly-redesign.css', 'treadly-next.css', 'treadly-arsenal.css', 'treadly-coachlab.css', 'treadly-elevation-recovery.css', 'treadly-season.css', 'treadly-journal.css', 'treadly-hr-lab.css', 'treadly-weekly-planner.css', 'treadly-maintenance.css', 'treadly-readiness.css', 'treadly-calibration.css', 'treadly-labs-navigation.css', 'treadly-challenge-studio.css', 'treadly-interval-timer.css', 'treadly-segment-analyzer.css', 'treadly-data-quality.css', 'treadly-benchmark-lab.css', 'treadly-full-backup.css', 'treadly-mobile-settings.css', 'treadly-load-lab.css']) {
   check(file + ' has balanced braces', () => {
     const css = read(file)
       .replace(/\/\*[\s\S]*?\*\//g, '')
@@ -104,14 +104,14 @@ for (const file of ['treadly-hq.css', 'treadly-experience.css', 'treadly-redesig
 }
 
 check('index references all app scripts and existing stylesheets', () => {
-  for (const asset of ['treadly-hq.css', 'treadly-experience.css', 'treadly-redesign.css', 'treadly-hq.js', 'treadly-experience.js', 'treadly-redesign.js', 'treadly-next.js', 'treadly-arsenal.js', 'treadly-coachlab.js', 'treadly-elevation-recovery.js', 'treadly-season.js', 'treadly-journal.js', 'treadly-hr-lab.js', 'treadly-weekly-planner.js', 'treadly-maintenance.js', 'treadly-readiness.js', 'treadly-calibration.js', 'treadly-labs-navigation.js', 'treadly-challenge-studio.js', 'treadly-interval-timer.js', 'treadly-segment-analyzer.js', 'treadly-data-quality.js', 'treadly-benchmark-lab.js', 'treadly-full-backup.js', 'treadly-mobile-settings.js']) {
+  for (const asset of ['treadly-hq.css', 'treadly-experience.css', 'treadly-redesign.css', 'treadly-hq.js', 'treadly-experience.js', 'treadly-redesign.js', 'treadly-next.js', 'treadly-arsenal.js', 'treadly-coachlab.js', 'treadly-elevation-recovery.js', 'treadly-season.js', 'treadly-journal.js', 'treadly-hr-lab.js', 'treadly-weekly-planner.js', 'treadly-maintenance.js', 'treadly-readiness.js', 'treadly-calibration.js', 'treadly-labs-navigation.js', 'treadly-challenge-studio.js', 'treadly-interval-timer.js', 'treadly-segment-analyzer.js', 'treadly-data-quality.js', 'treadly-benchmark-lab.js', 'treadly-full-backup.js', 'treadly-mobile-settings.js', 'treadly-load-lab.js']) {
     if (!html.includes(asset)) throw new Error('Missing reference: ' + asset);
   }
 });
 
 check('service worker precaches all app assets', () => {
   const sw = read('sw.js');
-  for (const asset of ['index.html', 'manifest.json', 'icon.svg', 'treadly-hq.css', 'treadly-hq.js', 'treadly-experience.css', 'treadly-experience.js', 'treadly-redesign.css', 'treadly-redesign.js', 'treadly-next.css', 'treadly-next.js', 'treadly-arsenal.css', 'treadly-arsenal.js', 'treadly-coachlab.css', 'treadly-coachlab.js', 'treadly-elevation-recovery.css', 'treadly-elevation-recovery.js', 'treadly-season.css', 'treadly-season.js', 'treadly-journal.css', 'treadly-journal.js', 'treadly-hr-lab.css', 'treadly-hr-lab.js', 'treadly-weekly-planner.css', 'treadly-weekly-planner.js', 'treadly-maintenance.css', 'treadly-maintenance.js', 'treadly-readiness.css', 'treadly-readiness.js', 'treadly-calibration.css', 'treadly-calibration.js', 'treadly-labs-navigation.css', 'treadly-labs-navigation.js', 'treadly-challenge-studio.css', 'treadly-challenge-studio.js', 'treadly-interval-timer.css', 'treadly-interval-timer.js', 'treadly-segment-analyzer.css', 'treadly-segment-analyzer.js', 'treadly-data-quality.css', 'treadly-data-quality.js', 'treadly-benchmark-lab.css', 'treadly-benchmark-lab.js', 'treadly-full-backup.css', 'treadly-full-backup.js', 'treadly-mobile-settings.css', 'treadly-mobile-settings.js']) {
+  for (const asset of ['index.html', 'manifest.json', 'icon.svg', 'treadly-hq.css', 'treadly-hq.js', 'treadly-experience.css', 'treadly-experience.js', 'treadly-redesign.css', 'treadly-redesign.js', 'treadly-next.css', 'treadly-next.js', 'treadly-arsenal.css', 'treadly-arsenal.js', 'treadly-coachlab.css', 'treadly-coachlab.js', 'treadly-elevation-recovery.css', 'treadly-elevation-recovery.js', 'treadly-season.css', 'treadly-season.js', 'treadly-journal.css', 'treadly-journal.js', 'treadly-hr-lab.css', 'treadly-hr-lab.js', 'treadly-weekly-planner.css', 'treadly-weekly-planner.js', 'treadly-maintenance.css', 'treadly-maintenance.js', 'treadly-readiness.css', 'treadly-readiness.js', 'treadly-calibration.css', 'treadly-calibration.js', 'treadly-labs-navigation.css', 'treadly-labs-navigation.js', 'treadly-challenge-studio.css', 'treadly-challenge-studio.js', 'treadly-interval-timer.css', 'treadly-interval-timer.js', 'treadly-segment-analyzer.css', 'treadly-segment-analyzer.js', 'treadly-data-quality.css', 'treadly-data-quality.js', 'treadly-benchmark-lab.css', 'treadly-benchmark-lab.js', 'treadly-full-backup.css', 'treadly-full-backup.js', 'treadly-mobile-settings.css', 'treadly-mobile-settings.js', 'treadly-load-lab.css', 'treadly-load-lab.js']) {
     if (!sw.includes("'./" + asset + "'")) throw new Error('Missing precache entry: ' + asset);
   }
   if (!/treadly-pwa-v\d+/.test(sw)) throw new Error('Cache version is missing');
@@ -252,6 +252,14 @@ check('Treadly Mobile Settings applies accessibility options and exposes PWA con
     if (!mobile.includes(feature)) throw new Error('Missing mobile settings feature: ' + feature);
   }
   if (!html.includes('treadly-mobile-settings.js')) throw new Error('Mobile Settings module is not loaded');
+});
+
+check('Treadly Load Lab calculates duration-RPE training load trends', () => {
+  const lab = read('treadly-load-lab.js');
+  for (const feature of ['function loadEntries', 'function series', 'function stats', 'treadly:journal-updated', 'training-load']) {
+    if (!lab.includes(feature)) throw new Error('Missing load analysis feature: ' + feature);
+  }
+  if (!html.includes('treadly-load-lab.js')) throw new Error('Load Lab script is not loaded');
 });
 
 if (errors.length) process.exit(1);
