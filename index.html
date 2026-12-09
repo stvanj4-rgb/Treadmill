@@ -3359,6 +3359,9 @@
         return;
       }
       try {
+        runState.actualInclineAvailable = false;
+        runState.actualRampAngle = null;
+        runState.actualInclineUpdatedAt = null;
         updateTreadmillBadge('Hledám pás...', 'bg-amber-400 animate-pulse');
         treadmillDevice = await navigator.bluetooth.requestDevice({ filters: [{ services: [0x1826] }], optionalServices: [0x1826] });
         treadmillDevice.addEventListener('gattserverdisconnected', () => {
