@@ -38,7 +38,7 @@
     if (weekly && performance && !$('tlxInsights')) {
       const anchor=weekly.closest('section') || weekly;
       const wrap=document.createElement('div'); wrap.id='tlxInsights'; wrap.className='tlx-insights';
-      wrap.innerHTML='<div id="tlxCoach"></div><div id="tlxCalendar"></div><div id="tlxLoad"></div><div id="tlxRoute"></div><div id="tlxWrapped"></div><div id="tlxMetrics"></div>';
+      wrap.innerHTML='<div id="tlxCoach"></div><div id="tlxCalendar"></div><div id="tlxLoad"></div><div id="tlxSeason"></div><div id="tlxRoute"></div><div id="tlxWrapped"></div><div id="tlxMetrics"></div>';
       anchor.insertAdjacentElement('afterend',wrap);
     }
     const history = $('historyContainer');
@@ -113,6 +113,11 @@
       const recovery=daysSince===null?'Zatím bez záznamu':daysSince===0?'Běžel/a jsi dnes':daysSince===1?'Poslední běh byl včera':'Od posledního běhu: '+daysSince+' dní';
       loadBox.innerHTML=card('Zátěž a regenerace','ORIENTAČNÍ PŘEHLED','<div class="tlx-load-grid"><div><strong>'+Math.round(load)+'</strong><span>orientační body zátěže za 7 dní</span></div><div><strong>'+recovery+'</strong><span>podle data posledního záznamu</span></div></div><p class="tlx-muted">Zátěž je jednoduchý součet minut upravený podle hodnocení běhu, nikoli zdravotní nebo fyziologický ukazatel.</p>');
     }
+    const season=$('tlxSeason');
+    if(season){
+      const goal=30, done=monthKm, reward=done>=goal?'🏆 Měsíční trofej odemčena':'🎯 Měsíční výzva';
+      season.innerHTML=card('Sezónní výzva','TENTO MĚSÍC','<div class="tlx-route-top"><strong>'+fmt(done)+' / '+goal+' km</strong><span>'+reward+'</span></div><div class="tlx-route-track"><span style="width:'+Math.min(100,done/goal*100)+'%"></span></div><p class="tlx-muted">Měsíční cíl se počítá z uložených běhů. Výzva je motivační a lze ji plnit vlastním tempem.</p>');
+    }
     const route=$('tlxRoute');
     if(route){
       const next=Math.floor(totalKm/10)*10+10, pct=Math.min(100,(totalKm%10)/10*100);
@@ -177,6 +182,12 @@
     buildModeUI();
     const modePanel=$('tlxModePanel');
     if(modePanel) modePanel.querySelectorAll('[data-mode]').forEach(btn=>btn.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();btn.click();}}));
+    const originalSave=window.saveHistory;
+    if(typeof originalSave==='function'&&!window.__tlxBackupWrapped){
+      window.saveHistory=function(){const result=originalSave.apply(this,arguments);try{localStorage.setItem('treadly_auto_history_backup_v1',JSON.stringify({savedAt:new Date().toISOString(),history:workoutHistory||[]}));}catch(_){}return result;};
+      window.__tlxBackupWrapped=true;
+    }
+    try{if(typeof workoutHistory!=='undefined')localStorage.setItem('treadly_auto_history_backup_v1',JSON.stringify({savedAt:new Date().toISOString(),history:workoutHistory||[]}));}catch(_){}
     const originalSwitch=window.switchTab;
     if(typeof originalSwitch==='function' && !window.__tlxSwitchWrapped){
       window.switchTab=function(tab){const result=originalSwitch.apply(this,arguments);if(tab==='performance'||tab==='history'||tab==='run')renderAll();return result;};
