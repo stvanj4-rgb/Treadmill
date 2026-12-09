@@ -154,9 +154,9 @@ button:focus-visible{outline:2px solid #d5a5ff!important;outline-offset:3px}
 .tly-idle-gauge-status>span{width:9px;height:9px;border-radius:50%;background:#7d718b;box-shadow:0 0 0 4px rgba(141,113,160,.12)}
 .tly-idle-gauge-status>span.is-connected{background:#54df79;box-shadow:0 0 0 4px rgba(84,223,121,.13),0 0 12px rgba(84,223,121,.5)}
 .tly-idle-gauge-status b{margin-left:auto;color:#39a4ff;font-size:17px}
-.tly-idle-speed-ring{width:158px;height:158px;margin:6px auto 9px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;background:conic-gradient(from 220deg,#7d1de9 0deg,#c44cff 205deg,rgba(100,69,137,.12) 206deg 280deg,transparent 281deg);mask:radial-gradient(circle,transparent 67%,#000 69%);filter:drop-shadow(0 0 9px rgba(166,60,255,.2))}
-.tly-idle-speed-ring:after{content:"";position:absolute;inset:8px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#211333,#100b1c 72%);z-index:-1}
-.tly-idle-speed-ring small,.tly-idle-speed-ring strong,.tly-idle-speed-ring span{mask:none;filter:none;position:relative;z-index:2}
+.tly-idle-speed-ring{width:158px;height:158px;margin:6px auto 9px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;background:none;filter:drop-shadow(0 0 9px rgba(166,60,255,.2))}.tly-idle-speed-ring:before{content:'';position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 220deg,#7d1de9 0deg,#c44cff 205deg,rgba(100,69,137,.12) 206deg 280deg,transparent 281deg);mask:radial-gradient(circle,transparent 67%,#000 69%)}
+.tly-idle-speed-ring:after{content:"";position:absolute;inset:8px;border-radius:50%;background:radial-gradient(circle at 50% 40%,#211333,#100b1c 72%);z-index:0}
+.tly-idle-speed-ring small,.tly-idle-speed-ring strong,.tly-idle-speed-ring span{position:relative;z-index:2}
 .tly-idle-speed-ring small{font-size:11px;color:#c6b5d8}.tly-idle-speed-ring strong{font-size:43px;line-height:1.04;color:white;letter-spacing:-.06em}.tly-idle-speed-ring span{font-size:11px;color:#c6b5d8}
 .tly-idle-gauge-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;border-top:1px solid rgba(188,146,255,.12);padding-top:10px}
 .tly-idle-gauge-stats span{font-size:8px;color:#ad9abd;text-align:center}.tly-idle-gauge-stats b{display:block;color:#fff;font-size:14px;margin-top:3px}
