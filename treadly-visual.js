@@ -15,6 +15,7 @@ var nav=document.querySelector('.safe-bottom-nav>div');if(!nav)return;var order=
 var brand=document.querySelector('.safe-header h1');if(brand&&!$('tlyCrownShortcut')){var btn=document.createElement('button');btn.id='tlyCrownShortcut';btn.type='button';btn.className='tly-crown-shortcut';btn.setAttribute('aria-label','Otevřít Treadly HQ');btn.textContent='♛';btn.addEventListener('click',function(){if(window.switchTab)window.switchTab('hq');});var host=brand.parentElement;if(host)host.appendChild(btn);}
 }
 function enhancePassButton(){
+var root=$('treadlyHqRoot');if(root){var ordered=['.hq-game-hero','.hq-game-quickstats','.hq-game-pass','.hq-game-missions','.hq-game-badges','.hq-game-bosses','.hq-game-chests','.hq-game-records','.hq-game-panel:last-of-type','.hq-game-settings'];ordered.forEach(function(sel){var node=root.querySelector(sel);if(node&&node.parentNode===root)root.appendChild(node);});}
 var section=document.querySelector('#treadlyHqRoot .hq-game-pass');if(!section)return;var head=section.querySelector('.hq-game-section-head');if(head&&!head.querySelector('.hq-game-pass-open')){var btn=document.createElement('button');btn.type='button';btn.className='hq-game-pass-open';btn.textContent='Otevřít pas  ›';btn.addEventListener('click',showPass);head.appendChild(btn);}
 }
 function showPass(){
