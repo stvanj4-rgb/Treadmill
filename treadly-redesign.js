@@ -35,8 +35,8 @@ function buildModePicker(){
  var head=panel.querySelector('.tlx-card-head');if(head)head.remove();
  var grid=panel.querySelector('.tlx-mode-grid');if(!grid)return;
  grid.innerHTML=modeInfo.map(function(m){return '<button type="button" class="tlx-mode-btn tlr-mode-icon" data-mode="'+m.id+'" title="'+m.label+'" aria-label="'+m.label+'" aria-pressed="false"><span>'+m.icon+'</span><small>'+m.label+'</small></button>';}).join('');
- grid.querySelectorAll('[data-mode]').forEach(function(btn){btn.addEventListener('click',function(){if(window.TreadlyExperience)window.TreadlyExperience.setMode(btn.dataset.mode);});});
- var active=$('tlxRunAssist');if(active){var sw=active.querySelector('.tlx-active-mode-switcher');if(sw){sw.innerHTML=modeInfo.map(function(m){return '<button type="button" data-mode="'+m.id+'" title="'+m.label+'" aria-label="'+m.label+'">'+m.icon+'</button>';}).join('');sw.querySelectorAll('[data-mode]').forEach(function(btn){btn.addEventListener('click',function(){if(window.TreadlyExperience)window.TreadlyExperience.setMode(btn.dataset.mode);});});}}
+ var activeMode=document.documentElement.dataset.treadlyMode||'performance';grid.querySelectorAll('[data-mode]').forEach(function(btn){var on=btn.dataset.mode===activeMode;btn.classList.toggle('is-active',on);btn.setAttribute('aria-pressed',String(on));btn.addEventListener('click',function(){if(window.TreadlyExperience)window.TreadlyExperience.setMode(btn.dataset.mode);});});
+ var active=$('tlxRunAssist');if(active){var sw=active.querySelector('.tlx-active-mode-switcher');if(sw){sw.innerHTML=modeInfo.map(function(m){return '<button type="button" data-mode="'+m.id+'" title="'+m.label+'" aria-label="'+m.label+'">'+m.icon+'</button>';}).join('');var activeMode=document.documentElement.dataset.treadlyMode||'performance';sw.querySelectorAll('[data-mode]').forEach(function(btn){btn.classList.toggle('is-active',btn.dataset.mode===activeMode);btn.addEventListener('click',function(){if(window.TreadlyExperience)window.TreadlyExperience.setMode(btn.dataset.mode);});});}}
 }
 function buildGoalHub(){
  var idle=$('idleLauncherSection');if(!idle||$('tlrGoalHub'))return;
