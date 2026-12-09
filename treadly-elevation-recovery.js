@@ -11,7 +11,7 @@
  const date=s=>new Date(s).toLocaleDateString('cs-CZ',{day:'numeric',month:'short',year:'numeric'});
  const num=(n,d=1)=>Number.isFinite(n)?n.toFixed(d).replace('.',','):'—';
  function calc(r){const pts=Array.isArray(r.records)?r.records:[];let gain=0,valid=0,possible=0;for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i],delta=Number(b.d)-Number(a.d),incl=b.i==null||b.i===''?NaN:Number(b.i);if(delta>0){possible++;if(Number.isFinite(incl)){valid++;if(incl>0)gain+=delta*incl/100;}}}return{gain,valid,possible,coverage:possible?valid/possible:0,points:pts.length};}
- function missing(r){return !Number.isFinite(Number(r.elevationMeters))||Number(r.elevationMeters)<=0;}
+ function missing(r){return !r.elevationSource&&(!Number.isFinite(Number(r.elevationMeters))||Number(r.elevationMeters)<=0);}
  function toast(s){let e=$('elvToast');if(!e){e=document.createElement('div');e.id='elvToast';e.className='elv-toast';document.body.appendChild(e);}e.textContent=s;e.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>e.classList.remove('show'),2600);}
  function render(){if(!root)return;const list=history(),items=list.filter(missing).map(r=>({r,c:calc(r)})),ready=items.filter(x=>x.c.valid>0&&x.c.gain>0),unknown=items.filter(x=>!x.c.valid||x.c.gain<=0),total=list.filter(r=>!missing(r)).length;
  root.innerHTML='<header class="elv-hero"><div><small>TREADLY ELEVATION RECOVERY · WAVE 03</small><h2>Záchrana převýšení v historii</h2><p>Dopočítej starší běhy jen tam, kde se dochovala data o sklonu. Každý dopočet bude označen jako odhad.</p></div><span>⌁</span></header>'+
