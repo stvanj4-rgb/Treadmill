@@ -117,7 +117,7 @@ function installHQ(){
  window.__tlrHQWrapped=true;decorateHQ();
 }
 function init(){
- injectSettings();buildModePicker();buildGoalHub();refreshGoalHub();installHQ();improvePerformance();
+ injectSettings();buildModePicker();buildGoalHub();refreshGoalHub();installHQ();improvePerformance();enhanceSelects(document);document.addEventListener('click',function(e){if(!e.target.closest('.tlr-select-shell'))document.querySelectorAll('.tlr-select-shell.is-open').forEach(function(x){x.classList.remove('is-open');var b=x.querySelector('.tlr-select-trigger');if(b)b.setAttribute('aria-expanded','false');});});var selectObserver=new MutationObserver(function(mutations){mutations.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1){if(n.matches&&n.matches('select'))enhanceSelects(n.parentNode);else if(n.querySelectorAll)enhanceSelects(n);}});});});selectObserver.observe(document.body,{childList:true,subtree:true});
  if(window.TreadlyExperience&&window.TreadlyExperience.setMode&&!window.__tlrModeWrapped){
  var oldMode=window.TreadlyExperience.setMode;window.TreadlyExperience.setMode=function(id){var r=oldMode.apply(this,arguments);buildModePicker();return r;};window.__tlrModeWrapped=true;
  }
