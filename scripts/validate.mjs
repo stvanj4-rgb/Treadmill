@@ -17,26 +17,27 @@ check('Core inline JavaScript parses', () => {
 });
 check('Only essential runtime modules are loaded', () => {
   const scripts = [...html.matchAll(/<script src="(\.\/[^"]+)"/g)].map(m => m[1]);
-  if (scripts.length !== 1 || scripts[0] !== './treadly-hq.js') throw new Error('Unexpected runtime scripts: ' + scripts.join(', '));
+  if (scripts.length !== 2 || scripts[0] !== './treadly-hq.js' || scripts[1] !== './treadly-home.js') throw new Error('Unexpected runtime scripts: ' + scripts.join(', '));
   if (html.includes('treadly-redesign.js') || html.includes('treadly-navigation.js')) throw new Error('Removed UI modules are still referenced');
 });
 check('Only the three core sections plus run history remain in navigation', () => {
+  if (!html.includes('id="treadlyHomeOverview"')) throw new Error('Home dashboard mount is missing');
   if (!html.includes("const TAB_ORDER = ['run', 'plan', 'hq', 'history'];")) throw new Error('Core tab order is incorrect');
   if (html.includes('data-tab="performance"')) throw new Error('Advanced tools navigation remains');
   for (const id of ['tab-run','tab-plan','tab-hq','tab-history']) if (!html.includes('id="' + id + '"')) throw new Error('Missing ' + id);
   if (html.includes('id="tab-performance"')) throw new Error('Advanced tools panel remains');
 });
-check('Core HQ JavaScript parses', () => new vm.Script(read('treadly-hq.js'), {filename:'treadly-hq.js'}));
+check('Core HQ and home dashboard JavaScript parse', () => { new vm.Script(read('treadly-hq.js'), {filename:'treadly-hq.js'}); new vm.Script(read('treadly-home.js'), {filename:'treadly-home.js'}); });
 check('Core stylesheets have balanced braces', () => {
-  for (const path of ['treadly-hq.css']) {
+  for (const path of ['treadly-hq.css','treadly-world-ui.css']) {
     const css = read(path).replace(/\/\*[\s\S]*?\*\//g,'').replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g,'');
     let depth=0; for (const ch of css) { if(ch==='{') depth++; if(ch==='}' && --depth<0) throw new Error(path + ' has an unexpected closing brace'); }
     if(depth!==0) throw new Error(path + ' has unclosed CSS blocks');
   }
 });
 check('Service worker precaches only essential assets and uses a fresh cache', () => {
-  if (!sw.includes("treadly-pwa-v38")) throw new Error('Cache version is not v38');
-  for (const asset of ['./index.html','./manifest.json','./treadly-hq.js','./treadly-hq.css']) if (!sw.includes(asset)) throw new Error('Missing essential asset ' + asset);
+  if (!sw.includes("treadly-pwa-v39")) throw new Error('Cache version is not v39');
+  for (const asset of ['./index.html','./manifest.json','./treadly-hq.js','./treadly-hq.css','./treadly-world-ui.css','./treadly-home.js','./treadly-world.svg','./treadly-home-scene.svg']) if (!sw.includes(asset)) throw new Error('Missing essential asset ' + asset);
   if (sw.includes('treadly-arsenal.js') || sw.includes('treadly-redesign.js')) throw new Error('Optional tools remain in precache');
 });
 check('Manifest remains valid', () => { const m=JSON.parse(read('manifest.json')); if(!m.name||!m.start_url||!m.icons?.length) throw new Error('Required PWA manifest fields are missing'); });
