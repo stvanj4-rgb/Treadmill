@@ -156,7 +156,7 @@
     if(typeof runState==='undefined'||runState.status==='idle'){
       if(ghost)ghost.innerHTML='';if(interval)interval.innerHTML='';if(challenge)challenge.innerHTML='';if(pace)pace.innerHTML='';return;
     }
-    const list=runs(), prior=list.slice().reverse().find(w=>w.workoutName===runState.workoutName);
+    const list=runs(), prior=list.find(w=>w.workoutName===runState.workoutName);
     if(pace){const actual=Number(runState.actualSpeed)||0,target=Number(runState.targetSpeed)||0,diff=actual-target;pace.innerHTML='<div class="tlx-assist-box"><span class="tlx-eyebrow">PACE COACH</span><strong>'+fmt(actual)+' / '+fmt(target)+' km/h</strong><p>'+(Math.abs(diff)<0.3?'Držíš cílové tempo.':diff>0.3?'Jsi rychlejší než plán. Zvaž, jestli je tempo stále pohodlné.':'Zaostáváš za cílem. Zrychluj jen pokud se cítíš dobře.')+'</p></div>';}
     if(ghost){
       if(prior && km(prior)>0 && mins(prior)>0){
