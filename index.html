@@ -1577,6 +1577,7 @@
       renderPerformanceScoreboard();
       renderWeeklyOverview();
       if (window.TreadlyHQ) window.TreadlyHQ.sync();
+      window.dispatchEvent(new CustomEvent('treadly:history-updated'));
     }
 
     function clampSpeed(v) {
