@@ -17,4 +17,4 @@ jobs:
         with:
           node-version: 20
       - name: Validate application files
-        run: node scripts/validate.mjs
+        run: node --check treadly-arsenal.js && node scripts/validate.mjs
