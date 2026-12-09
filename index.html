@@ -3786,7 +3786,7 @@
 
       const deltaDist = (effSpeed * 1000) / 3600;
       runState.distanceMeters += deltaDist;
-      if (Number.isFinite(effIncline)) runState.elevationGainMeters += deltaDist * (effIncline / 100);
+      if (Number.isFinite(effIncline) && effIncline > 0) runState.elevationGainMeters += deltaDist * (effIncline / 100);
 
       const nowTs = new Date();
       runState.records.push({
@@ -4715,7 +4715,20 @@
         entry.elevationEstimated = true;
         saveHistory();
         return { success: true, elevationMeters: entry.elevationMeters, source: allowedSource };
-      }
+      },
+      parseFTMSTreadmillData: value => parseFTMSTreadmillData(value),
+      getTelemetryDiagnostics: () => ({
+        connected: !!isTreadmillConnected,
+        demo: !!isDemoMode,
+        workoutStatus: runState.status,
+        actualSpeed: Number.isFinite(runState.actualSpeed) ? runState.actualSpeed : null,
+        targetSpeed: Number.isFinite(runState.targetSpeed) ? runState.targetSpeed : null,
+        actualIncline: runState.actualInclineAvailable && Number.isFinite(runState.actualIncline) ? runState.actualIncline : null,
+        targetIncline: Number.isFinite(runState.targetIncline) ? runState.targetIncline : null,
+        inclineAvailable: !!runState.actualInclineAvailable,
+        inclineAgeSec: runState.actualInclineUpdatedAt ? Math.max(0, Math.round((Date.now() - runState.actualInclineUpdatedAt) / 1000)) : null,
+        heartRate: Number.isFinite(runState.currentHR) ? runState.currentHR : null
+      })
     };
 
     document.addEventListener('visibilitychange', async () => {
