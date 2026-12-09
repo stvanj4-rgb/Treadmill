@@ -82,11 +82,11 @@ check('inline JavaScript parses', () => {
   if (!count) throw new Error('No inline scripts were checked');
 });
 
-for (const file of ['treadly-hq.js', 'treadly-experience.js', 'treadly-redesign.js', 'treadly-next.js', 'sw.js']) {
+for (const file of ['treadly-hq.js', 'treadly-experience.js', 'treadly-redesign.js', 'treadly-next.js', 'treadly-arsenal.js', 'sw.js']) {
   check(file + ' parses', () => new vm.Script(read(file), { filename: file }));
 }
 
-for (const file of ['treadly-hq.css', 'treadly-experience.css', 'treadly-redesign.css', 'treadly-next.css']) {
+for (const file of ['treadly-hq.css', 'treadly-experience.css', 'treadly-redesign.css', 'treadly-next.css', 'treadly-arsenal.css']) {
   check(file + ' has balanced braces', () => {
     const css = read(file)
       .replace(/\/\*[\s\S]*?\*\//g, '')
@@ -104,14 +104,14 @@ for (const file of ['treadly-hq.css', 'treadly-experience.css', 'treadly-redesig
 }
 
 check('index references all app scripts and existing stylesheets', () => {
-  for (const asset of ['treadly-hq.css', 'treadly-experience.css', 'treadly-redesign.css', 'treadly-hq.js', 'treadly-experience.js', 'treadly-redesign.js', 'treadly-next.js']) {
+  for (const asset of ['treadly-hq.css', 'treadly-experience.css', 'treadly-redesign.css', 'treadly-hq.js', 'treadly-experience.js', 'treadly-redesign.js', 'treadly-next.js', 'treadly-arsenal.js']) {
     if (!html.includes(asset)) throw new Error('Missing reference: ' + asset);
   }
 });
 
 check('service worker precaches all app assets', () => {
   const sw = read('sw.js');
-  for (const asset of ['index.html', 'manifest.json', 'icon.svg', 'treadly-hq.css', 'treadly-hq.js', 'treadly-experience.css', 'treadly-experience.js', 'treadly-redesign.css', 'treadly-redesign.js', 'treadly-next.css', 'treadly-next.js']) {
+  for (const asset of ['index.html', 'manifest.json', 'icon.svg', 'treadly-hq.css', 'treadly-hq.js', 'treadly-experience.css', 'treadly-experience.js', 'treadly-redesign.css', 'treadly-redesign.js', 'treadly-next.css', 'treadly-next.js', 'treadly-arsenal.css', 'treadly-arsenal.js']) {
     if (!sw.includes("'./" + asset + "'")) throw new Error('Missing precache entry: ' + asset);
   }
   if (!/treadly-pwa-v\d+/.test(sw)) throw new Error('Cache version is missing');
@@ -119,3 +119,11 @@ check('service worker precaches all app assets', () => {
 
 if (errors.length) process.exit(1);
 console.log('All Treadly validation checks passed.');
+
+check('Treadly Arsenal provides independent mobile training tools', () => {
+  const arsenal = read('treadly-arsenal.js');
+  for (const feature of ['function loadMetrics', 'function splitRows', 'function prediction', 'function renderGear', 'function exportReport', 'data-effort', 'data-check', 'arsCompareA', 'arsHillResult']) {
+    if (!arsenal.includes(feature)) throw new Error('Missing feature: ' + feature);
+  }
+  if (!html.includes('treadly-arsenal.js')) throw new Error('Arsenal script is not loaded');
+});
