@@ -4698,6 +4698,23 @@
         workoutHistory = base.sort((a,b) => new Date(b.dateIso) - new Date(a.dateIso)).slice(0, 50);
         saveHistory();
         return { added, total: workoutHistory.length, skipped: incoming.length - added };
+      },
+      updateElevation: (id, meters, source = 'manual-estimate') => {
+        if (typeof id !== 'string' || !id || !Number.isFinite(Number(meters)) || Number(meters) < 0 || Number(meters) > 100000) {
+          return { success: false, reason: 'invalid-value' };
+        }
+        const index = workoutHistory.findIndex(item => String(item.id) === id);
+        if (index < 0) return { success: false, reason: 'not-found' };
+        const entry = workoutHistory[index];
+        if (entry.elevationSource || (Number.isFinite(Number(entry.elevationMeters)) && Number(entry.elevationMeters) > 0)) {
+          return { success: false, reason: 'already-present' };
+        }
+        const allowedSource = ['reconstructed-from-incline', 'manual-estimate'].includes(source) ? source : 'manual-estimate';
+        entry.elevationMeters = Math.round(Number(meters));
+        entry.elevationSource = allowedSource;
+        entry.elevationEstimated = true;
+        saveHistory();
+        return { success: true, elevationMeters: entry.elevationMeters, source: allowedSource };
       }
     };
 
@@ -4760,5 +4777,6 @@
   <script src="./treadly-next.js"></script>
   <script src="./treadly-arsenal.js"></script>
   <script src="./treadly-coachlab.js"></script>
+  <script src="./treadly-elevation-recovery.js"></script>
 </body>
 </html>
