@@ -79,8 +79,8 @@ function buildGoalHub(){
 }
 function refreshGoalHub(){
  var p=profile(),g=p.goal||'endurance';
- var n=$('tlrGoalName'),h=$('tlrGoalHint');
- if(n)n.textContent=goalNames[g]||'Vytrvalost';
+ var n=$('tlrGoalName'),h=$('tlrGoalHint'),icon=document.querySelector('#tlrGoalHub .tlr-goal-icon');
+ if(n)n.textContent=goalNames[g]||'Vytrvalost';if(icon)icon.textContent=goalIcons[g]||'◉';
  if(h){var d={short:'Krátké tréninky',medium:'Středně dlouhé tréninky',long:'Delší tréninky',any:'Doporučení podle cíle a historie'};h.textContent=d[p.targetDuration]||d.any;}
 }
 function improvePerformance(){
