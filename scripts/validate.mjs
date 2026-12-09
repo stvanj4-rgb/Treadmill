@@ -82,11 +82,11 @@ check('inline JavaScript parses', () => {
   if (!count) throw new Error('No inline scripts were checked');
 });
 
-for (const file of ['treadly-hq.js', 'treadly-experience.js', 'treadly-redesign.js', 'treadly-next.js', 'treadly-arsenal.js', 'treadly-coachlab.js', 'treadly-elevation-recovery.js', 'treadly-season.js', 'sw.js']) {
+for (const file of ['treadly-hq.js', 'treadly-experience.js', 'treadly-redesign.js', 'treadly-next.js', 'treadly-arsenal.js', 'treadly-coachlab.js', 'treadly-elevation-recovery.js', 'treadly-season.js', 'treadly-journal.js', 'sw.js']) {
   check(file + ' parses', () => new vm.Script(read(file), { filename: file }));
 }
 
-for (const file of ['treadly-hq.css', 'treadly-experience.css', 'treadly-redesign.css', 'treadly-next.css', 'treadly-arsenal.css', 'treadly-coachlab.css', 'treadly-elevation-recovery.css', 'treadly-season.css']) {
+for (const file of ['treadly-hq.css', 'treadly-experience.css', 'treadly-redesign.css', 'treadly-next.css', 'treadly-arsenal.css', 'treadly-coachlab.css', 'treadly-elevation-recovery.css', 'treadly-season.css', 'treadly-journal.css']) {
   check(file + ' has balanced braces', () => {
     const css = read(file)
       .replace(/\/\*[\s\S]*?\*\//g, '')
@@ -104,14 +104,14 @@ for (const file of ['treadly-hq.css', 'treadly-experience.css', 'treadly-redesig
 }
 
 check('index references all app scripts and existing stylesheets', () => {
-  for (const asset of ['treadly-hq.css', 'treadly-experience.css', 'treadly-redesign.css', 'treadly-hq.js', 'treadly-experience.js', 'treadly-redesign.js', 'treadly-next.js', 'treadly-arsenal.js', 'treadly-coachlab.js', 'treadly-elevation-recovery.js', 'treadly-season.js']) {
+  for (const asset of ['treadly-hq.css', 'treadly-experience.css', 'treadly-redesign.css', 'treadly-hq.js', 'treadly-experience.js', 'treadly-redesign.js', 'treadly-next.js', 'treadly-arsenal.js', 'treadly-coachlab.js', 'treadly-elevation-recovery.js', 'treadly-season.js', 'treadly-journal.js']) {
     if (!html.includes(asset)) throw new Error('Missing reference: ' + asset);
   }
 });
 
 check('service worker precaches all app assets', () => {
   const sw = read('sw.js');
-  for (const asset of ['index.html', 'manifest.json', 'icon.svg', 'treadly-hq.css', 'treadly-hq.js', 'treadly-experience.css', 'treadly-experience.js', 'treadly-redesign.css', 'treadly-redesign.js', 'treadly-next.css', 'treadly-next.js', 'treadly-arsenal.css', 'treadly-arsenal.js', 'treadly-coachlab.css', 'treadly-coachlab.js', 'treadly-elevation-recovery.css', 'treadly-elevation-recovery.js', 'treadly-season.css', 'treadly-season.js']) {
+  for (const asset of ['index.html', 'manifest.json', 'icon.svg', 'treadly-hq.css', 'treadly-hq.js', 'treadly-experience.css', 'treadly-experience.js', 'treadly-redesign.css', 'treadly-redesign.js', 'treadly-next.css', 'treadly-next.js', 'treadly-arsenal.css', 'treadly-arsenal.js', 'treadly-coachlab.css', 'treadly-coachlab.js', 'treadly-elevation-recovery.css', 'treadly-elevation-recovery.js', 'treadly-season.css', 'treadly-season.js', 'treadly-journal.css', 'treadly-journal.js']) {
     if (!sw.includes("'./" + asset + "'")) throw new Error('Missing precache entry: ' + asset);
   }
   if (!/treadly-pwa-v\d+/.test(sw)) throw new Error('Cache version is missing');
@@ -140,6 +140,14 @@ check('Treadly Season Review includes annual summaries and progressive plans', (
     if (!season.includes(feature)) throw new Error('Missing season feature: ' + feature);
   }
   if (!html.includes('treadly-season.js')) throw new Error('Season Review script is not loaded');
+});
+
+check('Treadly Run Journal stores notes separately from run history', () => {
+  const journal = read('treadly-journal.js');
+  for (const feature of ['function getEntry', 'function render', 'function onSubmit', 'function onClick', 'weeklyReflections', 'application/json', 'text/csv']) {
+    if (!journal.includes(feature)) throw new Error('Missing journal feature: ' + feature);
+  }
+  if (!html.includes('treadly-journal.js')) throw new Error('Journal script is not loaded');
 });
 
 if (errors.length) process.exit(1);
