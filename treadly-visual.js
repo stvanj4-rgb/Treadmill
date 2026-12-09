@@ -15,7 +15,7 @@ var nav=document.querySelector('.safe-bottom-nav>div');if(!nav)return;var order=
 var brand=document.querySelector('.safe-header h1');if(brand&&!$('tlyCrownShortcut')){var btn=document.createElement('button');btn.id='tlyCrownShortcut';btn.type='button';btn.className='tly-crown-shortcut';btn.setAttribute('aria-label','Otevřít Treadly HQ');btn.textContent='♛';btn.addEventListener('click',function(){if(window.switchTab)window.switchTab('hq');});var host=brand.parentElement;if(host)host.appendChild(btn);}
 }
 function enhancePassButton(){
-var root=$('treadlyHqRoot');if(root){var children=Array.prototype.slice.call(root.children),find=function(test){return children.find(test);},hero=find(function(n){return n.classList.contains('hq-game-hero');}),quick=find(function(n){return n.classList.contains('hq-game-quickstats');}),pass=find(function(n){return n.classList.contains('hq-game-pass');}),missions=find(function(n){return n.querySelector('.hq-game-missions');}),badges=find(function(n){return n.querySelector('.hq-game-badges');}),bosses=find(function(n){return n.querySelector('.hq-game-bosses');}),chests=find(function(n){return n.querySelector('.hq-game-chests');}),records=find(function(n){return n.querySelector('.hq-game-records');}),recent=find(function(n){return n.querySelector('.hq-game-recent')||n.querySelector('.hq-game-empty');}),settings=find(function(n){return n.classList.contains('hq-game-settings');}),desired=[hero,quick,pass,missions,badges,bosses,chests,records,recent,settings].filter(Boolean);if(desired.some(function(n,i){return root.children[i]!==n;}))desired.forEach(function(n){root.appendChild(n);});}
+/* HQ panels stay in their original DOM order. Moving them inside a subtree MutationObserver caused a feedback loop and could freeze the UI. */
 var section=document.querySelector('#treadlyHqRoot .hq-game-pass');if(!section)return;var head=section.querySelector('.hq-game-section-head');if(head&&!head.querySelector('.hq-game-pass-open')){var btn=document.createElement('button');btn.type='button';btn.className='hq-game-pass-open';btn.textContent='Otevřít pas  ›';btn.addEventListener('click',showPass);head.appendChild(btn);}
 }
 function showPass(){
@@ -30,7 +30,7 @@ function closePass(){var root=$('treadlyHqRoot');if(!root)return;root.classList.
 function refresh(){renderIdle();enhanceNav();enhancePassButton();}
 window.TreadlyVisual={showPass:showPass,closePass:closePass,refresh:refresh};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',refresh);else refresh();
-var root=$('treadlyHqRoot');if(root&&window.MutationObserver){new MutationObserver(function(){enhancePassButton();}).observe(root,{childList:true,subtree:true});}
+/* No subtree observer: HQ actions are enhanced once during startup. */
 document.addEventListener('click',function(e){if(e.target.closest('[data-tab="run"]'))setTimeout(renderIdle,40);});
 window.addEventListener('resize',function(){renderIdle();});
 })();
