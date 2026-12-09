@@ -8,6 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <link rel="manifest" href="./manifest.json" />
+<link rel="stylesheet" href="./treadly-hq.css" />
 <link rel="icon" type="image/svg+xml" href="./icon.svg" />
 <link rel="apple-touch-icon" href="./icon.svg" />
   <title>Treadly • Běžecký pás FTMS</title>
@@ -375,6 +376,7 @@
         <button data-tab="run" onclick="switchTab('run')" class="desktop-nav-btn is-active py-1.5 px-2 text-xs tracking-wide">Běh</button>
         <button data-tab="plan" onclick="switchTab('plan')" class="desktop-nav-btn py-1.5 px-2 text-xs tracking-wide">Plán</button>
         <button data-tab="performance" onclick="switchTab('performance')" class="desktop-nav-btn py-1.5 px-2 text-xs tracking-wide">Výkon &amp; Profil</button>
+        <button data-tab="hq" onclick="switchTab('hq')" class="desktop-nav-btn py-1.5 px-2 text-xs tracking-wide">Treadly HQ</button>
         <button data-tab="history" onclick="switchTab('history')" class="desktop-nav-btn py-1.5 px-2 text-xs tracking-wide">Historie</button>
       </nav>
     </div>
@@ -1063,6 +1065,8 @@
     <!-- ===================================================================== -->
     <!-- TAB 4: HISTORIE & EXPORT (včetně 3.1 grafu průběhu a 3.2 porovnání)  -->
     <!-- ===================================================================== -->
+    <div id="tab-hq" class="view-panel hidden space-y-4"><div id="treadlyHqRoot" class="space-y-3.5"></div></div>
+
     <div id="tab-history" class="view-panel hidden space-y-4">
       <section class="glass-panel rounded-3xl p-4 sm:p-6 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-violet-500/15">
@@ -1139,7 +1143,7 @@
 
   <!-- Spodní lišta: pouze minimalistické ikony -->
   <nav aria-label="Rychlá navigace ikonami" class="sm:hidden fixed bottom-0 inset-x-0 z-30 backdrop-blur-xl border-t border-violet-500/20 safe-bottom-nav">
-    <div class="max-w-5xl mx-auto px-3 grid grid-cols-4 gap-1">
+    <div class="max-w-5xl mx-auto px-2 grid grid-cols-5 gap-1">
       <button data-tab="run" onclick="switchTab('run')" aria-label="Běh" title="Běh" class="violet-icon-nav-btn is-active">
         <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="13.5" cy="4.5" r="1.8" fill="currentColor" stroke="none"/>
@@ -1164,6 +1168,7 @@
           <path d="M22 19V4"/>
         </svg>
       </button>
+      <button data-tab="hq" onclick="switchTab('hq')" aria-label="Treadly HQ" title="Treadly HQ" class="violet-icon-nav-btn"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7L12 3z"/><path d="M5 21h14"/></svg></button>
       <button data-tab="history" onclick="switchTab('history')" aria-label="Historie" title="Historie" class="violet-icon-nav-btn">
         <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="8"/>
@@ -1188,12 +1193,13 @@
       'Únava', 'Horko / dusno', 'Plynulý rytmus', 'Potřeboval jsem zvolnit'
     ];
 
-    const TAB_ORDER = ['run', 'plan', 'performance', 'history'];
+    const TAB_ORDER = ['run', 'plan', 'performance', 'hq', 'history'];
     const TAB_LABELS = {
       run: 'Běh',
       plan: 'Plán',
       performance: 'Výkon & Profil',
-      history: 'Historie'
+      history: 'Historie',
+      hq: 'Treadly HQ'
     };
 
     let currentTab = 'run';
@@ -1556,6 +1562,7 @@
       renderHistory();
       renderPerformanceScoreboard();
       renderWeeklyOverview();
+      if (window.TreadlyHQ) window.TreadlyHQ.sync();
     }
 
     function clampSpeed(v) {
@@ -1627,6 +1634,7 @@
         renderPerformanceScoreboard();
       }
       if (tabName === 'history') renderHistory();
+      if (tabName === 'hq') window.TreadlyHQ && window.TreadlyHQ.render();
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -4509,101 +4517,40 @@
       }
     }
 
+    function getNormalizedRunPoints(w) {
+      const startMs=new Date(w.dateIso).getTime(),totalSec=Math.max(1,Number(w.durationSec||1)),endMs=startMs+totalSec*1000,totalDistM=Math.max(0,Number(w.distanceMeters||0));
+      let points=(Array.isArray(w.records)?w.records:[]).map((r,i)=>({t:r.t?new Date(r.t).getTime():startMs+(i+1)*1000,s:Math.max(0,Number(r.s||0)),hr:Number(r.hr||0),d:Math.max(0,Number(r.d||0))})).filter(p=>Number.isFinite(p.t)).sort((x,y)=>x.t-y.t);
+      if(!points.length){const speed=totalDistM/totalSec*3.6;points=[{t:startMs,s:speed,hr:Number(w.avgHR||0),d:0},{t:endMs,s:speed,hr:Number(w.avgHR||0),d:totalDistM}];}
+      const sourceEnd=points[points.length-1].d;let prev=0;
+      points=points.map((p,i)=>{const ratio=sourceEnd>0?totalDistM/sourceEnd:(p.t-startMs)/Math.max(1,endMs-startMs),d=i===points.length-1?totalDistM:Math.max(prev,Math.min(totalDistM,p.d*ratio));prev=d;return{...p,t:Math.max(startMs,Math.min(endMs,p.t)),d};});
+      if(points[0].t>startMs)points.unshift({...points[0],t:startMs,d:0});else points[0]={...points[0],d:0};
+      if(points[points.length-1].t<endMs)points.push({...points[points.length-1],t:endMs,d:totalDistM});else points[points.length-1]={...points[points.length-1],t:endMs,d:totalDistM};
+      let lastD=0,lastT=startMs;points=points.map((p,i)=>{const t=Math.max(lastT,p.t),d=i===0?0:Math.max(lastD,Math.min(totalDistM,p.d));lastT=t;lastD=d;return{...p,t,d};});points[points.length-1].d=totalDistM;
+      return{points,totalSec,totalDistM,startMs,endMs};
+    }
+
     function buildFitFromRunRecord(w) {
-      const startDate = new Date(w.dateIso);
-      const startTs = toFitTimestamp(startDate);
-      const totalElapsedSec = Math.max(1, Number(w.durationSec || 1));
-      const endTs = startTs + totalElapsedSec;
-      const distM = Math.max(0, Number(w.distanceMeters || 0));
-      const elevM = Math.max(0, Number(w.elevationMeters || 0));
-      const avgSpeedMs = distM / totalElapsedSec;
-
-      const rawRecs = Array.isArray(w.records) && w.records.length > 0 ? w.records : [{
-        t: startDate.toISOString(),
-        s: avgSpeedMs * 3.6,
-        i: 0,
-        d: distM,
-        e: elevM,
-        hr: w.avgHR || null
-      }];
-
-      const validHrs = rawRecs.map(r => r.hr).filter(h => typeof h === 'number' && h > 0);
-      const avgHr = validHrs.length ? Math.round(validHrs.reduce((a, b) => a + b, 0) / validHrs.length) : (w.avgHR || 0xff);
-      const maxHr = validHrs.length ? Math.max(...validHrs) : (w.maxHR || 0xff);
-      const maxSpeedMs = rawRecs.reduce((m, r) => Math.max(m, (r.s || 0) / 3.6), avgSpeedMs);
-
-      const b = new FitBuilder();
-      b.writeDefinition(0, 0, [{ num: 0, size: 1, baseType: 0x00 }, { num: 1, size: 1, baseType: 0x00 }, { num: 2, size: 2, baseType: 0x84 }, { num: 3, size: 4, baseType: 0x86 }, { num: 4, size: 4, baseType: 0x86 }]);
-      b.writeRecordHeader(0); b.pushByte(4); b.pushByte(1); b.pushUint16(1); b.pushUint32(startTs); b.pushUint32(1);
-
-      b.writeDefinition(1, 20, [{ num: 253, size: 4, baseType: 0x86 }, { num: 5, size: 4, baseType: 0x86 }, { num: 6, size: 2, baseType: 0x84 }, { num: 3, size: 1, baseType: 0x02 }]);
-      rawRecs.forEach((r, idx) => {
-        const rDate = r.t ? new Date(r.t) : new Date(startDate.getTime() + idx * 1000);
-        const rTs = Math.max(startTs, toFitTimestamp(rDate));
-        const rDistMm = Math.max(0, Math.round((r.d ?? ((distM / rawRecs.length) * (idx + 1))) * 100));
-        const rSpeedMmS = Math.max(0, Math.round(((r.s ?? (avgSpeedMs * 3.6)) / 3.6) * 1000));
-        const rHrByte = (typeof r.hr === 'number' && r.hr > 0 && r.hr < 255) ? r.hr : 0xff;
-        b.writeRecordHeader(1); b.pushUint32(rTs); b.pushUint32(rDistMm); b.pushUint16(rSpeedMmS); b.pushByte(rHrByte);
-      });
-
-      const laps = Array.isArray(w.laps) && w.laps.length > 0 ? w.laps : [{
-        startTimeIso: startDate.toISOString(),
-        durationSec: totalElapsedSec,
-        distanceMeters: distM,
-        elevationMeters: elevM,
-        avgSpeedMs,
-        maxSpeedMs,
-        avgHR: w.avgHR || null,
-        maxHR: w.maxHR || null
-      }];
-
-      b.writeDefinition(2, 19, [{ num: 253, size: 4, baseType: 0x86 }, { num: 2, size: 4, baseType: 0x86 }, { num: 7, size: 4, baseType: 0x86 }, { num: 8, size: 4, baseType: 0x86 }, { num: 9, size: 4, baseType: 0x86 }, { num: 13, size: 2, baseType: 0x84 }, { num: 14, size: 2, baseType: 0x84 }, { num: 15, size: 1, baseType: 0x02 }, { num: 16, size: 1, baseType: 0x02 }, { num: 25, size: 2, baseType: 0x84 }, { num: 26, size: 2, baseType: 0x84 }, { num: 24, size: 1, baseType: 0x00 }, { num: 0, size: 1, baseType: 0x00 }]);
-      laps.forEach(lp => {
-        const lpStart = toFitTimestamp(new Date(lp.startTimeIso || startDate.toISOString()));
-        const lpDur = Math.max(1, Number(lp.durationSec || 1));
-        b.writeRecordHeader(2);
-        b.pushUint32(lpStart + lpDur); b.pushUint32(lpStart);
-        b.pushUint32(Math.max(0, Math.round((lp.distanceMeters || 0) * 100)));
-        b.pushUint32(lpDur * 1000); b.pushUint32(lpDur * 1000);
-        b.pushUint16(Math.max(0, Math.round((lp.avgSpeedMs || avgSpeedMs) * 1000)));
-        b.pushUint16(Math.max(0, Math.round((lp.maxSpeedMs || maxSpeedMs) * 1000)));
-        b.pushByte(lp.avgHR ? lp.avgHR : 0xff); b.pushByte(lp.maxHR ? lp.maxHR : 0xff);
-        b.pushUint16(0xffff); b.pushUint16(Math.max(0, Math.round(lp.elevationMeters || 0)));
-        b.pushByte(1); b.pushByte(0);
-      });
-
-      b.writeDefinition(3, 18, [{ num: 253, size: 4, baseType: 0x86 }, { num: 2, size: 4, baseType: 0x86 }, { num: 7, size: 4, baseType: 0x86 }, { num: 8, size: 4, baseType: 0x86 }, { num: 9, size: 4, baseType: 0x86 }, { num: 14, size: 2, baseType: 0x84 }, { num: 15, size: 2, baseType: 0x84 }, { num: 16, size: 1, baseType: 0x02 }, { num: 17, size: 1, baseType: 0x02 }, { num: 22, size: 2, baseType: 0x84 }, { num: 23, size: 2, baseType: 0x84 }, { num: 5, size: 1, baseType: 0x00 }, { num: 6, size: 1, baseType: 0x00 }]);
-      b.writeRecordHeader(3);
-      b.pushUint32(endTs); b.pushUint32(startTs);
-      b.pushUint32(Math.max(0, Math.round(distM * 100)));
-      b.pushUint32(totalElapsedSec * 1000); b.pushUint32(totalElapsedSec * 1000);
-      b.pushUint16(Math.max(0, Math.round(avgSpeedMs * 1000)));
-      b.pushUint16(Math.max(0, Math.round(maxSpeedMs * 1000)));
-      b.pushByte(avgHr); b.pushByte(maxHr);
-      b.pushUint16(0xffff); b.pushUint16(Math.max(0, Math.round(elevM)));
-      b.pushByte(4); b.pushByte(1);
-
-      b.writeDefinition(4, 34, [{ num: 253, size: 4, baseType: 0x86 }, { num: 3, size: 4, baseType: 0x86 }, { num: 4, size: 2, baseType: 0x84 }, { num: 5, size: 2, baseType: 0x84 }]);
-      b.writeRecordHeader(4); b.pushUint32(endTs); b.pushUint32(startTs); b.pushUint16(0); b.pushUint16(laps.length);
-
+      const data=getNormalizedRunPoints(w),points=data.points,totalSec=data.totalSec,totalDistM=data.totalDistM,startTs=toFitTimestamp(new Date(data.startMs)),endTs=toFitTimestamp(new Date(data.endMs)),totalDistCm=Math.max(0,Math.min(0xffffffff,Math.round(totalDistM*100))),avgSpeedMs=totalDistM/totalSec,maxSpeedMs=points.reduce((m,p)=>Math.max(m,p.s/3.6),avgSpeedMs),hrs=points.map(p=>p.hr).filter(h=>h>0&&h<255),avgHr=hrs.length?Math.round(hrs.reduce((s,h)=>s+h,0)/hrs.length):0xff,maxHr=hrs.length?Math.max(...hrs):0xff,b=new FitBuilder();
+      b.writeDefinition(0,0,[{num:0,size:1,baseType:0x00},{num:1,size:2,baseType:0x84},{num:2,size:2,baseType:0x84},{num:3,size:4,baseType:0x86},{num:4,size:4,baseType:0x86}]);
+      b.writeRecordHeader(0);b.pushByte(4);b.pushUint16(1);b.pushUint16(1);b.pushUint32(1);b.pushUint32(startTs);
+      b.writeDefinition(1,20,[{num:253,size:4,baseType:0x86},{num:5,size:4,baseType:0x86},{num:6,size:2,baseType:0x84},{num:3,size:1,baseType:0x02}]);
+      points.forEach(p=>{const ts=Math.max(startTs,Math.min(endTs,toFitTimestamp(new Date(p.t)))),dist=Math.max(0,Math.min(0xffffffff,Math.round(p.d*100))),speed=Math.max(0,Math.min(0xffff,Math.round(p.s/3.6*1000))),hr=p.hr>0&&p.hr<255?Math.round(p.hr):0xff;b.writeRecordHeader(1);b.pushUint32(ts);b.pushUint32(dist);b.pushUint16(speed);b.pushByte(hr);});
+      const laps=Array.isArray(w.laps)&&w.laps.length?w.laps:[{startTimeIso:new Date(data.startMs).toISOString(),durationSec:totalSec,distanceMeters:totalDistM,avgHR:w.avgHR||null,maxHR:w.maxHR||null}],rawCm=laps.map(lp=>Math.max(0,Math.round(Number(lp.distanceMeters||0)*100))),rawSum=rawCm.reduce((s,v)=>s+v,0),lapCm=rawCm.map((v,i)=>i===rawCm.length-1?0:(rawSum?Math.round(v*totalDistCm/rawSum):Math.round(totalDistCm/laps.length)));
+      if(lapCm.length)lapCm[lapCm.length-1]=Math.max(0,totalDistCm-lapCm.slice(0,-1).reduce((s,v)=>s+v,0));
+      b.writeDefinition(2,19,[{num:253,size:4,baseType:0x86},{num:0,size:1,baseType:0x00},{num:1,size:1,baseType:0x00},{num:2,size:4,baseType:0x86},{num:7,size:4,baseType:0x86},{num:8,size:4,baseType:0x86},{num:9,size:4,baseType:0x86},{num:13,size:2,baseType:0x84},{num:14,size:2,baseType:0x84},{num:15,size:1,baseType:0x02},{num:16,size:1,baseType:0x02},{num:24,size:1,baseType:0x00},{num:25,size:1,baseType:0x00}]);
+      let cursor=startTs;
+      laps.forEach((lp,i)=>{const st=lp.startTimeIso?Math.max(startTs,toFitTimestamp(new Date(lp.startTimeIso))):cursor,et=i===laps.length-1?endTs:Math.min(endTs,st+Math.round(Math.max(1,Number(lp.durationSec||1)))),dur=Math.max(1,(et-st)*1000),speed=(lapCm[i]/100)/(dur/1000);b.writeRecordHeader(2);b.pushUint32(et);b.pushByte(9);b.pushByte(1);b.pushUint32(st);b.pushUint32(dur);b.pushUint32(dur);b.pushUint32(lapCm[i]);b.pushUint16(Math.round(speed*1000));b.pushUint16(Math.round(Math.max(speed,avgSpeedMs)*1000));b.pushByte(lp.avgHR||avgHr);b.pushByte(lp.maxHR||maxHr);b.pushByte(5);b.pushByte(1);cursor=et;});
+      b.writeDefinition(3,18,[{num:253,size:4,baseType:0x86},{num:0,size:1,baseType:0x00},{num:1,size:1,baseType:0x00},{num:2,size:4,baseType:0x86},{num:5,size:1,baseType:0x00},{num:6,size:1,baseType:0x00},{num:7,size:4,baseType:0x86},{num:8,size:4,baseType:0x86},{num:9,size:4,baseType:0x86},{num:14,size:2,baseType:0x84},{num:15,size:2,baseType:0x84},{num:16,size:1,baseType:0x02},{num:17,size:1,baseType:0x02},{num:43,size:2,baseType:0x84},{num:46,size:2,baseType:0x84},{num:47,size:2,baseType:0x84},{num:49,size:1,baseType:0x00}]);
+      b.writeRecordHeader(3);b.pushUint32(endTs);b.pushByte(8);b.pushByte(1);b.pushUint32(startTs);b.pushByte(1);b.pushByte(1);b.pushUint32(totalSec*1000);b.pushUint32(totalSec*1000);b.pushUint32(totalDistCm);b.pushUint16(Math.round(avgSpeedMs*1000));b.pushUint16(Math.round(maxSpeedMs*1000));b.pushByte(avgHr);b.pushByte(maxHr);b.pushUint16(Math.max(0,Math.round(Number(w.elevationMeters||0))));b.pushUint16(0);b.pushUint16(laps.length);b.pushByte(1);
+      b.writeDefinition(4,34,[{num:253,size:4,baseType:0x86},{num:0,size:4,baseType:0x86},{num:1,size:2,baseType:0x84},{num:2,size:1,baseType:0x00},{num:3,size:1,baseType:0x00},{num:4,size:1,baseType:0x00}]);
+      b.writeRecordHeader(4);b.pushUint32(endTs);b.pushUint32(totalSec*1000);b.pushUint16(1);b.pushByte(0);b.pushByte(8);b.pushByte(1);
       return b.toUint8Array();
     }
 
     function buildTcxFromRunRecord(w) {
-      const startIso = new Date(w.dateIso).toISOString();
-      const totalSec = Math.max(1, Number(w.durationSec || 1));
-      const totalDistM = Math.max(0, Number(w.distanceMeters || 0));
-      const recs = Array.isArray(w.records) && w.records.length > 0 ? w.records : [{
-        t: startIso, d: totalDistM, s: ((totalDistM / totalSec) * 3.6), hr: w.avgHR || null
-      }];
-      const trackpointsXml = recs.map((r, idx) => {
-        const ptTime = r.t ? new Date(r.t).toISOString() : new Date(new Date(startIso).getTime() + idx * 1000).toISOString();
-        const ptDist = Math.max(0, Number(r.d ?? ((totalDistM / recs.length) * (idx + 1)))).toFixed(2);
-        const speedMs = Math.max(0, Number(r.s || 0) / 3.6).toFixed(2);
-        const hrXml = (typeof r.hr === 'number' && r.hr > 0) ? `\n            <HeartRateBpm><Value>${Math.round(r.hr)}</Value></HeartRateBpm>` : '';
-        return `          <Trackpoint>\n            <Time>${ptTime}</Time>\n            <DistanceMeters>${ptDist}</DistanceMeters>${hrXml}\n            <Extensions><TPX xmlns="http://www.garmin.com/xmlschemas/ActivityExtension/v2"><Speed>${speedMs}</Speed></TPX></Extensions>\n          </Trackpoint>`;
-      }).join('\n');
-      return `<?xml version="1.0" encoding="UTF-8"?>\n<TrainingCenterDatabase xmlns="http://www.garmin.com/xmlschemas/TrainingCenterDatabase/v2">\n  <Activities>\n    <Activity Sport="Running">\n      <Id>${startIso}</Id>\n      <Lap StartTime="${startIso}">\n        <TotalTimeSeconds>${totalSec}</TotalTimeSeconds>\n        <DistanceMeters>${totalDistM.toFixed(2)}</DistanceMeters>\n        <Calories>0</Calories>\n        <Intensity>Active</Intensity>\n        <TriggerMethod>Manual</TriggerMethod>\n        <Track>\n${trackpointsXml}\n        </Track>\n      </Lap>\n    </Activity>\n  </Activities>\n</TrainingCenterDatabase>`;
+      const data=getNormalizedRunPoints(w),startIso=new Date(data.startMs).toISOString();
+      const trackpointsXml=data.points.map(p=>{const hr=p.hr>0&&p.hr<255?'\n            <HeartRateBpm><Value>'+Math.round(p.hr)+'</Value></HeartRateBpm>':'';return'          <Trackpoint>\n            <Time>'+new Date(p.t).toISOString()+'</Time>\n            <DistanceMeters>'+p.d.toFixed(2)+'</DistanceMeters>'+hr+'\n            <Extensions><TPX xmlns="http://www.garmin.com/xmlschemas/ActivityExtension/v2"><Speed>'+(p.s/3.6).toFixed(3)+'</Speed></TPX></Extensions>\n          </Trackpoint>';}).join('\n');
+      return '<?xml version="1.0" encoding="UTF-8"?>\n<TrainingCenterDatabase xmlns="http://www.garmin.com/xmlschemas/TrainingCenterDatabase/v2">\n  <Activities><Activity Sport="Running"><Id>'+startIso+'</Id><Lap StartTime="'+startIso+'">\n    <TotalTimeSeconds>'+data.totalSec+'</TotalTimeSeconds><DistanceMeters>'+data.totalDistM.toFixed(2)+'</DistanceMeters><Calories>0</Calories><Intensity>Active</Intensity><TriggerMethod>Manual</TriggerMethod><Track>\n'+trackpointsXml+'\n    </Track></Lap></Activity></Activities>\n</TrainingCenterDatabase>';
     }
 
     function triggerDownload(blob, filename) {
@@ -4636,6 +4583,8 @@
       if (!lastCompletedWorkoutId) return;
       exportHistoryTCX(lastCompletedWorkoutId);
     }
+
+    window.TreadlyData = { getHistory: () => workoutHistory };
 
     document.addEventListener('visibilitychange', async () => {
       if (document.visibilityState === 'visible') {
@@ -4690,5 +4639,6 @@
       });
     }
   </script>
+  <script src="./treadly-hq.js"></script>
 </body>
 </html>
