@@ -4674,7 +4674,32 @@
       exportHistoryTCX(lastCompletedWorkoutId);
     }
 
-    window.TreadlyData = { getHistory: () => workoutHistory };
+    window.TreadlyData = {
+      getHistory: () => workoutHistory,
+      importHistory: (incoming, mode = 'merge') => {
+        if (!Array.isArray(incoming)) throw new Error('Záloha neobsahuje seznam tréninků.');
+        const valid = incoming.filter(item => item && typeof item === 'object' && typeof item.dateIso === 'string' &&
+          Number.isFinite(Date.parse(item.dateIso)) && Number.isFinite(Number(item.durationSec)) &&
+          Number(item.durationSec) >= 0 && Number.isFinite(Number(item.distanceMeters)) &&
+          Number(item.distanceMeters) >= 0 && Number(item.distanceMeters) <= 1000000)
+          .slice(0, 500).map(item => JSON.parse(JSON.stringify(item)));
+        const before = workoutHistory.length;
+        const base = mode === 'replace' ? [] : workoutHistory.slice();
+        const seen = new Set(base.map(item => String(item.id || [item.dateIso,item.distanceMeters,item.durationSec].join('|'))));
+        let added = 0;
+        for (const item of valid) {
+          const key = String(item.id || [item.dateIso,item.distanceMeters,item.durationSec].join('|'));
+          if (seen.has(key)) continue;
+          seen.add(key);
+          if (!item.id) item.id = uid();
+          base.unshift(item);
+          added++;
+        }
+        workoutHistory = base.sort((a,b) => new Date(b.dateIso) - new Date(a.dateIso)).slice(0, 50);
+        saveHistory();
+        return { added, total: workoutHistory.length, skipped: incoming.length - added };
+      }
+    };
 
     document.addEventListener('visibilitychange', async () => {
       if (document.visibilityState === 'visible') {

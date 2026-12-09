@@ -9,7 +9,6 @@ const check = (label, fn) => {
 };
 
 const html = read('index.html');
-const roadmap = read('TREADLY-1000-UPGRADES.md');
 
 check('FTMS incline parser decodes Inclination, signed values and Total Energy correctly', () => {
   const match = html.match(/function parseFTMSTreadmillData\(value\) \{[\s\S]*?\n    \}/);
@@ -37,13 +36,23 @@ check('FIT export includes the standard Record.grade field', () => {
   if (!/b\.writeDefinition\(1,20,\[[^\]]*num:9,size:2,baseType:0x84/.test(html)) throw new Error('FIT grade field 9 is missing');
 });
 
-check('1000-upgrade roadmap contains exactly 1000 numbered ideas', () => {
-  const count = [...roadmap.matchAll(/^\d+\. /gm)].length;
-  if (count !== 1000) throw new Error('Expected 1000 ideas, found ' + count);
-});
+
 
 check('Treadly NEXT dynamically loads its mobile stylesheet', () => {
   if (!read('treadly-next.js').includes('treadly-next.css')) throw new Error('Treadly NEXT stylesheet loader is missing');
+});
+
+check('Treadly NEXT includes real history restore and CSV export', () => {
+  const next = read('treadly-next.js');
+  if (!next.includes('window.TreadlyData.importHistory') && !next.includes('TreadlyData.importHistory')) throw new Error('History restore API is not used');
+  if (!next.includes('exportCsv') || !next.includes('application/json')) throw new Error('Export functions are missing');
+  if (!next.includes('tlnWeeklyGoal') || !next.includes('tlnMonthlyGoal') || !next.includes('tlnRunsGoal')) throw new Error('Multi-goal controls are missing');
+  if (!next.includes('dataHealth') || !next.includes('function streak')) throw new Error('Diagnostics or streak metric is missing');
+});
+
+check('The idea catalogue is not part of the application repository', () => {
+  try { read('TREADLY-1000-UPGRADES.md'); throw new Error('Non-runtime catalogue still exists'); }
+  catch (error) { if (error.message === 'Non-runtime catalogue still exists') throw error; }
 });
 
 check('manifest.json is valid JSON', () => {
