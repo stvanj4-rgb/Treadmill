@@ -9,6 +9,25 @@ const check = (label, fn) => {
 };
 
 const html = read('index.html');
+
+check('FTMS incline parser decodes the Inclination flag and skips Total Energy correctly', () => {
+  const match = html.match(/function parseFTMSTreadmillData\\(value\\) \\{[\\s\\S]*?\\n    \\}/);
+  if (!match) throw new Error('FTMS parser not found');
+  const parse = vm.runInNewContext('(' + match[0] + ')');
+  const view = bytes => new DataView(Uint8Array.from(bytes).buffer);
+  const inclinePacket = view([0x0f,0x00,0x20,0x03,0x1c,0x02,0x7b,0x00,0x00,0x2d,0x00,0x00,0x00]);
+  const parsed = parse(inclinePacket);
+  if (parsed.speedKmh !== 8 || parsed.inclinePct !== 4.5 || parsed.rampAngle !== 0) throw new Error('Incline packet decoded incorrectly');
+  const negative = parse(view([0x09,0x00,0xf1,0xff,0xf6,0xff]));
+  if (negative.inclinePct !== -1.5 || negative.rampAngle !== -1) throw new Error('Signed incline/ramp angle decoded incorrectly');
+  const energyOnly = parse(view([0x81,0x00,0x34,0x12]));
+  if (energyOnly.inclinePct !== null) throw new Error('Total Energy was mistaken for incline');
+});
+
+check('FIT export includes the standard Record.grade field', () => {
+  if (!/b\\.writeDefinition\\(1,20,\\[[^\\]]*num:9,size:2,baseType:0x84/.test(html)) throw new Error('FIT grade field 9 is missing');
+});
+
 check('manifest.json is valid JSON', () => {
   const manifest = JSON.parse(read('manifest.json'));
   if (!manifest.name || !manifest.start_url || !manifest.icons?.length) throw new Error('Required PWA fields are missing');
@@ -36,11 +55,11 @@ check('inline JavaScript parses', () => {
   if (!count) throw new Error('No inline scripts were checked');
 });
 
-for (const file of ['treadly-hq.js', 'treadly-experience.js', 'treadly-redesign.js', 'sw.js']) {
+for (const file of ['treadly-hq.js', 'treadly-experience.js', 'treadly-redesign.js', 'treadly-next.js', 'sw.js']) {
   check(file + ' parses', () => new vm.Script(read(file), { filename: file }));
 }
 
-for (const file of ['treadly-hq.css', 'treadly-experience.css', 'treadly-redesign.css']) {
+for (const file of ['treadly-hq.css', 'treadly-experience.css', 'treadly-redesign.css', 'treadly-next.css']) {
   check(file + ' has balanced braces', () => {
     const css = read(file)
       .replace(/\/\*[\s\S]*?\*\//g, '')
@@ -58,14 +77,14 @@ for (const file of ['treadly-hq.css', 'treadly-experience.css', 'treadly-redesig
 }
 
 check('index references all app assets', () => {
-  for (const asset of ['treadly-hq.css', 'treadly-experience.css', 'treadly-redesign.css', 'treadly-hq.js', 'treadly-experience.js', 'treadly-redesign.js']) {
+  for (const asset of ['treadly-hq.css', 'treadly-experience.css', 'treadly-redesign.css', 'treadly-hq.js', 'treadly-experience.js', 'treadly-redesign.js', 'treadly-next.js']) {
     if (!html.includes(asset)) throw new Error('Missing reference: ' + asset);
   }
 });
 
 check('service worker precaches all app assets', () => {
   const sw = read('sw.js');
-  for (const asset of ['index.html', 'manifest.json', 'icon.svg', 'treadly-hq.css', 'treadly-hq.js', 'treadly-experience.css', 'treadly-experience.js', 'treadly-redesign.css', 'treadly-redesign.js']) {
+  for (const asset of ['index.html', 'manifest.json', 'icon.svg', 'treadly-hq.css', 'treadly-hq.js', 'treadly-experience.css', 'treadly-experience.js', 'treadly-redesign.css', 'treadly-redesign.js', 'treadly-next.css', 'treadly-next.js']) {
     if (!sw.includes("'./" + asset + "'")) throw new Error('Missing precache entry: ' + asset);
   }
   if (!/treadly-pwa-v\d+/.test(sw)) throw new Error('Cache version is missing');
