@@ -9,10 +9,6 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <link rel="manifest" href="./manifest.json" />
 <link rel="stylesheet" href="./treadly-hq.css" />
-<link rel="stylesheet" href="./treadly-experience.css" />
-<link rel="stylesheet" href="./treadly-redesign.css" />
-<link rel="stylesheet" href="./treadly-navigation.css" />
-<link rel="stylesheet" href="./treadly-visual.css" />
 <link rel="icon" type="image/svg+xml" href="./icon.svg" />
 <link rel="apple-touch-icon" href="./icon.svg" />
   <title>Treadly • Běžecký pás FTMS</title>
@@ -378,8 +374,7 @@
       <nav aria-label="Hlavní navigace" class="hidden sm:flex items-center justify-between border-t border-violet-500/15 pt-1.5 gap-4">
         <button data-tab="run" onclick="switchTab('run')" class="desktop-nav-btn is-active py-1.5 px-2 text-xs tracking-wide">Běh</button>
         <button data-tab="plan" onclick="switchTab('plan')" class="desktop-nav-btn py-1.5 px-2 text-xs tracking-wide">Plán</button>
-        <button data-tab="performance" onclick="switchTab('performance')" class="desktop-nav-btn py-1.5 px-2 text-xs tracking-wide">Analýza</button>
-        <button data-tab="hq" onclick="switchTab('hq')" class="desktop-nav-btn py-1.5 px-2 text-xs tracking-wide">Treadly HQ</button>
+<button data-tab="hq" onclick="switchTab('hq')" class="desktop-nav-btn py-1.5 px-2 text-xs tracking-wide">Treadly HQ</button>
         <button data-tab="history" onclick="switchTab('history')" class="desktop-nav-btn py-1.5 px-2 text-xs tracking-wide">Historie</button>
       </nav>
     </div>
@@ -452,8 +447,7 @@
             <div id="recommendedWorkoutsStrip" class="pt-2 space-y-1.5">
               <div class="flex items-center justify-between text-[11px]">
                 <span class="font-bold uppercase tracking-wider text-violet-300">Doporučeno podle profilu</span>
-                <button onclick="switchTab('performance')" class="text-fuchsia-300 hover:text-fuchsia-200 font-semibold">Upravit cíl a profil →</button>
-              </div>
+</div>
               <div id="recommendedWorkoutsList" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
             </div>
           </div>
@@ -887,191 +881,8 @@
     <!-- ===================================================================== -->
     <!-- TAB 3: VÝKON, TÝDENNÍ PŘEHLED & PROFIL S DOPORUČENÍMI + STYL APLIKACE -->
     <!-- ===================================================================== -->
-    <div id="tab-performance" class="view-panel hidden space-y-4">
-      <!-- Přehled týdenního objemu a aktivity -->
-      <section class="glass-panel rounded-3xl p-4 sm:p-6 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-violet-500/15">
-          <div>
-            <span class="text-[11px] font-bold uppercase tracking-widest text-violet-300">Posledních 7 dní</span>
-            <h2 class="text-base sm:text-lg font-extrabold text-white">Přehled týdenního objemu a aktivity</h2>
-          </div>
-          <span id="weeklyVolumeBadge" class="px-3 py-1 rounded-full text-xs font-bold bg-violet-500/20 text-violet-200 border border-violet-400/35 tabular-nums">0 běhů • 0.00 km</span>
-        </div>
-        <div id="weeklyOverviewContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs tabular-nums"></div>
-      </section>
+    <!-- Pokročilé laboratoře a samostatné nástroje byly odebrány z hlavního rozhraní. -->
 
-      <!-- Upgrade 4.1: Přepínání vizuálních stylů aplikace (3 styly, hlavní zachován) -->
-      <section class="glass-panel rounded-3xl p-4 sm:p-6 space-y-3.5">
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-violet-500/15">
-          <div>
-            <span class="text-[11px] font-bold uppercase tracking-widest text-fuchsia-300">Vzhled a téma rozhraní</span>
-            <h2 class="text-base sm:text-lg font-extrabold text-white">Styl aplikace</h2>
-            <p class="text-xs text-violet-200/70 mt-0.5">Výchozí styl Treadly Violet zůstává hlavní; během aktivního běhu se plynule prolíná s progresivním odstínem.</p>
-          </div>
-          <span id="styleSavedBadge" class="hidden text-xs font-semibold text-fuchsia-300">Styl uložen</span>
-        </div>
-
-        <div id="appStyleCardsContainer" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-          <button type="button" data-style-choice="treadly_violet" onclick="setAppVisualStyle('treadly_violet')"
-            class="style-choice-btn text-left rounded-2xl p-3.5 border transition space-y-1.5 bg-surface-950/85 border-violet-400/50">
-            <div class="flex items-center justify-between">
-              <span class="font-extrabold text-white">1. Treadly Violet</span>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-violet-500/25 text-violet-200">Hlavní</span>
-            </div>
-            <div class="text-[11px] text-violet-200/70">Tmavě fialové skleněné plochy s progresivním posunem barvy během běhu.</div>
-          </button>
-
-          <button type="button" data-style-choice="obsidian_cyber" onclick="setAppVisualStyle('obsidian_cyber')"
-            class="style-choice-btn text-left rounded-2xl p-3.5 border transition space-y-1.5 bg-surface-950/85 border-violet-500/20">
-            <div class="flex items-center justify-between">
-              <span class="font-extrabold text-white">2. Obsidian Cyan</span>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-200">Tmavý kontrast</span>
-            </div>
-            <div class="text-[11px] text-violet-200/70">Hluboký uhelný podklad s azurovo-smaragdovými akcenty pro jasnou čitelnost.</div>
-          </button>
-
-          <button type="button" data-style-choice="solar_slate" onclick="setAppVisualStyle('solar_slate')"
-            class="style-choice-btn text-left rounded-2xl p-3.5 border transition space-y-1.5 bg-surface-950/85 border-violet-500/20">
-            <div class="flex items-center justify-between">
-              <span class="font-extrabold text-white">3. Daylight Slate</span>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-200">Světlý</span>
-            </div>
-            <div class="text-[11px] text-violet-200/70">Světlé rozhraní s tmavým textem pro denní světlo nebo silné osvětlení.</div>
-          </button>
-        </div>
-      </section>
-
-      <!-- Rozšířený uživatelský profil -->
-      <section class="glass-panel rounded-3xl p-4 sm:p-6 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-violet-500/15">
-          <div>
-            <span class="text-[11px] font-bold uppercase tracking-widest text-fuchsia-300">Personalizace &amp; doporučování</span>
-            <h2 class="text-base sm:text-lg font-extrabold text-white">Uživatelský profil, cíle a preference</h2>
-            <p class="text-xs text-violet-200/70 mt-0.5">Na základě údajů, cíle a preferencí aplikace doporučuje nejvhodnější tréninky z knihovny a šablon.</p>
-          </div>
-          <span id="profileSavedNotice" class="hidden text-xs font-semibold text-fuchsia-300">Profil uložen</span>
-        </div>
-
-        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs">
-          <div>
-            <label for="profAgeInput" class="block text-[11px] font-semibold text-violet-200/80 mb-1">Věk (roky)</label>
-            <input id="profAgeInput" type="number" min="10" max="100" onchange="saveUserProfile()" class="touch-btn w-full bg-surface-950 border border-violet-500/25 rounded-xl px-3 py-1.5 font-bold text-white tabular-nums" />
-          </div>
-          <div>
-            <label for="profWeightInput" class="block text-[11px] font-semibold text-violet-200/80 mb-1">Hmotnost (kg)</label>
-            <input id="profWeightInput" type="number" min="35" max="200" step="0.5" onchange="saveUserProfile()" class="touch-btn w-full bg-surface-950 border border-violet-500/25 rounded-xl px-3 py-1.5 font-bold text-white tabular-nums" />
-          </div>
-          <div>
-            <label for="profHeightInput" class="block text-[11px] font-semibold text-violet-200/80 mb-1">Výška (cm)</label>
-            <input id="profHeightInput" type="number" min="120" max="230" onchange="saveUserProfile()" class="touch-btn w-full bg-surface-950 border border-violet-500/25 rounded-xl px-3 py-1.5 font-bold text-white tabular-nums" />
-          </div>
-          <div>
-            <label for="hrMaxInput" class="block text-[11px] font-semibold text-violet-200/80 mb-1">Max TF (bpm)</label>
-            <input id="hrMaxInput" type="number" min="130" max="230" onchange="saveUserProfile()" class="touch-btn w-full bg-surface-950 border border-violet-500/25 rounded-xl px-3 py-1.5 font-bold text-rose-300 tabular-nums" />
-          </div>
-          <div>
-            <label for="hrRestInput" class="block text-[11px] font-semibold text-violet-200/80 mb-1">Klidová TF (bpm)</label>
-            <input id="hrRestInput" type="number" min="35" max="110" onchange="saveUserProfile()" class="touch-btn w-full bg-surface-950 border border-violet-500/25 rounded-xl px-3 py-1.5 font-bold text-violet-300 tabular-nums" />
-          </div>
-          <div>
-            <label for="profGoalSelect" class="block text-[11px] font-semibold text-violet-200/80 mb-1">Hlavní cíl</label>
-            <select id="profGoalSelect" onchange="saveUserProfile()" class="touch-btn w-full bg-surface-950 border border-violet-500/25 rounded-xl px-2.5 py-1.5 font-semibold text-white">
-              <option value="starter">Začít běhat</option>
-              <option value="endurance">Vytrvalost &amp; objem</option>
-              <option value="race5k">Připravit se na 5 km</option>
-              <option value="race10k">Připravit se na 10 km</option>
-              <option value="speed">Rychlost &amp; intervaly</option>
-              <option value="hills_strength">Síla &amp; kopce</option>
-              <option value="fitness">Zlepšit kondici</option>
-              <option value="recovery_health">Regenerace &amp; zdraví</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-          <div>
-            <label for="profPreferenceSelect" class="block text-[11px] font-semibold text-violet-200/80 mb-1">Preference tréninku</label>
-            <select id="profPreferenceSelect" onchange="saveUserProfile()" class="touch-btn w-full bg-surface-950 border border-violet-500/25 rounded-xl px-3 py-2 font-semibold text-white">
-              <option value="balanced">Kombinace úseků a kol</option>
-              <option value="intervals">Krátké svižné intervaly</option>
-              <option value="steady">Souvislé rovnoměrné tempo</option>
-              <option value="inclines">Práce se sklonem pásu</option>
-            </select>
-          </div>
-          <div>
-            <label for="profTargetDurationSelect" class="block text-[11px] font-semibold text-violet-200/80 mb-1">Preferovaná délka tréninku</label>
-            <select id="profTargetDurationSelect" onchange="saveUserProfile()" class="touch-btn w-full bg-surface-950 border border-violet-500/25 rounded-xl px-3 py-2 font-semibold text-white">
-              <option value="any">Libovolná délka</option>
-              <option value="short">Krátký (do 25 min)</option>
-              <option value="medium">Střední (25–40 min)</option>
-              <option value="long">Delší (40+ min)</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="space-y-2 pt-1">
-          <div class="text-xs font-bold text-violet-200">Doporučené tréninky pro váš profil:</div>
-          <div id="profileRecommendationsBox" class="grid grid-cols-1 md:grid-cols-3 gap-2.5"></div>
-        </div>
-      </section>
-
-      <!-- Predikce časů -->
-      <section class="glass-panel rounded-3xl p-4 sm:p-6 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-violet-500/15">
-          <div>
-            <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-violet-500/15 border border-violet-400/30 text-violet-200 mb-1.5">
-              <span class="w-1.5 h-1.5 rounded-full bg-violet-400"></span>
-              Prediktivní model tempa
-            </div>
-            <h2 class="text-base sm:text-lg font-extrabold text-white">Predikce času běhu</h2>
-            <p id="racePredictionBasis" class="text-xs text-violet-200/70 mt-0.5"></p>
-          </div>
-          <div class="flex flex-wrap items-center gap-2 text-xs tabular-nums">
-            <div class="flex items-center gap-1.5 bg-surface-950/90 border border-violet-500/20 rounded-xl px-3 py-2">
-              <span class="text-violet-200/65">Ekv. tempo:</span>
-              <strong id="predictionRefPace" class="text-violet-300">--:-- /km</strong>
-            </div>
-            <div class="flex items-center gap-1.5 bg-surface-950/90 border border-violet-500/20 rounded-xl px-3 py-2">
-              <span class="text-violet-200/65">Spolehlivost:</span>
-              <strong id="predictionConfidenceVal" class="text-fuchsia-300">Orientační</strong>
-            </div>
-          </div>
-        </div>
-        <div id="racePredictionsContainer" class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs"></div>
-        <p id="racePredictionNote" class="text-[11px] text-violet-200/65 leading-relaxed"></p>
-      </section>
-
-      <!-- Bodování a srovnání výkonu -->
-      <section class="glass-panel rounded-3xl p-4 sm:p-6 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-violet-500/15">
-          <div>
-            <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-fuchsia-500/15 border border-fuchsia-400/30 text-fuchsia-200 mb-1.5">
-              <span class="w-1.5 h-1.5 rounded-full bg-fuchsia-400"></span>
-              Zátěž, index &amp; srovnání s běžci
-            </div>
-            <h2 class="text-base sm:text-lg font-extrabold text-white">Bodování a srovnání výkonu</h2>
-          </div>
-          <div class="flex items-center gap-3 bg-surface-950/90 border border-violet-500/20 rounded-xl px-3.5 py-2 tabular-nums">
-            <div>
-              <div class="text-[10px] uppercase tracking-wider text-violet-200/65">Celkem bodů</div>
-              <div id="totalPerformancePoints" class="text-lg font-extrabold text-violet-300">0 b</div>
-            </div>
-            <div class="h-7 w-px bg-violet-500/20"></div>
-            <div>
-              <div class="text-[10px] uppercase tracking-wider text-violet-200/65">Srovnání / Úroveň</div>
-              <div id="performanceRankBadge" class="text-xs font-bold text-fuchsia-300">Začátečník</div>
-            </div>
-          </div>
-        </div>
-
-        <div id="performanceScoreboardContainer" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs"></div>
-        <div id="peerBenchmarkContainer" class="bg-surface-950/80 border border-violet-500/15 rounded-2xl p-3.5 space-y-2.5 text-xs"></div>
-      </section>
-    </div>
-
-    <!-- ===================================================================== -->
-    <!-- TAB 4: HISTORIE & EXPORT (včetně 3.1 grafu průběhu a 3.2 porovnání)  -->
-    <!-- ===================================================================== -->
     <div id="tab-hq" class="view-panel hidden space-y-4"><div id="treadlyHqRoot" class="space-y-3.5"></div></div>
 
     <div id="tab-history" class="view-panel hidden space-y-4">
@@ -1150,7 +961,7 @@
 
   <!-- Spodní lišta: pouze minimalistické ikony -->
   <nav aria-label="Rychlá navigace ikonami" class="sm:hidden fixed bottom-0 inset-x-0 z-30 backdrop-blur-xl border-t border-violet-500/20 safe-bottom-nav">
-    <div class="max-w-5xl mx-auto px-2 grid grid-cols-5 gap-1">
+    <div class="max-w-5xl mx-auto px-2 grid grid-cols-4 gap-1">
       <button data-tab="run" onclick="switchTab('run')" aria-label="Běh" title="Běh" class="violet-icon-nav-btn is-active">
         <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="13.5" cy="4.5" r="1.8" fill="currentColor" stroke="none"/>
@@ -1167,15 +978,7 @@
           <path d="M8 17h4"/>
         </svg>
       </button>
-      <button data-tab="performance" onclick="switchTab('performance')" aria-label="Výkon a profil" title="Výkon a profil" class="violet-icon-nav-btn">
-        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 19V11"/>
-          <path d="M10 19V6"/>
-          <path d="M16 19v-8"/>
-          <path d="M22 19V4"/>
-        </svg>
-      </button>
-      <button data-tab="hq" onclick="switchTab('hq')" aria-label="Treadly HQ" title="Treadly HQ" class="violet-icon-nav-btn"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7L12 3z"/><path d="M5 21h14"/></svg></button>
+<button data-tab="hq" onclick="switchTab('hq')" aria-label="Treadly HQ" title="Treadly HQ" class="violet-icon-nav-btn"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7L12 3z"/><path d="M5 21h14"/></svg></button>
       <button data-tab="history" onclick="switchTab('history')" aria-label="Historie" title="Historie" class="violet-icon-nav-btn">
         <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="8"/>
@@ -1200,11 +1003,10 @@
       'Únava', 'Horko / dusno', 'Plynulý rytmus', 'Potřeboval jsem zvolnit'
     ];
 
-    const TAB_ORDER = ['run', 'plan', 'performance', 'hq', 'history'];
+    const TAB_ORDER = ['run', 'plan', 'hq', 'history'];
     const TAB_LABELS = {
       run: 'Běh',
       plan: 'Plán',
-      performance: 'Výkon & Profil',
       history: 'Historie',
       hq: 'Treadly HQ'
     };
@@ -1575,8 +1377,6 @@
     function saveHistory() {
       try { localStorage.setItem(STORAGE_HISTORY_KEY, JSON.stringify(workoutHistory)); } catch (e) {}
       renderHistory();
-      renderPerformanceScoreboard();
-      renderWeeklyOverview();
       if (window.TreadlyHQ) window.TreadlyHQ.sync();
       window.dispatchEvent(new CustomEvent('treadly:history-updated'));
     }
@@ -1641,13 +1441,6 @@
         renderPlanEditor();
         renderInteractivePlanChart();
         updatePlanSummary();
-      }
-      if (tabName === 'performance') {
-        syncProfileInputs();
-        applyVisualStyleDom(currentVisualStyle);
-        renderWeeklyOverview();
-        renderRecommendations();
-        renderPerformanceScoreboard();
       }
       if (tabName === 'history') renderHistory();
       if (tabName === 'hq') window.TreadlyHQ && window.TreadlyHQ.render();
@@ -4786,33 +4579,32 @@
     }
   </script>
   <script src="./treadly-hq.js"></script>
-  <script src="./treadly-experience.js"></script>
-  <script src="./treadly-redesign.js"></script>
-  <script src="./treadly-navigation.js"></script>
-  <script src="./treadly-visual.js"></script>
-  <script src="./treadly-next.js"></script>
-  <script src="./treadly-arsenal.js"></script>
-  <script src="./treadly-coachlab.js"></script>
-  <script src="./treadly-elevation-recovery.js"></script>
-  <script src="./treadly-season.js"></script>
-  <script src="./treadly-journal.js"></script>
-  <script src="./treadly-hr-lab.js"></script>
-  <script src="./treadly-weekly-planner.js"></script>
-  <script src="./treadly-maintenance.js"></script>
-  <script src="./treadly-readiness.js"></script>
-  <script src="./treadly-calibration.js"></script>
-  <script src="./treadly-challenge-studio.js"></script>
-  <script src="./treadly-interval-timer.js"></script>
-  <script src="./treadly-segment-analyzer.js"></script>
-  <script src="./treadly-data-quality.js"></script>
-  <script src="./treadly-benchmark-lab.js"></script>
-  <script src="./treadly-full-backup.js"></script>
-  <script src="./treadly-mobile-settings.js"></script>
-  <script src="./treadly-load-lab.js"></script>
-  <script src="./treadly-ftms-diagnostics.js"></script>
-  <script src="./treadly-pace-zones.js"></script>
-  <script src="./treadly-stability-monitor.js"></script>
-  <script src="./treadly-run-replay.js"></script>
-  <script src="./treadly-labs-navigation.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 </body>
 </html>
