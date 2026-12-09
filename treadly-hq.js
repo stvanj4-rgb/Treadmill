@@ -91,7 +91,5 @@ root.innerHTML=
 $('hqEnabled').addEventListener('change',function(e){state.enabled=e.target.checked;save();render();});
 $('hqGentle').addEventListener('change',function(e){state.gentle=e.target.checked;sync();});
 }
-$('hqEnabled').addEventListener('change',function(e){state.enabled=e.target.checked;save();render();});$('hqGentle').addEventListener('change',function(e){state.gentle=e.target.checked;sync();});
-}
 window.TreadlyHQ={render:render,sync:sync,openChest:openChest,claimPass:claimPass};state=load();if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',sync,{once:true});else sync();
 })();
