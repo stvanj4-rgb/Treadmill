@@ -82,11 +82,11 @@ check('inline JavaScript parses', () => {
   if (!count) throw new Error('No inline scripts were checked');
 });
 
-for (const file of ['treadly-hq.js', 'treadly-experience.js', 'treadly-redesign.js', 'treadly-next.js', 'treadly-arsenal.js', 'sw.js']) {
+for (const file of ['treadly-hq.js', 'treadly-experience.js', 'treadly-redesign.js', 'treadly-next.js', 'treadly-arsenal.js', 'treadly-coachlab.js', 'sw.js']) {
   check(file + ' parses', () => new vm.Script(read(file), { filename: file }));
 }
 
-for (const file of ['treadly-hq.css', 'treadly-experience.css', 'treadly-redesign.css', 'treadly-next.css', 'treadly-arsenal.css']) {
+for (const file of ['treadly-hq.css', 'treadly-experience.css', 'treadly-redesign.css', 'treadly-next.css', 'treadly-arsenal.css', 'treadly-coachlab.css']) {
   check(file + ' has balanced braces', () => {
     const css = read(file)
       .replace(/\/\*[\s\S]*?\*\//g, '')
@@ -111,10 +111,18 @@ check('index references all app scripts and existing stylesheets', () => {
 
 check('service worker precaches all app assets', () => {
   const sw = read('sw.js');
-  for (const asset of ['index.html', 'manifest.json', 'icon.svg', 'treadly-hq.css', 'treadly-hq.js', 'treadly-experience.css', 'treadly-experience.js', 'treadly-redesign.css', 'treadly-redesign.js', 'treadly-next.css', 'treadly-next.js', 'treadly-arsenal.css', 'treadly-arsenal.js']) {
+  for (const asset of ['index.html', 'manifest.json', 'icon.svg', 'treadly-hq.css', 'treadly-hq.js', 'treadly-experience.css', 'treadly-experience.js', 'treadly-redesign.css', 'treadly-redesign.js', 'treadly-next.css', 'treadly-next.js', 'treadly-arsenal.css', 'treadly-arsenal.js', 'treadly-coachlab.css', 'treadly-coachlab.js']) {
     if (!sw.includes("'./" + asset + "'")) throw new Error('Missing precache entry: ' + asset);
   }
   if (!/treadly-pwa-v\d+/.test(sw)) throw new Error('Cache version is missing');
+});
+
+check('Treadly Coach Lab provides race planning and training analysis', () => {
+  const lab = read('treadly-coachlab.js');
+  for (const feature of ['function renderTrends', 'function renderRace', 'function renderBuilder', 'function bestDistance', 'function monthlyReport', 'function exportSplits', 'function makeWorkout']) {
+    if (!lab.includes(feature)) throw new Error('Missing Coach Lab feature: ' + feature);
+  }
+  if (!html.includes('treadly-coachlab.js')) throw new Error('Coach Lab script is not loaded');
 });
 
 if (errors.length) process.exit(1);
