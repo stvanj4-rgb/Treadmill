@@ -975,9 +975,13 @@
           <div>
             <label for="profGoalSelect" class="block text-[11px] font-semibold text-violet-200/80 mb-1">Hlavní cíl</label>
             <select id="profGoalSelect" onchange="saveUserProfile()" class="touch-btn w-full bg-surface-950 border border-violet-500/25 rounded-xl px-2.5 py-1.5 font-semibold text-white">
+              <option value="starter">Začít běhat</option>
               <option value="endurance">Vytrvalost &amp; objem</option>
+              <option value="race5k">Připravit se na 5 km</option>
+              <option value="race10k">Připravit se na 10 km</option>
               <option value="speed">Rychlost &amp; intervaly</option>
               <option value="hills_strength">Síla &amp; kopce</option>
+              <option value="fitness">Zlepšit kondici</option>
               <option value="recovery_health">Regenerace &amp; zdraví</option>
             </select>
           </div>
@@ -1767,29 +1771,56 @@
       const hasLoop = (candidateItems || []).some(i => i.type === 'loop');
       const maxIncline = steps.reduce((m, s) => Math.max(m, s.incline || 0), 0);
       const maxSpeed = steps.reduce((m, s) => Math.max(m, s.speed || 0), 0);
-
+      const history = Array.isArray(workoutHistory) ? workoutHistory.slice().filter(w => w && w.dateIso).sort((a,b) => new Date(b.dateIso)-new Date(a.dateIso)) : [];
+      const recent = history.filter(w => Date.now()-new Date(w.dateIso).getTime() <= 7*86400000);
+      const sample = history.slice(0,5);
+      const avgMins = sample.length ? sample.reduce((s,w)=>s+(Number(w.durationSec)||0)/60,0)/sample.length : 0;
+      const avgKm = sample.length ? sample.reduce((s,w)=>s+(Number(w.distanceMeters)||0)/1000,0)/sample.length : 0;
+      const lastRunToday = history.length && new Date(history[0].dateIso).toDateString() === new Date().toDateString();
+      const beginner = history.length < 3;
+      const recoveryNeeded = recent.length >= 4 || (lastRunToday && recent.length >= 3);
       let score = 50;
-      let reason = 'Vhodné pro aktuální tréninkový plán';
+      let reason = 'Vyvážený trénink podle tvého profilu';
 
-      if (userProfile.goal === 'endurance') {
-        if (mins >= 25 || stats.totalDistKm >= 4.5) { score += 25; reason = 'Podporuje vytrvalost a objem'; }
+      if (userProfile.goal === 'starter') {
+        if (mins <= 30 && maxSpeed <= 11.5 && maxIncline <= 2) { score += 32; reason = 'Šetrný začátek bez zbytečného přetížení'; }
+        else score -= 18;
+      } else if (userProfile.goal === 'endurance') {
+        if (mins >= 25 || stats.totalDistKm >= 4.5) { score += 25; reason = 'Podporuje vytrvalost a postupné navyšování objemu'; }
+      } else if (userProfile.goal === 'race5k') {
+        if (stats.totalDistKm >= 3 && stats.totalDistKm <= 7 && mins >= 20 && mins <= 50) { score += 30; reason = 'Buduje jistotu pro souvislých 5 km'; }
+      } else if (userProfile.goal === 'race10k') {
+        if (stats.totalDistKm >= 5 && stats.totalDistKm <= 11 && mins >= 30 && mins <= 70) { score += 30; reason = 'Postupně tě připravuje na vzdálenost 10 km'; }
       } else if (userProfile.goal === 'speed') {
         if (hasLoop || maxSpeed >= 13.0) { score += 25; reason = 'Rozvíjí rychlost a intervalovou práci'; }
       } else if (userProfile.goal === 'hills_strength') {
-        if (maxIncline >= 3.0) { score += 28; reason = 'Buduje sílu se sklonem pásu'; }
+        if (maxIncline >= 3.0) { score += 28; reason = 'Buduje sílu pomocí bezpečně dávkovaného sklonu'; }
+      } else if (userProfile.goal === 'fitness') {
+        if (mins >= 20 && mins <= 45 && (hasLoop || maxIncline >= 1 || stats.totalDistKm >= 3)) { score += 25; reason = 'Vyvážená práce na celkové kondici'; }
       } else if (userProfile.goal === 'recovery_health') {
-        if (maxSpeed <= 10.5 && maxIncline <= 1.5) { score += 28; reason = 'Šetrná zátěž pro regeneraci'; }
+        if (maxSpeed <= 10.5 && maxIncline <= 1.5 && mins <= 40) { score += 32; reason = 'Lehký trénink s důrazem na regeneraci'; }
       }
 
       if (userProfile.preference === 'intervals' && hasLoop) score += 15;
       if (userProfile.preference === 'steady' && !hasLoop && mins >= 20) score += 15;
       if (userProfile.preference === 'inclines' && maxIncline >= 2.5) score += 15;
       if (userProfile.preference === 'balanced' && hasLoop) score += 10;
-
       if (userProfile.targetDuration === 'short' && mins <= 25) score += 12;
       if (userProfile.targetDuration === 'medium' && mins >= 24 && mins <= 42) score += 12;
       if (userProfile.targetDuration === 'long' && mins >= 40) score += 12;
 
+      // Adaptace podle skutečné tréninkové historie a aktuální zátěže.
+      if (beginner) {
+        if (mins <= 30 && stats.totalDistKm <= 4.5) { score += 18; reason = 'Vhodné pro tvoji současnou běžeckou úroveň'; }
+        if (mins > 40 || stats.totalDistKm > 7 || maxSpeed > 13) score -= 22;
+      } else if (recoveryNeeded) {
+        if (mins <= 30 && maxSpeed <= 10.5 && maxIncline <= 2) { score += 24; reason = 'Lehčí varianta po náročnějším týdnu'; }
+        else score -= 18;
+      } else if (avgMins > 0) {
+        if (mins <= avgMins * 1.25 && mins >= avgMins * 0.65) score += 12;
+        if (mins > avgMins * 1.5 || (avgKm > 0 && stats.totalDistKm > avgKm * 1.6)) score -= 16;
+        if (mins > avgMins * 1.25 && mins <= avgMins * 1.5) reason = 'Mírný další krok nad tvoji obvyklou délku';
+      }
       return { score, reason, stats };
     }
 
