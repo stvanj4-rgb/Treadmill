@@ -16,7 +16,7 @@ check('FTMS incline parser decodes the Inclination flag and skips Total Energy c
   if (!match) throw new Error('FTMS parser not found');
   const parse = vm.runInNewContext('(' + match[0] + ')');
   const view = bytes => new DataView(Uint8Array.from(bytes).buffer);
-  const inclinePacket = view([0x0f,0x00,0x20,0x03,0x1c,0x02,0x7b,0x00,0x00,0x2d,0x00,0x00,0x00]);
+  const inclinePacket = view([0x0e,0x00,0x20,0x03,0x1c,0x02,0x7b,0x00,0x00,0x2d,0x00,0x00,0x00]);
   const parsed = parse(inclinePacket);
   if (parsed.speedKmh !== 8 || parsed.inclinePct !== 4.5 || parsed.rampAngle !== 0) throw new Error('Incline packet decoded incorrectly');
   const negative = parse(view([0x09,0x00,0xf1,0xff,0xf6,0xff]));
