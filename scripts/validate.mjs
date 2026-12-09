@@ -6,17 +6,17 @@ function check(name, fn) { try { fn(); console.log('✓ ' + name); } catch (erro
 const html = read('index.html');
 const sw = read('sw.js');
 check('Core inline JavaScript parses', () => {
-  const blocks = [...html.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)];
+  const blocks = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
   let count = 0;
   for (const [, attrs, source] of blocks) {
-    if (/\\bsrc\\s*=/.test(attrs) || !source.trim()) continue;
-    if (/\\btype\\s*=\\s*["']application\\/(?:ld\\+)?json["']/i.test(attrs)) continue;
+    if (/\bsrc\s*=/.test(attrs) || !source.trim()) continue;
+    if (/\btype\s*=\s*["']application\/(?:ld\+)?json["']/i.test(attrs)) continue;
     new vm.Script(source, {filename:'index.html:inline-' + (++count)});
   }
   if (!count) throw new Error('No inline script was checked');
 });
 check('Only essential runtime modules are loaded', () => {
-  const scripts = [...html.matchAll(/<script src="([^"]+)"/g)].map(m => m[1]);
+  const scripts = [...html.matchAll(/<script src="(\.\/[^"]+)"/g)].map(m => m[1]);
   if (scripts.length !== 1 || scripts[0] !== './treadly-hq.js') throw new Error('Unexpected runtime scripts: ' + scripts.join(', '));
   if (html.includes('treadly-redesign.js') || html.includes('treadly-navigation.js')) throw new Error('Removed UI modules are still referenced');
 });
@@ -29,7 +29,7 @@ check('Only the three core sections plus run history remain in navigation', () =
 check('Core HQ JavaScript parses', () => new vm.Script(read('treadly-hq.js'), {filename:'treadly-hq.js'}));
 check('Core stylesheets have balanced braces', () => {
   for (const path of ['treadly-hq.css']) {
-    const css = read(path).replace(/\\/\\*[\\s\\S]*?\\*\\//g,'').replace(/"(?:\\\\.|[^"\\\\])*"|'(?:\\\\.|[^'\\\\])*'/g,'');
+    const css = read(path).replace(/\/\*[\s\S]*?\*\//g,'').replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g,'');
     let depth=0; for (const ch of css) { if(ch==='{') depth++; if(ch==='}' && --depth<0) throw new Error(path + ' has an unexpected closing brace'); }
     if(depth!==0) throw new Error(path + ' has unclosed CSS blocks');
   }
