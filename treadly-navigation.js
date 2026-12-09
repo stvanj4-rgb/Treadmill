@@ -37,7 +37,7 @@
       ['Kontrola historie','Neúplné záznamy a duplicity','lab:quality'],
       ['Kompletní záloha','Záloha a bezpečná obnova','lab:backup'],
       ['Mobilní prostředí','Přístupnost a nastavení PWA','lab:mobile'],
-      ['Treadly HQ','Mise, úrovně, odměny a úspěchy','hq']
+      ['Nastavení aplikace','Vzhled a chování aplikace','settings']
     ]}
   ];
   const aliases = {
@@ -63,18 +63,23 @@
     backup:['Kompletní záloha'],
     mobile:['Mobilní prostředí']
   };
+  const toolRoots = {
+    planner:'treadlyWeeklyPlannerRoot', interval:'treadlyIntervalTimerRoot', readiness:'treadlyReadinessRoot',
+    challenge:'treadlyChallengeStudioRoot', coach:'treadlyCoachLabRoot', season:'treadlySeasonRoot',
+    hr:'treadlyHrLabRoot', load:'treadlyLoadLabRoot', pace:'treadlyPaceZonesRoot',
+    benchmark:'treadlyBenchmarkLabRoot', segments:'treadlySegmentAnalyzerRoot', journal:'treadlyJournalRoot',
+    replay:'treadlyRunReplayRoot', ftms:'treadlyFtmsDiagnosticsRoot', stability:'treadlyStabilityMonitorRoot',
+    maintenance:'treadlyMaintenanceRoot', calibration:'treadlyCalibrationRoot',
+    elevation:'treadlyElevationRecoveryRoot', quality:'treadlyDataQualityRoot',
+    backup:'treadlyFullBackupRoot', mobile:'treadlyMobileSettingsRoot'
+  };
   function findTool(key) {
-    const terms = aliases[key] || [];
-    const nodes = Array.from(document.querySelectorAll('summary,h2,h3,h4,[data-tool-title]'));
-    const hit = nodes.find(el => {
-      const t = (el.innerText || el.textContent || '').toLocaleLowerCase('cs');
-      return terms.some(term => t.includes(term));
-    });
-    if (!hit) return false;
-    const details = hit.closest('details');
+    const id = toolRoots[key], root = id && $(id);
+    if (!root) return false;
+    const details = root.closest('details[data-lab-id]') || root.closest('details');
     if (details) details.open = true;
-    const target = details || hit.closest('section,article,.glass-panel') || hit;
-    target.scrollIntoView({behavior:'smooth',block:'center'});
+    const target = details || root;
+    target.scrollIntoView({behavior:'smooth',block:'start'});
     target.classList.add('tly-tool-focus');
     window.setTimeout(() => target.classList.remove('tly-tool-focus'), 1500);
     return true;
@@ -88,7 +93,7 @@
     }
     if (target.startsWith('lab:')) {
       const key = target.slice(4);
-      const parent = 'performance';
+      const parent = (key === 'planner' || key === 'interval' || key === 'readiness' || key === 'challenge' || key === 'coach') ? 'plan' : 'performance';
       if (typeof window.switchTab === 'function') window.switchTab(parent);
       window.setTimeout(() => {
         if (!findTool(key)) {
@@ -117,12 +122,19 @@
     search.addEventListener('input', render);
     document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
     render();
-    document.querySelectorAll('.violet-icon-nav-btn[data-tab="plan"],.desktop-nav-btn[data-tab="plan"]').forEach(btn => {
-            btn.setAttribute('aria-label','Nástroje');
-      btn.title = 'Nástroje';
-      btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 9h8M8 13h5M8 17h3"/><path d="M17 13v4m-2-2h4"/></svg>' + (btn.classList.contains('desktop-nav-btn') ? '<span>Nástroje</span>' : '');
-      btn.addEventListener('click', e => { e.preventDefault(); e.stopImmediatePropagation(); open(); }, true);
-    });
+    const brand = document.querySelector('.safe-header h1');
+    if (brand && !$('tlyToolsLauncher')) {
+      const launcher = document.createElement('button');
+      launcher.id = 'tlyToolsLauncher';
+      launcher.type = 'button';
+      launcher.className = 'tly-tools-launcher';
+      launcher.setAttribute('aria-label','Otevřít nástroje');
+      launcher.title = 'Nástroje';
+      launcher.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="1.5"/><circle cx="15" cy="12" r="1.5"/><circle cx="8" cy="18" r="1.5"/></svg><span>Nástroje</span>';
+      launcher.addEventListener('click', open);
+      const host = brand.parentElement;
+      if (host) host.appendChild(launcher);
+    }
   }
   function render() {
     const root = $('tlyHubGroups'), query = ($('tlyHubSearch')?.value || '').trim().toLocaleLowerCase('cs');
