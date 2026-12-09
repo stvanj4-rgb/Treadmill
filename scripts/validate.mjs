@@ -216,7 +216,7 @@ check('Treadly Interval Timer supports presets, custom phases and safe timer con
 
 check('Treadly Segment Analyzer detects work and recovery blocks from run records', () => {
   const analyzer = read('treadly-segment-analyzer.js');
-  for (const feature of ['function detect', 'function points', 'function progress', 'function onSubmit', 'text/csv']) {
+  for (const feature of ['function detect', 'function points', 'function render', 'function onSubmit', 'text/csv']) {
     if (!analyzer.includes(feature)) throw new Error('Missing segment analysis feature: ' + feature);
   }
   if (!html.includes('treadly-segment-analyzer.js')) throw new Error('Segment Analyzer script is not loaded');
