@@ -42,6 +42,19 @@ check('Treadly NEXT dynamically loads its mobile stylesheet', () => {
   if (!read('treadly-next.js').includes('treadly-next.css')) throw new Error('Treadly NEXT stylesheet loader is missing');
 });
 
+check('Treadly NEXT includes real history restore and CSV export', () => {
+  const next = read('treadly-next.js');
+  if (!next.includes('window.TreadlyData.importHistory') && !next.includes('TreadlyData.importHistory')) throw new Error('History restore API is not used');
+  if (!next.includes('exportCsv') || !next.includes('application/json')) throw new Error('Export functions are missing');
+  if (!next.includes('tlnWeeklyGoal') || !next.includes('tlnMonthlyGoal') || !next.includes('tlnRunsGoal')) throw new Error('Multi-goal controls are missing');
+  if (!next.includes('dataHealth') || !next.includes('function streak')) throw new Error('Diagnostics or streak metric is missing');
+});
+
+check('The idea catalogue is not part of the application repository', () => {
+  try { read('TREADLY-1000-UPGRADES.md'); throw new Error('Non-runtime catalogue still exists'); }
+  catch (error) { if (error.message === 'Non-runtime catalogue still exists') throw error; }
+});
+
 check('manifest.json is valid JSON', () => {
   const manifest = JSON.parse(read('manifest.json'));
   if (!manifest.name || !manifest.start_url || !manifest.icons?.length) throw new Error('Required PWA fields are missing');
