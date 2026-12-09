@@ -21,6 +21,7 @@ check('Only essential runtime modules are loaded', () => {
   if (html.includes('treadly-redesign.js') || html.includes('treadly-navigation.js')) throw new Error('Removed UI modules are still referenced');
 });
 check('Only the three core sections plus run history remain in navigation', () => {
+  if (!html.includes('id="treadlyHomeOverview"')) throw new Error('Home dashboard mount is missing');
   if (!html.includes("const TAB_ORDER = ['run', 'plan', 'hq', 'history'];")) throw new Error('Core tab order is incorrect');
   if (html.includes('data-tab="performance"')) throw new Error('Advanced tools navigation remains');
   for (const id of ['tab-run','tab-plan','tab-hq','tab-history']) if (!html.includes('id="' + id + '"')) throw new Error('Missing ' + id);
