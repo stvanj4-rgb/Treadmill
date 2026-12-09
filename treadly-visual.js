@@ -1,0 +1,35 @@
+/* Treadly visual layer: screenshot-inspired home dashboard, navigation and season pass view. */
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]);});}
+function history(){try{if(typeof workoutHistory!=='undefined'&&Array.isArray(workoutHistory))return workoutHistory;}catch(e){}try{return JSON.parse(localStorage.getItem('treadly_history_v15')||'[]');}catch(e){return[];}}
+function weeklyBars(list){var days=[];for(var i=6;i>=0;i--){var d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-i);var key=d.toDateString();var km=list.filter(function(w){return new Date(w.dateIso).toDateString()===key;}).reduce(function(s,w){return s+Number(w.distanceMeters||0)/1000;},0);days.push({label:['Ne','Po','Út','St','Čt','Pá','So'][d.getDay()],km:km});}var max=Math.max(.5,Math.max.apply(null,days.map(function(x){return x.km;})));return days.map(function(x){return'<i title="'+x.label+': '+x.km.toFixed(1)+' km" style="height:'+Math.max(5,Math.round(x.km/max*100))+'%"></i>';}).join('');}
+function renderIdle(){
+var section=$('idleLauncherSection');if(!section)return;var list=history().slice().sort(function(a,b){return new Date(b.dateIso)-new Date(a.dateIso);});var recent=list[0],last7=list.filter(function(w){return Date.now()-new Date(w.dateIso).getTime()<=7*86400000;});var km=last7.reduce(function(s,w){return s+Number(w.distanceMeters||0)/1000;},0);var target=20,pct=Math.min(100,km/target*100);
+var host=$('tlyIdleExtras');if(!host){host=document.createElement('div');host.id='tlyIdleExtras';section.appendChild(host);}
+host.innerHTML='<article class="tly-idle-card"><h3>🏃 POSLEDNÍ BĚH</h3>'+(recent?'<div class="tly-idle-last"><strong>'+((Number(recent.distanceMeters||0)/1000).toFixed(1))+' km</strong><span>'+esc(new Date(recent.dateIso).toLocaleDateString('cs-CZ',{day:'numeric',month:'short'}))+'</span><span>◷ '+Math.round(Number(recent.durationSec||0)/60)+' min</span><span>🔥 '+Math.round(Number(recent.calories||0))+' kcal</span></div>':'<div class="tly-idle-big">Zatím žádný běh</div><small>Tvůj první trénink začne právě tady.</small>')+'</article><article class="tly-idle-card"><h3>▥ TÝDENNÍ POKROK <b style="float:right;color:#e7d5ff">'+Math.round(pct)+'%</b></h3><div class="tly-idle-big">'+km.toFixed(1)+' <small>km / '+target+' km</small></div><div class="tly-week-bars">'+weeklyBars(last7)+'</div><small>Posledních 7 dní</small></article>';
+}
+function enhanceNav(){
+var nav=document.querySelector('.safe-bottom-nav>div');if(!nav)return;var order=['run','hq','plan','performance','history'],labels={run:'Domů',hq:'HQ',plan:'Plán',performance:'Statistiky',history:'Více'};order.forEach(function(tab){var b=nav.querySelector('[data-tab="'+tab+'"]');if(!b)return;nav.appendChild(b);var label=b.querySelector('.tly-nav-label');if(!label){label=document.createElement('span');label.className='tly-nav-label';b.appendChild(label);}label.textContent=labels[tab];b.setAttribute('aria-label',labels[tab]);b.title=labels[tab];});
+var brand=document.querySelector('.safe-header h1');if(brand&&!$('tlyCrownShortcut')){var btn=document.createElement('button');btn.id='tlyCrownShortcut';btn.type='button';btn.className='tly-crown-shortcut';btn.setAttribute('aria-label','Otevřít Treadly HQ');btn.textContent='♛';btn.addEventListener('click',function(){if(window.switchTab)window.switchTab('hq');});var host=brand.parentElement;if(host)host.appendChild(btn);}
+}
+function enhancePassButton(){
+var section=document.querySelector('#treadlyHqRoot .hq-game-pass');if(!section)return;var head=section.querySelector('.hq-game-section-head');if(head&&!head.querySelector('.hq-game-pass-open')){var btn=document.createElement('button');btn.type='button';btn.className='hq-game-pass-open';btn.textContent='Otevřít pas  ›';btn.addEventListener('click',showPass);head.appendChild(btn);}
+}
+function showPass(){
+var root=$('treadlyHqRoot'),pass=root&&root.querySelector('.hq-game-pass');if(!root||!pass)return;
+var rewards=Array.prototype.slice.call(pass.querySelectorAll('.hq-game-reward'));var kmText=(pass.querySelector('.hq-game-pill')||{}).textContent||'0 / 100 km';var km=parseFloat(kmText)||0;
+var steps=rewards.map(function(card,i){var claimed=card.classList.contains('is-claimed'),ready=card.classList.contains('is-ready'),name=(card.querySelector('strong')||{}).textContent||'Milník';var icon=(card.querySelector('.hq-game-reward-icon')||{}).textContent||'🏅';var detail=card.querySelector('button');var claim=detail?detail.outerHTML:'';var xp=(card.querySelector('span')||{}).textContent||'';return'<article class="tly-season-step '+(claimed?'is-claimed':ready?'is-ready':'is-locked')+'"><div class="tly-season-node">'+(claimed?'✓':ready?(i+1):'🔒')+'</div><div><strong>'+esc(name)+'</strong><small>'+(claimed?'✓ Odměna vyzvednuta':ready?'🎁 Další odměna čeká':'Odemkne se po dosažení milníku')+'</small>'+claim+'</div><div class="tly-season-reward">'+esc(icon)+'<b>'+esc(xp)+'</b></div></article>';}).join('');
+var screen=document.createElement('section');screen.className='tly-season-screen';screen.innerHTML='<div class="tly-season-top"><button type="button" aria-label="Zpět" data-close>‹</button><h2>Sezónní pas</h2></div><div class="tly-season-hero"><div class="tly-season-hero-content"><span class="tly-season-chip">♛ SEZÓNNÍ DOBRODRUŽSTVÍ</span><h3>Sezónní běžecký pas</h3><p>Běhej. Sbírej. Získávej odměny. Každý kilometr tě posune blíž k dalšímu milníku.</p></div></div><div class="tly-season-progress"><div><strong>Tvůj postup</strong><b>'+esc(kmText)+'</b></div><div class="tly-season-track"><i style="width:'+Math.min(100,km)+'%"></i></div></div><div class="tly-season-list">'+steps+'</div><div class="tly-season-bottom"><button type="button" data-close>Zpět do HQ</button></div>';
+screen.addEventListener('click',function(e){if(e.target.closest('[data-close]'))closePass();});
+root.classList.add('is-season-open');root.appendChild(screen);screen.scrollTop=0;
+}
+function closePass(){var root=$('treadlyHqRoot');if(!root)return;root.classList.remove('is-season-open');var screen=root.querySelector('.tly-season-screen');if(screen)screen.remove();}
+function refresh(){renderIdle();enhanceNav();enhancePassButton();}
+window.TreadlyVisual={showPass:showPass,closePass:closePass,refresh:refresh};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',refresh);else refresh();
+var root=$('treadlyHqRoot');if(root&&window.MutationObserver){new MutationObserver(function(){enhancePassButton();}).observe(root,{childList:true,subtree:true});}
+document.addEventListener('click',function(e){if(e.target.closest('[data-tab="run"]'))setTimeout(renderIdle,40);});
+window.addEventListener('resize',function(){renderIdle();});
+})();
