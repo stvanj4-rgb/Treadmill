@@ -6,43 +6,62 @@
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   let modal;
   const groups = [
-    { title:'Trénink', note:'Připrav si další běh', icon:'↗', items:[
-      ['Tréninkové plány','Vytváření a úprava tréninků','plan'],
-      ['Intervaly a časovač','Intervalové tréninky a jejich měření','lab:interval'],
+    { title:'Trénink', note:'Plány, příprava a tréninkové cíle', icon:'↗', items:[
+      ['Editor tréninkového plánu','Sestav si vlastní trénink','plan'],
       ['Týdenní plán','Rozvržení běhů a odpočinku','lab:planner'],
-      ['Tréninkové cíle','Cíle, výzvy a osobní rekordy','lab:challenge']
+      ['Intervalový časovač','Intervaly, rozklus a odpočinek','lab:interval'],
+      ['Denní připravenost','Jak se dnes cítíš před během','lab:readiness'],
+      ['Vlastní výzvy','Vytvářej a sleduj své cíle','lab:challenge'],
+      ['Tréninková laboratoř','Závodní cíle a generátor intervalů','lab:coach']
     ]},
-    { title:'Výsledky a historie', note:'Sleduj, jak se zlepšuješ', icon:'◈', items:[
-      ['Přehled výkonu','Souhrny, trendy a statistiky','performance'],
-      ['Historie běhů','Detaily, porovnání a export FIT / TCX','history'],
-      ['Přehrávání běhu','Prohlédni si průběh uloženého tréninku','lab:replay'],
-      ['Tréninkový deník','Poznámky a hodnocení běhů','lab:journal']
+    { title:'Výsledky a historie', note:'Výkony, trendy a uložené běhy', icon:'◈', items:[
+      ['Přehled výkonu','Souhrny a dlouhodobé statistiky','performance'],
+      ['Historie běhů','Detaily a export FIT / TCX','history'],
+      ['Roční přehled','Vývoj a srovnání sezón','lab:season'],
+      ['Tepová laboratoř','Tepové zóny a drift','lab:hr'],
+      ['Tréninková zátěž','RPE a vývoj zátěže','lab:load'],
+      ['Rychlostní zóny','Osobní rychlostní pásma','lab:pace'],
+      ['Výkonnostní testy','Časovky a osobní rekordy','lab:benchmark'],
+      ['Analýza intervalů','Rychlé a volné úseky běhu','lab:segments'],
+      ['Běžecký deník','Poznámky a týdenní reflexe','lab:journal'],
+      ['Přehrávání běhu','Prohlédni si uloženou telemetrii','lab:replay']
     ]},
-    { title:'Pás a zařízení', note:'Vše pro správný provoz', icon:'⌁', items:[
-      ['Diagnostika Bluetooth','Kontrola FTMS dat a připojení','lab:ftms'],
-      ['Servisní deník pásu','Údržba a servisní připomínky','lab:maintenance'],
-      ['Kalibrace vzdálenosti','Porovnání a korekce měření','lab:calibration'],
-      ['Stabilita pásu','Kontrola rozdílů mezi cílem a měřením','lab:stability']
+    { title:'Pás a zařízení', note:'Připojení, měření a údržba', icon:'⌁', items:[
+      ['Bluetooth diagnostika','FTMS data a stav připojení','lab:ftms'],
+      ['Stabilita pásu','Odchylky rychlosti a sklonu','lab:stability'],
+      ['Péče o běžecký pás','Servisní záznamy a připomínky','lab:maintenance'],
+      ['Kalibrace vzdálenosti','Porovnání a oprava odhadu','lab:calibration'],
+      ['Obnova převýšení','Zpětné dopočty a odhady','lab:elevation']
     ]},
-    { title:'Správa a další nástroje', note:'Nastavení a bezpečnost dat', icon:'✦', items:[
-      ['Záloha a obnovení','Bezpečná záloha běhů a nastavení','lab:backup'],
-      ['Kvalita historie','Kontrola úplnosti uložených dat','lab:quality'],
-      ['Nastavení aplikace','Vzhled, přístupnost a chování','settings'],
+    { title:'Správa a další', note:'Bezpečnost dat a nastavení aplikace', icon:'⚙', items:[
+      ['Kontrola historie','Neúplné záznamy a duplicity','lab:quality'],
+      ['Kompletní záloha','Záloha a bezpečná obnova','lab:backup'],
+      ['Mobilní prostředí','Přístupnost a nastavení PWA','lab:mobile'],
       ['Treadly HQ','Mise, úrovně, odměny a úspěchy','hq']
     ]}
   ];
   const aliases = {
-    interval:['intervalový časovač','interval timer','intervaly'],
-    planner:['týdenní plánovač','týdenní plán'],
-    challenge:['studio výzev','vlastní výzvy'],
-    replay:['přehrávání běhů','přehrávání telemetrie'],
-    journal:['běžecký deník','tréninkový deník'],
-    ftms:['diagnostika ftms','diagnostika pásu'],
-    maintenance:['servisní deník','údržba pásu'],
-    calibration:['kalibrace vzdálenosti','kalibrace'],
-    stability:['monitor stability','stabilita pásu'],
-    backup:['záloha a obnovení','zálohování'],
-    quality:['kvalita historie','kontrola kvality']
+    planner:['Týdenní plánovač','Týdenní tréninkový plán'],
+    interval:['Intervalový časovač'],
+    readiness:['Denní připravenost'],
+    challenge:['Vlastní běžecké výzvy','Vlastní výzvy'],
+    coach:['Tréninková laboratoř'],
+    season:['Roční přehled'],
+    hr:['Tepová laboratoř'],
+    load:['Tréninková zátěž'],
+    pace:['Rychlostní zóny'],
+    benchmark:['Výkonnostní testy'],
+    segments:['Analýza intervalů'],
+    journal:['Běžecký deník'],
+    replay:['Přehrávání běhu'],
+    ftms:['Bluetooth diagnostika'],
+    stability:['Stabilita pásu'],
+    maintenance:['Péče o běžecký pás','Péče o pás'],
+    calibration:['Kalibrace vzdálenosti'],
+    elevation:['Obnova převýšení'],
+    quality:['Kontrola historie běhů','Kontrola dat'],
+    backup:['Kompletní záloha'],
+    mobile:['Mobilní prostředí']
   };
   function findTool(key) {
     const terms = aliases[key] || [];
@@ -69,9 +88,7 @@
     }
     if (target.startsWith('lab:')) {
       const key = target.slice(4);
-      const parent = (key === 'interval' || key === 'planner' || key === 'challenge') ? 'plan'
-        : (key === 'replay' || key === 'journal' || key === 'quality' || key === 'backup') ? 'history'
-        : 'performance';
+      const parent = 'performance';
       if (typeof window.switchTab === 'function') window.switchTab(parent);
       window.setTimeout(() => {
         if (!findTool(key)) {
@@ -101,8 +118,7 @@
     document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
     render();
     document.querySelectorAll('.violet-icon-nav-btn[data-tab="plan"],.desktop-nav-btn[data-tab="plan"]').forEach(btn => {
-      btn.dataset.tab = 'tools';
-      btn.setAttribute('aria-label','Nástroje');
+            btn.setAttribute('aria-label','Nástroje');
       btn.title = 'Nástroje';
       btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 9h8M8 13h5M8 17h3"/><path d="M17 13v4m-2-2h4"/></svg>' + (btn.classList.contains('desktop-nav-btn') ? '<span>Nástroje</span>' : '');
       btn.addEventListener('click', e => { e.preventDefault(); e.stopImmediatePropagation(); open(); }, true);
