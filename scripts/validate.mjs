@@ -25,6 +25,14 @@ check('FTMS incline parser decodes Inclination, signed values and Total Energy c
   if (energyOnly.inclinePct !== null) throw new Error('Total Energy was mistaken for incline');
 });
 
+check('TCX export preserves incline in the Treadly extension', () => {
+  if (!html.includes('<treadly:Incline>') || !html.includes('xmlns:treadly=')) throw new Error('TCX incline extension is missing');
+});
+
+check('Physical incline samples are not replaced with the target value', () => {
+  if (!html.includes('runState.actualInclineAvailable && Number.isFinite(runState.actualIncline) ? runState.actualIncline : null')) throw new Error('Unknown physical incline would be fabricated from the target');
+});
+
 check('FIT export includes the standard Record.grade field', () => {
   if (!/b\.writeDefinition\(1,20,\[[^\]]*num:9,size:2,baseType:0x84/.test(html)) throw new Error('FIT grade field 9 is missing');
 });
