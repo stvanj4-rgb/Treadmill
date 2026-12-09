@@ -176,7 +176,7 @@ check('Treadly Maintenance Log tracks usage and configurable service reminders',
 
 check('Treadly Readiness records subjective daily check-ins and trends', () => {
   const readiness = read('treadly-readiness.js');
-  for (const feature of ['function score', 'function label', 'function render', 'function onSubmit', 'function entries', 'readiness_v1']) {
+  for (const feature of ['function score', 'function label', 'function render', 'function onSubmit', 'const entries=', 'readiness_v1']) {
     if (!readiness.includes(feature)) throw new Error('Missing readiness feature: ' + feature);
   }
   if (!html.includes('treadly-readiness.js')) throw new Error('Readiness module is not loaded');
