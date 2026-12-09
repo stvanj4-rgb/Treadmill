@@ -93,7 +93,7 @@
     }
     if (target.startsWith('lab:')) {
       const key = target.slice(4);
-      const parent = (key === 'planner' || key === 'interval' || key === 'readiness' || key === 'challenge' || key === 'coach') ? 'plan' : 'performance';
+      const parent = 'performance';
       if (typeof window.switchTab === 'function') window.switchTab(parent);
       window.setTimeout(() => {
         if (!findTool(key)) {
