@@ -15,7 +15,8 @@
   ['treadlyChallengeStudioRoot','Vlastní výzvy','Automaticky sledované cíle'],
   ['treadlyIntervalTimerRoot','Intervalový časovač','Intervaly, rozklus a odpočinek'],
   ['treadlySegmentAnalyzerRoot','Analýza intervalů','Automatické hledání rychlých úseků'],
-  ['treadlyDataQualityRoot','Kontrola dat','Neúplné záznamy a možné duplicity']
+  ['treadlyDataQualityRoot','Kontrola dat','Neúplné záznamy a možné duplicity'],
+  ['treadlyBenchmarkLabRoot','Výkonnostní testy','Časovky, cíle a odhady závodních časů']
  ];
  function init(){const tab=document.getElementById('tab-performance');if(!tab)return;const found=labs.map(x=>({id:x[0],name:x[1],desc:x[2],root:document.getElementById(x[0])})).filter(x=>x.root&&tab.contains(x.root));if(!found.length)return;
  const nav=document.createElement('nav');nav.className='tl-labs-nav';nav.setAttribute('aria-label','Rozšířené nástroje Treadly');const heading=document.createElement('div');heading.className='tl-labs-nav-heading';heading.innerHTML='<small>TREADLY LABS</small><b>Vyber si nástroj</b>';const chips=document.createElement('div');chips.className='tl-labs-nav-chips';nav.append(heading,chips);
