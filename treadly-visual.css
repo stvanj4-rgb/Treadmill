@@ -59,7 +59,7 @@ button:focus-visible{outline:2px solid #d5a5ff!important;outline-offset:3px}
 #activeRunSection .stat-tile>div:first-child{font-size:9px!important;color:#b8a8ca!important}
 #activeRunSection .stat-tile .text-2xl{font-size:20px!important}
 #activeRunSection .stat-tile .text-xs{font-size:10px!important}
-#activeRunSection>div:nth-of-type(3){display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}
+#activeRunSection>div:nth-of-type(4){display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}
 #activeRunSection #btnStartPause{grid-column:1/-1!important;min-height:56px!important;border-radius:999px!important;background:linear-gradient(100deg,#8516ed,#bd2cff)!important;font-size:15px!important;box-shadow:0 8px 24px rgba(153,35,247,.28)!important}
 #activeRunSection #btnNextStep,#activeRunSection #btnFinishSave{min-height:47px!important;border-radius:999px!important;background:rgba(43,31,66,.85)!important;border:1px solid rgba(194,154,255,.15)!important;color:#f5edff!important}
 #activeRunSection #btnFinishSave{background:rgba(55,24,51,.7)!important;color:#ffb7d9!important}
@@ -144,3 +144,6 @@ button:focus-visible{outline:2px solid #d5a5ff!important;outline-offset:3px}
 @media(max-width:370px){#activeRunSection .grid.grid-cols-2.sm\:grid-cols-3.lg\:grid-cols-6>.stat-tile:first-child{min-height:184px!important}#activeRunSection #liveSpeed{font-size:48px!important}.tly-season-step{grid-template-columns:36px minmax(0,1fr) 60px}.tly-season-step .tly-season-reward{width:58px}}
 @media(prefers-reduced-motion:no-preference){.hq-game-hero,.tly-idle-card,.tly-season-step{animation:tlyRise .38s ease both}@keyframes tlyRise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}}
 @media(prefers-reduced-motion:reduce){.hq-game-hero,.tly-idle-card,.tly-season-step{animation:none!important}}
+
+#tlyCrownShortcut{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;color:#ffc64e;font-size:23px;background:linear-gradient(145deg,rgba(255,199,70,.15),rgba(146,76,255,.1));border:1px solid rgba(255,204,88,.22);margin-left:3px}
+#activeRunSection .grid.grid-cols-2.sm\\:grid-cols-3.lg\\:grid-cols-6>.stat-tile:nth-child(3):after{content:"";position:absolute;right:9px;bottom:9px;width:42%;height:34px;opacity:.85;background-repeat:no-repeat;background-size:100% 100%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 42'%3E%3Cpath d='M0 35 Q18 28 29 30 T58 22 T88 26 T118 12 T146 18 T180 2' fill='none' stroke='%23d94dff' stroke-width='2'/%3E%3Cpath d='M0 35 Q18 28 29 30 T58 22 T88 26 T118 12 T146 18 T180 2 V42 H0Z' fill='%23c13cff' opacity='.12'/%3E%3C/svg%3E")}
