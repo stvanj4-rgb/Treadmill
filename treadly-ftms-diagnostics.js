@@ -1,0 +1,31 @@
+/* Treadly FTMS Diagnostics — verifies FTMS packet parsing and reports live telemetry state. */
+(function(){
+ 'use strict';
+ const $=id=>document.getElementById(id);
+ let root=null,lastTests=[];
+ const esc=v=>String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const fmt=n=>Number.isFinite(n)?n.toFixed(1).replace('.',','):'—';
+ function packet(flags,bytes){const a=new Uint8Array(2+bytes.length);a[0]=flags&255;a[1]=(flags>>8)&255;a.set(bytes,2);return new DataView(a.buffer);}
+ function u16(n){return[n&255,(n>>8)&255];}
+ function i16(n){return u16(n<0?65536+n:n);}
+ function runTests(){const parser=window.TreadlyData&&window.TreadlyData.parseFTMSTreadmillData;if(typeof parser!=='function'){lastTests=[{name:'Parser API',ok:false,detail:'Není dostupný'}];renderTests();return;}
+ const results=[],check=(name,fn)=>{try{const result=fn();results.push({name,ok:result.ok,detail:result.detail||''});}catch(e){results.push({name,ok:false,detail:e.message||'Chyba'});}};
+ check('Rychlost bez dalších polí',()=>{const r=parser(packet(0,u16(600)));return{ok:r&&r.speedKmh===6,detail:'6,00 km/h'};});
+ check('Kladný sklon a úhel rampy',()=>{const r=parser(packet(0x0008,[...u16(600),...i16(100),...i16(200)]));return{ok:r&&r.inclinePct===10&&r.rampAngle===20,detail:'Sklon 10 %, rampa 20°'};});
+ check('Záporný sklon',()=>{const r=parser(packet(0x0008,[...u16(600),...i16(-50),...i16(0)]));return{ok:r&&r.inclinePct===-5,detail:'Sklon −5 %'};});
+ check('Kombinace rychlosti, průměru, vzdálenosti, sklonu a tepu',()=>{const flags=0x0002|0x0004|0x0008|0x0400,bytes=[...u16(600),...u16(550),0xE8,0x03,0x00,...i16(75),...i16(0),150],r=parser(packet(flags,bytes));return{ok:r&&r.speedKmh===6&&r.inclinePct===7.5&&r.heartRate===150,detail:'7,5 % · 150 bpm'};});
+ check('Total Energy neznamená sklon',()=>{const r=parser(packet(0x0080,[...u16(600),...u16(1234)]));return{ok:r&&r.inclinePct===null,detail:'Pole energie zůstalo oddělené'};});
+ check('Sklon před polem Total Energy',()=>{const r=parser(packet(0x0088,[...u16(600),...i16(40),...i16(0),...u16(900)]));return{ok:r&&r.inclinePct===4,detail:'Sklon 4 %'};});
+ check('Příznak More Data vynechá rychlost',()=>{const r=parser(packet(0x0001,[]));return{ok:r&&r.speedKmh===null,detail:'Rychlost správně vynechána'};});
+ check('Zkrácený paket nevyrobí falešný sklon',()=>{const r=parser(packet(0x0008,u16(600)));return{ok:r&&r.speedKmh===6&&r.inclinePct===null,detail:'Neúplné pole zůstalo prázdné'};});
+ check('Paket kratší než příznaky je odmítnut',()=>{const r=parser(new DataView(new Uint8Array([0]).buffer));return{ok:r===null,detail:'Neplatný paket odmítnut'};});
+ lastTests=results;renderTests();}
+ function renderTests(){if(!root)return;const box=$('ftTests');if(!box)return;const passed=lastTests.filter(x=>x.ok).length;box.innerHTML='<div class="ft-test-summary"><b>'+passed+'/'+lastTests.length+' testů úspěšných</b><span>'+(passed===lastTests.length?'Parser prošel všemi testy':'Některé testy neprošly')+'</span></div>'+lastTests.map(x=>'<div class="ft-test '+(x.ok?'ok':'fail')+'"><b>'+(x.ok?'✓':'!')+'</b><span>'+esc(x.name)+'</span><small>'+esc(x.detail)+'</small></div>').join('');}
+ function updateStatus(){if(!root)return;const d=window.TreadlyData&&window.TreadlyData.getTelemetryDiagnostics?window.TreadlyData.getTelemetryDiagnostics():null;if(!d)return;const set=(id,v)=>{const e=$(id);if(e)e.textContent=v;};set('ftConnection',d.demo?'DEMO režim':d.connected?'Pás připojen':'Pás odpojen');set('ftSpeed',d.actualSpeed==null?'—':fmt(d.actualSpeed)+' km/h');set('ftTargetSpeed',d.targetSpeed==null?'—':fmt(d.targetSpeed)+' km/h');set('ftIncline',d.actualIncline==null?'Bez skutečné telemetrie':fmt(d.actualIncline)+' %');set('ftTargetIncline',d.targetIncline==null?'—':fmt(d.targetIncline)+' %');set('ftInclineAge',d.inclineAgeSec==null?'Zatím bez vzorku':'Před '+d.inclineAgeSec+' s');set('ftHeart',d.heartRate==null?'—':Math.round(d.heartRate)+' bpm');set('ftWorkout',d.workoutStatus||'—');}
+ function render(){if(!root)return;root.innerHTML='<header class="ft-hero"><div><small>TREADLY FTMS DIAGNOSTICS · WAVE 20</small><h2>Bluetooth a telemetrie</h2><p>Ověření parseru FTMS a kontrola toho, co pás skutečně posílá.</p></div><span>⌁</span></header>'+
+ '<section class="ft-card"><div class="ft-head"><div><small>ŽIVÁ TELEMETRIE</small><h3>Stav pásu</h3></div><span id="ftConnection" class="ft-chip">Načítám…</span></div><div class="ft-grid"><div><small>Skutečná rychlost</small><b id="ftSpeed">—</b><span>Nastaveno: <i id="ftTargetSpeed">—</i></span></div><div><small>Skutečný sklon</small><b id="ftIncline">—</b><span>Nastaveno: <i id="ftTargetIncline">—</i></span></div><div><small>Poslední vzorek sklonu</small><b id="ftInclineAge">—</b><span>Skutečný sklon, nikoli cíl</span></div><div><small>Tep</small><b id="ftHeart">—</b><span>Stav: <i id="ftWorkout">—</i></span></div></div></section>'+
+ '<section class="ft-card"><div class="ft-head"><div><small>AUTOMATICKÝ TEST</small><h3>FTMS parser</h3></div><button data-ft="test">Spustit testy znovu</button></div><div id="ftTests"></div></section><p class="ft-note">Testy používají simulované FTMS pakety a ověřují čtení rychlosti, kladného i záporného sklonu, ramp angle, tepu a polí Total Energy. Neprokazují fyzickou funkčnost konkrétního běžeckého pásu — tu je nutné ověřit při připojení.</p>';}
+ function onClick(e){const b=e.target.closest('[data-ft]');if(b&&b.dataset.ft==='test')runTests();}
+ function init(){const tab=$('tab-performance');if(!tab)return;root=document.createElement('section');root.id='treadlyFtmsDiagnosticsRoot';root.className='ft-root';tab.appendChild(root);root.addEventListener('click',onClick);render();runTests();updateStatus();setInterval(updateStatus,1000);}
+ const link=document.createElement('link');link.rel='stylesheet';link.href='./treadly-ftms-diagnostics.css';document.head.appendChild(link);window.TreadlyFtmsDiagnostics={runTests,refresh:updateStatus};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
