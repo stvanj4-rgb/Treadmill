@@ -14,7 +14,7 @@
 .tlx-metric-hidden{display:none!important}
 html[data-treadly-mode="simple"] #tab-run .recommendedWorkoutsStrip,html[data-treadly-mode="simple"] #tab-run #recommendedWorkoutsStrip,html[data-treadly-mode="simple"] #tab-run #ftmsRangeInfo{opacity:.55}
 html[data-treadly-mode="simple"] #activeRunSection .tlx-run-assist{grid-template-columns:1fr}
-html[data-treadly-mode="simple"] #activeRunSection .tlx-assist-box:not(:last-child){display:none}
+html[data-treadly-mode="simple"] #activeRunSection .tlx-assist-box:not(:first-child){display:none}
 html[data-treadly-mode="challenge"] #activeRunSection .tlx-run-assist{grid-template-columns:1fr 1fr}
 html[data-treadly-mode="challenge"] #activeRunSection #tlxGhost{display:none}
 html[data-treadly-mode="interval"] #activeRunSection .tlx-run-assist{grid-template-columns:1fr}
