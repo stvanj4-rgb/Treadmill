@@ -1340,6 +1340,9 @@
       targetIncline: 0,
       actualSpeed: 0,
       actualIncline: 0,
+      actualInclineAvailable: false,
+      actualRampAngle: null,
+      actualInclineUpdatedAt: null,
       currentHR: null,
       distanceMeters: 0,
       elevationGainMeters: 0,
@@ -1405,6 +1408,8 @@
           targetIncline: runState.targetIncline,
           actualSpeed: runState.actualSpeed,
           actualIncline: runState.actualIncline,
+          actualInclineAvailable: runState.actualInclineAvailable,
+          actualRampAngle: runState.actualRampAngle,
           currentHR: runState.currentHR,
           distanceMeters: runState.distanceMeters,
           elevationGainMeters: runState.elevationGainMeters,
@@ -1479,6 +1484,9 @@
         targetIncline: b.targetIncline ?? b.expandedSteps[0].incline,
         actualSpeed: b.actualSpeed ?? b.targetSpeed ?? 0,
         actualIncline: b.actualIncline ?? b.targetIncline ?? 0,
+        actualInclineAvailable: !isTreadmillConnected || isDemoMode,
+        actualRampAngle: null,
+        actualInclineUpdatedAt: null,
         currentHR: b.currentHR || null,
         distanceMeters: b.distanceMeters || 0,
         elevationGainMeters: b.elevationGainMeters || 0,
@@ -1569,6 +1577,7 @@
       renderPerformanceScoreboard();
       renderWeeklyOverview();
       if (window.TreadlyHQ) window.TreadlyHQ.sync();
+      window.dispatchEvent(new CustomEvent('treadly:history-updated'));
     }
 
     function clampSpeed(v) {
@@ -3350,6 +3359,9 @@
         return;
       }
       try {
+        runState.actualInclineAvailable = false;
+        runState.actualRampAngle = null;
+        runState.actualInclineUpdatedAt = null;
         updateTreadmillBadge('Hledám pás...', 'bg-amber-400 animate-pulse');
         treadmillDevice = await navigator.bluetooth.requestDevice({ filters: [{ services: [0x1826] }], optionalServices: [0x1826] });
         treadmillDevice.addEventListener('gattserverdisconnected', () => {
@@ -3376,21 +3388,53 @@
       }
     }
 
-    function handleTreadmillData(event) {
-      const value = event.target.value;
-      if (value.byteLength < 4) return;
+    function parseFTMSTreadmillData(value) {
+      if (!value || value.byteLength < 2) return null;
       const flags = value.getUint16(0, true);
       let offset = 2;
-      if ((flags & 0x01) === 0 && value.byteLength >= offset + 2) {
-        runState.actualSpeed = value.getUint16(offset, true) / 100;
-        offset += 2;
+      const result = { flags, speedKmh: null, inclinePct: null, rampAngle: null, heartRate: null };
+      const canRead = size => offset + size <= value.byteLength;
+      const skip = size => { if (!canRead(size)) return false; offset += size; return true; };
+      if ((flags & 0x0001) === 0) {
+        if (!canRead(2)) return result;
+        result.speedKmh = value.getUint16(offset, true) / 100; offset += 2;
       }
-      if ((flags & 0x02) !== 0 && value.byteLength >= offset + 2) offset += 2;
-      if ((flags & 0x04) !== 0 && value.byteLength >= offset + 3) offset += 3;
-      if ((flags & 0x08) !== 0 && value.byteLength >= offset + 4) offset += 4;
-      else if ((flags & 0x80) !== 0 && value.byteLength >= offset + 4) {
-        runState.actualIncline = value.getInt16(offset, true) / 10;
+      if (flags & 0x0002) if (!skip(2)) return result;
+      if (flags & 0x0004) if (!skip(3)) return result;
+      if (flags & 0x0008) {
+        if (!canRead(4)) return result;
+        result.inclinePct = value.getInt16(offset, true) / 10;
+        result.rampAngle = value.getInt16(offset + 2, true) / 10;
+        offset += 4;
       }
+      if (flags & 0x0010) if (!skip(4)) return result;
+      if (flags & 0x0020) if (!skip(1)) return result;
+      if (flags & 0x0040) if (!skip(1)) return result;
+      if (flags & 0x0080) if (!skip(2)) return result;
+      if (flags & 0x0100) if (!skip(2)) return result;
+      if (flags & 0x0200) if (!skip(1)) return result;
+      if (flags & 0x0400) {
+        if (!canRead(1)) return result;
+        result.heartRate = value.getUint8(offset); offset += 1;
+      }
+      if (flags & 0x0800) if (!skip(1)) return result;
+      if (flags & 0x1000) if (!skip(2)) return result;
+      if (flags & 0x2000) if (!skip(2)) return result;
+      if (flags & 0x4000) if (!skip(4)) return result;
+      return result;
+    }
+
+    function handleTreadmillData(event) {
+      const parsed = parseFTMSTreadmillData(event.target.value);
+      if (!parsed) return;
+      if (Number.isFinite(parsed.speedKmh)) runState.actualSpeed = parsed.speedKmh;
+      if (Number.isFinite(parsed.inclinePct)) {
+        runState.actualIncline = parsed.inclinePct;
+        runState.actualInclineAvailable = true;
+        runState.actualRampAngle = parsed.rampAngle;
+        runState.actualInclineUpdatedAt = Date.now();
+      }
+      if (Number.isFinite(parsed.heartRate) && parsed.heartRate > 30 && parsed.heartRate < 240) runState.currentHR = parsed.heartRate;
       updateTelemetryDisplay();
     }
 
@@ -3524,6 +3568,9 @@
         targetIncline: expanded[0].incline,
         actualSpeed: expanded[0].speed,
         actualIncline: expanded[0].incline,
+        actualInclineAvailable: !isTreadmillConnected || isDemoMode || (!!runState.actualInclineAvailable && Number.isFinite(runState.actualInclineUpdatedAt) && Date.now() - runState.actualInclineUpdatedAt < 5000),
+        actualRampAngle: runState.actualRampAngle ?? null,
+        actualInclineUpdatedAt: runState.actualInclineUpdatedAt ?? null,
         currentHR: runState.currentHR,
         distanceMeters: 0,
         elevationGainMeters: 0,
@@ -3723,10 +3770,13 @@
       runState.totalElapsedSec++;
       runState.lastTickWallMs = Date.now();
 
-      const effSpeed = (isTreadmillConnected && !isDemoMode && runState.actualSpeed > 0) ? runState.actualSpeed : runState.targetSpeed;
-      const effIncline = (isTreadmillConnected && !isDemoMode && typeof runState.actualIncline === 'number') ? runState.actualIncline : runState.targetIncline;
+      const physicalTreadmill = isTreadmillConnected && !isDemoMode;
+      const effSpeed = (physicalTreadmill && runState.actualSpeed > 0) ? runState.actualSpeed : runState.targetSpeed;
+      const effIncline = physicalTreadmill
+        ? (runState.actualInclineAvailable && Number.isFinite(runState.actualIncline) ? runState.actualIncline : null)
+        : runState.targetIncline;
       runState.actualSpeed = effSpeed;
-      runState.actualIncline = effIncline;
+      if (Number.isFinite(effIncline)) runState.actualIncline = effIncline;
 
       if (isDemoMode) {
         const targetDemoHR = Math.min(userProfile.hrMax, Math.round(96 + effSpeed * 5.2 + effIncline * 2.4));
@@ -3736,13 +3786,13 @@
 
       const deltaDist = (effSpeed * 1000) / 3600;
       runState.distanceMeters += deltaDist;
-      runState.elevationGainMeters += deltaDist * (effIncline / 100);
+      if (Number.isFinite(effIncline)) runState.elevationGainMeters += deltaDist * (effIncline / 100);
 
       const nowTs = new Date();
       runState.records.push({
         timestamp: nowTs,
         speedKmh: effSpeed,
-        inclinePct: effIncline,
+        inclinePct: Number.isFinite(effIncline) ? effIncline : null,
         distanceMeters: runState.distanceMeters,
         elevationMeters: runState.elevationGainMeters,
         heartRate: runState.currentHR
@@ -3783,7 +3833,8 @@
       if (liveSpeedEl) liveSpeedEl.textContent = runState.actualSpeed.toFixed(1);
 
       const liveInclineEl = document.getElementById('liveIncline');
-      if (liveInclineEl) liveInclineEl.textContent = runState.actualIncline.toFixed(1);
+      const inclineKnown = !isTreadmillConnected || isDemoMode || !!runState.actualInclineAvailable;
+      if (liveInclineEl) liveInclineEl.textContent = inclineKnown && Number.isFinite(runState.actualIncline) ? runState.actualIncline.toFixed(1) : '—';
 
       const spdDiff = runState.actualSpeed - runState.targetSpeed;
       const targetSpeedEl = document.getElementById('targetSpeedLabel');
@@ -3796,13 +3847,13 @@
         speedDeltaEl.className = `${Math.abs(spdDiff) < 0.05 ? 'text-emerald-300' : 'text-amber-300'} font-semibold`;
       }
 
-      const incDiff = runState.actualIncline - runState.targetIncline;
+      const incDiff = inclineKnown && Number.isFinite(runState.actualIncline) ? runState.actualIncline - runState.targetIncline : null;
       const targetInclineEl = document.getElementById('targetInclineLabel');
       const inclineDeltaEl = document.getElementById('inclineTargetDelta');
       if (targetInclineEl) targetInclineEl.textContent = runState.targetIncline.toFixed(1);
       if (inclineDeltaEl) {
-        inclineDeltaEl.textContent = Math.abs(incDiff) < 0.05 ? 'shoda' : `${incDiff > 0 ? '+' : ''}${incDiff.toFixed(1)} %`;
-        inclineDeltaEl.className = `${Math.abs(incDiff) < 0.05 ? 'text-emerald-300' : 'text-amber-300'} font-semibold`;
+        inclineDeltaEl.textContent = incDiff === null ? 'čekám na data pásu' : (Math.abs(incDiff) < 0.05 ? 'shoda' : `${incDiff > 0 ? '+' : ''}${incDiff.toFixed(1)} %`);
+        inclineDeltaEl.className = `${incDiff !== null && Math.abs(incDiff) < 0.05 ? 'text-emerald-300' : 'text-amber-300'} font-semibold`;
       }
 
       const liveElapsedEl = document.getElementById('liveElapsed');
@@ -3892,7 +3943,7 @@
         records: runState.records.map(r => ({
           t: r.timestamp.toISOString(),
           s: Number(r.speedKmh.toFixed(2)),
-          i: Number(r.inclinePct.toFixed(1)),
+          i: Number.isFinite(r.inclinePct) ? Number(r.inclinePct.toFixed(1)) : null,
           d: Number(r.distanceMeters.toFixed(2)),
           e: Number(r.elevationMeters.toFixed(2)),
           hr: r.heartRate || null
@@ -4558,7 +4609,7 @@
 
     function getNormalizedRunPoints(w) {
       const startMs=new Date(w.dateIso).getTime(),totalSec=Math.max(1,Number(w.durationSec||1)),endMs=startMs+totalSec*1000,totalDistM=Math.max(0,Number(w.distanceMeters||0));
-      let points=(Array.isArray(w.records)?w.records:[]).map((r,i)=>({t:r.t?new Date(r.t).getTime():startMs+(i+1)*1000,s:Math.max(0,Number(r.s||0)),hr:Number(r.hr||0),d:Math.max(0,Number(r.d||0))})).filter(p=>Number.isFinite(p.t)).sort((x,y)=>x.t-y.t);
+      let points=(Array.isArray(w.records)?w.records:[]).map((r,i)=>({t:r.t?new Date(r.t).getTime():startMs+(i+1)*1000,s:Math.max(0,Number(r.s||0)),hr:Number(r.hr||0),d:Math.max(0,Number(r.d||0)),i:r.i!==null&&r.i!==undefined&&Number.isFinite(Number(r.i))?Number(r.i):null})).filter(p=>Number.isFinite(p.t)).sort((x,y)=>x.t-y.t);
       if(!points.length){const speed=totalDistM/totalSec*3.6;points=[{t:startMs,s:speed,hr:Number(w.avgHR||0),d:0},{t:endMs,s:speed,hr:Number(w.avgHR||0),d:totalDistM}];}
       const sourceEnd=points[points.length-1].d;let prev=0;
       points=points.map((p,i)=>{const ratio=sourceEnd>0?totalDistM/sourceEnd:(p.t-startMs)/Math.max(1,endMs-startMs),d=i===points.length-1?totalDistM:Math.max(prev,Math.min(totalDistM,p.d*ratio));prev=d;return{...p,t:Math.max(startMs,Math.min(endMs,p.t)),d};});
@@ -4572,8 +4623,8 @@
       const data=getNormalizedRunPoints(w),points=data.points,totalSec=data.totalSec,totalDistM=data.totalDistM,startTs=toFitTimestamp(new Date(data.startMs)),endTs=toFitTimestamp(new Date(data.endMs)),totalDistCm=Math.max(0,Math.min(0xffffffff,Math.round(totalDistM*100))),avgSpeedMs=totalDistM/totalSec,maxSpeedMs=points.reduce((m,p)=>Math.max(m,p.s/3.6),avgSpeedMs),hrs=points.map(p=>p.hr).filter(h=>h>0&&h<255),avgHr=hrs.length?Math.round(hrs.reduce((s,h)=>s+h,0)/hrs.length):0xff,maxHr=hrs.length?Math.max(...hrs):0xff,b=new FitBuilder();
       b.writeDefinition(0,0,[{num:0,size:1,baseType:0x00},{num:1,size:2,baseType:0x84},{num:2,size:2,baseType:0x84},{num:3,size:4,baseType:0x86},{num:4,size:4,baseType:0x86}]);
       b.writeRecordHeader(0);b.pushByte(4);b.pushUint16(1);b.pushUint16(1);b.pushUint32(1);b.pushUint32(startTs);
-      b.writeDefinition(1,20,[{num:253,size:4,baseType:0x86},{num:5,size:4,baseType:0x86},{num:6,size:2,baseType:0x84},{num:3,size:1,baseType:0x02}]);
-      points.forEach(p=>{const ts=Math.max(startTs,Math.min(endTs,toFitTimestamp(new Date(p.t)))),dist=Math.max(0,Math.min(0xffffffff,Math.round(p.d*100))),speed=Math.max(0,Math.min(0xffff,Math.round(p.s/3.6*1000))),hr=p.hr>0&&p.hr<255?Math.round(p.hr):0xff;b.writeRecordHeader(1);b.pushUint32(ts);b.pushUint32(dist);b.pushUint16(speed);b.pushByte(hr);});
+      b.writeDefinition(1,20,[{num:253,size:4,baseType:0x86},{num:5,size:4,baseType:0x86},{num:6,size:2,baseType:0x84},{num:9,size:2,baseType:0x84},{num:3,size:1,baseType:0x02}]);
+      points.forEach(p=>{const ts=Math.max(startTs,Math.min(endTs,toFitTimestamp(new Date(p.t)))),dist=Math.max(0,Math.min(0xffffffff,Math.round(p.d*100))),speed=Math.max(0,Math.min(0xffff,Math.round(p.s/3.6*1000))),grade=Number.isFinite(p.i)&&p.i>=0?Math.max(0,Math.min(0xfffe,Math.round(p.i*100))):0xffff,hr=p.hr>0&&p.hr<255?Math.round(p.hr):0xff;b.writeRecordHeader(1);b.pushUint32(ts);b.pushUint32(dist);b.pushUint16(speed);b.pushUint16(grade);b.pushByte(hr);});
       const laps=Array.isArray(w.laps)&&w.laps.length?w.laps:[{startTimeIso:new Date(data.startMs).toISOString(),durationSec:totalSec,distanceMeters:totalDistM,avgHR:w.avgHR||null,maxHR:w.maxHR||null}],rawCm=laps.map(lp=>Math.max(0,Math.round(Number(lp.distanceMeters||0)*100))),rawSum=rawCm.reduce((s,v)=>s+v,0),lapCm=rawCm.map((v,i)=>i===rawCm.length-1?0:(rawSum?Math.round(v*totalDistCm/rawSum):Math.round(totalDistCm/laps.length)));
       if(lapCm.length)lapCm[lapCm.length-1]=Math.max(0,totalDistCm-lapCm.slice(0,-1).reduce((s,v)=>s+v,0));
       b.writeDefinition(2,19,[{num:253,size:4,baseType:0x86},{num:0,size:1,baseType:0x00},{num:1,size:1,baseType:0x00},{num:2,size:4,baseType:0x86},{num:7,size:4,baseType:0x86},{num:8,size:4,baseType:0x86},{num:9,size:4,baseType:0x86},{num:13,size:2,baseType:0x84},{num:14,size:2,baseType:0x84},{num:15,size:1,baseType:0x02},{num:16,size:1,baseType:0x02},{num:24,size:1,baseType:0x00},{num:25,size:1,baseType:0x00}]);
@@ -4588,8 +4639,8 @@
 
     function buildTcxFromRunRecord(w) {
       const data=getNormalizedRunPoints(w),startIso=new Date(data.startMs).toISOString();
-      const trackpointsXml=data.points.map(p=>{const hr=p.hr>0&&p.hr<255?'\n            <HeartRateBpm><Value>'+Math.round(p.hr)+'</Value></HeartRateBpm>':'';return'          <Trackpoint>\n            <Time>'+new Date(p.t).toISOString()+'</Time>\n            <DistanceMeters>'+p.d.toFixed(2)+'</DistanceMeters>'+hr+'\n            <Extensions><TPX xmlns="http://www.garmin.com/xmlschemas/ActivityExtension/v2"><Speed>'+(p.s/3.6).toFixed(3)+'</Speed></TPX></Extensions>\n          </Trackpoint>';}).join('\n');
-      return '<?xml version="1.0" encoding="UTF-8"?>\n<TrainingCenterDatabase xmlns="http://www.garmin.com/xmlschemas/TrainingCenterDatabase/v2">\n  <Activities><Activity Sport="Running"><Id>'+startIso+'</Id><Lap StartTime="'+startIso+'">\n    <TotalTimeSeconds>'+data.totalSec+'</TotalTimeSeconds><DistanceMeters>'+data.totalDistM.toFixed(2)+'</DistanceMeters><Calories>0</Calories><Intensity>Active</Intensity><TriggerMethod>Manual</TriggerMethod><Track>\n'+trackpointsXml+'\n    </Track></Lap></Activity></Activities>\n</TrainingCenterDatabase>';
+      const trackpointsXml=data.points.map(p=>{const hr=p.hr>0&&p.hr<255?'\n            <HeartRateBpm><Value>'+Math.round(p.hr)+'</Value></HeartRateBpm>':'';const incline=Number.isFinite(p.i)?'<treadly:Incline>'+p.i.toFixed(1)+'</treadly:Incline>':'';return'          <Trackpoint>\n            <Time>'+new Date(p.t).toISOString()+'</Time>\n            <DistanceMeters>'+p.d.toFixed(2)+'</DistanceMeters>'+hr+'\n            <Extensions><TPX xmlns="http://www.garmin.com/xmlschemas/ActivityExtension/v2"><Speed>'+(p.s/3.6).toFixed(3)+'</Speed></TPX>'+incline+'</Extensions>\n          </Trackpoint>';}).join('\n');
+      return '<?xml version="1.0" encoding="UTF-8"?>\n<TrainingCenterDatabase xmlns="http://www.garmin.com/xmlschemas/TrainingCenterDatabase/v2" xmlns:treadly="https://treadly.app/xmlschemas/Incline/v1">\n  <Activities><Activity Sport="Running"><Id>'+startIso+'</Id><Lap StartTime="'+startIso+'">\n    <TotalTimeSeconds>'+data.totalSec+'</TotalTimeSeconds><DistanceMeters>'+data.totalDistM.toFixed(2)+'</DistanceMeters><Calories>0</Calories><Intensity>Active</Intensity><TriggerMethod>Manual</TriggerMethod><Track>\n'+trackpointsXml+'\n    </Track></Lap></Activity></Activities>\n</TrainingCenterDatabase>';
     }
 
     function triggerDownload(blob, filename) {
@@ -4681,5 +4732,6 @@
   <script src="./treadly-hq.js"></script>
   <script src="./treadly-experience.js"></script>
   <script src="./treadly-redesign.js"></script>
+  <script src="./treadly-next.js"></script>
 </body>
 </html>
