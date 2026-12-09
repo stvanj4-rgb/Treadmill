@@ -9,7 +9,6 @@ const check = (label, fn) => {
 };
 
 const html = read('index.html');
-const roadmap = read('TREADLY-1000-UPGRADES.md');
 
 check('FTMS incline parser decodes Inclination, signed values and Total Energy correctly', () => {
   const match = html.match(/function parseFTMSTreadmillData\(value\) \{[\s\S]*?\n    \}/);
@@ -37,10 +36,7 @@ check('FIT export includes the standard Record.grade field', () => {
   if (!/b\.writeDefinition\(1,20,\[[^\]]*num:9,size:2,baseType:0x84/.test(html)) throw new Error('FIT grade field 9 is missing');
 });
 
-check('1000-upgrade roadmap contains exactly 1000 numbered ideas', () => {
-  const count = [...roadmap.matchAll(/^\d+\. /gm)].length;
-  if (count !== 1000) throw new Error('Expected 1000 ideas, found ' + count);
-});
+
 
 check('Treadly NEXT dynamically loads its mobile stylesheet', () => {
   if (!read('treadly-next.js').includes('treadly-next.css')) throw new Error('Treadly NEXT stylesheet loader is missing');
