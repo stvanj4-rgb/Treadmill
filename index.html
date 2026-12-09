@@ -3691,6 +3691,7 @@
       const totBarEl = document.getElementById('totalProgressBar');
       if (totPctEl) totPctEl.textContent = `${totPct} %`;
       if (totBarEl) totBarEl.style.width = `${totPct}%`;
+      if (window.TreadlyHome) window.TreadlyHome.renderLive();
     }
 
     function updateRunButtonsUI() {
