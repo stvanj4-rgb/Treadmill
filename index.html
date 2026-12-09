@@ -519,7 +519,7 @@
               <span class="text-xs text-violet-200/50">km/h</span>
             </div>
             <div id="speedTargetDiffLine" class="text-[11px] text-violet-200/65 mt-0.5 tabular-nums">
-              Cíl: <span id="targetSpeedLabel" class="text-white font-semibold">0.0</span> km/h • <span id="livePace" class="text-fuchsia-200 font-semibold">--:--</span> /km
+              Cíl: <span id="targetSpeedLabel" class="text-white font-semibold">0.0</span> km/h (<span id="speedTargetDelta" class="text-emerald-300 font-semibold">shoda</span>) • <span id="livePace" class="text-fuchsia-200 font-semibold">--:--</span> /km
             </div>
           </div>
 
@@ -530,7 +530,7 @@
               <span class="text-xs text-violet-200/50">%</span>
             </div>
             <div id="inclineTargetDiffLine" class="text-[11px] text-violet-200/65 mt-0.5 tabular-nums">
-              Cíl: <span id="targetInclineLabel" class="text-white font-semibold">0.0</span> %
+              Cíl: <span id="targetInclineLabel" class="text-white font-semibold">0.0</span> % (<span id="inclineTargetDelta" class="text-emerald-300 font-semibold">shoda</span>)
             </div>
           </div>
 
@@ -3786,17 +3786,23 @@
       if (liveInclineEl) liveInclineEl.textContent = runState.actualIncline.toFixed(1);
 
       const spdDiff = runState.actualSpeed - runState.targetSpeed;
-      const spdDiffEl = document.getElementById('speedTargetDiffLine');
-      if (spdDiffEl) {
-        const deltaStr = Math.abs(spdDiff) < 0.05 ? 'shoda' : `${spdDiff > 0 ? '+' : ''}${spdDiff.toFixed(1)} km/h`;
-        spdDiffEl.innerHTML = `Cíl: <span id="targetSpeedLabel" class="text-white font-semibold">${runState.targetSpeed.toFixed(1)}</span> km/h (<span class="${Math.abs(spdDiff) < 0.05 ? 'text-emerald-300' : 'text-amber-300'} font-semibold">${deltaStr}</span>) • <span id="livePace" class="text-fuchsia-200 font-semibold">${formatPace(runState.actualSpeed)}</span> /km`;
+      const targetSpeedEl = document.getElementById('targetSpeedLabel');
+      const livePaceEl = document.getElementById('livePace');
+      const speedDeltaEl = document.getElementById('speedTargetDelta');
+      if (targetSpeedEl) targetSpeedEl.textContent = runState.targetSpeed.toFixed(1);
+      if (livePaceEl) livePaceEl.textContent = formatPace(runState.actualSpeed);
+      if (speedDeltaEl) {
+        speedDeltaEl.textContent = Math.abs(spdDiff) < 0.05 ? 'shoda' : `${spdDiff > 0 ? '+' : ''}${spdDiff.toFixed(1)} km/h`;
+        speedDeltaEl.className = `${Math.abs(spdDiff) < 0.05 ? 'text-emerald-300' : 'text-amber-300'} font-semibold`;
       }
 
       const incDiff = runState.actualIncline - runState.targetIncline;
-      const incDiffEl = document.getElementById('inclineTargetDiffLine');
-      if (incDiffEl) {
-        const incStr = Math.abs(incDiff) < 0.05 ? 'shoda' : `${incDiff > 0 ? '+' : ''}${incDiff.toFixed(1)} %`;
-        incDiffEl.innerHTML = `Cíl: <span id="targetInclineLabel" class="text-white font-semibold">${runState.targetIncline.toFixed(1)}</span> % (<span class="${Math.abs(incDiff) < 0.05 ? 'text-emerald-300' : 'text-amber-300'} font-semibold">${incStr}</span>)`;
+      const targetInclineEl = document.getElementById('targetInclineLabel');
+      const inclineDeltaEl = document.getElementById('inclineTargetDelta');
+      if (targetInclineEl) targetInclineEl.textContent = runState.targetIncline.toFixed(1);
+      if (inclineDeltaEl) {
+        inclineDeltaEl.textContent = Math.abs(incDiff) < 0.05 ? 'shoda' : `${incDiff > 0 ? '+' : ''}${incDiff.toFixed(1)} %`;
+        inclineDeltaEl.className = `${Math.abs(incDiff) < 0.05 ? 'text-emerald-300' : 'text-amber-300'} font-semibold`;
       }
 
       const liveElapsedEl = document.getElementById('liveElapsed');
