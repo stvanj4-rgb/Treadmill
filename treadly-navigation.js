@@ -44,40 +44,41 @@
     backup:['záloha a obnovení','zálohování'],
     quality:['kvalita historie','kontrola kvality']
   };
-  function openLab(key) {
+  function findTool(key) {
     const terms = aliases[key] || [];
-    const candidates = Array.from(document.querySelectorAll('button,summary,[role="button"],a'));
-    const hit = candidates.find(el => {
+    const nodes = Array.from(document.querySelectorAll('summary,h2,h3,h4,[data-tool-title]'));
+    const hit = nodes.find(el => {
       const t = (el.innerText || el.textContent || '').toLocaleLowerCase('cs');
       return terms.some(term => t.includes(term));
     });
-    if (hit) {
-      const details = hit.closest('details');
-      if (details) details.open = true;
-      hit.click();
-      setTimeout(() => hit.scrollIntoView({behavior:'smooth',block:'center'}), 120);
-      return true;
-    }
-    const lab = document.querySelector('#treadlyLabsRoot,#labsRoot,[data-treadly-labs]');
-    if (lab) lab.scrollIntoView({behavior:'smooth',block:'start'});
-    return false;
+    if (!hit) return false;
+    const details = hit.closest('details');
+    if (details) details.open = true;
+    const target = details || hit.closest('section,article,.glass-panel') || hit;
+    target.scrollIntoView({behavior:'smooth',block:'center'});
+    target.classList.add('tly-tool-focus');
+    window.setTimeout(() => target.classList.remove('tly-tool-focus'), 1500);
+    return true;
   }
   function navigate(target) {
     close();
     if (target === 'settings') {
       const b = $('tlrSettingsButton');
       if (b) b.click();
-      else if (window.TreadlyNavigation && window.TreadlyNavigation.openSettings) window.TreadlyNavigation.openSettings();
       return;
     }
     if (target.startsWith('lab:')) {
       const key = target.slice(4);
-      const ok = openLab(key);
-      if (!ok) {
-        if (key === 'interval' || key === 'planner' || key === 'challenge') window.switchTab && window.switchTab('plan');
-        else if (key === 'replay' || key === 'journal' || key === 'quality' || key === 'backup') window.switchTab && window.switchTab('history');
-        else window.switchTab && window.switchTab('performance');
-      }
+      const parent = (key === 'interval' || key === 'planner' || key === 'challenge') ? 'plan'
+        : (key === 'replay' || key === 'journal' || key === 'quality' || key === 'backup') ? 'history'
+        : 'performance';
+      if (typeof window.switchTab === 'function') window.switchTab(parent);
+      window.setTimeout(() => {
+        if (!findTool(key)) {
+          const panel = document.getElementById('tab-' + parent);
+          if (panel) panel.scrollIntoView({behavior:'smooth',block:'start'});
+        }
+      }, 180);
       return;
     }
     if (typeof window.switchTab === 'function') window.switchTab(target);
@@ -124,17 +125,6 @@
     if (!root || root.dataset.tlyEnhanced) return;
     root.dataset.tlyEnhanced = '1';
     root.classList.add('tly-hq-enhanced');
-    const observer = new MutationObserver(() => {
-      if (!root.querySelector('.hq-hero')) return;
-      const hero = root.querySelector('.hq-hero');
-      if (hero && !hero.querySelector('.tly-hq-tagline')) {
-        const tag = document.createElement('div');
-        tag.className = 'tly-hq-tagline';
-        tag.innerHTML = '<span>✦</span> TVŮJ BĚŽECKÝ SVĚT <span>✦</span>';
-        hero.insertBefore(tag, hero.firstChild);
-      }
-    });
-    observer.observe(root, {childList:true,subtree:true});
   }
   window.TreadlyNavigation = {open,close,openSettings};
   document.addEventListener('DOMContentLoaded', () => { build(); enhanceHQ(); });
