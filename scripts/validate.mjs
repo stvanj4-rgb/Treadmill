@@ -168,7 +168,7 @@ check('Treadly Weekly Planner compares planned sessions with recorded activity',
 
 check('Treadly Maintenance Log tracks usage and configurable service reminders', () => {
   const maintenance = read('treadly-maintenance.js');
-  for (const feature of ['function reminder', 'function latest', 'function totalKm', 'function onSubmit', 'function onClick', 'servisní deník']) {
+  for (const feature of ['function reminder', 'function latest', 'const totalKm=', 'function onSubmit', 'function onClick', 'servisní deník']) {
     if (!maintenance.includes(feature)) throw new Error('Missing maintenance feature: ' + feature);
   }
   if (!html.includes('treadly-maintenance.js')) throw new Error('Maintenance module is not loaded');
