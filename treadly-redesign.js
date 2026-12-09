@@ -18,7 +18,7 @@ function enhanceSelects(root){
   sel.dataset.tlrEnhanced='1';
   var wrap=document.createElement('div');wrap.className='tlr-select-shell';
   sel.parentNode.insertBefore(wrap,sel);wrap.appendChild(sel);sel.classList.add('tlr-native-select');sel.setAttribute('aria-hidden','true');
-  var trigger=document.createElement('button');trigger.type='button';trigger.className='tlr-select-trigger';trigger.setAttribute('aria-haspopup','listbox');trigger.setAttribute('aria-expanded','false');
+  var trigger=document.createElement('button');trigger.type='button';trigger.id=sel.id?sel.id+'-custom':'';trigger.className='tlr-select-trigger';trigger.setAttribute('aria-haspopup','listbox');trigger.setAttribute('aria-expanded','false');sel.setAttribute('tabindex','-1');if(sel.id)document.querySelectorAll('label[for="'+sel.id+'"]').forEach(function(label){label.htmlFor=trigger.id;});
   trigger.innerHTML='<span class="tlr-select-value"></span><i aria-hidden="true">⌄</i>';
   var menu=document.createElement('div');menu.className='tlr-select-menu';menu.setAttribute('role','listbox');
   wrap.appendChild(trigger);wrap.appendChild(menu);
