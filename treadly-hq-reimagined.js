@@ -19,7 +19,7 @@ function contentFor(view){
  if(view==='map'){add('#thwExpansion .thw-card:nth-child(1)');}
  if(view==='missions'){add('.hq-ref-missions');add('#thwExpansion .thw-card:nth-child(2)');add('#thwExpansion .thw-card:nth-child(3)');add('#thwExpansion .thw-card:nth-child(5)');}
  if(view==='base'){add('#worldBasecamp');add('#thwExpansion .thw-card:nth-child(4)');add('#thwExpansion .thw-card:nth-child(6)');}
- if(view==='rewards'){add('.hq-ref-pass');add('.hq-ref-extra .hq-game-panel:nth-of-type(3)');add('.hq-ref-extra .hq-game-panel:nth-of-type(4)');}
+ if(view==='rewards'){add('.hq-ref-pass');add('#hqExtraDetails .hq-game-panel:nth-of-type(3)');add('.hq-game-pass');}
  if(view==='collection'){add('.hq-ref-bottom');add('#thwExpansion .thw-card:nth-child(7)');add('.hq-ref-extra .hq-game-panel:nth-of-type(1)');}
  if(!pieces.length)return '<div class="tly-empty-state"><span>✦</span><p>Tato část světa se právě připravuje.</p></div>';
  return pieces.join('');
