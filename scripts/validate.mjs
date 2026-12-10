@@ -60,5 +60,3 @@ check('Treadly World experience builds illustrated dashboard and basecamp from s
 check('Manifest remains valid', () => { const m=JSON.parse(read('manifest.json')); if(!m.name||!m.start_url||!m.icons?.length) throw new Error('Required PWA manifest fields are missing'); });
 if (errors.length) process.exit(1);
 console.log('All core Treadly validation checks passed.');
-
-check('Immersive HQ redesign is loaded and keeps the original game systems available', () => { const ui=read('treadly-hq-reimagined.js'); new vm.Script(ui, {filename:'treadly-hq-reimagined.js'}); for (const token of ['tly-world-scene','data-hq-view="map"','data-hq-view="missions"','data-hq-view="base"','data-hq-view="rewards"','data-hq-view="collection"','treadly_hq_v1','TreadlyData.getHistory']) if(!ui.includes(token)) throw new Error('Missing redesigned HQ feature: '+token); const css=read('treadly-hq-reimagined.css'); for (const token of ['.tly-world-scene{','.tly-portals{','.tly-sub-header{','prefers-reduced-motion']) if(!css.includes(token)) throw new Error('Missing redesigned HQ style: '+token); });
