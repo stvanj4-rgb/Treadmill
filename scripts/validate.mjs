@@ -35,7 +35,7 @@ check('Live workouts open in an isolated full-screen view', () => {
   if (!html.includes("if (runState.status !== 'idle' && tabName !== 'run') return;")) throw new Error('Navigation can leave an active workout');
   for (const token of ['body.treadly-live-run #activeRunSection','body.treadly-live-run #treadlyHomeOverview','body.treadly-live-run>.safe-bottom-nav']) if (!read('treadly-world-ui.css').includes(token)) throw new Error('Missing isolated live screen style: ' + token);
 });
-check('Core HQ, home and visual refresh JavaScript parse', () => { new vm.Script(read('treadly-hq.js'), {filename:'treadly-hq.js'}); new vm.Script(read('treadly-home.js'), {filename:'treadly-home.js'}); new vm.Script(read('treadly-pulse-redesign.js'), {filename:'treadly-pulse-redesign.js'}); });
+check('Core HQ, home and Pulse redesign JavaScript parse', () => { new vm.Script(read('treadly-hq.js'), {filename:'treadly-hq.js'}); new vm.Script(read('treadly-home.js'), {filename:'treadly-home.js'}); new vm.Script(read('treadly-pulse-redesign.js'), {filename:'treadly-pulse-redesign.js'}); });
 check('Pulse redesign rebuilds the home dashboard and preserves live telemetry hooks', () => { const ui=read('treadly-pulse-redesign.js'); for (const token of ['pulse-dashboard','pulse-welcome','pulse-week-layout','pulse-last-run','tlyLiveSpeed','tlyLiveHR','tlyLiveIncline','tlyLiveDistance','treadly:history-updated']) if(!ui.includes(token)) throw new Error('Missing dashboard component or live data hook: '+token); });
 check('Core stylesheets have balanced braces', () => {
   for (const path of ['treadly-hq.css','treadly-world-ui.css','treadly-hq-world.css','treadly-visual-refresh.css']) {
