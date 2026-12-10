@@ -44,7 +44,7 @@ function navigate(target){
 }
 function init(){
  const header=document.querySelector('header.safe-header .flex.items-center.justify-between');
- const actions=header&&header.querySelector('.shrink-0');
+ const actions=header&&header.lastElementChild;
  if(actions&&!$('tvrToolsButton')){
   const button=document.createElement('button');button.id='tvrToolsButton';button.type='button';button.title='Nástroje';button.setAttribute('aria-label','Otevřít přehled nástrojů');
   button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.7"></rect><rect x="13.5" y="3.5" width="7" height="7" rx="1.7"></rect><rect x="3.5" y="13.5" width="7" height="7" rx="1.7"></rect><rect x="13.5" y="13.5" width="7" height="7" rx="1.7"></rect></svg>';
