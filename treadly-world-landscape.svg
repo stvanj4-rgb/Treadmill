@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+<title id="title">Treadly World — běžecká krajina</title><desc id="desc">Fantazijní noční krajina s fialovým městem, horami, lesem a zářící běžeckou stezkou.</desc>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#17133d"/><stop offset=".48" stop-color="#39246b"/><stop offset="1" stop-color="#11152f"/></linearGradient>
+ <linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffe4a8"/><stop offset="1" stop-color="#ff9dcb"/></linearGradient>
+ <linearGradient id="mount" x2="0" y2="1"><stop stop-color="#8e79d7"/><stop offset="1" stop-color="#342b70"/></linearGradient>
+ <linearGradient id="hill" x2="0" y2="1"><stop stop-color="#4f4b9b"/><stop offset="1" stop-color="#171e4b"/></linearGradient>
+ <linearGradient id="trail" x2="0" y2="1"><stop stop-color="#ffd6ff"/><stop offset=".42" stop-color="#c18aff"/><stop offset="1" stop-color="#6f5bff"/></linearGradient>
+ <linearGradient id="lake" x2="0" y2="1"><stop stop-color="#5a65b9" stop-opacity=".85"/><stop offset="1" stop-color="#171d4a" stop-opacity=".95"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="13" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="soft"><feGaussianBlur stdDeviation="28"/></filter>
+</defs>
+<rect width="1200" height="900" fill="url(#sky)"/>
+<circle cx="930" cy="170" r="115" fill="#ffb5d8" opacity=".14" filter="url(#soft)"/>
+<circle cx="930" cy="170" r="72" fill="url(#sun)" opacity=".92"/>
+<g fill="#fff" opacity=".7"><circle cx="118" cy="122" r="2"/><circle cx="220" cy="202" r="2"/><circle cx="370" cy="90" r="2"/><circle cx="515" cy="172" r="1.7"/><circle cx="720" cy="100" r="2"/><circle cx="1080" cy="310" r="2"/><circle cx="820" cy="255" r="1.5"/><circle cx="90" cy="310" r="1.5"/></g>
+<path d="M0 510 130 350 220 430 360 260 500 430 640 290 770 450 910 300 1050 430 1200 330V900H0Z" fill="url(#mount)" opacity=".9"/>
+<path d="m0 560 155-125 120 90 180-175 140 140 160-115 130 120 140-130 175 150v285H0Z" fill="#51448d" opacity=".55"/>
+<g fill="#251e57" opacity=".9"><path d="M0 475h70v-72h28v72h38v-112h35v112h30v-58h26v58h35v-94h44v94h42v-62h32v62h40v-130h42v130h34v-78h31v78h45v-106h43v106h36v-62h32v62h42v-90h36v90h44v-120h42v120h40v-75h32v75h42v-100h40v100h60v425H0Z"/></g>
+<g fill="#f3b9ff" opacity=".7"><rect x="83" y="426" width="5" height="7" rx="1"/><rect x="173" y="390" width="5" height="7" rx="1"/><rect x="284" y="418" width="5" height="7" rx="1"/><rect x="400" y="373" width="5" height="7" rx="1"/><rect x="520" y="414" width="5" height="7" rx="1"/><rect x="640" y="390" width="5" height="7" rx="1"/><rect x="766" y="422" width="5" height="7" rx="1"/><rect x="900" y="384" width="5" height="7" rx="1"/><rect x="1032" y="414" width="5" height="7" rx="1"/></g>
+<path d="M0 560Q180 470 350 570T700 560T1200 535V900H0Z" fill="url(#hill)"/>
+<path d="M0 640Q190 530 370 645T730 620T1200 620V900H0Z" fill="#28316a"/>
+<path d="M0 705Q190 610 390 715T760 690T1200 710V900H0Z" fill="url(#lake)"/>
+<path d="M0 755Q180 700 370 755T760 740T1200 760" fill="none" stroke="#9c9bff" stroke-opacity=".25" stroke-width="4"/>
+<g fill="#171c4c"><path d="M70 630 115 520l45 110h-25l33 58H62l33-58Z"/><path d="M240 670 285 545l45 125h-25l33 58h-106l33-58Z"/><path d="M1010 650 1060 510l50 140h-28l38 62h-110l38-62Z"/><path d="M890 700 930 590l40 110h-24l31 52h-86l31-52Z"/></g>
+<path d="M-50 910C120 850 165 790 300 785S490 850 600 790 760 690 850 705 1010 785 1260 650" fill="none" stroke="#4d45ba" stroke-width="76" stroke-linecap="round" opacity=".75"/>
+<path d="M-50 910C120 850 165 790 300 785S490 850 600 790 760 690 850 705 1010 785 1260 650" fill="none" stroke="url(#trail)" stroke-width="30" stroke-linecap="round" filter="url(#glow)"/>
+<path d="M-50 910C120 850 165 790 300 785S490 850 600 790 760 690 850 705 1010 785 1260 650" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="3" stroke-dasharray="14 22" stroke-linecap="round"/>
+<g fill="#f9d5ff" filter="url(#glow)"><circle cx="300" cy="785" r="8"/><circle cx="600" cy="790" r="8"/><circle cx="850" cy="705" r="8"/></g>
+<g opacity=".8"><circle cx="300" cy="785" r="19" fill="none" stroke="#e6c6ff" stroke-width="2"/><circle cx="600" cy="790" r="19" fill="none" stroke="#e6c6ff" stroke-width="2"/><circle cx="850" cy="705" r="19" fill="none" stroke="#e6c6ff" stroke-width="2"/></g>
+<g fill="#8d7ce2" opacity=".8"><path d="M40 710q-18-28-4-55 28 22 16 48 10-34 40-38 0 40-35 52Z"/><path d="M1120 740q-20-32-3-60 31 25 17 53 12-38 45-41 0 45-40 58Z"/></g>
+<rect width="1200" height="900" fill="url(#sky)" opacity=".06"/>
+</svg>
