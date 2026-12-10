@@ -20,7 +20,7 @@ check('Only essential runtime modules are loaded', () => {
   if (scripts.length !== 4 || scripts[0] !== './treadly-hq.js' || scripts[1] !== './treadly-hq-world.js' || scripts[2] !== './treadly-home.js' || scripts[3] !== './treadly-pulse-redesign.js') throw new Error('Unexpected runtime scripts: ' + scripts.join(', '));
   if (html.includes('treadly-redesign.js') || html.includes('treadly-navigation.js')) throw new Error('Unreviewed legacy UI modules are still referenced');
   if (!html.includes('./treadly-pulse-redesign.css')) throw new Error('Pulse redesign stylesheet is not loaded');
-  if (html.includes('treadly-visual-refresh.js') || html.includes('treadly-pulse-redesign.css')) throw new Error('Previous incomplete visual layer is still loaded');
+  if (html.includes('treadly-visual-refresh.js') || html.includes('treadly-visual-refresh.css')) throw new Error('Previous incomplete visual layer is still loaded');
 });
 check('Only the three core sections plus run history remain in navigation', () => {
   if (!html.includes('id="treadlyHomeOverview"')) throw new Error('Home dashboard mount is missing');
@@ -38,7 +38,7 @@ check('Live workouts open in an isolated full-screen view', () => {
 check('Core HQ, home and Pulse redesign JavaScript parse', () => { new vm.Script(read('treadly-hq.js'), {filename:'treadly-hq.js'}); new vm.Script(read('treadly-home.js'), {filename:'treadly-home.js'}); new vm.Script(read('treadly-pulse-redesign.js'), {filename:'treadly-pulse-redesign.js'}); });
 check('Pulse redesign rebuilds the home dashboard and preserves live telemetry hooks', () => { const ui=read('treadly-pulse-redesign.js'); for (const token of ['pulse-dashboard','pulse-welcome','pulse-week-layout','pulse-last-run','tlyLiveSpeed','tlyLiveHR','tlyLiveIncline','tlyLiveDistance','treadly:history-updated']) if(!ui.includes(token)) throw new Error('Missing dashboard component or live data hook: '+token); });
 check('Core stylesheets have balanced braces', () => {
-  for (const path of ['treadly-hq.css','treadly-world-ui.css','treadly-hq-world.css','treadly-visual-refresh.css']) {
+  for (const path of ['treadly-hq.css','treadly-world-ui.css','treadly-hq-world.css','treadly-pulse-redesign.css']) {
     const css = read(path).replace(/\/\*[\s\S]*?\*\//g,'').replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g,'');
     let depth=0; for (const ch of css) { if(ch==='{') depth++; if(ch==='}' && --depth<0) throw new Error(path + ' has an unexpected closing brace'); }
     if(depth!==0) throw new Error(path + ' has unclosed CSS blocks');
