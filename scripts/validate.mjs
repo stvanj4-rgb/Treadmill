@@ -46,7 +46,7 @@ check('Core stylesheets have balanced braces', () => {
 });
 check('HQ reference rebuild contains the full dashboard layout', () => { const hq = read('treadly-hq.js'); const css = read('treadly-world-ui.css'); for (const token of ['Treadly HQ','Tvůj pokrok','Sezónní běžecký pas','Moje úspěchy','Osobní rekordy','hq-ref-missions','hq-ref-world']) if (!hq.includes(token)) throw new Error('Missing HQ element: ' + token); for (const token of ['.hq-ref-world{','.hq-ref-missions{','.hq-ref-pass{','.hq-ref-bottom{','body:has(#tab-hq:not(.hidden))>header']) if (!css.includes(token)) throw new Error('Missing HQ reference style: ' + token); });
 check('HQ running-world artwork is included in the offline cache', () => {
-  if (!sw.includes("treadly-pwa-v44")) throw new Error('Cache version is not v44');
+  if (!sw.includes("treadly-pwa-v45")) throw new Error('Cache version is not v45');
   if (!sw.includes('./treadly-hq-world.svg') || !sw.includes('./treadly-hq-world.css') || !sw.includes('./treadly-hq-world.js') || !sw.includes('./treadly-mascot.svg')) throw new Error('HQ scene is missing from precache');
   for (const asset of ['./index.html','./manifest.json','./treadly-hq.js','./treadly-hq.css','./treadly-world-ui.css','./treadly-home.js','./treadly-world.svg','./treadly-home-scene.svg']) if (!sw.includes(asset)) throw new Error('Missing essential asset ' + asset);
   if (sw.includes('treadly-arsenal.js') || sw.includes('treadly-redesign.js')) throw new Error('Optional legacy tools remain in precache');
