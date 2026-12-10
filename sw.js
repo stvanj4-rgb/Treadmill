@@ -1,5 +1,5 @@
-const CACHE_NAME = 'treadly-pwa-v44';
-const ASSETS = ['./','./index.html','./manifest.json','./icon.svg','./treadly-hq.css','./treadly-hq.js','./treadly-world-ui.css','./treadly-home.js','./treadly-world.svg','./treadly-home-scene.svg','./treadly-hq-world.svg','./treadly-hq-world.css','./treadly-hq-world.js','./treadly-mascot.svg','./treadly-visual-refresh.css','./treadly-visual-refresh.js'];
+const CACHE_NAME = 'treadly-pwa-v45';
+const ASSETS = ['./','./index.html','./manifest.json','./icon.svg','./treadly-hq.css','./treadly-hq.js','./treadly-world-ui.css','./treadly-home.js','./treadly-world.svg','./treadly-home-scene.svg','./treadly-hq-world.svg','./treadly-hq-world.css','./treadly-hq-world.js','./treadly-mascot.svg','./treadly-pulse-redesign.css','./treadly-pulse-redesign.js'];
 self.addEventListener('install', event => { event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', event => { event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', event => {
