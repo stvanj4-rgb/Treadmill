@@ -8,7 +8,7 @@ function history(){try{return window.TreadlyData&&window.TreadlyData.getHistory?
 function metrics(){
  var list=history(),km=0,week=0,runs=list.length,now=new Date(),monday=new Date(now);monday.setHours(0,0,0,0);monday.setDate(monday.getDate()-(monday.getDay()+6)%7);
  list.forEach(function(w){var d=num(w.distanceMeters)/1000;km+=d;if(new Date(w.dateIso)>=monday)week+=d;});
- var xp=0;try{var s=JSON.parse(localStorage.getItem('treadly_hq_v1')||'{}');xp=num(s.xp);}catch(e){}
+ var xp=0,s={};try{s=JSON.parse(localStorage.getItem('treadly_hq_v1')||'{}')||{};xp=num(s.xp);}catch(e){}
  return{list:list,km:km,week:week,runs:runs,xp:xp,level:Math.max(1,num(s.levelSeen)+1)};
 }
 function clone(selector){
@@ -16,7 +16,7 @@ function clone(selector){
 }
 function contentFor(view){
  var pieces=[],add=function(s){var h=clone(s);if(h)pieces.push(h);};
- if(view==='map'){add('#thwExpansion .thw-card:nth-child(1)');}
+ if(view==='map'){add('#thwExpansion .thw-card:nth-of-type(1)');}
  if(view==='missions'){add('.hq-ref-missions');add('#thwExpansion .thw-card:nth-child(2)');add('#thwExpansion .thw-card:nth-child(3)');add('#thwExpansion .thw-card:nth-child(5)');}
  if(view==='base'){add('#worldBasecamp');add('#thwExpansion .thw-card:nth-child(4)');add('#thwExpansion .thw-card:nth-child(6)');}
  if(view==='rewards'){add('.hq-ref-pass');add('#hqExtraDetails .hq-game-panel:nth-of-type(3)');add('.hq-game-pass');}
@@ -33,7 +33,7 @@ function mainHTML(m){
  var target=12,progress=Math.min(100,m.week/target*100),remaining=Math.max(0,target-m.week),nextArea=areas[stage+1],worldProgress=nextArea?Math.max(0,Math.min(100,(m.km-areas[stage][1])/(nextArea[1]-areas[stage][1])*100)):100;
  return '<div class="tly-hq-top"><div class="tly-brand"><span class="tly-brand-mark">✦</span><div><b>TREADLY WORLD</b><small>TVŮJ BĚŽECKÝ SVĚT</small></div></div><div class="tly-level"><span>ÚROVEŇ</span><b>'+m.level+'</b></div></div>'+
  '<section class="tly-world-scene"><div class="tly-scene-glow"></div><div class="tly-scene-copy"><span class="tly-eyebrow">KAŽDÝ KILOMETR OTEVÍRÁ NOVÝ SVĚT</span><h1>Tvoje další<br><em>výprava začíná.</em></h1><p>Objevuj nové oblasti, plň mise a buduj svůj vlastní běžecký svět.</p><button type="button" data-hq-view="map" class="tly-primary">Prozkoumat svět <span>↗</span></button></div><div class="tly-scene-caption"><span>✦ '+esc(areas[stage][0].toUpperCase())+'</span><span>'+String(stage+1).padStart(2,'0')+' / 07</span></div></section>'+
- '<section class="tly-progress-strip"><div class="tly-progress-head"><div><small>TVŮJ CELKOVÝ POSTUP</small><strong>'+m.km.toFixed(1)+' <i>km</i></strong></div><div class="tly-progress-meta"><b>'+m.runs+'</b><small>VÝPRAV</small></div></div><div class="tly-track"><i style="width:'+Math.min(100,m.km/10*100)+'%"></i></div><div class="tly-progress-foot"><span>Začátek tvé cesty</span><span>'+(nextArea?Math.max(0,nextArea[1]-m.km).toFixed(1)+' km do '+nextArea[0]:'Všechny oblasti odemčeny')+'</span></div></section>'+
+ '<section class="tly-progress-strip"><div class="tly-progress-head"><div><small>TVŮJ CELKOVÝ POSTUP</small><strong>'+m.km.toFixed(1)+' <i>km</i></strong></div><div class="tly-progress-meta"><b>'+m.runs+'</b><small>VÝPRAV</small></div></div><div class="tly-track"><i style="width:'+Math.min(100,m.km/10*100)+'%"></i></div><div class="tly-progress-foot"><span>Aktuální oblast</span><span>'+(nextArea?Math.max(0,nextArea[1]-m.km).toFixed(1)+' km do '+nextArea[0]:'Všechny oblasti odemčeny')+'</span></div></section>'+
  '<section class="tly-quest-teaser"><div class="tly-quest-icon">✧</div><div class="tly-quest-copy"><small>VÝZVA TOHOTO TÝDNE</small><b>'+remaining.toFixed(1)+' km do cíle</b><span>'+m.week.toFixed(1)+' / '+target+' km · postup podle tvého tempa</span><div class="tly-track"><i style="width:'+progress+'%"></i></div></div><button type="button" data-hq-view="missions" aria-label="Otevřít mise">›</button></section>'+
  '<div class="tly-section-label"><span>TVÉ SVĚTOVÉ CENTRUM</span><small>VYBER SI CESTU</small></div>'+
  '<section class="tly-portals">'+
