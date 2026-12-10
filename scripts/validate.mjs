@@ -17,9 +17,10 @@ check('Core inline JavaScript parses', () => {
 });
 check('Only essential runtime modules are loaded', () => {
   const scripts = [...html.matchAll(/<script src="(\.\/[^"]+)"/g)].map(m => m[1]);
-  if (scripts.length !== 4 || scripts[0] !== './treadly-hq.js' || scripts[1] !== './treadly-hq-world.js' || scripts[2] !== './treadly-home.js' || scripts[3] !== './treadly-pulse-redesign.js') throw new Error('Unexpected runtime scripts: ' + scripts.join(', '));
+  if (scripts.length !== 5 || scripts[0] !== './treadly-hq.js' || scripts[1] !== './treadly-hq-world.js' || scripts[2] !== './treadly-home.js' || scripts[3] !== './treadly-pulse-redesign.js' || scripts[4] !== './treadly-world-experience.js') throw new Error('Unexpected runtime scripts: ' + scripts.join(', '));
   if (html.includes('treadly-redesign.js') || html.includes('treadly-navigation.js')) throw new Error('Unreviewed legacy UI modules are still referenced');
   if (!html.includes('./treadly-pulse-redesign.css')) throw new Error('Pulse redesign stylesheet is not loaded');
+  if (!html.includes('./treadly-world-experience.css')) throw new Error('Treadly World stylesheet is not loaded');
   if (html.includes('treadly-visual-refresh.js') || html.includes('treadly-visual-refresh.css')) throw new Error('Previous incomplete visual layer is still loaded');
 });
 check('Only the three core sections plus run history remain in navigation', () => {
@@ -35,10 +36,10 @@ check('Live workouts open in an isolated full-screen view', () => {
   if (!html.includes("if (runState.status !== 'idle' && tabName !== 'run') return;")) throw new Error('Navigation can leave an active workout');
   for (const token of ['body.treadly-live-run #activeRunSection','body.treadly-live-run #treadlyHomeOverview','body.treadly-live-run>.safe-bottom-nav']) if (!read('treadly-world-ui.css').includes(token)) throw new Error('Missing isolated live screen style: ' + token);
 });
-check('Core HQ, home and Pulse redesign JavaScript parse', () => { new vm.Script(read('treadly-hq.js'), {filename:'treadly-hq.js'}); new vm.Script(read('treadly-home.js'), {filename:'treadly-home.js'}); new vm.Script(read('treadly-pulse-redesign.js'), {filename:'treadly-pulse-redesign.js'}); });
+check('Core HQ, home and Pulse redesign JavaScript parse', () => { new vm.Script(read('treadly-hq.js'), {filename:'treadly-hq.js'}); new vm.Script(read('treadly-home.js'), {filename:'treadly-home.js'}); new vm.Script(read('treadly-pulse-redesign.js'), {filename:'treadly-pulse-redesign.js'}); new vm.Script(read('treadly-world-experience.js'), {filename:'treadly-world-experience.js'}); });
 check('Pulse redesign rebuilds the home dashboard and preserves live telemetry hooks', () => { const ui=read('treadly-pulse-redesign.js'); for (const token of ['pulse-dashboard','pulse-welcome','pulse-week-layout','pulse-last-run','tlyLiveSpeed','tlyLiveHR','tlyLiveIncline','tlyLiveDistance','treadly:history-updated']) if(!ui.includes(token)) throw new Error('Missing dashboard component or live data hook: '+token); });
 check('Core stylesheets have balanced braces', () => {
-  for (const path of ['treadly-hq.css','treadly-world-ui.css','treadly-hq-world.css','treadly-pulse-redesign.css']) {
+  for (const path of ['treadly-hq.css','treadly-world-ui.css','treadly-hq-world.css','treadly-pulse-redesign.css','treadly-world-experience.css']) {
     const css = read(path).replace(/\/\*[\s\S]*?\*\//g,'').replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'/g,'');
     let depth=0; for (const ch of css) { if(ch==='{') depth++; if(ch==='}' && --depth<0) throw new Error(path + ' has an unexpected closing brace'); }
     if(depth!==0) throw new Error(path + ' has unclosed CSS blocks');
@@ -46,14 +47,16 @@ check('Core stylesheets have balanced braces', () => {
 });
 check('HQ reference rebuild contains the full dashboard layout', () => { const hq = read('treadly-hq.js'); const css = read('treadly-world-ui.css'); for (const token of ['Treadly HQ','Tvůj pokrok','Sezónní běžecký pas','Moje úspěchy','Osobní rekordy','hq-ref-missions','hq-ref-world']) if (!hq.includes(token)) throw new Error('Missing HQ element: ' + token); for (const token of ['.hq-ref-world{','.hq-ref-missions{','.hq-ref-pass{','.hq-ref-bottom{','body:has(#tab-hq:not(.hidden))>header']) if (!css.includes(token)) throw new Error('Missing HQ reference style: ' + token); });
 check('HQ running-world artwork is included in the offline cache', () => {
-  if (!sw.includes("treadly-pwa-v45")) throw new Error('Cache version is not v45');
+  if (!sw.includes("treadly-pwa-v46")) throw new Error('Cache version is not v46');
   if (!sw.includes('./treadly-hq-world.svg') || !sw.includes('./treadly-hq-world.css') || !sw.includes('./treadly-hq-world.js') || !sw.includes('./treadly-mascot.svg')) throw new Error('HQ scene is missing from precache');
   for (const asset of ['./index.html','./manifest.json','./treadly-hq.js','./treadly-hq.css','./treadly-world-ui.css','./treadly-home.js','./treadly-world.svg','./treadly-home-scene.svg']) if (!sw.includes(asset)) throw new Error('Missing essential asset ' + asset);
   if (sw.includes('treadly-arsenal.js') || sw.includes('treadly-redesign.js')) throw new Error('Optional legacy tools remain in precache');
-  if (!sw.includes('./treadly-pulse-redesign.css') || !sw.includes('./treadly-pulse-redesign.js') || !sw.includes('treadly-pwa-v45')) throw new Error('Pulse redesign is missing from the new offline cache');
+  if (!sw.includes('./treadly-pulse-redesign.css') || !sw.includes('./treadly-pulse-redesign.js') || !sw.includes('treadly-pwa-v46')) throw new Error('Pulse redesign is missing from the new offline cache');
+  for (const asset of ['./treadly-world-experience.css','./treadly-world-experience.js','./treadly-world-landscape.svg']) if (!sw.includes(asset)) throw new Error('Treadly World asset missing from offline cache: '+asset);
 });
 check('HQ World expansion module parses and includes all requested game systems', () => { const world = read('treadly-hq-world.js'); new vm.Script(world, {filename:'treadly-hq-world.js'}); for (const token of ['Tvá běžecká mapa','Mise pro tvé tempo','Energetická vlna','Společník a výbava','Muzeum trofejí','OSOBNÍ LIGY','SEZÓNNÍ UDÁLOST']) if (!world.includes(token)) throw new Error('Missing HQ feature: ' + token); });
 check('HQ World mascot artwork is included in the offline cache', () => { const mascot = read('treadly-mascot.svg'); if (!mascot.includes('<svg') || !mascot.includes('Piko')) throw new Error('Mascot artwork is missing'); });
+check('Treadly World experience builds illustrated dashboard and basecamp from saved run data', () => { const ui=read('treadly-world-experience.js'); for (const token of ['tw-world-hero','tw-week-card','tw-next-world','tw-plan-hero','tw-history-hero','worldBasecamp','getHistory','getTelemetryDiagnostics']) if(!ui.includes(token)) throw new Error('Missing World experience feature: '+token); const art=read('treadly-world-landscape.svg'); if(!art.includes('<svg')||!art.includes('Treadly World')) throw new Error('World landscape artwork is missing'); });
 check('Manifest remains valid', () => { const m=JSON.parse(read('manifest.json')); if(!m.name||!m.start_url||!m.icons?.length) throw new Error('Required PWA manifest fields are missing'); });
 if (errors.length) process.exit(1);
 console.log('All core Treadly validation checks passed.');
