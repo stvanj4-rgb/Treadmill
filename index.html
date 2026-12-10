@@ -1414,6 +1414,7 @@
 
     function switchTab(tabName) {
       if (!TAB_ORDER.includes(tabName)) return;
+      if (runState.status !== 'idle' && tabName !== 'run') return;
       currentTab = tabName;
 
       TAB_ORDER.forEach((t) => {
@@ -3312,13 +3313,20 @@
 
     function setRunSectionsVisibility(isActive) {
       const idleSec = document.getElementById('idleLauncherSection');
+      const homeOverview = document.getElementById('treadlyHomeOverview');
       const runSec = document.getElementById('activeRunSection');
+      const postRun = document.getElementById('postRunSummarySection');
       if (isActive) {
         idleSec?.classList.add('hidden');
+        homeOverview?.classList.add('hidden');
+        postRun?.classList.add('hidden');
         runSec?.classList.remove('hidden');
+        document.body.classList.add('treadly-live-run');
       } else {
+        document.body.classList.remove('treadly-live-run');
         runSec?.classList.add('hidden');
         idleSec?.classList.remove('hidden');
+        homeOverview?.classList.remove('hidden');
         document.getElementById('confirmFinishBar')?.classList.add('hidden');
         pendingFinishConfirm = false;
       }
