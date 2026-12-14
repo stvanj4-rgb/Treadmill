@@ -1133,7 +1133,9 @@
     let pendingFinishConfirm = false;
     let pendingLiveBackup = null;
 
-    let treadmillDevice = null, treadmillControlChar = null, treadmillDataChar = null, isTreadmillConnected = false;
+    let treadmillDevice = null, treadmillControlChar = null, treadmillDataChar = null, treadmillStatusChar = null, isTreadmillConnected = false;
+    let treadmillCommandQueue = Promise.resolve();
+    let treadmillControlPending = null;
     let ftmsLimits = { minSpeedKmh: 0.5, maxSpeedKmh: 25.0, minInclinePct: 0.0, maxInclinePct: 20.0 };
     let hrmDevice = null, hrmChar = null, isHRMConnected = false, isDemoMode = false;
     let wakeLockSentinel = null, wakeLockDesired = true, alertsEnabled = true, audioCtx = null;
@@ -3176,7 +3178,27 @@
         try {
           treadmillControlChar = await service.getCharacteristic(0x2AD9);
           await treadmillControlChar.startNotifications();
-          await treadmillControlChar.writeValue(new Uint8Array([0x00]));
+          treadmillControlChar.addEventListener('characteristicvaluechanged', handleTreadmillControlResponse);
+          await writeTreadmillControlPoint(0x00);
+        } catch (e) {}
+        try {
+          treadmillStatusChar = await service.getCharacteristic(0x2ACF);
+          await treadmillStatusChar.startNotifications();
+          treadmillStatusChar.addEventListener('characteristicvaluechanged', handleTreadmillStatus);
+        } catch (e) { treadmillStatusChar = null; }
+        try {
+          treadmillDataChar = await service.getCharacteristic(0x2ACD);
+          await treadmillDataChar.startNotifications();
+          treadmillDataChar.addEventListener('characteristicvaluechanged', handleTreadmillData);
+        } catch (e) {}
+        isTreadmillConnected = true;
+        updateTreadmillBadge(treadmillDevice.name || 'FTMS Pás', 'bg-violet-400');
+      } catch (err) {
+        updateTreadmillBadge('Připojit pás', 'bg-slate-500');
+      }
+    }
+
+    function parseFTMSTreadmillData(value) {
         } catch (e) {}
         try {
           treadmillDataChar = await service.getCharacteristic(0x2ACD);
@@ -3240,12 +3262,89 @@
       updateTelemetryDisplay();
     }
 
+    function queueTreadmillCommand(task) {
+      const next = treadmillCommandQueue.then(task, task);
+      treadmillCommandQueue = next.catch(() => {});
+      return next;
+    }
+
+    function handleTreadmillControlResponse(event) {
+      const value = event && event.target && event.target.value;
+      if (!value || value.byteLength < 3 || value.getUint8(0) !== 0x80) return;
+      const requestedOpcode = value.getUint8(1), resultCode = value.getUint8(2);
+      const pending = treadmillControlPending;
+      if (!pending || pending.opcode !== requestedOpcode) return;
+      clearTimeout(pending.timeout);
+      treadmillControlPending = null;
+      if (resultCode === 0x01) pending.resolve(true);
+      else pending.reject(new Error('FTMS control point odmítl příkaz ' + requestedOpcode + ' (kód ' + resultCode + ').'));
+    }
+
+    function writeTreadmillControlPoint(opcode, params = []) {
+      return queueTreadmillCommand(async () => {
+        if (isDemoMode || !isTreadmillConnected || !treadmillControlChar) return true;
+        if (treadmillControlPending) throw new Error('FTMS control point je stále zaneprázdněný.');
+        const response = new Promise((resolve, reject) => {
+          const pending = { opcode, resolve, reject, timeout: null };
+          pending.timeout = setTimeout(() => {
+            if (treadmillControlPending === pending) treadmillControlPending = null;
+            reject(new Error('Pás nepotvrdil FTMS příkaz.'));
+          }, 1800);
+          treadmillControlPending = pending;
+        });
+        try {
+          const payload = new Uint8Array([opcode, ...params]);
+          if (typeof treadmillControlChar.writeValueWithResponse === 'function') await treadmillControlChar.writeValueWithResponse(payload);
+          else await treadmillControlChar.writeValue(payload);
+          return await response;
+        } catch (error) {
+          if (treadmillControlPending) { clearTimeout(treadmillControlPending.timeout); treadmillControlPending = null; }
+          throw error;
+        }
+      });
+    }
+
+    function handleTreadmillStatus(event) {
+      const value = event && event.target && event.target.value;
+      if (!value || value.byteLength < 1) return;
+      const status = value.getUint8(0);
+      if (status === 0x02 || status === 0x03) {
+        if (runState.status === 'running') {
+          pauseWorkout('treadmill');
+          const banner = document.getElementById('btWarningBanner');
+          const textEl = document.getElementById('btWarningText');
+          if (banner && textEl) {
+            banner.classList.remove('hidden');
+            textEl.textContent = status === 0x03
+              ? 'Pás zastavil bezpečnostní klíč. Zkontroluj pás a pokračuj až po bezpečném uvolnění klíče.'
+              : 'Pás byl zastaven jeho ovládáním. Trénink je pozastaven; pokračuj tlačítkem v aplikaci nebo spuštěním pásu.';
+          }
+        }
+        return;
+      }
+      if (status === 0x04 && runState.status === 'paused') {
+        resumeWorkout(true).catch(error => showSaveFeedback('Pás se spustil, ale obnovení tréninku se nepodařilo: ' + error.message, true));
+        return;
+      }
+      if (status === 0x05 && value.byteLength >= 3) {
+        const speed = value.getUint16(1, true) / 100;
+        if (Number.isFinite(speed)) { runState.actualSpeed = speed; runState.targetSpeed = clampSpeed(speed); updateTelemetryDisplay(); saveLiveRunBackup(); }
+      } else if (status === 0x06 && value.byteLength >= 5) {
+        const incline = value.getInt16(1, true) / 10;
+        if (Number.isFinite(incline)) { runState.actualIncline = incline; runState.targetIncline = clampIncline(incline); runState.actualInclineAvailable = true; runState.actualInclineUpdatedAt = Date.now(); updateTelemetryDisplay(); saveLiveRunBackup(); }
+      }
+    }
+
     async function sendTreadmillStartOrResume() {
-      if (isDemoMode || !isTreadmillConnected || !treadmillControlChar) return;
+      if (isDemoMode || !isTreadmillConnected || !treadmillControlChar) return true;
       try {
-        await treadmillControlChar.writeValue(new Uint8Array([0x07]));
-        await new Promise(r => setTimeout(r, 120));
-      } catch (e) {}
+        await writeTreadmillControlPoint(0x00);
+        await writeTreadmillControlPoint(0x07);
+        return true;
+      } catch (e) {
+        showSaveFeedback('Pás nepřijal příkaz ke spuštění. Zkontroluj jeho stav a zkus pokračovat znovu.', true);
+        return false;
+      }
     }
 
     async function sendTreadmillTargets(speedKmh, inclinePct) {
@@ -3263,14 +3362,21 @@
       if (liveSpdBadge) liveSpdBadge.textContent = `${safeSpeed.toFixed(1)} km/h`;
       if (liveIncBadge) liveIncBadge.textContent = `${safeIncline.toFixed(1)} %`;
 
-      if (isDemoMode || !isTreadmillConnected || !treadmillControlChar) return;
-      try {
-        const speedVal = Math.max(0, Math.round(safeSpeed * 100));
-        await treadmillControlChar.writeValue(new Uint8Array([0x02, speedVal & 0xff, (speedVal >> 8) & 0xff]));
-        await new Promise(r => setTimeout(r, 120));
-        const incVal = Math.round(safeIncline * 10);
-        await treadmillControlChar.writeValue(new Uint8Array([0x03, incVal & 0xff, (incVal >> 8) & 0xff]));
-      } catch (e) {}
+      if (isDemoMode || !isTreadmillConnected || !treadmillControlChar) return true;
+      return queueTreadmillCommand(async () => {
+        try {
+          const speedVal = Math.max(0, Math.round(safeSpeed * 100));
+          const speedPayload = new Uint8Array([0x02, speedVal & 0xff, (speedVal >> 8) & 0xff]);
+          if (typeof treadmillControlChar.writeValueWithResponse === 'function') await treadmillControlChar.writeValueWithResponse(speedPayload);
+          else await treadmillControlChar.writeValue(speedPayload);
+          await new Promise(r => setTimeout(r, 120));
+          const incVal = Math.round(safeIncline * 10);
+          const inclinePayload = new Uint8Array([0x03, incVal & 0xff, (incVal >> 8) & 0xff]);
+          if (typeof treadmillControlChar.writeValueWithResponse === 'function') await treadmillControlChar.writeValueWithResponse(inclinePayload);
+          else await treadmillControlChar.writeValue(inclinePayload);
+          return true;
+        } catch (e) { showSaveFeedback('Nepodařilo se nastavit rychlost nebo sklon pásu.', true); return false; }
+      });
     }
 
     async function toggleHRMConnection() {
@@ -3413,21 +3519,26 @@
       else if (runState.status === 'idle') startWorkout();
     }
 
-    function pauseWorkout() {
+    function pauseWorkout(source = 'app') {
+      if (runState.status !== 'running') return;
       runState.status = 'paused';
       runState.lastTickWallMs = null;
       clearInterval(runState.timerInterval);
       saveLiveRunBackup();
-      sendTreadmillTargets(ftmsLimits.minSpeedKmh, 0);
+      if (source === 'app') writeTreadmillControlPoint(0x08, [0x01]).catch(() => {});
       updateRunButtonsUI();
     }
 
-    async function resumeWorkout() {
+    async function resumeWorkout(fromTreadmill = false) {
+      if (runState.status !== 'paused') return;
+      if (wakeLockDesired) await requestWakeLock();
+      if (!fromTreadmill) {
+        const started = await sendTreadmillStartOrResume();
+        if (!started) return;
+      }
+      await sendTreadmillTargets(runState.targetSpeed, runState.targetIncline);
       runState.status = 'running';
       runState.lastTickWallMs = Date.now();
-      if (wakeLockDesired) await requestWakeLock();
-      await sendTreadmillStartOrResume();
-      sendTreadmillTargets(runState.targetSpeed, runState.targetIncline);
       updateRunButtonsUI();
       saveLiveRunBackup();
       clearInterval(runState.timerInterval);
@@ -4418,30 +4529,43 @@
     }
 
     function getNormalizedRunPoints(w) {
-      const startMs=new Date(w.dateIso).getTime(),totalSec=Math.max(1,Number(w.durationSec||1)),endMs=startMs+totalSec*1000,totalDistM=Math.max(0,Number(w.distanceMeters||0));
-      let points=(Array.isArray(w.records)?w.records:[]).map((r,i)=>({t:r.t?new Date(r.t).getTime():startMs+(i+1)*1000,s:Math.max(0,Number(r.s||0)),hr:Number(r.hr||0),d:Math.max(0,Number(r.d||0)),i:r.i!==null&&r.i!==undefined&&Number.isFinite(Number(r.i))?Number(r.i):null})).filter(p=>Number.isFinite(p.t)).sort((x,y)=>x.t-y.t);
-      if(!points.length){const speed=totalDistM/totalSec*3.6;points=[{t:startMs,s:speed,hr:Number(w.avgHR||0),d:0},{t:endMs,s:speed,hr:Number(w.avgHR||0),d:totalDistM}];}
+      const startMs=new Date(w.dateIso).getTime(),totalSec=Math.max(1,Number(w.durationSec||1)),endMs=startMs+totalSec*1000,totalDistM=Math.max(0,Number(w.distanceMeters||0)),totalAscentM=Math.max(0,Number(w.elevationMeters||0));
+      let points=(Array.isArray(w.records)?w.records:[]).map((r,i)=>({t:r.t?new Date(r.t).getTime():startMs+(i+1)*1000,s:Math.max(0,Number(r.s||0)),hr:Number(r.hr||0),d:Math.max(0,Number(r.d||0)),i:r.i!==null&&r.i!==undefined&&Number.isFinite(Number(r.i))?Number(r.i):null,e:r.e!==null&&r.e!==undefined&&Number.isFinite(Number(r.e))?Math.max(0,Number(r.e)):null})).filter(p=>Number.isFinite(p.t)).sort((x,y)=>x.t-y.t);
+      if(!points.length){const speed=totalDistM/totalSec*3.6;points=[{t:startMs,s:speed,hr:Number(w.avgHR||0),d:0,i:null,e:0},{t:endMs,s:speed,hr:Number(w.avgHR||0),d:totalDistM,i:null,e:totalAscentM}];}
       const sourceEnd=points[points.length-1].d;let prev=0;
       points=points.map((p,i)=>{const ratio=sourceEnd>0?totalDistM/sourceEnd:(p.t-startMs)/Math.max(1,endMs-startMs),d=i===points.length-1?totalDistM:Math.max(prev,Math.min(totalDistM,p.d*ratio));prev=d;return{...p,t:Math.max(startMs,Math.min(endMs,p.t)),d};});
       if(points[0].t>startMs)points.unshift({...points[0],t:startMs,d:0});else points[0]={...points[0],d:0};
       if(points[points.length-1].t<endMs)points.push({...points[points.length-1],t:endMs,d:totalDistM});else points[points.length-1]={...points[points.length-1],t:endMs,d:totalDistM};
       let lastD=0,lastT=startMs;points=points.map((p,i)=>{const t=Math.max(lastT,p.t),d=i===0?0:Math.max(lastD,Math.min(totalDistM,p.d));lastT=t;lastD=d;return{...p,t,d};});points[points.length-1].d=totalDistM;
-      return{points,totalSec,totalDistM,startMs,endMs};
+      const hasRecordedElevation=points.some(p=>Number.isFinite(p.e)),hasGrade=points.some(p=>Number.isFinite(p.i)&&p.i>0);
+      let lastElevation=0,lastElevationDistance=0;
+      points=points.map((p,i)=>{
+        let e;
+        if(hasRecordedElevation) e=Number.isFinite(p.e)?p.e:lastElevation;
+        else if(hasGrade) e=lastElevation+Math.max(0,p.d-lastElevationDistance)*(Number.isFinite(p.i)&&p.i>0?p.i/100:0);
+        else e=totalAscentM*(totalDistM>0?p.d/totalDistM:(p.t-startMs)/Math.max(1,endMs-startMs));
+        e=Math.max(lastElevation,Math.min(totalAscentM>0?totalAscentM:100000,e));
+        lastElevation=e;lastElevationDistance=p.d;
+        return{...p,e};
+      });
+      if(totalAscentM>0&&lastElevation>0&&Math.abs(lastElevation-totalAscentM)>0.01){const scale=totalAscentM/lastElevation;points=points.map(p=>({...p,e:Math.max(0,Math.min(totalAscentM,p.e*scale))}));}
+      if(points.length)points[points.length-1].e=totalAscentM;
+      return{points,totalSec,totalDistM,totalAscentM,startMs,endMs};
     }
 
     function buildFitFromRunRecord(w) {
       const data=getNormalizedRunPoints(w),points=data.points,totalSec=data.totalSec,totalDistM=data.totalDistM,startTs=toFitTimestamp(new Date(data.startMs)),endTs=toFitTimestamp(new Date(data.endMs)),totalDistCm=Math.max(0,Math.min(0xffffffff,Math.round(totalDistM*100))),avgSpeedMs=totalDistM/totalSec,maxSpeedMs=points.reduce((m,p)=>Math.max(m,p.s/3.6),avgSpeedMs),hrs=points.map(p=>p.hr).filter(h=>h>0&&h<255),avgHr=hrs.length?Math.round(hrs.reduce((s,h)=>s+h,0)/hrs.length):0xff,maxHr=hrs.length?Math.max(...hrs):0xff,b=new FitBuilder();
       b.writeDefinition(0,0,[{num:0,size:1,baseType:0x00},{num:1,size:2,baseType:0x84},{num:2,size:2,baseType:0x84},{num:3,size:4,baseType:0x86},{num:4,size:4,baseType:0x86}]);
       b.writeRecordHeader(0);b.pushByte(4);b.pushUint16(1);b.pushUint16(1);b.pushUint32(1);b.pushUint32(startTs);
-      b.writeDefinition(1,20,[{num:253,size:4,baseType:0x86},{num:5,size:4,baseType:0x86},{num:6,size:2,baseType:0x84},{num:9,size:2,baseType:0x84},{num:3,size:1,baseType:0x02}]);
-      points.forEach(p=>{const ts=Math.max(startTs,Math.min(endTs,toFitTimestamp(new Date(p.t)))),dist=Math.max(0,Math.min(0xffffffff,Math.round(p.d*100))),speed=Math.max(0,Math.min(0xffff,Math.round(p.s/3.6*1000))),grade=Number.isFinite(p.i)&&p.i>=0?Math.max(0,Math.min(0xfffe,Math.round(p.i*100))):0xffff,hr=p.hr>0&&p.hr<255?Math.round(p.hr):0xff;b.writeRecordHeader(1);b.pushUint32(ts);b.pushUint32(dist);b.pushUint16(speed);b.pushUint16(grade);b.pushByte(hr);});
+      b.writeDefinition(1,20,[{num:253,size:4,baseType:0x86},{num:5,size:4,baseType:0x86},{num:6,size:2,baseType:0x84},{num:9,size:2,baseType:0x84},{num:3,size:1,baseType:0x02},{num:2,size:2,baseType:0x84},{num:78,size:4,baseType:0x86}]);
+      points.forEach(p=>{const ts=Math.max(startTs,Math.min(endTs,toFitTimestamp(new Date(p.t)))),dist=Math.max(0,Math.min(0xffffffff,Math.round(p.d*100))),speed=Math.max(0,Math.min(0xffff,Math.round(p.s/3.6*1000))),grade=Number.isFinite(p.i)&&p.i>=0?Math.max(0,Math.min(0xfffe,Math.round(p.i*100))):0xffff,hr=p.hr>0&&p.hr<255?Math.round(p.hr):0xff,altitudeRaw=Math.max(0,Math.min(0xfffe,Math.round((500+Math.max(0,p.e||0))*5))),enhancedAltitudeRaw=Math.max(0,Math.min(0xfffffffe,Math.round((500+Math.max(0,p.e||0))*5)));b.writeRecordHeader(1);b.pushUint32(ts);b.pushUint32(dist);b.pushUint16(speed);b.pushUint16(grade);b.pushByte(hr);b.pushUint16(altitudeRaw);b.pushUint32(enhancedAltitudeRaw);});
       const laps=Array.isArray(w.laps)&&w.laps.length?w.laps:[{startTimeIso:new Date(data.startMs).toISOString(),durationSec:totalSec,distanceMeters:totalDistM,avgHR:w.avgHR||null,maxHR:w.maxHR||null}],rawCm=laps.map(lp=>Math.max(0,Math.round(Number(lp.distanceMeters||0)*100))),rawSum=rawCm.reduce((s,v)=>s+v,0),lapCm=rawCm.map((v,i)=>i===rawCm.length-1?0:(rawSum?Math.round(v*totalDistCm/rawSum):Math.round(totalDistCm/laps.length)));
       if(lapCm.length)lapCm[lapCm.length-1]=Math.max(0,totalDistCm-lapCm.slice(0,-1).reduce((s,v)=>s+v,0));
-      b.writeDefinition(2,19,[{num:253,size:4,baseType:0x86},{num:0,size:1,baseType:0x00},{num:1,size:1,baseType:0x00},{num:2,size:4,baseType:0x86},{num:7,size:4,baseType:0x86},{num:8,size:4,baseType:0x86},{num:9,size:4,baseType:0x86},{num:13,size:2,baseType:0x84},{num:14,size:2,baseType:0x84},{num:15,size:1,baseType:0x02},{num:16,size:1,baseType:0x02},{num:24,size:1,baseType:0x00},{num:25,size:1,baseType:0x00}]);
+      b.writeDefinition(2,19,[{num:253,size:4,baseType:0x86},{num:0,size:1,baseType:0x00},{num:1,size:1,baseType:0x00},{num:2,size:4,baseType:0x86},{num:7,size:4,baseType:0x86},{num:8,size:4,baseType:0x86},{num:9,size:4,baseType:0x86},{num:13,size:2,baseType:0x84},{num:14,size:2,baseType:0x84},{num:15,size:1,baseType:0x02},{num:16,size:1,baseType:0x02},{num:24,size:1,baseType:0x00},{num:25,size:1,baseType:0x00},{num:22,size:2,baseType:0x84}]);
       let cursor=startTs;
-      laps.forEach((lp,i)=>{const st=lp.startTimeIso?Math.max(startTs,toFitTimestamp(new Date(lp.startTimeIso))):cursor,et=i===laps.length-1?endTs:Math.min(endTs,st+Math.round(Math.max(1,Number(lp.durationSec||1)))),dur=Math.max(1,(et-st)*1000),speed=(lapCm[i]/100)/(dur/1000);b.writeRecordHeader(2);b.pushUint32(et);b.pushByte(9);b.pushByte(1);b.pushUint32(st);b.pushUint32(dur);b.pushUint32(dur);b.pushUint32(lapCm[i]);b.pushUint16(Math.round(speed*1000));b.pushUint16(Math.round(Math.max(speed,avgSpeedMs)*1000));b.pushByte(lp.avgHR||avgHr);b.pushByte(lp.maxHR||maxHr);b.pushByte(5);b.pushByte(1);cursor=et;});
+      laps.forEach((lp,i)=>{const st=lp.startTimeIso?Math.max(startTs,toFitTimestamp(new Date(lp.startTimeIso))):cursor,et=i===laps.length-1?endTs:Math.min(endTs,st+Math.round(Math.max(1,Number(lp.durationSec||1)))),dur=Math.max(1,(et-st)*1000),speed=(lapCm[i]/100)/(dur/1000);b.writeRecordHeader(2);b.pushUint32(et);b.pushByte(9);b.pushByte(1);b.pushUint32(st);b.pushUint32(dur);b.pushUint32(dur);b.pushUint32(lapCm[i]);b.pushUint16(Math.round(speed*1000));b.pushUint16(Math.round(Math.max(speed,avgSpeedMs)*1000));b.pushByte(lp.avgHR||avgHr);b.pushByte(lp.maxHR||maxHr);b.pushByte(5);b.pushByte(1);const lapAscent=Math.max(0,Number(lp.elevationMeters||0));b.pushUint16(Math.min(0xfffe,Math.round(lapAscent)));cursor=et;});
       b.writeDefinition(3,18,[{num:253,size:4,baseType:0x86},{num:0,size:1,baseType:0x00},{num:1,size:1,baseType:0x00},{num:2,size:4,baseType:0x86},{num:7,size:4,baseType:0x86},{num:8,size:4,baseType:0x86},{num:9,size:4,baseType:0x86},{num:14,size:2,baseType:0x84},{num:15,size:2,baseType:0x84},{num:16,size:1,baseType:0x02},{num:17,size:1,baseType:0x02},{num:22,size:2,baseType:0x84},{num:23,size:2,baseType:0x84},{num:25,size:2,baseType:0x84},{num:26,size:2,baseType:0x84},{num:5,size:1,baseType:0x00},{num:6,size:1,baseType:0x00}]);
-      b.writeRecordHeader(3);b.pushUint32(endTs);b.pushByte(8);b.pushByte(1);b.pushUint32(startTs);b.pushUint32(totalSec*1000);b.pushUint32(totalSec*1000);b.pushUint32(totalDistCm);b.pushUint16(Math.round(avgSpeedMs*1000));b.pushUint16(Math.round(maxSpeedMs*1000));b.pushByte(avgHr);b.pushByte(maxHr);b.pushUint16(Math.max(0,Math.round(Number(w.elevationMeters||0))));b.pushUint16(0);b.pushUint16(0);b.pushUint16(laps.length);b.pushByte(1);b.pushByte(0);
+      b.writeRecordHeader(3);b.pushUint32(endTs);b.pushByte(8);b.pushByte(1);b.pushUint32(startTs);b.pushUint32(totalSec*1000);b.pushUint32(totalSec*1000);b.pushUint32(totalDistCm);b.pushUint16(Math.round(avgSpeedMs*1000));b.pushUint16(Math.round(maxSpeedMs*1000));b.pushByte(avgHr);b.pushByte(maxHr);b.pushUint16(Math.min(0xfffe,Math.max(0,Math.round(data.totalAscentM))));b.pushUint16(0);b.pushUint16(0);b.pushUint16(laps.length);b.pushByte(1);b.pushByte(0);
       b.writeDefinition(4,34,[{num:253,size:4,baseType:0x86},{num:3,size:4,baseType:0x86},{num:4,size:2,baseType:0x84},{num:5,size:1,baseType:0x00},{num:6,size:1,baseType:0x00},{num:7,size:1,baseType:0x00}]);
       b.writeRecordHeader(4);b.pushUint32(endTs);b.pushUint32(totalSec*1000);b.pushUint16(1);b.pushByte(0);b.pushByte(26);b.pushByte(1);
       return b.toUint8Array();
