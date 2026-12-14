@@ -3169,7 +3169,8 @@
         updateTreadmillBadge('Hledám pás...', 'bg-amber-400 animate-pulse');
         treadmillDevice = await navigator.bluetooth.requestDevice({ filters: [{ services: [0x1826] }], optionalServices: [0x1826] });
         treadmillDevice.addEventListener('gattserverdisconnected', () => {
-          isTreadmillConnected = false; treadmillControlChar = null;
+          isTreadmillConnected = false; treadmillControlChar = null; treadmillStatusChar = null; treadmillDataChar = null;
+          if (treadmillControlPending) { clearTimeout(treadmillControlPending.timeout); treadmillControlPending.reject(new Error('Bluetooth spojení s pásem se přerušilo.')); treadmillControlPending = null; }
           handleMidRunBluetoothDrop('pás');
         });
         const server = await treadmillDevice.gatt.connect();
@@ -3490,7 +3491,14 @@
 
       setRunSectionsVisibility(true);
       if (wakeLockDesired) await requestWakeLock();
-      await sendTreadmillStartOrResume();
+      const treadmillStarted = await sendTreadmillStartOrResume();
+      if (!treadmillStarted) {
+        runState.status = 'paused';
+        runState.lastTickWallMs = null;
+        saveLiveRunBackup();
+        updateRunButtonsUI();
+        return;
+      }
       applyCurrentStepTargets();
       updateRunButtonsUI();
       updateTelemetryDisplay();
@@ -4525,7 +4533,7 @@
       if(points[0].t>startMs)points.unshift({...points[0],t:startMs,d:0});else points[0]={...points[0],d:0};
       if(points[points.length-1].t<endMs)points.push({...points[points.length-1],t:endMs,d:totalDistM});else points[points.length-1]={...points[points.length-1],t:endMs,d:totalDistM};
       let lastD=0,lastT=startMs;points=points.map((p,i)=>{const t=Math.max(lastT,p.t),d=i===0?0:Math.max(lastD,Math.min(totalDistM,p.d));lastT=t;lastD=d;return{...p,t,d};});points[points.length-1].d=totalDistM;
-      const hasRecordedElevation=points.some(p=>Number.isFinite(p.e)),hasGrade=points.some(p=>Number.isFinite(p.i)&&p.i>0);
+      const hasRecordedElevation=points.some(p=>Number.isFinite(p.e)&&p.e>0.001),hasGrade=points.some(p=>Number.isFinite(p.i)&&p.i>0);
       let lastElevation=0,lastElevationDistance=0;
       points=points.map((p,i)=>{
         let e;
