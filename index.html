@@ -3174,6 +3174,7 @@
         });
         const server = await treadmillDevice.gatt.connect();
         const service = await server.getPrimaryService(0x1826);
+        isTreadmillConnected = true;
         await readFTMSRanges(service);
         try {
           treadmillControlChar = await service.getCharacteristic(0x2AD9);
@@ -3194,20 +3195,7 @@
         isTreadmillConnected = true;
         updateTreadmillBadge(treadmillDevice.name || 'FTMS Pás', 'bg-violet-400');
       } catch (err) {
-        updateTreadmillBadge('Připojit pás', 'bg-slate-500');
-      }
-    }
-
-    function parseFTMSTreadmillData(value) {
-        } catch (e) {}
-        try {
-          treadmillDataChar = await service.getCharacteristic(0x2ACD);
-          await treadmillDataChar.startNotifications();
-          treadmillDataChar.addEventListener('characteristicvaluechanged', handleTreadmillData);
-        } catch (e) {}
-        isTreadmillConnected = true;
-        updateTreadmillBadge(treadmillDevice.name || 'FTMS Pás', 'bg-violet-400');
-      } catch (err) {
+        isTreadmillConnected = false; treadmillControlChar = null; treadmillStatusChar = null;
         updateTreadmillBadge('Připojit pás', 'bg-slate-500');
       }
     }
